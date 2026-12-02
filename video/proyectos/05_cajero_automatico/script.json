@@ -1,0 +1,1547 @@
+{
+ "title": "Cómo funciona un cajero automático",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que cuando sacas dinero de un cajero, la máquina no decide nada sola, y tu banco responde en pocos segundos desde otra ciudad?",
+   "key": "tu banco responde en pocos segundos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "RETIRAR EFECTIVO"
+     },
+     "s": 1.2
+    },
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO"
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "POCOS SEGUNDOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "¿QUIÉN DECIDE?",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -5
+   ]
+  },
+  {
+   "text": "El primer cajero automático del mundo apareció en Londres, en mil novecientos sesenta y siete.",
+   "key": "mil novecientos sesenta y siete",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "1967",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LONDRES · PRIMER CAJERO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 26,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Su inventor, John Shepherd-Barron, eligió un código de cuatro dígitos, porque su esposa dijo que no podía recordar más.",
+   "key": "cuatro dígitos",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 30,
+      "cols": 10,
+      "face": 0
+     },
+     "s": 1.0
+    },
+    {
+     "k": "card",
+     "p": [
+      0,
+      3,
+      -1
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "4 DÍGITOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "“NO PUEDO RECORDAR MÁS”",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -3
+   ]
+  },
+  {
+   "text": "Hoy, todo empieza con tu tarjeta. Tiene una banda magnética, y un chip con tus datos protegidos.",
+   "key": "un chip",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "card",
+     "p": [
+      0,
+      3,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "BANDA MAGNÉTICA + CHIP",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "TU TARJETA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ],
+   "sp": 0.15
+  },
+  {
+   "text": "Cuando la insertas, el cajero lee ese chip, pero no sabe quién eres todavía.",
+   "key": "no sabe quién eres todavía",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "INTRODUZCA SU TARJETA"
+     },
+     "s": 1.2
+    },
+    {
+     "k": "card",
+     "p": [
+      -6,
+      5,
+      -2
+     ],
+     "r": 0,
+     "o": {
+      "spin": false
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LEYENDO EL CHIP",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Por eso te pide tu PIN, un número que solo tú conoces.",
+   "key": "tu PIN",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "ESCRIBA SU PIN"
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "PIN",
+     "sub": "SOLO TÚ LO CONOCES",
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Mientras lo escribes, el teclado lo cifra al instante, y lo convierte en un código secreto.",
+   "key": "lo cifra al instante",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "****"
+     },
+     "s": 1.3
+    },
+    {
+     "k": "flow",
+     "p": [
+      -9,
+      6,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        2,
+        2
+       ],
+       [
+        14,
+        6,
+        0
+       ]
+      ],
+      "n": 10,
+      "col": "#7dffb0",
+      "speed": 0.35,
+      "rad": 0.2
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CIFRADO AL INSTANTE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "CÓDIGO SECRETO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Eliges cuánto dinero quieres, y es entonces cuando el cajero hace lo más importante: preguntar.",
+   "key": "preguntar",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "¿CUÁNTO RETIRAR?"
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "¿CUÁNTO?",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "EL CAJERO PREGUNTA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Envía un mensaje seguro, con tu tarjeta, tu PIN cifrado y el monto, hacia la red del banco.",
+   "key": "la red del banco",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      -12,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "rack",
+     "p": [
+      0,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "n": 3
+     },
+     "s": 0.7
+    },
+    {
+     "k": "bank",
+     "p": [
+      14,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "label": "TU BANCO"
+     },
+     "s": 0.8
+    },
+    {
+     "k": "flow",
+     "p": [
+      -12,
+      3,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        0,
+        -8
+       ],
+       [
+        20,
+        0,
+        -8
+       ],
+       [
+        26,
+        0,
+        -8
+       ]
+      ],
+      "n": 14,
+      "col": "#ffd23a",
+      "speed": 0.3,
+      "rad": 0.25
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MENSAJE SEGURO → RED",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "VIAJA POR LA RED",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 36,
+   "h": 6,
+   "a": 8,
+   "focus": [
+    2,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Ese mensaje pasa por una central, y llega hasta el banco que emitió tu tarjeta, esté donde esté.",
+   "key": "esté donde esté",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "globe",
+     "p": [
+      0,
+      6,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "rad": 7
+     }
+    },
+    {
+     "k": "flow",
+     "p": [
+      -8,
+      4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        6,
+        2
+       ],
+       [
+        16,
+        2,
+        0
+       ]
+      ],
+      "n": 10,
+      "col": "#ffd23a",
+      "speed": 0.35,
+      "rad": 0.25,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA RED INTERBANCARIA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ESTÉ DONDE ESTÉ",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -14
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Allí, un sistema verifica tres cosas en milisegundos: que tu PIN sea correcto, que tengas saldo, y que no parezca un fraude.",
+   "key": "que no parezca un fraude",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "rack",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 4
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "¿PIN CORRECTO?",
+       "navy"
+      ],
+      [
+       "¿TIENES SALDO?",
+       "navy"
+      ],
+      [
+       "¿PARECE FRAUDE?",
+       "red"
+      ]
+     ],
+     "t": 0.6,
+     "d": 4.4
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "Si todo está bien, el banco responde: aprobado, y reserva ese dinero en tu cuenta.",
+   "key": "aprobado",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "label": "TU BANCO"
+     }
+    },
+    {
+     "k": "flow",
+     "p": [
+      10,
+      2,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -10,
+        2,
+        4
+       ]
+      ],
+      "n": 8,
+      "col": "#5cff9a",
+      "speed": 0.4,
+      "rad": 0.25
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "APROBADO",
+     "x": 50,
+     "y": 46,
+     "t": 0.8,
+     "d": 2.8,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "RESERVA EL DINERO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ]
+  },
+  {
+   "text": "Esa respuesta regresa por el mismo camino hasta el cajero, todo en unos dos o tres segundos.",
+   "key": "dos o tres segundos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      -12,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "bank",
+     "p": [
+      14,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "label": "TU BANCO"
+     },
+     "s": 0.8
+    },
+    {
+     "k": "flow",
+     "p": [
+      14,
+      3,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -10,
+        0,
+        -3
+       ],
+       [
+        -26,
+        0,
+        3
+       ]
+      ],
+      "n": 14,
+      "col": "#5cff9a",
+      "speed": 0.5,
+      "rad": 0.25
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "2 – 3 SEGUNDOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA RESPUESTA REGRESA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "truck",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "Recién entonces, el cajero recibe permiso para soltar el efectivo.",
+   "key": "permiso para soltar el efectivo",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "RETIRE SU DINERO",
+      "pay": true
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "PERMISO CONCEDIDO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SUELTA EL EFECTIVO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -5
+   ]
+  },
+  {
+   "text": "Dentro hay cajas llamadas casetes, llenas de billetes ordenados.",
+   "key": "casetes",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "dispenser",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LOS CASETES",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "BILLETES ORDENADOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Unos rodillos toman los billetes uno por uno, y los empujan hacia la salida.",
+   "key": "uno por uno",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "dispenser",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RODILLOS: UNO POR UNO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Un sensor mide el grosor de cada billete, para asegurarse de que no se pegue ninguno.",
+   "key": "el grosor de cada billete",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "dispenser",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SENSOR DE GROSOR",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "¿DOS BILLETES PEGADOS?",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Si detecta uno doblado, o dos pegados, los manda a un depósito de rechazo.",
+   "key": "un depósito de rechazo",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "dispenser",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "RECHAZADO",
+     "x": 50,
+     "y": 46,
+     "t": 1.0,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "DEPÓSITO DE RECHAZO",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    2,
+    3,
+    -6
+   ],
+   "sp": 0.15
+  },
+  {
+   "text": "Los billetes buenos llegan a la ranura, y por fin ves tu dinero.",
+   "key": "por fin ves tu dinero",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "RETIRE SU DINERO",
+      "pay": true
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "¡TU DINERO!",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LISTO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -5
+   ]
+  },
+  {
+   "text": "Tu cuenta se actualiza, y el banco registra cada retiro en un historial.",
+   "key": "un historial",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "news",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "title": "HISTORIAL",
+      "lines": [
+       "RETIRO  $ 50",
+       "RETIRO  $ 20",
+       "SALDO  $ 530"
+      ]
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL HISTORIAL DE TU CUENTA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Pero ahí no acaba el trabajo: cada cajero tiene cámaras, alarmas, y una caja fuerte de acero.",
+   "key": "una caja fuerte de acero",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "seccam",
+     "p": [
+      -8,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CÁMARAS · ALARMAS · CAJA FUERTE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Cuando se acaba el efectivo, un camión blindado llega a rellenarlo, con guardias armados.",
+   "key": "un camión blindado",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "armored",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "atm",
+     "p": [
+      14,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "RELLENAR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "CAMIÓN BLINDADO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "truck",
+   "d": 28,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    4,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Los ladrones también inventaron trucos, como poner lectores falsos sobre la ranura de la tarjeta.",
+   "key": "lectores falsos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    },
+    {
+     "k": "card",
+     "p": [
+      6,
+      4,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡CUIDADO!",
+     "x": 50,
+     "y": 46,
+     "t": 0.8,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "LECTORES FALSOS",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Por eso conviene tapar el teclado al escribir tu PIN, y revisar que nada parezca raro.",
+   "key": "tapar el teclado",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "ESCRIBA SU PIN"
+     },
+     "s": 1.3
+    },
+    {
+     "k": "person",
+     "p": [
+      6,
+      0,
+      0
+     ],
+     "r": -0.6,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "TAPA EL TECLADO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "REVISA LA RANURA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    2,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Un cajero parece una simple puerta al dinero, pero es una máquina conectada al mundo entero.",
+   "key": "conectada al mundo entero",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "globe",
+     "p": [
+      0,
+      5,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "rad": 7
+     }
+    },
+    {
+     "k": "atm",
+     "p": [
+      -12,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "CONECTADO AL MUNDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 30,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -10
+   ]
+  },
+  {
+   "text": "¿Qué otra cosa cotidiana quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "atm",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "msg": "GRACIAS"
+     },
+     "s": 1.2
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 28,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ]
+  }
+ ]
+}

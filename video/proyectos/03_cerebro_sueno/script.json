@@ -1,0 +1,1418 @@
+{
+ "title": "Qué pasa en tu cerebro cuando duermes",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que cada noche tu cerebro se limpia a sí mismo, y que si no duermes, se llena de residuos?",
+   "key": "se llena de residuos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spot": true
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "TU CEREBRO SE LIMPIA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¿DORMIR?",
+     "x": 50,
+     "y": 50,
+     "t": 2.2,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Cuando apagas la luz, tu cerebro no se apaga: apenas está empezando su turno de noche.",
+   "key": "su turno de noche",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.5,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "moon",
+     "p": [
+      16,
+      16,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "rad": 5
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SU TURNO DE NOCHE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "NO SE APAGA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Primero, al oscurecer, una pequeña glándula llamada pineal libera melatonina, la hormona del sueño.",
+   "key": "melatonina",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spot": true
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "GLÁNDULA PINEAL → MELATONINA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LA HORMONA DEL SUEÑO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Tu temperatura baja un poco, tu corazón late más lento, y tus músculos se relajan.",
+   "key": "tus músculos se relajan",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "TEMPERATURA ↓ · PULSO ↓",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 8,
+   "a": 6,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Con los ojos cerrados, tu cerebro emite ondas alfa, un ritmo tranquilo de unas diez vibraciones por segundo.",
+   "key": "ondas alfa",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eeg",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "label": "ONDAS ALFA · 10 Hz",
+      "freq": 10,
+      "amp": 34,
+      "col": "#5cff9a"
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "10 VIBRACIONES / SEG",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ONDAS ALFA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Entonces llega la primera etapa: el sueño ligero, que dura apenas unos minutos.",
+   "key": "sueño ligero",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.5,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ETAPA 1 · SUEÑO LIGERO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UNOS MINUTOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "A veces, justo ahí, sientes que caes y das un respingo. Se llama sacudida hípnica.",
+   "key": "sacudida hípnica",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.5,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡SACUDIDA!",
+     "x": 50,
+     "y": 44,
+     "t": 0.9,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "SACUDIDA HÍPNICA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 7,
+   "a": 6,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Después viene la segunda etapa, donde tu cerebro lanza ráfagas rápidas llamadas husos del sueño.",
+   "key": "husos del sueño",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eeg",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "label": "HUSOS DEL SUEÑO",
+      "freq": 18,
+      "amp": 30,
+      "mod": true,
+      "col": "#ffd23a"
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ETAPA 2 · HUSOS DEL SUEÑO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "RÁFAGAS RÁPIDAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 3,
+   "a": 4,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Ahí pasas casi la mitad de la noche.",
+   "key": "la mitad de la noche",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "moon",
+     "p": [
+      -16,
+      16,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "rad": 5
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "≈ 50 %",
+     "sub": "DE LA NOCHE",
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Luego llega el sueño profundo, con ondas delta, lentas y enormes.",
+   "key": "ondas delta",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eeg",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "label": "ONDAS DELTA · LENTAS",
+      "freq": 3,
+      "amp": 62,
+      "col": "#5ab0ff"
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SUEÑO PROFUNDO · ONDAS DELTA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LENTAS Y ENORMES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "En esa fase es casi imposible despertarte, y tu cuerpo libera hormona de crecimiento para reparar tejidos.",
+   "key": "reparar tejidos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.5,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "HORMONA DE CRECIMIENTO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "REPARAR TEJIDOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Pero ahí ocurre algo asombroso: tus células cerebrales se encogen, y se abren canales entre ellas.",
+   "key": "se abren canales",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cells",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "shrink": true
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "SE ENCOGEN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "SE ABREN CANALES",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Por esos canales corre el líquido cefalorraquídeo, que arrastra los residuos acumulados durante el día.",
+   "key": "arrastra los residuos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cells",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "shrink": true,
+      "fluid": true
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LÍQUIDO CEFALORRAQUÍDEO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ARRASTRA LOS RESIDUOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Entre ellos, una proteína llamada beta amiloide, relacionada con el alzhéimer.",
+   "key": "beta amiloide",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "col": "#c88aa0"
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "BETA AMILOIDE",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "RELACIONADA CON EL ALZHÉIMER",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Por eso, dormir mal durante años se asocia con más riesgo de enfermedades cerebrales.",
+   "key": "más riesgo",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "col": "#c88aa0"
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "DORMIR MAL, AÑOS",
+       "navy"
+      ],
+      [
+       "MÁS RIESGO",
+       "red"
+      ]
+     ],
+     "t": 0.6,
+     "d": 3.4
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Después de unos noventa minutos, llega la fase REM.",
+   "key": "fase REM",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.5,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "90 MINUTOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LLEGA LA FASE REM",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Aquí tu cerebro se activa casi como si estuvieras despierto, y es cuando tienes los sueños más vívidos.",
+   "key": "los sueños más vívidos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spot": true,
+      "pulse": 4
+     },
+     "s": 1.2
+    },
+    {
+     "k": "neurons",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 14,
+      "R": 8,
+      "pcol": "#ff9ab4"
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "FASE REM · SUEÑOS VÍVIDOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "CASI COMO DESPIERTO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Tus ojos se mueven rápido bajo los párpados, y tu cuerpo se paraliza, para que no actúes tus sueños.",
+   "key": "se paraliza",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.5,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MOVIMIENTO OCULAR RÁPIDO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "stamp",
+     "text": "PARALIZADO",
+     "x": 50,
+     "y": 46,
+     "t": 1.0,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 7,
+   "a": 6,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Mientras sueñas, tu hipocampo repasa lo que viviste, y lo guarda en la memoria a largo plazo.",
+   "key": "memoria a largo plazo",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "neurons",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 18,
+      "R": 8
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL HIPOCAMPO REPASA EL DÍA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "MEMORIA A LARGO PLAZO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Este ciclo se repite entre cuatro y seis veces por noche, cada uno de unos noventa minutos.",
+   "key": "cada uno de unos noventa minutos",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       4,
+       10,
+       6,
+       12,
+       5,
+       13,
+       6,
+       11,
+       4
+      ],
+      "h": 9,
+      "colors": [
+       "#5ab0ff",
+       "#3a7cc5",
+       "#ffd23a"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "4 – 6 CICLOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "90 MINUTOS CADA UNO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -5
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Por eso, para sentirte descansado, los adultos necesitan entre siete y nueve horas.",
+   "key": "entre siete y nueve horas",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "moon",
+     "p": [
+      -16,
+      18,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "rad": 5
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "7 – 9 HORAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "PARA LOS ADULTOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 26,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Y cuando no duermes, tu cerebro lo paga caro.",
+   "key": "lo paga caro",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "col": "#c88aa0"
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "LO PAGA CARO",
+     "x": 50,
+     "y": 46,
+     "t": 0.7,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Después de veinticuatro horas sin dormir, tus reflejos empeoran como si estuvieras ebrio.",
+   "key": "como si estuvieras ebrio",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 40,
+      "cols": 10,
+      "face": 0
+     }
+    },
+    {
+     "k": "clock",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "24 HORAS",
+     "sub": "SIN DORMIR",
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "REFLEJOS COMO UN EBRIO",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 5,
+   "a": 5,
+   "focus": [
+    0,
+    3,
+    -5
+   ]
+  },
+  {
+   "text": "Tu atención falla, tu memoria se debilita, y tu estado de ánimo se desploma.",
+   "key": "se desploma",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       12,
+       9,
+       6,
+       4,
+       2
+      ],
+      "h": 10,
+      "colors": [
+       "#d9301e",
+       "#e8603a",
+       "#e8803a"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ATENCIÓN · MEMORIA · ÁNIMO",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -5
+   ]
+  },
+  {
+   "text": "El sueño no es tiempo perdido: es el mantenimiento que tu cerebro necesita.",
+   "key": "el mantenimiento",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spot": true
+     },
+     "s": 1.25
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "NO ES TIEMPO PERDIDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "EL MANTENIMIENTO DEL CEREBRO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Así que esta noche, cuando cierres los ojos, recuerda todo el trabajo que empieza.",
+   "key": "todo el trabajo que empieza",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bed",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0.5,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "moon",
+     "p": [
+      16,
+      16,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "rad": 5
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "BUENAS NOCHES",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 26,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "¿Qué otra cosa de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 28,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  }
+ ]
+}

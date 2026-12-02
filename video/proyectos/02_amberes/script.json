@@ -1,0 +1,1698 @@
+{
+ "title": "El atraco de Amberes",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que unos ladrones se llevaron cien millones de dólares en diamantes, sin disparar un solo tiro y sin activar una sola alarma?",
+   "key": "sin activar una sola alarma",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "diamond",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 14,
+      "spread": 8
+     },
+     "s": 1.4
+    },
+    {
+     "k": "thief",
+     "p": [
+      0,
+      0,
+      -1
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$100.000.000",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "SIN ALARMAS",
+     "x": 50,
+     "y": 48,
+     "t": 2.2,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Pasó en Amberes, Bélgica, la capital mundial del diamante.",
+   "key": "la capital mundial del diamante",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "AMBERES"
+     }
+    },
+    {
+     "k": "diamond",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 1
+     },
+     "s": 2.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "AMBERES · BÉLGICA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "CAPITAL DEL DIAMANTE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Por esas calles pasa cerca del ochenta por ciento de los diamantes en bruto del mundo.",
+   "key": "ochenta por ciento",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 70,
+      "cols": 14,
+      "face": 0
+     }
+    },
+    {
+     "k": "diamond",
+     "p": [
+      0,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "n": 10,
+      "spread": 10
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "80 %",
+     "sub": "DE LOS DIAMANTES EN BRUTO",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 5,
+   "a": 6,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "En el Centro de Diamantes, una bóveda subterránea guardaba más de cien cajas fuertes.",
+   "key": "más de cien cajas fuertes",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "safeboxes",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cols": 10,
+      "rows": 6
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA BÓVEDA SUBTERRÁNEA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "160 CAJAS FUERTES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "Estaba considerada imposible de robar: tenía diez capas de seguridad.",
+   "key": "diez capas de seguridad",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "vault",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spin": 0.5
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "10 CAPAS",
+     "sub": "DE SEGURIDAD",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "“IMPOSIBLE DE ROBAR”",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Había cámaras, sensores de calor, de luz, de movimiento, y hasta de campos magnéticos.",
+   "key": "campos magnéticos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "seccam",
+     "p": [
+      -8,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "sensor",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "sensor",
+     "p": [
+      8,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "col": "#5ab0ff"
+     },
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CÁMARAS · CALOR · LUZ · MOVIMIENTO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Además, la puerta tenía una cerradura con cien millones de combinaciones posibles.",
+   "key": "cien millones de combinaciones",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "vault",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spin": 1.2
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "100.000.000",
+     "sub": "DE COMBINACIONES",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Pero un grupo de ladrones italianos, conocido como la Escuela de Turín, tenía un plan.",
+   "key": "la Escuela de Turín",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "thief",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "thief",
+     "p": [
+      -2,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.2
+    },
+    {
+     "k": "thief",
+     "p": [
+      2,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.2
+    },
+    {
+     "k": "thief",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "seed": 4
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA ESCUELA DE TURÍN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UN PLAN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -5
+   ]
+  },
+  {
+   "text": "Su líder, Leonardo Notarbartolo, alquiló una oficina en el mismo edificio, haciéndose pasar por comerciante de diamantes.",
+   "key": "alquiló una oficina",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "CENTRO DE DIAMANTES"
+     }
+    },
+    {
+     "k": "cooper",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LEONARDO NOTARBARTOLO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "FALSO COMERCIANTE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "Durante casi dos años, entró y salió todos los días, y se ganó la confianza de todos.",
+   "key": "se ganó la confianza",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "n": 50,
+      "cols": 12,
+      "face": 0
+     }
+    },
+    {
+     "k": "cooper",
+     "p": [
+      -5,
+      0,
+      -1
+     ],
+     "r": 0,
+     "o": {
+      "walk": 1.2,
+      "x0": -5
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "2 AÑOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "SE GANÓ LA CONFIANZA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 5,
+   "a": 6,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Mientras tanto, estudió cada detalle de la seguridad, como cliente de la bóveda.",
+   "key": "como cliente de la bóveda",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "vault",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "cooper",
+     "p": [
+      -7,
+      0,
+      -2
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ESTUDIANDO CADA DETALLE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "dolly",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "Eran cuatro hombres, y cada uno tenía un papel: el líder, el experto en cerraduras, el de las alarmas, y el vigía.",
+   "key": "cada uno tenía un papel",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "thief",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "thief",
+     "p": [
+      -2,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.2
+    },
+    {
+     "k": "thief",
+     "p": [
+      2,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.2
+    },
+    {
+     "k": "thief",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "seed": 4
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "4 HOMBRES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "CADA UNO, UN PAPEL",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -5
+   ],
+   "sp": 0.16
+  },
+  {
+   "text": "Lo planearon durante meses, cada paso, cada minuto.",
+   "key": "cada minuto",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "table",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "w": 16,
+      "d": 8
+     }
+    },
+    {
+     "k": "news",
+     "p": [
+      0,
+      1.2,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "title": "PLAN",
+      "lines": [
+       "PASO 1",
+       "PASO 2",
+       "PASO 3"
+      ]
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MESES DE PLANEACIÓN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -5
+   ]
+  },
+  {
+   "text": "Y llegó el momento: un fin de semana de febrero de dos mil tres, cuando el edificio estaba vacío.",
+   "key": "el edificio estaba vacío",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "CENTRO DE DIAMANTES"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "FEBRERO 2003",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "EL EDIFICIO, VACÍO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -12
+   ]
+  },
+  {
+   "text": "Primero, taparon con laca para el cabello el sensor de calor, para dejarlo ciego.",
+   "key": "laca para el cabello",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "sensor",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "blind": true
+     },
+     "s": 1.8
+    },
+    {
+     "k": "can",
+     "p": [
+      -5,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LACA PARA EL CABELLO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SENSOR CIEGO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Después, con cinta, taparon la cámara, y con un imán engañaron el sensor magnético.",
+   "key": "un imán",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "seccam",
+     "p": [
+      -4,
+      0,
+      -6
+     ],
+     "r": 0.3,
+     "o": {},
+     "s": 1.8
+    },
+    {
+     "k": "magnet",
+     "p": [
+      5,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CINTA + IMÁN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ENGAÑAR LOS SENSORES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 18,
+   "h": 4,
+   "a": 4,
+   "focus": [
+    0,
+    4,
+    -5
+   ]
+  },
+  {
+   "text": "Así lograron abrir la puerta de la bóveda, sin forzarla.",
+   "key": "abrir la puerta de la bóveda",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "vault",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spin": 3.0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA PUERTA SE ABRE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SIN FORZARLA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Dentro, forzaron ciento veintitrés de las ciento sesenta cajas fuertes, una por una.",
+   "key": "ciento veintitrés",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "safeboxes",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cols": 10,
+      "rows": 6,
+      "openFrac": 0.75
+     }
+    },
+    {
+     "k": "thief",
+     "p": [
+      -4,
+      0,
+      -1
+     ],
+     "r": 0,
+     "o": {
+      "work": true
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "123 DE 160",
+     "sub": "CAJAS FORZADAS",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 5,
+   "a": 6,
+   "focus": [
+    0,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "Se llevaron diamantes, oro, y joyas por unos cien millones de dólares.",
+   "key": "cien millones de dólares",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "diamond",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "n": 26,
+      "spread": 10,
+      "hgt": 3
+     },
+     "s": 1.3
+    },
+    {
+     "k": "hpile",
+     "p": [
+      6,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "n": 9
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$100.000.000",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "DIAMANTES · ORO · JOYAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 22,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    2,
+    -5
+   ]
+  },
+  {
+   "text": "Y se fueron sin que sonara ni una sola alarma.",
+   "key": "ni una sola alarma",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "CENTRO DE DIAMANTES"
+     }
+    },
+    {
+     "k": "thief",
+     "p": [
+      -8,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "walk": 2.0,
+      "x0": -8
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "0 ALARMAS",
+     "x": 50,
+     "y": 46,
+     "t": 0.8,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "truck",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "El lunes, los dueños llegaron y encontraron cajas abiertas, y el suelo cubierto de papeles.",
+   "key": "cajas abiertas",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "safeboxes",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cols": 10,
+      "rows": 6,
+      "openFrac": 0.85
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL LUNES: CAJAS ABIERTAS",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "IMPOSIBLE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "Pero los ladrones cometieron un error: tiraron una bolsa de basura en un bosque, cerca de la autopista.",
+   "key": "una bolsa de basura",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "pines",
+     "p": [
+      0,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "w": 70,
+      "d": 40
+     }
+    },
+    {
+     "k": "trashbag",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "UN ERROR FATAL",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UNA BOLSA DE BASURA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Un vecino la encontró, y dentro había un sándwich a medio comer, y papeles de la oficina de Notarbartolo.",
+   "key": "un sándwich a medio comer",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "trashbag",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "sandwich",
+     "p": [
+      4,
+      0,
+      -3
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "UN SÁNDWICH A MEDIO COMER",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LA PRUEBA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 18,
+   "h": 5,
+   "a": 4,
+   "focus": [
+    0,
+    1.5,
+    -3
+   ]
+  },
+  {
+   "text": "Y el ADN del sándwich los delató.",
+   "key": "el ADN del sándwich",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "dna",
+     "p": [
+      0,
+      6,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "ADN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA PRUEBA: EL ADN",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -5
+   ],
+   "sp": 0.2
+  },
+  {
+   "text": "Cuatro hombres fueron condenados, y Notarbartolo recibió diez años de prisión.",
+   "key": "diez años de prisión",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "gavel",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "10 AÑOS",
+     "sub": "DE PRISIÓN",
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "CULPABLE",
+     "x": 50,
+     "y": 46,
+     "t": 1.4,
+     "d": 2.4,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    2,
+    -3
+   ]
+  },
+  {
+   "text": "Pero la mayoría de los diamantes jamás apareció.",
+   "key": "jamás apareció",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "safeboxes",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cols": 10,
+      "rows": 6,
+      "openFrac": 1.0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¿DÓNDE?",
+     "x": 50,
+     "y": 44,
+     "t": 0.8,
+     "d": 2.8,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "NUNCA APARECIERON",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Años después, Notarbartolo aseguró que todo fue un montaje para cobrar un seguro, aunque nunca se probó.",
+   "key": "un montaje para cobrar un seguro",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "cooper",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.4
+    },
+    {
+     "k": "news",
+     "p": [
+      -8,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {
+      "title": "SEGURO",
+      "lines": [
+       "PÓLIZA",
+       "$$$"
+      ]
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "¿UNA ESTAFA DE SEGUROS?",
+     "style": "white",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "NUNCA SE PROBÓ",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Así que la pregunta sigue en el aire: ¿dónde están los diamantes?",
+   "key": "¿dónde están los diamantes?",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "diamond",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 18,
+      "spread": 10
+     },
+     "s": 1.4
+    },
+    {
+     "k": "hood",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "¿DÓNDE ESTÁN?",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "¿Qué crimen quieres que te cuente después? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 90,
+      "cols": 18,
+      "face": 0
+     }
+    },
+    {
+     "k": "diamond",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {
+      "n": 1
+     },
+     "s": 2.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 26,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  }
+ ]
+}

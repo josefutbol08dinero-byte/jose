@@ -8,7 +8,7 @@ rm -rf proyectos/$id/frames; mkdir -p proyectos/$id/frames out
 q=$(( (n+3)/4 ))
 for k in 0 1 2 3; do
   a=$((k*q)); b=$(((k+1)*q)); [ $b -gt $n ] && b=$n
-  FPS=24 PAGE=film.html PROJ=$id node render.js $a $b proyectos/$id/frames 1 > proyectos/$id/r$k.log 2>&1 &
+  RS=${RS:-1} FPS=24 PAGE=film.html PROJ=$id node render.js $a $b proyectos/$id/frames 1 > proyectos/$id/r$k.log 2>&1 &
 done
 wait
 cnt=$(ls proyectos/$id/frames | wc -l)

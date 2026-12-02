@@ -10,7 +10,7 @@ Object.assign(LOOKS,{
 const zigTex=(a,b)=>{const t=tex((c,w,h)=>{c.fillStyle=a;c.fillRect(0,0,w,h);c.fillStyle=b;for(let y=0;y<h;y+=64)for(let x=0;x<w;x+=64){c.beginPath();c.moveTo(x,y+64);c.lineTo(x+32,y);c.lineTo(x+64,y+64);c.closePath();c.fill()}},256,256);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
 const colorHex=(c,k)=>'#'+new THREE.Color(c).multiplyScalar(k).getHexString();
 ENV.diorama=(g,L,o)=>{const gt=zigTex(L.ground,colorHex(L.ground,o.zig||0.93));gt.repeat.set(70,70);
- const fl=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({map:gt,roughness:1,flatShading:true}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;g.add(fl);
+ if(!o.nofloor){const fl=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({map:gt,roughness:1,flatShading:true}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;g.add(fl);}
  if(o.hills!==false){for(let k=0;k<3;k++){const c=new THREE.Color(L.hills).lerp(new THREE.Color(L.fog||'#ffffff'),0.2+k*0.22);for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,6,4),new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true}));m.scale.set(70+rnd(i+k*9)*60,16+rnd(i*3+k)*16+k*6,40);m.position.set(-240+i*85+(k%2)*30,-3,-190-k*70);g.add(m)}}}
  return null};
 // ---- humanos low-poly ----

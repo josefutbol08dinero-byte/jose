@@ -1,0 +1,1899 @@
+{
+ "title": "El robo al Banco Central de Fortaleza",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que una banda alquiló una casa, fingió vender césped artificial, y en tres meses cavó un túnel hasta la bóveda de un banco central?",
+   "key": "cavó un túnel",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 60
+     }
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      -24,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "bank",
+     "p": [
+      24,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     },
+     "s": 0.8
+    },
+    {
+     "k": "signboard",
+     "p": [
+      -24,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "text": "GRAMA SINTÉTICA",
+      "y": 7
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UN TÚNEL HASTA LA BÓVEDA",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¿CÓMO?",
+     "x": 50,
+     "y": 48,
+     "t": 2.4,
+     "d": 2.4,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 44,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    -1,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Ocurrió en Fortaleza, Brasil, en agosto de dos mil cinco, y es el mayor robo a un banco en la historia del país.",
+   "key": "el mayor robo a un banco",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     }
+    },
+    {
+     "k": "hpile",
+     "p": [
+      -14,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 9
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "FORTALEZA · BRASIL · 2005",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "EL MAYOR ROBO DE BRASIL",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "El objetivo era el Banco Central: un edificio con vigilancia, cámaras, y una bóveda de concreto reforzado.",
+   "key": "concreto reforzado",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     }
+    },
+    {
+     "k": "seccam",
+     "p": [
+      -10,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.5
+    },
+    {
+     "k": "sensor",
+     "p": [
+      10,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CÁMARAS · VIGILANCIA · BÓVEDA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 28,
+   "h": 6,
+   "a": 7,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Pero los ladrones no iban a entrar por la puerta. Iban a llegar por debajo.",
+   "key": "por debajo",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 50
+     }
+    },
+    {
+     "k": "bank",
+     "p": [
+      16,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "POR DEBAJO",
+     "x": 50,
+     "y": 46,
+     "t": 0.8,
+     "d": 2.8,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 38,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    -3,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Primero, una banda de unas veinticinco personas alquiló una casa, a pocas cuadras del banco.",
+   "key": "veinticinco personas",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bluehouse",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": -0.3,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {
+      "n": 25,
+      "cols": 9,
+      "face": 0
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "25 PERSONAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ALQUILAN UNA CASA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Fingieron ser una empresa de césped artificial, llamada Grama Sintética.",
+   "key": "césped artificial",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "bluehouse",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": -0.2,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "signboard",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "text": "GRAMA SINTÉTICA",
+      "y": 7
+     }
+    },
+    {
+     "k": "grassroll",
+     "p": [
+      8,
+      0,
+      -6
+     ],
+     "r": 0.3,
+     "o": {
+      "n": 6
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "GRAMA SINTÉTICA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UN NEGOCIO FALSO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Con esa tapadera, nadie sospechó de lo que pasaba en el patio.",
+   "key": "nadie sospechó",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bluehouse",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "person",
+     "p": [
+      -8,
+      0,
+      -2
+     ],
+     "r": 0.4,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.0
+    },
+    {
+     "k": "person",
+     "p": [
+      8,
+      0,
+      -2
+     ],
+     "r": -0.4,
+     "o": {
+      "seed": 5
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "NADIE SOSPECHÓ",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 5,
+   "a": 6,
+   "focus": [
+    0,
+    3,
+    -8
+   ]
+  },
+  {
+   "text": "Mientras tanto, bajo el piso de la casa, empezaron a cavar.",
+   "key": "bajo el piso",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 36,
+      "frac": 0.4
+     }
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      -10,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "thief",
+     "p": [
+      -8,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "work": true
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "A CAVAR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "BAJO EL PISO DE LA CASA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    -6,
+    -3,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Durante unos tres meses, cavaron un túnel de setenta y ocho metros, a unos cuatro metros de profundidad.",
+   "key": "setenta y ocho metros",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 60
+     }
+    },
+    {
+     "k": "thief",
+     "p": [
+      -12,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "work": true
+     },
+     "s": 0.8
+    },
+    {
+     "k": "thief",
+     "p": [
+      -6,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "walk": 1.0,
+      "x0": -6,
+      "seed": 2
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "78 METROS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "3 MESES · 4 m DE PROFUNDIDAD",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "truck",
+   "d": 40,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    -3,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Imagina cavar durante noventa días, en la oscuridad, con poco aire, y en absoluto silencio.",
+   "key": "en absoluto silencio",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 24,
+      "frac": 0.8
+     }
+    },
+    {
+     "k": "thief",
+     "p": [
+      -2,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "work": true
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "90 DÍAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "OSCURIDAD · POCO AIRE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    -3.5,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "La tierra salía poco a poco, sin levantar sospechas.",
+   "key": "sin levantar sospechas",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "bluehouse",
+     "p": [
+      -6,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    },
+    {
+     "k": "dirt",
+     "p": [
+      6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "van",
+     "p": [
+      12,
+      0,
+      -4
+     ],
+     "r": 0.3,
+     "o": {},
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA TIERRA SALÍA POCO A POCO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    2,
+    2,
+    -8
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "El túnel tenía luz eléctrica, ventilación, y soportes de madera para que no se derrumbara.",
+   "key": "soportes de madera",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 40,
+      "frac": 0.95
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LUZ · AIRE · SOPORTES DE MADERA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "INGENIERÍA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "truck",
+   "d": 34,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    -3.8,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Era una obra de ingeniería, hecha por un grupo de ladrones.",
+   "key": "una obra de ingeniería",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 60
+     }
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      -24,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "bank",
+     "p": [
+      24,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UN TÚNEL PERFECTO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 50,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    -1,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Y por fin llegaron justo debajo de la bóveda del banco.",
+   "key": "debajo de la bóveda",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 50
+     }
+    },
+    {
+     "k": "bank",
+     "p": [
+      16,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     },
+     "s": 0.8
+    },
+    {
+     "k": "thief",
+     "p": [
+      14,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "work": true
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡LLEGARON!",
+     "x": 50,
+     "y": 44,
+     "t": 0.7,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "DEBAJO DE LA BÓVEDA",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 36,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    10,
+    -2,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Allí había un suelo grueso de concreto reforzado, imposible de romper a mano.",
+   "key": "concreto reforzado",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "vault",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 24,
+      "frac": 0.6
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SUELO DE CONCRETO REFORZADO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "IMPOSIBLE A MANO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Pero con herramientas, durante el fin de semana, abrieron un hueco sin que nadie lo notara.",
+   "key": "un hueco",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 30,
+      "frac": 0.7
+     }
+    },
+    {
+     "k": "thief",
+     "p": [
+      0,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "work": true
+     },
+     "s": 1.0
+    },
+    {
+     "k": "thief",
+     "p": [
+      4,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "work": true,
+      "seed": 2
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UN FIN DE SEMANA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ABREN UN HUECO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 28,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    0,
+    -3.5,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Cuando el hueco se abrió, entraron a la bóveda, llena de billetes usados.",
+   "key": "billetes usados",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "moneypile",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 420,
+      "layout": "pyramid"
+     },
+     "s": 1.1
+    },
+    {
+     "k": "thief",
+     "p": [
+      -6,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "DENTRO DE LA BÓVEDA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "BILLETES USADOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "crane_down",
+   "d": 24,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Eran billetes sin números de serie consecutivos, así que casi nadie podría rastrearlos.",
+   "key": "casi nadie podría rastrearlos",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "bundle",
+     "p": [
+      0,
+      1.2,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "bundle",
+     "p": [
+      -5,
+      1.2,
+      -5
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "bundle",
+     "p": [
+      5,
+      1.2,
+      -5
+     ],
+     "r": -0.4,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SIN RASTRO",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "IMPOSIBLES DE RASTREAR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    1.5,
+    -5
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Se llevaron ciento sesenta y cuatro millones de reales, unos setenta millones de dólares.",
+   "key": "setenta millones de dólares",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "moneypile",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 500,
+      "layout": "pyramid"
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "R$ 164 MILLONES",
+     "sub": "≈ US$ 70 MILLONES",
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "El botín pesaba unas tres toneladas y media.",
+   "key": "tres toneladas y media",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "sack",
+     "p": [
+      -6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "sack",
+     "p": [
+      -2,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "sack",
+     "p": [
+      2,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "sack",
+     "p": [
+      6,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "3,5 TONELADAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 5,
+   "a": 6,
+   "focus": [
+    0,
+    2,
+    -6
+   ]
+  },
+  {
+   "text": "Los cargaron en bolsas, y los sacaron por el mismo túnel.",
+   "key": "por el mismo túnel",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 50
+     }
+    },
+    {
+     "k": "thief",
+     "p": [
+      -14,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "walk": 2.0,
+      "x0": -14
+     },
+     "s": 0.8
+    },
+    {
+     "k": "sack",
+     "p": [
+      6,
+      -4.4,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SACAN EL BOTÍN POR EL TÚNEL",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "truck",
+   "d": 40,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    -3,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "Se fueron durante el fin de semana, sin que nadie notara nada.",
+   "key": "sin que nadie notara nada",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "van",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    },
+    {
+     "k": "bank",
+     "p": [
+      20,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "FIN DE SEMANA · NADIE NOTÓ NADA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "truck",
+   "d": 28,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -8
+   ]
+  },
+  {
+   "text": "El lunes, los empleados abrieron la bóveda, y encontraron un enorme hueco en el suelo.",
+   "key": "un enorme hueco",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "vault",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "person",
+     "p": [
+      -6,
+      0,
+      -1
+     ],
+     "r": 0.3,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.0
+    },
+    {
+     "k": "person",
+     "p": [
+      6,
+      0,
+      -1
+     ],
+     "r": -0.3,
+     "o": {
+      "seed": 5
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡UN HUECO!",
+     "x": 50,
+     "y": 46,
+     "t": 0.9,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "EL LUNES",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "La policía siguió el túnel hasta la casa del césped artificial, y entendió todo.",
+   "key": "entendió todo",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 60
+     }
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      -24,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "signboard",
+     "p": [
+      -24,
+      0.4,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "text": "GRAMA SINTÉTICA",
+      "y": 7
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA POLICÍA SIGUE EL TÚNEL",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ENTENDIÓ TODO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "truck",
+   "d": 46,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    -1,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "En pocas semanas detuvieron a varios integrantes, pero solo recuperaron una parte del dinero.",
+   "key": "solo recuperaron una parte",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "gavel",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "n": 20,
+      "cols": 7,
+      "face": 0
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "DETENIDOS: VARIOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "stamp",
+     "text": "SOLO UNA PARTE",
+     "x": 50,
+     "y": 46,
+     "t": 1.0,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "La mayor parte del botín nunca se recuperó.",
+   "key": "nunca se recuperó",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "hood",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    },
+    {
+     "k": "sack",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "sack",
+     "p": [
+      -6,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "NUNCA SE RECUPERÓ",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Hoy se recuerda como uno de los robos más ingeniosos del mundo.",
+   "key": "más ingeniosos del mundo",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "earthcut",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "len": 60
+     }
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      -24,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    },
+    {
+     "k": "bank",
+     "p": [
+      24,
+      0.4,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO CENTRAL"
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "INGENIO CRIMINAL",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "FORTALEZA · 2005",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 50,
+   "h": 9,
+   "a": 0,
+   "focus": [
+    0,
+    -1,
+    -8
+   ],
+   "eo": {
+    "nofloor": true,
+    "hills": false
+   }
+  },
+  {
+   "text": "¿Qué crimen quieres que te cuente después? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 90,
+      "cols": 18,
+      "face": 0
+     }
+    },
+    {
+     "k": "sack",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 26,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  }
+ ]
+}

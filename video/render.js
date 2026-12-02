@@ -7,7 +7,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURICompone
  const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
  p.on('console',m=>console.log('console:',m.text()));p.on('pageerror',e=>console.log('pageerror:',e.message));
- await p.goto(`http://localhost:${port}/${process.env.PAGE||"scene.html"}?proj=${process.env.PROJ||""}`);await p.waitForFunction('window.ready===true',null,{timeout:60000});
+ await p.goto(`http://localhost:${port}/${process.env.PAGE||"scene.html"}?proj=${process.env.PROJ||""}&rs=${process.env.RS||1}`);await p.waitForFunction('window.ready===true',null,{timeout:60000});
  fs.mkdirSync(outDir,{recursive:true});
  const list=process.env.FRAMES?process.env.FRAMES.split(',').map(Number):null;
  for(let f=list?0:+a0;list?f<list.length:f<+a1;f+=list?1:+(step||1)){const fr=list?list[f]:f;await p.evaluate(t=>window.renderAt(t),fr/FPS);

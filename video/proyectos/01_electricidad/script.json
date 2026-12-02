@@ -1,0 +1,1733 @@
+{
+ "title": "De tu enchufe a la batería de tu celular",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que la electricidad que carga tu celular nació hace un instante, a cientos de kilómetros de tu casa?",
+   "key": "cientos de kilómetros",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "powerplant",
+     "p": [
+      0,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      22,
+      0,
+      -6
+     ],
+     "r": -0.3,
+     "o": {},
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "CIENTOS DE KILÓMETROS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¿CÓMO LLEGA?",
+     "x": 50,
+     "y": 46,
+     "t": 1.8,
+     "d": 2.8,
+     "r": -6
+    }
+   ],
+   "cam": "crane_down",
+   "d": 40,
+   "h": 9,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -14
+   ]
+  },
+  {
+   "text": "Todo empieza en una central eléctrica, donde enormes turbinas giran sin parar.",
+   "key": "central eléctrica",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "powerplant",
+     "p": [
+      0,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "windturbine",
+     "p": [
+      -20,
+      0,
+      -24
+     ],
+     "r": 0,
+     "o": {
+      "sp": 1.4
+     }
+    },
+    {
+     "k": "windturbine",
+     "p": [
+      20,
+      0,
+      -28
+     ],
+     "r": 0,
+     "o": {
+      "sp": 1.1
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA CENTRAL ELÉCTRICA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 36,
+   "h": 8,
+   "a": 8,
+   "focus": [
+    0,
+    6,
+    -14
+   ]
+  },
+  {
+   "text": "Pueden moverlas con vapor, con el agua de una presa, o con la fuerza del viento.",
+   "key": "la fuerza del viento",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "windturbine",
+     "p": [
+      -12,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "sp": 1.6
+     },
+     "s": 1.2
+    },
+    {
+     "k": "windturbine",
+     "p": [
+      0,
+      0,
+      -22
+     ],
+     "r": 0,
+     "o": {
+      "sp": 1.3
+     },
+     "s": 1.2
+    },
+    {
+     "k": "windturbine",
+     "p": [
+      12,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "sp": 1.8
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "VAPOR · AGUA · VIENTO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "GIRAR TURBINAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 34,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -14
+   ]
+  },
+  {
+   "text": "Esas turbinas hacen girar enormes imanes dentro de bobinas de cobre.",
+   "key": "imanes dentro de bobinas",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "generator",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "IMANES + BOBINAS DE COBRE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "EL GENERADOR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Y según la ley de Faraday, un imán en movimiento empuja a los electrones del cobre.",
+   "key": "empuja a los electrones",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "generator",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "sp": 3.0
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LEY DE FARADAY",
+     "style": "white",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "IMÁN EN MOVIMIENTO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Así nace la corriente eléctrica, un río de electrones que empieza a fluir.",
+   "key": "corriente eléctrica",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "flow",
+     "p": [
+      -10,
+      3,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        0,
+        0
+       ],
+       [
+        8,
+        5,
+        0
+       ],
+       [
+        20,
+        5,
+        0
+       ]
+      ],
+      "n": 18,
+      "col": "#ffd23a",
+      "speed": 0.3,
+      "rad": 0.2
+     }
+    },
+    {
+     "k": "generator",
+     "p": [
+      -14,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "CORRIENTE ELÉCTRICA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "UN RÍO DE ELECTRONES",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 26,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    2,
+    4,
+    -5
+   ]
+  },
+  {
+   "text": "Pero sale con un voltaje enorme: cientos de miles de voltios.",
+   "key": "cientos de miles de voltios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "transformer",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "400.000 V"
+     },
+     "s": 1.5
+    },
+    {
+     "k": "pylons",
+     "p": [
+      0,
+      0,
+      -24
+     ],
+     "r": 0,
+     "o": {
+      "n": 3,
+      "gap": 18
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "400.000 VOLTIOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ALTA TENSIÓN",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "¿Por qué tanto? Porque con alto voltaje se pierde mucha menos energía por el camino.",
+   "key": "mucha menos energía",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "pylons",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "n": 4,
+      "gap": 14
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "ALTO VOLTAJE",
+       "navy"
+      ],
+      [
+       "MENOS PÉRDIDAS",
+       "red"
+      ]
+     ],
+     "t": 0.6,
+     "d": 3.8
+    }
+   ],
+   "cam": "dolly",
+   "d": 30,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -12
+   ]
+  },
+  {
+   "text": "Por eso viaja por cables gigantes colgados de torres, a veces durante cientos de kilómetros.",
+   "key": "colgados de torres",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "pylons",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "n": 6,
+      "gap": 16,
+      "speed": 0.25
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CABLES DE ALTA TENSIÓN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "CIENTOS DE KM",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "truck",
+   "d": 38,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -10
+   ]
+  },
+  {
+   "text": "Al llegar a tu ciudad, unos transformadores bajan el voltaje poco a poco.",
+   "key": "bajan el voltaje",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "transformer",
+     "p": [
+      -8,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "400.000 V"
+     },
+     "s": 1.2
+    },
+    {
+     "k": "transformer",
+     "p": [
+      8,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "11.000 V"
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "TRANSFORMADORES",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "BAJAR EL VOLTAJE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -8
+   ]
+  },
+  {
+   "text": "Primero a unos once mil voltios, y luego a doscientos veinte, o ciento veinte, según tu país.",
+   "key": "doscientos veinte",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "pole",
+     "p": [
+      -8,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "transformer",
+     "p": [
+      6,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "label": "220 V"
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "11.000 V → 220 V",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "SEGÚN TU PAÍS: 110 · 120 · 220",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 28,
+   "h": 5,
+   "a": 6,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "Los cables de tu calle llevan esa corriente hasta el transformador que está cerca de tu casa.",
+   "key": "cerca de tu casa",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "pole",
+     "p": [
+      -6,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      8,
+      0,
+      -12
+     ],
+     "r": -0.3,
+     "o": {}
+    },
+    {
+     "k": "flow",
+     "p": [
+      -6,
+      9.4,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        -2,
+        0
+       ],
+       [
+        14,
+        -6,
+        -2
+       ]
+      ],
+      "n": 8,
+      "rad": 0.12,
+      "speed": 0.3
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "TU CALLE · TU CASA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    2,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Y entra por la pared, hasta el enchufe.",
+   "key": "hasta el enchufe",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "outlet",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL ENCHUFE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "HASTA TU PARED",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4.5,
+    -4
+   ]
+  },
+  {
+   "text": "Dentro del enchufe hay dos o tres contactos: fase, neutro, y a veces tierra.",
+   "key": "fase, neutro, y a veces tierra",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "outlet",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "labels": true
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "FASE · NEUTRO · TIERRA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 14,
+   "h": 3,
+   "a": 3,
+   "focus": [
+    0,
+    4.5,
+    -4
+   ]
+  },
+  {
+   "text": "Pero tu celular no puede usar esa corriente, porque la de la pared cambia de dirección cincuenta o sesenta veces por segundo.",
+   "key": "cambia de dirección",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "flow",
+     "p": [
+      -12,
+      4,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        24,
+        0,
+        0
+       ]
+      ],
+      "n": 12,
+      "col": "#ffd23a",
+      "speed": 0.5,
+      "rad": 0.2
+     }
+    },
+    {
+     "k": "flow",
+     "p": [
+      -12,
+      4,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        24,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "n": 1,
+      "col": "#ffd23a",
+      "speed": 0.0,
+      "tube": false,
+      "rad": 0.01
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "50 – 60 VECES POR SEGUNDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "CORRIENTE ALTERNA",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Por eso existe el cargador: un pequeño aparato que convierte esa corriente alterna en continua.",
+   "key": "un pequeño aparato",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "charger",
+     "p": [
+      -4,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CARGADOR",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "CORRIENTE ALTERNA",
+       "navy"
+      ],
+      [
+       "→ CONTINUA",
+       "red"
+      ]
+     ],
+     "t": 1.2,
+     "d": 3.4
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    2,
+    -6
+   ],
+   "sp": 0.15
+  },
+  {
+   "text": "Además, baja el voltaje a solo cinco voltios.",
+   "key": "cinco voltios",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "charger",
+     "p": [
+      -4,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "5 VOLTIOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "SOLO 5 V · SEGURO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    2,
+    -6
+   ]
+  },
+  {
+   "text": "Eso viaja por el cable USB hasta tu teléfono.",
+   "key": "cable USB",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "charger",
+     "p": [
+      -8,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        1.3,
+        1.1
+       ],
+       [
+        0,
+        1.3,
+        5
+       ],
+       [
+        6,
+        0.3,
+        7
+       ],
+       [
+        12,
+        1,
+        5
+       ]
+      ]
+     },
+     "s": 1.2
+    },
+    {
+     "k": "phone",
+     "p": [
+      10,
+      0,
+      -2
+     ],
+     "r": -0.4,
+     "o": {
+      "charge": true
+     },
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CABLE USB → TELÉFONO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 28,
+   "h": 6,
+   "a": 6,
+   "focus": [
+    2,
+    2,
+    -4
+   ]
+  },
+  {
+   "text": "Dentro, la batería de ion de litio guarda esa energía.",
+   "key": "ion de litio",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "battery",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "dir": 1
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "BATERÍA DE ION DE LITIO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "Li⁺",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -6
+   ]
+  },
+  {
+   "text": "Mientras carga, los iones de litio viajan del polo positivo al negativo, y quedan almacenados.",
+   "key": "quedan almacenados",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "battery",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "dir": -1
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CARGANDO: IONES → NEGATIVO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ENERGÍA GUARDADA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 20,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    0,
+    3.5,
+    -6
+   ]
+  },
+  {
+   "text": "Cuando usas el teléfono, el proceso se invierte: los iones regresan, y liberan electrones.",
+   "key": "se invierte",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "battery",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "dir": 1
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "USANDO: IONES REGRESAN",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SE INVIERTE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Esos electrones alimentan la pantalla, el procesador, y todo lo que hace tu celular.",
+   "key": "el procesador",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "📱"
+     },
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "PANTALLA · PROCESADOR · CÁMARA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -4
+   ]
+  },
+  {
+   "text": "Un dato curioso: los electrones se mueven muy lento, apenas unos milímetros por segundo.",
+   "key": "unos milímetros por segundo",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "flow",
+     "p": [
+      -10,
+      3,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        20,
+        0,
+        0
+       ]
+      ],
+      "n": 6,
+      "col": "#ffd23a",
+      "speed": 0.03,
+      "rad": 0.35
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "MILÍMETROS POR SEGUNDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LOS ELECTRONES VAN LENTOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Lo que viaja casi a la velocidad de la luz es la energía, como una ola.",
+   "key": "como una ola",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "flow",
+     "p": [
+      -12,
+      3,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        24,
+        0,
+        0
+       ]
+      ],
+      "n": 24,
+      "col": "#7dffb0",
+      "speed": 1.4,
+      "rad": 0.2,
+      "pulse": true
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "CASI LA VELOCIDAD DE LA LUZ",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA ENERGÍA VIAJA COMO UNA OLA",
+     "style": "white",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "dolly",
+   "d": 26,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Por eso, cuando enciendes un interruptor, la luz aparece al instante.",
+   "key": "al instante",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 2.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "AL INSTANTE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "EL INTERRUPTOR",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Y por eso tu cargador se calienta un poco: parte de la energía se pierde en forma de calor.",
+   "key": "se pierde en forma de calor",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "charger",
+     "p": [
+      -4,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.7
+    },
+    {
+     "k": "flow",
+     "p": [
+      -4,
+      3.4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        5,
+        0
+       ]
+      ],
+      "n": 5,
+      "col": "#ff6a3a",
+      "speed": 0.4,
+      "rad": 0.25,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CALOR PERDIDO",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SE CALIENTA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "sp": 0.15
+  },
+  {
+   "text": "Una cadena increíble: del río, el viento, o el gas, hasta tu bolsillo.",
+   "key": "hasta tu bolsillo",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "windturbine",
+     "p": [
+      -14,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {
+      "sp": 1.4
+     }
+    },
+    {
+     "k": "pylons",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "n": 3,
+      "gap": 14
+     }
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      16,
+      0,
+      -10
+     ],
+     "r": -0.4,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "DE LA CENTRAL A TU BOLSILLO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "truck",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -12
+   ]
+  },
+  {
+   "text": "Ahora, cada vez que cargues tu celular, sabrás todo el viaje que hizo esa energía.",
+   "key": "todo el viaje",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": true
+     },
+     "s": 1.5
+    },
+    {
+     "k": "powerplant",
+     "p": [
+      -4,
+      0,
+      -26
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "TODO ESE VIAJE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "¿Qué otra cosa quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "?"
+     },
+     "s": 1.5
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "n": 70,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 26,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  }
+ ]
+}

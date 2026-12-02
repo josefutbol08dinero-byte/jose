@@ -1,0 +1,1498 @@
+{
+ "title": "Cómo funcionan tus ojos",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que todo lo que ves llega a tus ojos al revés, y que tu cerebro lo voltea sin que te des cuenta?",
+   "key": "al revés",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "rays": true,
+      "cut": true,
+      "spin": false
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "TODO LLEGA AL REVÉS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¿AL REVÉS?",
+     "x": 50,
+     "y": 50,
+     "t": 2.0,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 34,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -4,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Todo empieza cuando la luz rebota en un objeto, y viaja hasta tu ojo.",
+   "key": "la luz rebota",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "rays": true,
+      "cut": true,
+      "spin": false
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA LUZ VIAJA HASTA TU OJO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 36,
+   "h": 3,
+   "a": 6,
+   "focus": [
+    -4,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Lo primero que atraviesa es la córnea, una cubierta transparente que hace casi todo el trabajo de enfocar.",
+   "key": "la córnea",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "pupil": 0.5
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA CÓRNEA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ENFOCA LA LUZ",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -1,
+    4,
+    -6
+   ],
+   "sp": 0.16
+  },
+  {
+   "text": "Después llega a la pupila, ese círculo negro, que se abre y se cierra para controlar cuánta luz entra.",
+   "key": "la pupila",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA PUPILA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "CONTROLA LA LUZ",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -3,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Con poca luz se agranda, y con mucha luz se encoge, como el diafragma de una cámara.",
+   "key": "como el diafragma de una cámara",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "pupil": 0.9
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "POCA LUZ: SE AGRANDA",
+       "navy"
+      ],
+      [
+       "MUCHA LUZ: SE ENCOGE",
+       "red"
+      ]
+     ],
+     "t": 0.6,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -3,
+    4,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Detrás está el cristalino, una lente flexible que cambia de forma para enfocar cerca o lejos.",
+   "key": "el cristalino",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "focus": 0.9
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CRISTALINO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UNA LENTE FLEXIBLE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -2,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Por eso, cuando miras tu celular y luego una montaña, tus ojos se ajustan en una fracción de segundo.",
+   "key": "una fracción de segundo",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      -8,
+      0,
+      -4
+     ],
+     "r": 0.4,
+     "o": {
+      "charge": false,
+      "txt": "📱"
+     },
+     "s": 1.1
+    },
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -60
+     ],
+     "r": 0,
+     "o": {
+      "base": 40,
+      "h": 30
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "FRACCIÓN DE SEGUNDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "CERCA ↔ LEJOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "dolly",
+   "d": 26,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "La luz continúa por un gel transparente, y llega al fondo del ojo: la retina.",
+   "key": "la retina",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "rays": true,
+      "spin": false
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA RETINA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "EL FONDO DEL OJO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 28,
+   "h": 3,
+   "a": 5,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Ahí, la imagen se forma al revés, y de cabeza.",
+   "key": "y de cabeza",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "rays": true,
+      "spin": false
+     },
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡AL REVÉS!",
+     "x": 50,
+     "y": 44,
+     "t": 0.8,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "IMAGEN INVERTIDA",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 32,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -4,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "La retina está llena de células sensibles a la luz: unos ciento veinte millones de bastones, y seis millones de conos.",
+   "key": "seis millones de conos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "photoreceptors",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "120 M BASTONES · 6 M CONOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    1.5,
+    -5
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Los bastones captan la luz débil, y ven en blanco y negro. Por eso de noche casi no distingues colores.",
+   "key": "en blanco y negro",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "photoreceptors",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    },
+    {
+     "k": "moon",
+     "p": [
+      14,
+      16,
+      -26
+     ],
+     "r": 0,
+     "o": {
+      "rad": 4
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "BASTONES: POCA LUZ",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SIN COLOR DE NOCHE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 5,
+   "a": 5,
+   "focus": [
+    0,
+    1.5,
+    -5
+   ]
+  },
+  {
+   "text": "Los conos detectan el color, y los hay de tres tipos: sensibles al rojo, al verde, y al azul.",
+   "key": "rojo, al verde, y al azul",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "photoreceptors",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CONOS: ROJO · VERDE · AZUL",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "3 TIPOS DE CONOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    1.5,
+    -5
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Tu cerebro mezcla esas tres señales, y así percibe millones de colores.",
+   "key": "millones de colores",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 80,
+      "cols": 16,
+      "face": 0
+     }
+    },
+    {
+     "k": "globe",
+     "p": [
+      0,
+      5,
+      -18
+     ],
+     "r": 0,
+     "o": {
+      "rad": 6
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "MILLONES DE COLORES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "Cuando la luz golpea esas células, se produce una reacción química que la convierte en una señal eléctrica.",
+   "key": "señal eléctrica",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "photoreceptors",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    },
+    {
+     "k": "flow",
+     "p": [
+      -6,
+      6,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        6,
+        3,
+        0
+       ],
+       [
+        12,
+        0,
+        0
+       ]
+      ],
+      "n": 10,
+      "col": "#ffd23a",
+      "speed": 0.4,
+      "rad": 0.25
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LUZ → SEÑAL ELÉCTRICA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "REACCIÓN QUÍMICA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -5
+   ]
+  },
+  {
+   "text": "Esa señal viaja por el nervio óptico, un cable de un millón de fibras, hasta tu cerebro.",
+   "key": "un millón de fibras",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      -14,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "spin": false
+     },
+     "s": 0.9
+    },
+    {
+     "k": "flow",
+     "p": [
+      -6,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        16,
+        0,
+        0
+       ]
+      ],
+      "n": 14,
+      "col": "#ffd23a",
+      "speed": 0.3,
+      "rad": 0.25
+     }
+    },
+    {
+     "k": "brain",
+     "p": [
+      12,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL NERVIO ÓPTICO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "1.000.000 DE FIBRAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "truck",
+   "d": 34,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Llega a la parte de atrás de la cabeza, a la corteza visual, donde se arma la imagen que ves.",
+   "key": "la corteza visual",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spot": true,
+      "spotCol": "#5ab0ff"
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA CORTEZA VISUAL",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "AQUÍ SE ARMA LA IMAGEN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Casi un tercio de tu cerebro se dedica a procesar lo que ves.",
+   "key": "un tercio de tu cerebro",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "≈ 30 %",
+     "sub": "DE TU CEREBRO",
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Y es ahí donde tu cerebro voltea la imagen, para que veas el mundo derecho.",
+   "key": "voltea la imagen",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spot": true
+     },
+     "s": 1.3
+    },
+    {
+     "k": "arrow",
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡LA VOLTEA!",
+     "x": 50,
+     "y": 44,
+     "t": 0.8,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "EL CEREBRO LA ENDEREZA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 26,
+   "h": 3,
+   "a": 5,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Hace más de cien años, un científico usó lentes que invertían todo, y después de unos días, su cerebro se adaptó.",
+   "key": "su cerebro se adaptó",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "person",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.5
+    },
+    {
+     "k": "eyechart",
+     "p": [
+      -8,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UNOS DÍAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LENTES QUE INVERTÍAN TODO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ],
+   "sp": 0.16
+  },
+  {
+   "text": "Otro dato curioso: en cada ojo tienes un punto ciego, donde el nervio sale de la retina, y no hay células de luz.",
+   "key": "un punto ciego",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "blindtest",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL PUNTO CIEGO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SIN CÉLULAS DE LUZ",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "No lo notas, porque tu cerebro rellena ese hueco con lo que imagina que hay alrededor.",
+   "key": "rellena ese hueco",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "blindtest",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "RELLENO",
+     "x": 50,
+     "y": 46,
+     "t": 0.8,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "TU CEREBRO LO RELLENA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 3,
+   "a": 4,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Además, tus ojos no se mueven suave: dan unos tres saltos por segundo, llamados sacadas.",
+   "key": "unos tres saltos por segundo",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spin": true
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "3 SALTOS / SEG",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LAS SACADAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -2,
+    4,
+    -6
+   ],
+   "sp": 0.2
+  },
+  {
+   "text": "Y durante cada salto, tu cerebro apaga la imagen un instante, para que no veas borroso.",
+   "key": "apaga la imagen",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CEREBRO APAGA LA IMAGEN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "NUNCA LO NOTAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -2,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Por eso parpadeas unas quince veces por minuto: para limpiar y humedecer la córnea.",
+   "key": "quince veces por minuto",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "person",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "15 VECES / MIN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "PARPADEO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -3
+   ]
+  },
+  {
+   "text": "Y cuando el ojo es demasiado largo, la imagen se enfoca antes de la retina, y aparece la miopía.",
+   "key": "la miopía",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "rays": true,
+      "spin": false
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MIOPÍA: IMAGEN ANTES DE LA RETINA",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 34,
+   "h": 3,
+   "a": 5,
+   "focus": [
+    -4,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Los lentes corrigen justo eso, desviando la luz para que llegue enfocada al fondo del ojo.",
+   "key": "desviando la luz",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "cut": true,
+      "rays": true,
+      "spin": false
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LOS LENTES CORRIGEN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 34,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -4,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Un ojo parece simple, pero es una cámara, un sensor, y un cable, todo en uno.",
+   "key": "una cámara, un sensor, y un cable",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spin": true
+     },
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UNA CÁMARA VIVA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 30,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    -2,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "¿Qué otra parte de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "eye",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 28,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    -2,
+    4,
+    -8
+   ]
+  }
+ ]
+}
