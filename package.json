@@ -1,0 +1,36 @@
+{
+  "name": "jose",
+  "version": "1.0.0",
+  "description": "Animaciones 3D",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josefutbol08dinero-byte/jose.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/josefutbol08dinero-byte/jose/issues"
+  },
+  "homepage": "https://github.com/josefutbol08dinero-byte/jose#readme",
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/player": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "^5.9.3"
+  }
+}
