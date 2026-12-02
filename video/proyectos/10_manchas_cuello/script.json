@@ -1,0 +1,1646 @@
+{
+ "title": "Manchas oscuras en el cuello",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que esas manchas oscuras en la nuca no son suciedad, y que por mucho que te laves no se quitan?",
+   "key": "no son suciedad",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "ring": true,
+      "sw": 0.5
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      6.5,
+      0,
+      -3
+     ],
+     "r": -0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 6,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "NO ES SUCIEDAD",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¡NO SE QUITA!",
+     "x": 50,
+     "y": 52,
+     "t": 1.8,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 17,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ]
+  },
+  {
+   "text": "Se llaman acantosis nigricans: zonas de piel más oscura, más gruesa, y con textura de terciopelo.",
+   "key": "acantosis nigricans",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "ring": true,
+      "sw": 0.6
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ACANTOSIS NIGRICANS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "PIEL OSCURA Y GRUESA",
+     "sub": null,
+     "t": 0.4,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 15,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Aparecen en la nuca, las axilas, la ingle, y los pliegues de los codos.",
+   "key": "la nuca, las axilas",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "ring": true,
+      "sw": 0.3
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "NUCA",
+       "navy"
+      ],
+      [
+       "AXILAS",
+       "navy"
+      ],
+      [
+       "INGLE",
+       "navy"
+      ],
+      [
+       "CODOS",
+       "navy"
+      ]
+     ],
+     "t": 0.5,
+     "d": 4.2
+    }
+   ],
+   "cam": "drift",
+   "d": 17,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ]
+  },
+  {
+   "text": "Mucha gente cree que es mugre, y se frota con fuerza. Pero frotar no sirve, porque el color está dentro de la piel.",
+   "key": "frotar no sirve",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "scrub": true,
+      "sw": 0.15
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -6.5,
+      0,
+      -3
+     ],
+     "r": 0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "student",
+      "act": "shock",
+      "seed": 3,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "FROTAR NO SIRVE",
+     "x": 50,
+     "y": 48,
+     "t": 1.2,
+     "d": 3.0,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "EL COLOR ESTÁ DENTRO",
+     "style": "red",
+     "t": 1.5,
+     "d": 3.0
+    }
+   ],
+   "cam": "push",
+   "d": 14,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ]
+  },
+  {
+   "text": "Para entenderlo, hay que hablar de una hormona: la insulina.",
+   "key": "la insulina",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "pancreas",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "s": 1.0
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      7,
+      0,
+      -2
+     ],
+     "r": -0.5,
+     "s": 1.3,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "present",
+      "seed": 2,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "LA INSULINA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "UNA HORMONA",
+     "style": "navy",
+     "t": 0.4,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 19,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Cuando comes, la glucosa sube en tu sangre, y el páncreas libera insulina para meterla en tus células.",
+   "key": "el páncreas libera insulina",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "pancreas",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "rate": 1.2
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -7,
+      0,
+      -2
+     ],
+     "r": 0.5,
+     "s": 1.3,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "talk",
+      "seed": 6,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "COMES: SUBE LA GLUCOSA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "pill",
+     "text": "EL PÁNCREAS LIBERA INSULINA",
+     "style": "red",
+     "t": 1.6,
+     "d": 3.4
+    }
+   ],
+   "cam": "push",
+   "d": 19,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "La insulina funciona como una llave, que abre la puerta de cada célula.",
+   "key": "una llave",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "celllock",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "mode": "ok"
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      8,
+      0,
+      -1
+     ],
+     "r": -0.6,
+     "s": 1.3,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 1,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UNA LLAVE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ABRE LA PUERTA DE LA CÉLULA",
+     "style": "navy",
+     "t": 0.6,
+     "d": 3.6
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Pero tras años de mucho azúcar, las células dejan de responder a esa llave. Eso se llama resistencia a la insulina.",
+   "key": "resistencia a la insulina",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "celllock",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "mode": "resist"
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -8,
+      0,
+      -1
+     ],
+     "r": 0.6,
+     "s": 1.3,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 3,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "RESISTENCIA A LA INSULINA",
+     "x": 50,
+     "y": 22,
+     "t": 0.6,
+     "d": 3.4,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "LA PUERTA NO ABRE",
+     "style": "red",
+     "t": 1.5,
+     "d": 3.0
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Entonces el páncreas fabrica aún más insulina, para compensar, y tu sangre se llena de insulina de sobra.",
+   "key": "aún más insulina",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "pancreas",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "rate": 2.2,
+      "big": true
+     },
+     "s": 1.2
+    },
+    {
+     "k": "puppet",
+     "p": [
+      7,
+      0,
+      -2
+     ],
+     "r": -0.5,
+     "s": 1.3,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "shock",
+      "seed": 2,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "MÁS INSULINA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "INSULINA DE SOBRA EN LA SANGRE",
+     "style": "red",
+     "t": 0.8,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Ese exceso llega a la piel, y estimula a las células de la capa superficial.",
+   "key": "estimula a las células",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "skincells",
+     "p": [
+      0,
+      1,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "l0": 2,
+      "l1": 2,
+      "d0": 0,
+      "d1": 0,
+      "dur": 2
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      10,
+      0,
+      -2
+     ],
+     "r": -0.7,
+     "s": 1.4,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "present",
+      "seed": 5,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA INSULINA LLEGA A LA PIEL",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "EPIDERMIS · CAPA SUPERIOR",
+       "navy"
+      ]
+     ],
+     "t": 1.2,
+     "d": 3.0
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Reciben la orden de multiplicarse más rápido, y la piel se engruesa.",
+   "key": "multiplicarse más rápido",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "skincells",
+     "p": [
+      0,
+      1,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "l0": 2,
+      "l1": 6,
+      "d0": 0.1,
+      "d1": 0.35,
+      "dur": 3.5
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -10,
+      0,
+      -2
+     ],
+     "r": 0.7,
+     "s": 1.4,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "cheer",
+      "seed": 0,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "SE MULTIPLICAN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA PIEL SE ENGRUESA",
+     "style": "navy",
+     "t": 0.6,
+     "d": 3.4
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Además, se activan los melanocitos, las células que fabrican melanina, el pigmento oscuro.",
+   "key": "los melanocitos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "skincells",
+     "p": [
+      0,
+      1,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "l0": 6,
+      "l1": 6,
+      "d0": 0.35,
+      "d1": 0.95,
+      "dur": 3.5,
+      "mel": true
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      10,
+      0,
+      -2
+     ],
+     "r": -0.7,
+     "s": 1.4,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 5,
+      "look": [
+       0,
+       0,
+       -3.6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MELANOCITOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "MELANINA = COLOR OSCURO",
+     "sub": null,
+     "t": 0.8,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    1,
+    -6
+   ]
+  },
+  {
+   "text": "Más células y más pigmento: así nace la mancha oscura y aterciopelada.",
+   "key": "la mancha oscura",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "dur": 3.2,
+      "sw": 0.4,
+      "pa": 0,
+      "pb": 1
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      7,
+      0,
+      -3
+     ],
+     "r": -0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "cheer",
+      "seed": 1,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "ASÍ NACE LA MANCHA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "OSCURA Y ATERCIOPELADA",
+     "style": "navy",
+     "t": 0.8,
+     "d": 3.4
+    }
+   ],
+   "cam": "orbit",
+   "d": 16,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "¿Y por qué en la nuca y las axilas? Porque ahí la piel hace pliegues, y roza todo el día.",
+   "key": "pliegues",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "ring": true,
+      "sw": 0.3
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -6.5,
+      0,
+      -3
+     ],
+     "r": 0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "woman",
+      "act": "talk",
+      "seed": 3,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "PLIEGUES",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "pill",
+     "text": "ROCE TODO EL DÍA",
+     "style": "red",
+     "t": 1.2,
+     "d": 3.0
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ]
+  },
+  {
+   "text": "La fricción y el calor hacen que esas zonas respondan todavía más a la insulina.",
+   "key": "la fricción y el calor",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "scrub": true,
+      "ring": true,
+      "sw": 0.15
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "FRICCIÓN + CALOR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "MÁS RESPUESTA A LA INSULINA",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.4
+    }
+   ],
+   "cam": "drift",
+   "d": 14,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ]
+  },
+  {
+   "text": "Por eso la mancha es una señal visible de algo que pasa por dentro.",
+   "key": "una señal visible",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "ring": true,
+      "sw": 0.5
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      6.5,
+      0,
+      -3
+     ],
+     "r": -0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 6,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UNA SEÑAL VISIBLE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ALGO PASA POR DENTRO",
+     "style": "navy",
+     "t": 1.0,
+     "d": 3.4
+    }
+   ],
+   "cam": "orbit",
+   "d": 16,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Puede avisar de prediabetes, de sobrepeso, o de síndrome de ovario poliquístico.",
+   "key": "prediabetes",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "s": 1.1,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "present",
+      "seed": 3,
+      "look": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "PREDIABETES",
+       "red"
+      ],
+      [
+       "SOBREPESO",
+       "red"
+      ],
+      [
+       "OVARIO POLIQUÍSTICO",
+       "red"
+      ]
+     ],
+     "t": 0.5,
+     "d": 4.6
+    }
+   ],
+   "cam": "push",
+   "d": 15,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -3
+   ]
+  },
+  {
+   "text": "Por eso, si la notas, ve al médico, y pide un análisis de glucosa y de insulina.",
+   "key": "ve al médico",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      -3.2,
+      0,
+      -3
+     ],
+     "r": 0.35,
+     "s": 0.95,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "present",
+      "seed": 7,
+      "look": [
+       3.5,
+       2,
+       -3
+      ]
+     }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      3.2,
+      0,
+      -3
+     ],
+     "r": -0.35,
+     "s": 0.95,
+     "auto": true,
+     "o": {
+      "role": "student",
+      "act": "worry",
+      "seed": 1,
+      "look": [
+       -3.5,
+       2,
+       -3
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "VE AL MÉDICO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ANÁLISIS DE GLUCOSA E INSULINA",
+     "style": "navy",
+     "t": 0.8,
+     "d": 3.6
+    }
+   ],
+   "cam": "drift",
+   "d": 15,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -3
+   ]
+  },
+  {
+   "text": "La buena noticia: puede mejorar. Si bajas la resistencia a la insulina, la piel se aclara con los meses.",
+   "key": "puede mejorar",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "dur": 5,
+      "sw": 0.4,
+      "pa": 1,
+      "pb": 0.15
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      7,
+      0,
+      -3
+     ],
+     "r": -0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "cheer",
+      "seed": 1,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "PUEDE MEJORAR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA PIEL SE ACLARA",
+     "style": "navy",
+     "t": 1.0,
+     "d": 3.4
+    }
+   ],
+   "cam": "orbit",
+   "d": 16,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "¿Cómo? Moviéndote cada día, durmiendo bien, comiendo menos azúcar y harinas, y bajando de peso si hace falta.",
+   "key": "moviéndote cada día",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      -3.2,
+      0,
+      -3
+     ],
+     "r": 0.4,
+     "s": 0.9,
+     "auto": true,
+     "o": {
+      "role": "traveler",
+      "act": "cheer",
+      "seed": 7,
+      "look": [
+       0,
+       2,
+       -3
+      ]
+     }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      3.2,
+      0,
+      -3
+     ],
+     "r": -0.4,
+     "s": 0.9,
+     "auto": true,
+     "o": {
+      "role": "woman",
+      "act": "wave",
+      "seed": 1,
+      "look": [
+       0,
+       2,
+       -3
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "MUÉVETE CADA DÍA",
+       "navy"
+      ],
+      [
+       "DUERME BIEN",
+       "navy"
+      ],
+      [
+       "MENOS AZÚCAR Y HARINAS",
+       "navy"
+      ]
+     ],
+     "t": 0.5,
+     "d": 5.0
+    }
+   ],
+   "cam": "drift",
+   "d": 20,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -3
+   ]
+  },
+  {
+   "text": "Y ojo: ningún jabón ni crema milagrosa la quita. Hay que tratar la causa, no solo la piel.",
+   "key": "ningún jabón ni crema",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 0.9,
+      "scrub": true,
+      "sw": 0.15
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -6.5,
+      0,
+      -3
+     ],
+     "r": 0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "shrug",
+      "seed": 3,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "NI JABÓN NI CREMA",
+     "x": 50,
+     "y": 24,
+     "t": 0.6,
+     "d": 3.2,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "TRATA LA CAUSA",
+     "style": "red",
+     "t": 1.8,
+     "d": 2.8
+    }
+   ],
+   "cam": "drift",
+   "d": 14,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ]
+  },
+  {
+   "text": "Así que la próxima vez que veas esa mancha, no la frotes: escúchala.",
+   "key": "no la frotes",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "napeman",
+     "p": [
+      0,
+      1.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "patch": 1,
+      "ring": true,
+      "sw": 0.4
+     },
+     "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      6.5,
+      0,
+      -3
+     ],
+     "r": -0.5,
+     "s": 1.25,
+     "auto": true,
+     "o": {
+      "role": "woman",
+      "act": "think",
+      "seed": 6,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "NO LA FROTES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ESCÚCHALA",
+     "style": "navy",
+     "t": 1.0,
+     "d": 2.6
+    }
+   ],
+   "cam": "push",
+   "d": 15,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    2.9,
+    -6
+   ]
+  },
+  {
+   "text": "¿Qué otra cosa de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "sígueme",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      -3.2,
+      0,
+      -3
+     ],
+     "r": 0.35,
+     "s": 0.95,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "wave",
+      "seed": 7,
+      "look": [
+       0,
+       2,
+       -3
+      ]
+     }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      3.2,
+      0,
+      -3
+     ],
+     "r": -0.35,
+     "s": 0.95,
+     "auto": true,
+     "o": {
+      "role": "woman",
+      "act": "wave",
+      "seed": 1,
+      "look": [
+       0,
+       2,
+       -3
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "¡SÍGUEME!",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "PARA EL SIGUIENTE VIDEO",
+     "style": "navy",
+     "t": 0.6,
+     "d": 3.4
+    }
+   ],
+   "cam": "pull",
+   "d": 17,
+   "h": 3.5,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -3
+   ]
+  }
+ ]
+}

@@ -13,6 +13,6 @@ tm="new THREE.MeshToonMaterial({color:vcol?'#ffffff':color,vertexColors:!!vcol,g
 fx=fx.replace(tm,"(SOFT?new THREE.MeshStandardMaterial({color:vcol?'#ffffff':color,vertexColors:!!vcol,roughness:1,flatShading:true}):new THREE.MeshToonMaterial({color:vcol?'#ffffff':color,vertexColors:!!vcol,gradientMap:grad}))")
 core=core.replace('renderer.setSize(W,H,false);','renderer.setSize(Math.round(W*RS),Math.round(H*RS),false);')
 core=core.replace("import * as THREE from 'three';","import * as THREE from 'three';\nconst RS=+(new URLSearchParams(location.search).get('rs')||1);")
-parts=[open('film/head.html').read(),core,fx,open('film/props.js').read(),open('film/envs.js').read(),open('film/explain.js').read(),open('film/sci.js').read(),open('film/puppet.js').read(),open('film/director.js').read(),"</script></body></html>"]
+parts=[open('film/head.html').read(),core,fx,open('film/props.js').read(),open('film/envs.js').read(),open('film/explain.js').read(),open('film/sci.js').read(),open('film/derm.js').read(),open('film/puppet.js').read(),open('film/director.js').read(),"</script></body></html>"]
 open('film.html','w').write("\n".join(parts))
 print("film.html",len(open('film.html').read()))
