@@ -66,6 +66,7 @@ function puppet(o={}){const R={...(ROLES[o.role]||ROLES.homeowner),...o};const g
  const legs=[];for(const s of[-1,1]){const hip=new THREE.Group();hip.position.set(s*0.3,0,0);pelvis.add(hip);if(outfit!=='dress'){const th=pmesh(new THREE.CapsuleGeometry(0.25,0.75,6,10),R.pants);th.position.y=-0.55;hip.add(th);const kn=new THREE.Group();kn.position.y=-1.0;hip.add(kn);const sh=pmesh(new THREE.CapsuleGeometry(0.22,0.7,6,10),R.pants);sh.position.y=-0.5;kn.add(sh);const shoe=pmesh(new THREE.BoxGeometry(0.46,0.28,0.85),'#15151a');shoe.position.set(0,-1.05,0.18);kn.add(shoe);legs.push({hip,kn})}else{const sh=pmesh(new THREE.BoxGeometry(0.4,0.26,0.8),'#2a1a1a');sh.position.set(s*0.3,-1.9,0.15);pelvis.add(sh);legs.push({hip,kn:new THREE.Group()})}}
  if(o.tool==='shovel'){const tg=new THREE.Group();const st=pmesh(new THREE.CylinderGeometry(0.06,0.06,3.0,6),'#8a6a3a',false);st.position.y=-0.6;tg.add(st);const bl=pmesh(new THREE.BoxGeometry(0.6,0.7,0.08),'#9aa0ac',false);bl.position.y=-2.2;tg.add(bl);tg.rotation.x=0.5;arms[1].hand.add(tg)}
  if(o.tool==='sack'){const sk=pmesh(new THREE.SphereGeometry(0.75,10,8),'#8a8f9c',false);sk.scale.set(1.1,1,0.9);sk.position.set(0,-0.3,0.5);arms[0].hand.add(sk);const sk2=sk.clone();arms[1].hand.add(sk2);sk.visible=false}
+ if(o.tool==='glass'){const gl=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.24,0.75,14),new THREE.MeshStandardMaterial({color:'#bfe6ff',transparent:true,opacity:0.6}));gl.position.set(0,-0.35,0.25);arms[1].hand.add(gl)}
  // cartel
  let sign=null;if(o.hold){sign=new THREE.Group();const bd=pmesh(new THREE.BoxGeometry(2.4,1.35,0.1),'#f6f2e6');sign.add(bd);const tx=new THREE.Mesh(new THREE.PlaneGeometry(2.25,1.15),new THREE.MeshBasicMaterial({map:tex((c,w,h)=>{c.fillStyle='#f6f2e6';c.fillRect(0,0,w,h);c.strokeStyle='#2a2230';c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#1c1424';c.textAlign='center';c.textBaseline='middle';const words=String(o.hold).toUpperCase().split(' ');const lines=[];let cur='';words.forEach(wd=>{if((cur+' '+wd).trim().length>11&&cur){lines.push(cur);cur=wd}else cur=(cur+' '+wd).trim()});lines.push(cur);const fs=lines.length>2?52:lines.length>1?64:78;c.font='900 '+fs+'px Inter,sans-serif';lines.forEach((l,i)=>c.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*(fs+8)))},512,300),transparent:false}));tx.position.z=0.06;sign.add(tx);sign.position.set(0,1.1,0.95);pelvis.add(sign)}
  const sc=o.s||1;g.scale.setScalar(sc);
@@ -90,6 +91,8 @@ function puppet(o={}){const R={...(ROLES[o.role]||ROLES.homeowner),...o};const g
    case 'carry':Rr=[-1.2,0.25,-1.1];L=[-1.2,-0.25,-1.1];lean=-0.1;smile=0;break;
    case 'walk':walk=1;break;
    case 'run':walk=1.6;break;
+   case 'hic':{const H=HIC(lt+phase,1.9);Rr=[-1.0,0.25,-1.75];L=[0.05,-0.15,-0.2];hx=-0.35*H.j;bodyY=0.22*H.j;brow=0.8*H.j;open=0.05+0.5*H.j;smile=0.05;tilt=0.05*H.j;break}
+   case 'drink':Rr=[-1.75*e,0.15,-2.35*e];L=[0.05,-0.12,-0.12];hx=-0.3*e;smile=0.2;open=0.02;break;
    case 'sleep':hx=0.2;smile=0;open=0.02;break;
    default:Rr=[0.05,0.1+sway,-0.12];L=[0.05,-0.1-sway,-0.12];hy=Math.sin(t*0.6+phase)*0.3;
   }

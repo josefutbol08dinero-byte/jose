@@ -1,0 +1,1416 @@
+{
+ "title": "Por qué te da hipo",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que el hipo es un reflejo que quizá heredamos de nuestros antepasados anfibios, y que tu cuerpo lo hace sin pedirte permiso?",
+   "key": "antepasados anfibios",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "s": 1.0,
+     "o": {
+      "role": "student",
+      "act": "hic",
+      "seed": 3,
+      "look": [
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "k": "tadpole",
+     "p": [
+      5,
+      5,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "EL HIPO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¡HIP!",
+     "x": 50,
+     "y": 40,
+     "t": 0.8,
+     "d": 2.2,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 15,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    1,
+    3,
+    -3
+   ]
+  },
+  {
+   "text": "Para entenderlo, miremos tu cuerpo por dentro. Debajo de los pulmones hay un músculo en forma de cúpula: el diafragma.",
+   "key": "el diafragma",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xa": 0.3,
+      "xb": 1,
+      "xd": 0.6,
+      "xdur": 1.6,
+      "hl": [
+       "diaphragm"
+      ],
+      "spin": 0.2
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "POR DENTRO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "EL DIAFRAGMA",
+     "sub": null,
+     "t": 2.4,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 32,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    6.5,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Cada vez que respiras, el diafragma se contrae y baja, los pulmones se expanden, y el aire entra.",
+   "key": "el aire entra",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "hl": [
+       "diaphragm",
+       "lungs"
+      ]
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SE CONTRAE Y BAJA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "pill",
+     "text": "ENTRA EL AIRE",
+     "style": "red",
+     "t": 1.8,
+     "d": 3.0
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    6.5,
+    -6
+   ]
+  },
+  {
+   "text": "Cuando se relaja, sube de nuevo, y el aire sale. Normalmente, todo ocurre con un ritmo suave y ordenado.",
+   "key": "ritmo suave",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "mode": "calm",
+      "hl": [
+       "lungs"
+      ],
+      "spin": 0.3
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "RITMO SUAVE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "SE RELAJA · SALE EL AIRE",
+     "style": "navy",
+     "t": 0.8,
+     "d": 3.6
+    }
+   ],
+   "cam": "drift",
+   "d": 28,
+   "h": 1,
+   "a": 4,
+   "focus": [
+    0,
+    7,
+    -6
+   ]
+  },
+  {
+   "text": "Pero a veces, algo irrita los nervios que controlan ese músculo: el nervio frénico, y el nervio vago.",
+   "key": "el nervio frénico",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "hl": [
+       "phrenic",
+       "vagus"
+      ],
+      "sig": "both",
+      "spin": 0.25
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "NERVIO FRÉNICO",
+       "navy"
+      ],
+      [
+       "NERVIO VAGO",
+       "red"
+      ]
+     ],
+     "t": 0.6,
+     "d": 4.2
+    }
+   ],
+   "cam": "orbit",
+   "d": 32,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Puede ser comer muy rápido, tragar aire, una bebida con gas, comida muy picante, o una emoción fuerte.",
+   "key": "comer muy rápido",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      -1.8,
+      0,
+      -3
+     ],
+     "r": 0.35,
+     "s": 1.0,
+     "o": {
+      "role": "student",
+      "act": "hic",
+      "seed": 6,
+      "look": [
+       2,
+       2,
+       -3
+      ]
+     }
+    },
+    {
+     "k": "sandwich",
+     "p": [
+      1.6,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "can",
+     "p": [
+      3.0,
+      0,
+      -2.5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "COMER RÁPIDO",
+       "navy"
+      ],
+      [
+       "TRAGAR AIRE",
+       "navy"
+      ],
+      [
+       "BEBIDAS CON GAS",
+       "navy"
+      ],
+      [
+       "PICANTE · EMOCIONES",
+       "red"
+      ]
+     ],
+     "t": 0.4,
+     "d": 5.2
+    }
+   ],
+   "cam": "push",
+   "d": 21,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0.5,
+    3,
+    -3
+   ]
+  },
+  {
+   "text": "El estómago lleno se estira, empuja el diafragma desde abajo, y los nervios se alteran.",
+   "key": "el estómago lleno",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "full": true,
+      "irr": true,
+      "hl": [
+       "stomach",
+       "diaphragm"
+      ],
+      "sig": "up"
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ESTÓMAGO LLENO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "pill",
+     "text": "EMPUJA EL DIAFRAGMA",
+     "style": "red",
+     "t": 1.6,
+     "d": 3.0
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 0.5,
+   "a": 0,
+   "focus": [
+    0,
+    5.5,
+    -6
+   ]
+  },
+  {
+   "text": "Esos nervios envían la señal a un centro de control en el tronco cerebral, justo encima de la médula.",
+   "key": "el tronco cerebral",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "brainstem",
+     "p": [
+      0,
+      3,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "TRONCO CEREBRAL",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "CENTRO DE CONTROL",
+     "style": "navy",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "orbit",
+   "d": 30,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Y el cerebro responde con una orden equivocada: contraer el diafragma de golpe, en un espasmo.",
+   "key": "un espasmo",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "brainstem",
+     "p": [
+      0,
+      3,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "fast": true
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡ORDEN EQUIVOCADA!",
+     "x": 50,
+     "y": 30,
+     "t": 0.6,
+     "d": 2.8,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "CONTRAER DE GOLPE",
+     "style": "red",
+     "t": 1.6,
+     "d": 3.0
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "El diafragma tira hacia abajo, y el aire entra a toda velocidad hacia los pulmones.",
+   "key": "a toda velocidad",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "mode": "hic",
+      "hl": [
+       "diaphragm",
+       "lungs"
+      ]
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "ESPASMO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "EL AIRE ENTRA DE GOLPE",
+     "style": "red",
+     "t": 0.8,
+     "d": 3.6
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    7,
+    -6
+   ]
+  },
+  {
+   "text": "Pero apenas treinta y cinco milésimas de segundo después, la glotis, la entrada de tus cuerdas vocales, se cierra de golpe.",
+   "key": "la glotis",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "glottis",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "0,035 SEGUNDOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA GLOTIS SE CIERRA",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 2,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ],
+   "sp": 0.08
+  },
+  {
+   "text": "El aire choca contra esa puerta cerrada, las cuerdas vocales vibran, y suena: ¡hip!",
+   "key": "¡hip!",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "glottis",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡HIP!",
+     "x": 50,
+     "y": 36,
+     "t": 0.6,
+     "d": 2.0,
+     "r": -6
+    },
+    {
+     "k": "stamp",
+     "text": "¡HIP!",
+     "x": 50,
+     "y": 36,
+     "t": 3.0,
+     "d": 2.0,
+     "r": 6
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Ese ciclo se repite una y otra vez, entre cuatro y sesenta veces por minuto.",
+   "key": "sesenta veces por minuto",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "mode": "hic",
+      "hl": [
+       "diaphragm",
+       "glottis"
+      ],
+      "spin": 0.3
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "4 A 60 POR MINUTO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 32,
+   "h": 1,
+   "a": 5,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "¿Y por qué existe un reflejo tan raro? Los científicos tienen una teoría fascinante.",
+   "key": "una teoría fascinante",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "s": 1.0,
+     "o": {
+      "role": "scientist",
+      "act": "think",
+      "seed": 3,
+      "look": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "¿POR QUÉ EXISTE?",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "UNA TEORÍA FASCINANTE",
+     "style": "navy",
+     "t": 0.8,
+     "d": 3.4
+    }
+   ],
+   "cam": "push",
+   "d": 12,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -3
+   ]
+  },
+  {
+   "text": "Los renacuajos respiran con branquias, y hacen un movimiento casi idéntico: tragan agua, y cierran la glotis para que no entre a los pulmones.",
+   "key": "los renacuajos",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "tadpole",
+     "p": [
+      0,
+      4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RENACUAJOS: BRANQUIAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "pill",
+     "text": "TRAGAN AGUA · CIERRAN LA GLOTIS",
+     "style": "red",
+     "t": 1.8,
+     "d": 3.6
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 2,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Ese circuito pudo quedarse en nuestro cerebro, como una huella de nuestros antepasados.",
+   "key": "una huella",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "tadpole",
+     "p": [
+      -6,
+      7,
+      -10
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "mode": "hic",
+      "hl": [
+       "center"
+      ],
+      "spin": 0.2
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UNA HUELLA ANTIGUA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "MILLONES DE AÑOS",
+     "style": "navy",
+     "t": 1.0,
+     "d": 3.4
+    }
+   ],
+   "cam": "pull",
+   "d": 32,
+   "h": 2,
+   "a": 0,
+   "focus": [
+    -1,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Otra idea dice que ayuda a los bebés a sacar el aire del estómago mientras toman leche.",
+   "key": "los bebés",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "womb",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SACAR EL AIRE DEL ESTÓMAGO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LOS BEBÉS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "De hecho, los bebés tienen hipo incluso dentro del vientre de su madre.",
+   "key": "dentro del vientre",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "womb",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "HIPO ANTES DE NACER",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¡HIP!",
+     "x": 58,
+     "y": 44,
+     "t": 1.2,
+     "d": 1.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 1,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Casi siempre, el hipo desaparece solo en pocos minutos.",
+   "key": "pocos minutos",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      -1.5,
+      0,
+      -3
+     ],
+     "r": 0.35,
+     "s": 1.0,
+     "o": {
+      "role": "student",
+      "act": "hic",
+      "seed": 4,
+      "look": [
+       3,
+       2,
+       -3
+      ]
+     }
+    },
+    {
+     "k": "clock",
+     "p": [
+      2.2,
+      0,
+      -3.5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.25
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "PASA SOLO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "EN POCOS MINUTOS",
+     "style": "navy",
+     "t": 0.8,
+     "d": 3.2
+    }
+   ],
+   "cam": "push",
+   "d": 15,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -3
+   ]
+  },
+  {
+   "text": "Aguantar la respiración, o beber agua fría despacio, sube el dióxido de carbono o estimula el nervio vago, y eso puede calmar el reflejo.",
+   "key": "agua fría",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "s": 1.0,
+     "o": {
+      "role": "student",
+      "act": "drink",
+      "seed": 3,
+      "look": [
+       0,
+       2,
+       0
+      ],
+      "tool": "glass"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "AGUANTAR LA RESPIRACIÓN",
+       "navy"
+      ],
+      [
+       "AGUA FRÍA, DESPACIO",
+       "navy"
+      ],
+      [
+       "+ CO₂ · NERVIO VAGO",
+       "red"
+      ]
+     ],
+     "t": 0.5,
+     "d": 5.0
+    }
+   ],
+   "cam": "push",
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3.4,
+    -3
+   ]
+  },
+  {
+   "text": "Pero si el hipo dura más de dos días, consulta al médico, porque puede ser señal de otro problema.",
+   "key": "más de dos días",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      -2.5,
+      0,
+      -3
+     ],
+     "r": 0.35,
+     "s": 1.0,
+     "o": {
+      "role": "doctor",
+      "act": "present",
+      "seed": 2,
+      "look": [
+       3,
+       2,
+       -3
+      ]
+     }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      2.5,
+      0,
+      -3
+     ],
+     "r": -0.35,
+     "s": 1.0,
+     "o": {
+      "role": "student",
+      "act": "hic",
+      "seed": 5,
+      "look": [
+       -3,
+       2,
+       -3
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "+ DE 2 DÍAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "CONSULTA AL MÉDICO",
+     "style": "red",
+     "t": 0.8,
+     "d": 3.6
+    }
+   ],
+   "cam": "drift",
+   "d": 19,
+   "h": 3,
+   "a": 2,
+   "focus": [
+    0,
+    3,
+    -3
+   ]
+  },
+  {
+   "text": "El récord lo tiene un hombre que tuvo hipo durante sesenta y ocho años seguidos.",
+   "key": "sesenta y ocho años",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "s": 1.0,
+     "o": {
+      "role": "homeowner",
+      "act": "hic",
+      "seed": 3,
+      "look": [
+       0,
+       2,
+       0
+      ],
+      "hold": "68 AÑOS"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "68 AÑOS CON HIPO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "RÉCORD MUNDIAL",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.2
+    }
+   ],
+   "cam": "push",
+   "d": 12,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -3
+   ]
+  },
+  {
+   "text": "Así que la próxima vez que te dé hipo, recuerda: es tu cerebro, repitiendo un reflejo de hace millones de años.",
+   "key": "millones de años",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "torso",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "xr": 1,
+      "mode": "hic",
+      "hl": [
+       "center"
+      ],
+      "spin": 0.3
+     },
+     "s": 1.0
+    },
+    {
+     "k": "tadpole",
+     "p": [
+      8,
+      10,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UN REFLEJO ANTIGUO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "TU CEREBRO LO REPITE",
+     "style": "navy",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 32,
+   "h": 2,
+   "a": 0,
+   "focus": [
+    2,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "¿Qué otra cosa de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "sígueme",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "puppet",
+     "p": [
+      -2.5,
+      0,
+      -3
+     ],
+     "r": 0.35,
+     "s": 1.0,
+     "o": {
+      "role": "doctor",
+      "act": "wave",
+      "seed": 2,
+      "look": [
+       0,
+       2,
+       -3
+      ]
+     }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      2.5,
+      0,
+      -3
+     ],
+     "r": -0.35,
+     "s": 1.0,
+     "o": {
+      "role": "student",
+      "act": "wave",
+      "seed": 5,
+      "look": [
+       0,
+       2,
+       -3
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "¡SÍGUEME!",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "PARA EL SIGUIENTE VIDEO",
+     "style": "navy",
+     "t": 0.6,
+     "d": 3.4
+    }
+   ],
+   "cam": "pull",
+   "d": 19,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -3
+   ]
+  }
+ ]
+}
