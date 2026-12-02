@@ -22,6 +22,27 @@
       "spin": false
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -0.09,
+      0,
+      4.2
+     ],
+     "r": -0.45,
+     "s": 1.7,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "point",
+      "seed": 0,
+      "look": [
+       -4,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -76,6 +97,27 @@
       "spin": false
      },
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -8.14,
+      0,
+      4.8
+     ],
+     "r": 0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "present",
+      "seed": 1,
+      "look": [
+       -4,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -169,6 +211,27 @@
       "cut": true
      },
      "s": 1.8
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -5.76,
+      0,
+      1.2
+     ],
+     "r": 0.45,
+     "s": 1.2,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "point",
+      "seed": 3,
+      "look": [
+       -3,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -220,6 +283,27 @@
       "pupil": 0.9
      },
      "s": 1.8
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -0.24,
+      0,
+      1.2
+     ],
+     "r": -0.45,
+     "s": 1.2,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "talk",
+      "seed": 4,
+      "look": [
+       -3,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -335,6 +419,27 @@
       "base": 40,
       "h": 30
      }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      2.99,
+      0,
+      -2.2
+     ],
+     "r": -0.45,
+     "s": 1.3,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "point",
+      "seed": 6,
+      "look": [
+       0,
+       4,
+       -10
+      ]
+     }
     }
    ],
    "actors": [],
@@ -387,6 +492,27 @@
       "spin": false
      },
      "s": 1.8
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -3.22,
+      0,
+      2.4
+     ],
+     "r": 0.45,
+     "s": 1.4,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "point",
+      "seed": 7,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -487,6 +613,27 @@
      "r": 0,
      "o": {},
      "s": 1.5
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -2.3,
+      0,
+      1.0
+     ],
+     "r": 0.45,
+     "s": 1.0,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "shock",
+      "seed": 9,
+      "look": [
+       0,
+       1.5,
+       -5
+      ]
+     }
     }
    ],
    "actors": [],
@@ -540,6 +687,27 @@
      "r": 0,
      "o": {
       "rad": 4
+     }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      2.53,
+      0,
+      1.6
+     ],
+     "r": -0.45,
+     "s": 1.1,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "talk",
+      "seed": 10,
+      "look": [
+       0,
+       1.5,
+       -5
+      ]
      }
     }
    ],
@@ -726,6 +894,27 @@
       "speed": 0.4,
       "rad": 0.25
      }
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -2.53,
+      0,
+      1.6
+     ],
+     "r": 0.45,
+     "s": 1.1,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "present",
+      "seed": 13,
+      "look": [
+       0,
+       3,
+       -5
+      ]
+     }
     }
    ],
    "actors": [],
@@ -871,6 +1060,27 @@
       "spotCol": "#5ab0ff"
      },
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -2.99,
+      0,
+      1.8
+     ],
+     "r": 0.45,
+     "s": 1.3,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "point",
+      "seed": 15,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -920,6 +1130,27 @@
      "r": 0,
      "o": {},
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      2.76,
+      0,
+      1.2
+     ],
+     "r": -0.45,
+     "s": 1.2,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "talk",
+      "seed": 16,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1083,6 +1314,27 @@
      "r": 0,
      "o": {},
      "s": 1.2
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -2.53,
+      0,
+      2.6
+     ],
+     "r": 0.45,
+     "s": 1.1,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "point",
+      "seed": 19,
+      "look": [
+       0,
+       4,
+       -4
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1181,6 +1433,27 @@
       "spin": true
      },
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -4.76,
+      0,
+      1.2
+     ],
+     "r": 0.45,
+     "s": 1.2,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "point",
+      "seed": 21,
+      "look": [
+       -2,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1230,6 +1503,27 @@
      "r": 0,
      "o": {},
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      0.76,
+      0,
+      1.2
+     ],
+     "r": -0.45,
+     "s": 1.2,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "talk",
+      "seed": 22,
+      "look": [
+       -2,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1332,6 +1626,27 @@
       "spin": false
      },
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -0.09,
+      0,
+      4.2
+     ],
+     "r": -0.45,
+     "s": 1.7,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "talk",
+      "seed": 24,
+      "look": [
+       -4,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1375,6 +1690,27 @@
       "spin": false
      },
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -7.91,
+      0,
+      4.2
+     ],
+     "r": 0.45,
+     "s": 1.7,
+     "auto": true,
+     "o": {
+      "role": "scientist",
+      "act": "present",
+      "seed": 25,
+      "look": [
+       -4,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
