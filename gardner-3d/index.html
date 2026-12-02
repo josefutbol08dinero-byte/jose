@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El robo de los marcos vacíos · 3D 9:16</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;display:flex;align-items:center;justify-content:center;height:100vh;font-family:Impact,'Arial Black',sans-serif;overflow:hidden}
+#stage{position:relative;aspect-ratio:9/16;height:min(100vh,calc(100vw*16/9));background:#050816;overflow:hidden;container-type:size}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .35s;perspective:700px;overflow:hidden}
+.scene.on{opacity:1}
+/* texto */
+.cap{position:absolute;left:5%;right:5%;bottom:14%;text-align:center;color:#fff;font-size:6.4cqw;line-height:1.15;text-transform:uppercase;
+ -webkit-text-stroke:.5cqw #000;paint-order:stroke fill;text-shadow:0 .8cqw 0 #000;z-index:20}
+.cap b{color:#ffd23f}
+.big{position:absolute;top:9%;left:0;right:0;text-align:center;font-size:17cqw;color:#ff2d4b;-webkit-text-stroke:.7cqw #000;paint-order:stroke fill;z-index:15;animation:pop .6s cubic-bezier(.2,2,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-12deg)}to{transform:scale(1) rotate(-4deg)}}
+/* sala 3D */
+.room{position:absolute;inset:0;transform-style:preserve-3d;animation:dolly 7s linear forwards}
+@keyframes dolly{from{transform:translateZ(-60px) rotateY(-6deg)}to{transform:translateZ(260px) rotateY(6deg)}}
+.floor{position:absolute;left:-50%;width:200%;height:80%;bottom:-30%;background:repeating-linear-gradient(90deg,#2a1a0e 0 40px,#1d1109 40px 80px);transform:rotateX(78deg);transform-origin:bottom}
+.wall{position:absolute;inset:0 0 38% 0;background:linear-gradient(#0a1030,#1a1f52 60%,#2a2a6a)}
+.frame{position:absolute;border:1.6cqw solid #c9a227;box-shadow:0 0 3cqw #000,inset 0 0 2cqw #000;background:linear-gradient(135deg,#4a5a8a,#8a6a4a);}
+.frame.empty{background:#06080f}
+.sil{position:absolute;bottom:22%;width:20cqw;height:46cqh;transform-style:preserve-3d}
+.sil .head{position:absolute;left:5cqw;top:0;width:10cqw;height:10cqw;border-radius:50%;background:#0b0b12;box-shadow:0 0 2cqw #000}
+.sil .hat{position:absolute;left:3cqw;top:-3cqw;width:14cqw;height:5cqw;border-radius:6cqw 6cqw 1cqw 1cqw;background:#10205a;border-bottom:1cqw solid #ffd23f}
+.sil .body{position:absolute;left:0;top:11cqw;width:20cqw;height:100%;border-radius:6cqw 6cqw 0 0;background:#0b1236;box-shadow:inset 0 0 3cqw #000}
+.badge{position:absolute;left:12cqw;top:18cqw;width:3.4cqw;height:3.4cqw;background:#ffd23f;border-radius:50%;box-shadow:0 0 2cqw #ffd23f}
+.walk1{animation:walk 2.2s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translateX(-4cqw) scale(1)}to{transform:translateX(5cqw) scale(1.08)}}
+.alarm{position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(255,30,60,.55));animation:blink .5s steps(2) infinite;z-index:12}
+@keyframes blink{50%{opacity:.1}}
+.clock{position:absolute;top:30%;left:50%;width:56cqw;height:56cqw;margin-left:-28cqw;border-radius:50%;background:#101533;border:2cqw solid #ffd23f;box-shadow:0 0 6cqw #ffd23f;animation:clockin .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes clockin{from{transform:scale(0) rotateZ(-200deg)}to{transform:scale(1)}}
+.hand{position:absolute;left:50%;top:50%;width:1.6cqw;height:22cqw;margin-left:-.8cqw;margin-top:-22cqw;background:#ff2d4b;transform-origin:50% 100%;border-radius:1cqw;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15cqw;-webkit-text-stroke:.4cqw #000;paint-order:stroke fill;top:14cqw}
+.fly{position:absolute;animation:out 1.2s ease-in forwards}
+@keyframes out{to{transform:translateZ(-400px) translateY(-60cqh) rotate(40deg);opacity:0}}
+.dust i{position:absolute;width:.8cqw;height:.8cqw;background:#ffe9a8;border-radius:50%;opacity:.7;animation:float 6s linear infinite}
+@keyframes float{from{transform:translateY(40cqh)}to{transform:translateY(-60cqh) translateX(8cqw)}}
+.spot{position:absolute;top:0;left:50%;width:70cqw;height:100%;margin-left:-35cqw;background:linear-gradient(rgba(255,235,170,.55),transparent 80%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:fade 1.5s both}
+@keyframes fade{from{opacity:0}}
+#start{position:absolute;inset:0;z-index:50;background:#050816cc;color:#ffd23f;font-size:9cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;cursor:pointer;text-align:center}
+#start small{font-size:4cqw;color:#fff;font-family:Arial,sans-serif}
+.prog{position:absolute;top:0;left:0;height:1.2cqw;background:#ff2d4b;z-index:30;width:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="prog" id="prog"></div>
+
+  <!-- 1 GANCHO -->
+  <section class="scene" data-audio="audio/s1.wav">
+    <div class="wall"></div><div class="floor"></div>
+    <div class="spot"></div>
+    <div class="room">
+      <div class="sil walk1" style="left:18%"><div class="hat"></div><div class="head"></div><div class="body"></div><div class="badge"></div></div>
+      <div class="sil walk1" style="left:56%;animation-delay:-1s"><div class="hat"></div><div class="head"></div><div class="body"></div><div class="badge"></div></div>
+    </div>
+    <div class="big">81 MIN</div>
+    <div class="cap">Dos <b>falsos policías</b> tocaron el timbre… y se llevaron <b>$500 millones</b></div>
+  </section>
+
+  <!-- 2 BOSTON -->
+  <section class="scene" data-audio="audio/s2.wav">
+    <div class="wall"></div><div class="floor"></div>
+    <div class="room" style="animation-duration:8.4s">
+      <div class="frame" style="left:8%;top:14%;width:26cqw;height:34cqw"></div>
+      <div class="frame" style="left:64%;top:14%;width:26cqw;height:34cqw"></div>
+      <div class="sil walk1" style="left:38%"><div class="hat"></div><div class="head"></div><div class="body"></div><div class="badge"></div></div>
+    </div>
+    <div class="big" style="font-size:11cqw">BOSTON · 1990</div>
+    <div class="cap">Parecían <b>agentes</b>… <b>¡error fatal!</b></div>
+  </section>
+
+  <!-- 3 SOTANO -->
+  <section class="scene" data-audio="audio/s3.wav">
+    <div class="wall" style="background:#10101c"></div><div class="floor"></div>
+    <div class="alarm"></div>
+    <div class="clock"><div class="hand"></div><div class="num">81</div></div>
+    <div class="cap">Atados en el sótano… <b>81 minutos</b> a solas</div>
+  </section>
+
+  <!-- 4 ROBO -->
+  <section class="scene" data-audio="audio/s4.wav">
+    <div class="wall"></div><div class="floor"></div>
+    <div class="dust"><i style="left:20%"></i><i style="left:45%;animation-delay:-2s"></i><i style="left:70%;animation-delay:-4s"></i></div>
+    <div class="room" style="animation-duration:8.4s">
+      <div class="frame fly" style="left:10%;top:16%;width:24cqw;height:32cqw;animation-delay:.5s"></div>
+      <div class="frame fly" style="left:40%;top:10%;width:20cqw;height:28cqw;animation-delay:2s"></div>
+      <div class="frame fly" style="left:66%;top:18%;width:26cqw;height:30cqw;animation-delay:3.4s"></div>
+    </div>
+    <div class="big" style="font-size:15cqw">13 OBRAS</div>
+    <div class="cap">Un <b>Vermeer</b>, un <b>Rembrandt</b>… ¡el mayor robo de arte privado!</div>
+  </section>
+
+  <!-- 5 FINAL -->
+  <section class="scene" data-audio="audio/s5.wav">
+    <div class="wall"></div><div class="floor"></div>
+    <div class="spot"></div>
+    <div class="dust"><i style="left:30%"></i><i style="left:55%;animation-delay:-3s"></i><i style="left:75%;animation-delay:-1s"></i></div>
+    <div class="room" style="animation-duration:17s">
+      <div class="frame empty" style="left:28%;top:14%;width:44cqw;height:58cqw"></div>
+    </div>
+    <div class="cap" style="bottom:9%">Los marcos siguen <b>vacíos</b>. El museo exhibe… <b>el hueco del crimen</b><br><span style="font-size:4.6cqw;color:#ffd23f">¿Dónde crees que están? 👇</span></div>
+  </section>
+
+  <div id="start">▶ TOCA PARA VER<small>El robo de los marcos vacíos · activa el sonido 🔊</small></div>
+</div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+const prog=document.getElementById('prog');
+let i=0,total=0;
+const audios=scenes.map(s=>{const a=new Audio(s.dataset.audio);a.preload='auto';return a});
+function play(n){
+  if(n>=scenes.length){document.getElementById('start').style.display='flex';return}
+  scenes.forEach((s,k)=>{s.classList.toggle('on',k===n);
+    // reinicia animaciones CSS
+    if(k===n){s.style.display='none';void s.offsetWidth;s.style.display=''}});
+  const a=audios[n];a.currentTime=0;a.play();
+  a.ontimeupdate=()=>{prog.style.width=((n+a.currentTime/a.duration)/scenes.length*100)+'%'};
+  a.onended=()=>play(n+1);
+}
+document.getElementById('start').onclick=e=>{e.currentTarget.style.display='none';play(0)};
+</script>
+</body>
+</html>
