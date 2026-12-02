@@ -3,7 +3,7 @@ let SPEAK=false;
 const PM=(c,r=0.78)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0});
 const pmesh=(geo,c,cast=true)=>{const m=new THREE.Mesh(geo,PM(c));m.castShadow=cast;m.receiveShadow=true;return m};
 const ROLES={
- engineer:{outfit:'vest',top:'#e8782a',pants:'#2d3350',helmet:'#f0c030',hair:'#2a1c14',skin:'#e0aa7e'},
+ engineer:{outfit:'vest',top:'#e8782a',pants:'#4a78b8',helmet:'#f0c030',hair:'#2a1c14',skin:'#e0aa7e'},
  detective:{outfit:'coat',top:'#7a6a52',pants:'#2d2d3a',hat:'fedora',hair:'#2a1c14',skin:'#e8b88a',glasses:true},
  scientist:{outfit:'labcoat',top:'#f4f4f8',pants:'#2d3350',hair:'#d8d8e0',skin:'#efc8a4',glasses:true,tie:'#2a62b8'},
  doctor:{outfit:'labcoat',top:'#f4f6fa',pants:'#3a4a6a',hair:'#1a1410',skin:'#d9a678',steth:true},
@@ -64,6 +64,8 @@ function puppet(o={}){const R={...(ROLES[o.role]||ROLES.homeowner),...o};const g
  const arms=[];for(const s of[-1,1]){const sh=new THREE.Group();sh.position.set(s*0.98,1.72,0);pelvis.add(sh);const ball=pmesh(new THREE.SphereGeometry(0.27,12,10),R.top);sh.add(ball);const ua=pmesh(new THREE.CapsuleGeometry(0.2,0.7,6,10),R.top);ua.position.y=-0.5;sh.add(ua);const el=new THREE.Group();el.position.y=-0.95;sh.add(el);const ej=pmesh(new THREE.SphereGeometry(0.2,10,8),R.top);el.add(ej);const fa=pmesh(new THREE.CapsuleGeometry(0.17,0.62,6,10),(outfit==='labcoat'||outfit==='coat'||outfit==='suit')?R.top:skin);fa.position.y=-0.48;el.add(fa);const hand=pmesh(new THREE.SphereGeometry(0.2,10,8),skin);hand.position.y=-0.98;el.add(hand);arms.push({sh,el,hand})}
  // piernas
  const legs=[];for(const s of[-1,1]){const hip=new THREE.Group();hip.position.set(s*0.3,0,0);pelvis.add(hip);if(outfit!=='dress'){const th=pmesh(new THREE.CapsuleGeometry(0.25,0.75,6,10),R.pants);th.position.y=-0.55;hip.add(th);const kn=new THREE.Group();kn.position.y=-1.0;hip.add(kn);const sh=pmesh(new THREE.CapsuleGeometry(0.22,0.7,6,10),R.pants);sh.position.y=-0.5;kn.add(sh);const shoe=pmesh(new THREE.BoxGeometry(0.46,0.28,0.85),'#15151a');shoe.position.set(0,-1.05,0.18);kn.add(shoe);legs.push({hip,kn})}else{const sh=pmesh(new THREE.BoxGeometry(0.4,0.26,0.8),'#2a1a1a');sh.position.set(s*0.3,-1.9,0.15);pelvis.add(sh);legs.push({hip,kn:new THREE.Group()})}}
+ if(o.tool==='shovel'){const tg=new THREE.Group();const st=pmesh(new THREE.CylinderGeometry(0.06,0.06,3.0,6),'#8a6a3a',false);st.position.y=-0.6;tg.add(st);const bl=pmesh(new THREE.BoxGeometry(0.6,0.7,0.08),'#9aa0ac',false);bl.position.y=-2.2;tg.add(bl);tg.rotation.x=0.5;arms[1].hand.add(tg)}
+ if(o.tool==='sack'){const sk=pmesh(new THREE.SphereGeometry(0.75,10,8),'#8a8f9c',false);sk.scale.set(1.1,1,0.9);sk.position.set(0,-0.3,0.5);arms[0].hand.add(sk);const sk2=sk.clone();arms[1].hand.add(sk2);sk.visible=false}
  // cartel
  let sign=null;if(o.hold){sign=new THREE.Group();const bd=pmesh(new THREE.BoxGeometry(2.4,1.35,0.1),'#f6f2e6');sign.add(bd);const tx=new THREE.Mesh(new THREE.PlaneGeometry(2.25,1.15),new THREE.MeshBasicMaterial({map:tex((c,w,h)=>{c.fillStyle='#f6f2e6';c.fillRect(0,0,w,h);c.strokeStyle='#2a2230';c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#1c1424';c.textAlign='center';c.textBaseline='middle';const words=String(o.hold).toUpperCase().split(' ');const lines=[];let cur='';words.forEach(wd=>{if((cur+' '+wd).trim().length>11&&cur){lines.push(cur);cur=wd}else cur=(cur+' '+wd).trim()});lines.push(cur);const fs=lines.length>2?52:lines.length>1?64:78;c.font='900 '+fs+'px Inter,sans-serif';lines.forEach((l,i)=>c.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*(fs+8)))},512,300),transparent:false}));tx.position.z=0.06;sign.add(tx);sign.position.set(0,1.1,0.95);pelvis.add(sign)}
  const sc=o.s||1;g.scale.setScalar(sc);
@@ -84,6 +86,8 @@ function puppet(o={}){const R={...(ROLES[o.role]||ROLES.homeowner),...o};const g
    case 'worry':Rr=[-1.3*e,0.1,-2.1*e];L=[-1.1*e,-0.1,-2.0*e];brow=-0.6;smile=-0.5;hx=0.1;break;
    case 'count':Rr=[-2.2*e,0.25,-0.3];smile=0.6;hy=-0.2;break;
    case 'clap':Rr=[-1.1,0.1+0.1*Math.sin(t*10),-1.2];L=[-1.1,-0.1-0.1*Math.sin(t*10),-1.2];smile=0.9;break;
+   case 'dig':Rr=[-0.8+Math.sin(t*5+phase)*0.7,0.1,-0.7];L=[-0.8+Math.sin(t*5+phase)*0.7,-0.1,-0.7];lean=0.25+0.12*Math.sin(t*5+phase);hx=0.2;smile=0;break;
+   case 'carry':Rr=[-1.2,0.25,-1.1];L=[-1.2,-0.25,-1.1];lean=-0.1;smile=0;break;
    case 'walk':walk=1;break;
    case 'run':walk=1.6;break;
    case 'sleep':hx=0.2;smile=0;open=0.02;break;
@@ -103,7 +107,7 @@ function puppet(o={}){const R={...(ROLES[o.role]||ROLES.homeowner),...o};const g
 P.puppet=(o)=>puppet(o);
 // personajes antiguos -> muñecos expresivos
 {const ro={hood:'hood',thief:'thief',cop:'cop',cooper:'cooper'};
- for(const k of Object.keys(ro)){const old=P[k];P[k]=(o={})=>{const g=puppet({role:ro[k],act:o.act||'idle',seed:o.seed||1,hold:o.hold,talk:o.talk,look:o.look,walkFrom:o.walkFrom,walkTo:o.walkTo,walkDur:o.walkDur});const sc=(o.s||1)*0.62;g.scale.multiplyScalar(sc);return g}}
+ for(const k of Object.keys(ro)){const old=P[k];P[k]=(o={})=>{const g=puppet({role:o.role||ro[k],act:o.act||'idle',seed:o.seed||1,hold:o.hold,talk:o.talk,look:o.look,walkFrom:o.walkFrom,walkTo:o.walkTo,walkDur:o.walkDur});const sc=(o.s||1)*0.62;g.scale.multiplyScalar(sc);return g}}
  const rl=['homeowner','woman','student','traveler','banker','engineer'];
  P.person=(o={})=>{const g=puppet({role:o.role||rl[(o.seed||0)%rl.length],act:o.act||'idle',seed:o.seed||0,hold:o.hold,talk:o.talk});g.scale.multiplyScalar((o.s||1)*0.62);return g}}
 function makeHero(H){const hp=puppet({...H,hold:H.hold||null});hp.traverse(m=>{if(m.isMesh)m.castShadow=false});return hp}

@@ -483,7 +483,7 @@
    "text": "Mientras tanto, bajo el piso de la casa, empezaron a cavar.",
    "key": "bajo el piso",
    "env": "diorama",
-   "look": "ex_dark",
+   "look": "ex_day",
    "props": [
     {
      "k": "earthcut",
@@ -494,8 +494,9 @@
      ],
      "r": 0,
      "o": {
+      "th": 4.4,
       "len": 36,
-      "frac": 0.4
+      "frac": 0.5
      }
     },
     {
@@ -513,14 +514,32 @@
      "k": "thief",
      "p": [
       -8,
-      -4.4,
-      -8
+      -6.3,
+      -5.2
      ],
      "r": 0,
      "o": {
-      "work": true
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel"
      },
-     "s": 0.8
+     "s": 0.95
+    },
+    {
+     "k": "thief",
+     "p": [
+      -3,
+      -6.3,
+      -5.2
+     ],
+     "r": 0,
+     "o": {
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel",
+      "seed": 2
+     },
+     "s": 0.95
     }
    ],
    "actors": [],
@@ -544,13 +563,13 @@
     }
    ],
    "cam": "push",
-   "d": 30,
-   "h": 4,
+   "d": 22,
+   "h": 2,
    "a": 0,
    "focus": [
-    -6,
-    -3,
-    -8
+    -5,
+    -5.0,
+    -5.2
    ],
    "eo": {
     "nofloor": true,
@@ -561,7 +580,7 @@
    "text": "Durante unos tres meses, cavaron un túnel de setenta y ocho metros, a unos cuatro metros de profundidad.",
    "key": "setenta y ocho metros",
    "env": "diorama",
-   "look": "ex_dark",
+   "look": "ex_day",
    "props": [
     {
      "k": "earthcut",
@@ -572,36 +591,73 @@
      ],
      "r": 0,
      "o": {
-      "len": 60
+      "th": 4.4,
+      "len": 60,
+      "frac": 0.95
      }
     },
     {
      "k": "thief",
      "p": [
       -12,
-      -4.4,
-      -8
+      -6.3,
+      -5.2
      ],
      "r": 0,
      "o": {
-      "work": true
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel"
      },
-     "s": 0.8
+     "s": 0.95
     },
     {
      "k": "thief",
      "p": [
       -6,
-      -4.4,
-      -8
+      -6.3,
+      -5.2
      ],
      "r": 0,
      "o": {
-      "walk": 1.0,
-      "x0": -6,
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel",
       "seed": 2
      },
-     "s": 0.8
+     "s": 0.95
+    },
+    {
+     "k": "thief",
+     "p": [
+      0,
+      -6.3,
+      -5.2
+     ],
+     "r": 1.57,
+     "o": {
+      "act": "carry",
+      "role": "engineer",
+      "tool": "sack",
+      "seed": 3
+     },
+     "s": 0.95
+    },
+    {
+     "k": "thief",
+     "p": [
+      8,
+      -6.3,
+      -5.2
+     ],
+     "r": 0,
+     "o": {
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel",
+      "seed": 4
+     },
+     "s": 0.95
     }
    ],
    "actors": [],
@@ -625,13 +681,13 @@
     }
    ],
    "cam": "truck",
-   "d": 40,
-   "h": 4,
+   "d": 22,
+   "h": 2,
    "a": 0,
    "focus": [
     0,
-    -3,
-    -8
+    -5.0,
+    -5.2
    ],
    "eo": {
     "nofloor": true,
@@ -642,7 +698,7 @@
    "text": "Imagina cavar durante noventa días, en la oscuridad, con poco aire, y en absoluto silencio.",
    "key": "en absoluto silencio",
    "env": "diorama",
-   "look": "ex_dark",
+   "look": "ex_day",
    "props": [
     {
      "k": "earthcut",
@@ -653,22 +709,25 @@
      ],
      "r": 0,
      "o": {
+      "th": 4.4,
       "len": 24,
-      "frac": 0.8
+      "frac": 0.9
      }
     },
     {
      "k": "thief",
      "p": [
-      -2,
-      -4.4,
-      -8
+      -1,
+      -6.3,
+      -5.2
      ],
      "r": 0,
      "o": {
-      "work": true
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel"
      },
-     "s": 1.3
+     "s": 1.1
     }
    ],
    "actors": [],
@@ -692,13 +751,13 @@
     }
    ],
    "cam": "push",
-   "d": 22,
-   "h": 3,
+   "d": 18,
+   "h": 2,
    "a": 0,
    "focus": [
-    0,
-    -3.5,
-    -8
+    -1,
+    -5.0,
+    -5.2
    ],
    "eo": {
     "nofloor": true,
@@ -743,6 +802,35 @@
      "r": 0.3,
      "o": {},
      "s": 0.9
+    },
+    {
+     "k": "thief",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 1.57,
+     "o": {
+      "act": "carry",
+      "tool": "sack",
+      "seed": 2
+     },
+     "s": 1.3
+    },
+    {
+     "k": "thief",
+     "p": [
+      -4,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {
+      "act": "shrug",
+      "seed": 3
+     },
+     "s": 1.3
     }
    ],
    "actors": [],
@@ -757,13 +845,13 @@
     }
    ],
    "cam": "orbit",
-   "d": 26,
+   "d": 24,
    "h": 5,
    "a": 0,
    "focus": [
     2,
     2,
-    -8
+    -6
    ],
    "sp": 0.12
   },
@@ -771,7 +859,7 @@
    "text": "El túnel tenía luz eléctrica, ventilación, y soportes de madera para que no se derrumbara.",
    "key": "soportes de madera",
    "env": "diorama",
-   "look": "ex_dark",
+   "look": "ex_day",
    "props": [
     {
      "k": "earthcut",
@@ -782,9 +870,40 @@
      ],
      "r": 0,
      "o": {
+      "th": 4.4,
       "len": 40,
       "frac": 0.95
      }
+    },
+    {
+     "k": "thief",
+     "p": [
+      -6,
+      -6.3,
+      -5.2
+     ],
+     "r": 0,
+     "o": {
+      "act": "present",
+      "role": "engineer",
+      "seed": 2
+     },
+     "s": 0.95
+    },
+    {
+     "k": "thief",
+     "p": [
+      4,
+      -6.3,
+      -5.2
+     ],
+     "r": 0,
+     "o": {
+      "act": "point",
+      "role": "engineer",
+      "seed": 3
+     },
+     "s": 0.95
     }
    ],
    "actors": [],
@@ -808,13 +927,13 @@
     }
    ],
    "cam": "truck",
-   "d": 34,
-   "h": 3,
+   "d": 22,
+   "h": 2,
    "a": 0,
    "focus": [
     0,
-    -3.8,
-    -8
+    -5.0,
+    -5.2
    ],
    "eo": {
     "nofloor": true,
@@ -895,7 +1014,7 @@
    "text": "Y por fin llegaron justo debajo de la bóveda del banco.",
    "key": "debajo de la bóveda",
    "env": "diorama",
-   "look": "ex_dark",
+   "look": "ex_day",
    "props": [
     {
      "k": "earthcut",
@@ -906,7 +1025,9 @@
      ],
      "r": 0,
      "o": {
-      "len": 50
+      "th": 4.4,
+      "len": 50,
+      "frac": 0.9
      }
     },
     {
@@ -925,15 +1046,31 @@
     {
      "k": "thief",
      "p": [
-      14,
-      -4.4,
-      -8
+      10,
+      -6.3,
+      -5.2
      ],
      "r": 0,
      "o": {
-      "work": true
+      "act": "cheer",
+      "role": "engineer"
      },
-     "s": 0.8
+     "s": 0.95
+    },
+    {
+     "k": "thief",
+     "p": [
+      14,
+      -6.3,
+      -5.2
+     ],
+     "r": 0,
+     "o": {
+      "act": "cheer",
+      "role": "engineer",
+      "seed": 2
+     },
+     "s": 0.95
     }
    ],
    "actors": [],
@@ -957,13 +1094,13 @@
     }
    ],
    "cam": "push",
-   "d": 36,
-   "h": 4,
+   "d": 22,
+   "h": 3,
    "a": 0,
    "focus": [
-    10,
-    -2,
-    -8
+    12,
+    -5.0,
+    -7
    ],
    "eo": {
     "nofloor": true,
@@ -1039,7 +1176,7 @@
    "text": "Pero con herramientas, durante el fin de semana, abrieron un hueco sin que nadie lo notara.",
    "key": "un hueco",
    "env": "diorama",
-   "look": "ex_dark",
+   "look": "ex_day",
    "props": [
     {
      "k": "earthcut",
@@ -1050,36 +1187,41 @@
      ],
      "r": 0,
      "o": {
+      "th": 4.4,
       "len": 30,
-      "frac": 0.7
+      "frac": 0.9
      }
     },
     {
      "k": "thief",
      "p": [
-      0,
-      -4.4,
-      -8
+      -3,
+      -6.3,
+      -5.2
      ],
      "r": 0,
      "o": {
-      "work": true
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel"
      },
-     "s": 1.0
+     "s": 0.95
     },
     {
      "k": "thief",
      "p": [
-      4,
-      -4.4,
-      -8
+      3,
+      -6.3,
+      -5.2
      ],
      "r": 0,
      "o": {
-      "work": true,
+      "act": "dig",
+      "role": "engineer",
+      "tool": "shovel",
       "seed": 2
      },
-     "s": 1.0
+     "s": 0.95
     }
    ],
    "actors": [],
@@ -1103,13 +1245,13 @@
     }
    ],
    "cam": "drift",
-   "d": 28,
-   "h": 4,
-   "a": 6,
+   "d": 22,
+   "h": 2,
+   "a": 4,
    "focus": [
     0,
-    -3.5,
-    -8
+    -5.0,
+    -5.2
    ],
    "eo": {
     "nofloor": true,
@@ -1139,13 +1281,34 @@
     {
      "k": "thief",
      "p": [
-      -6,
+      -7,
       0,
-      -2
+      -1
      ],
      "r": 0,
-     "o": {},
-     "s": 1.2
+     "o": {
+      "act": "shock",
+      "look": [
+       0,
+       0,
+       -6
+      ]
+     },
+     "s": 1.5
+    },
+    {
+     "k": "thief",
+     "p": [
+      7,
+      0,
+      -1
+     ],
+     "r": 0,
+     "o": {
+      "act": "cheer",
+      "seed": 2
+     },
+     "s": 1.5
     }
    ],
    "actors": [],
@@ -1175,7 +1338,7 @@
    "focus": [
     0,
     3,
-    -6
+    -4
    ]
   },
   {
@@ -1371,7 +1534,7 @@
    "text": "Los cargaron en bolsas, y los sacaron por el mismo túnel.",
    "key": "por el mismo túnel",
    "env": "diorama",
-   "look": "ex_dark",
+   "look": "ex_day",
    "props": [
     {
      "k": "earthcut",
@@ -1382,33 +1545,63 @@
      ],
      "r": 0,
      "o": {
-      "len": 50
+      "th": 4.4,
+      "len": 50,
+      "frac": 0.95
      }
     },
     {
      "k": "thief",
      "p": [
       -14,
-      -4.4,
-      -8
+      -6.3,
+      -5.2
      ],
-     "r": 0,
+     "r": 1.57,
      "o": {
-      "walk": 2.0,
-      "x0": -14
+      "act": "walk",
+      "role": "engineer",
+      "walkFrom": [
+       -14,
+       0,
+       -5.2
+      ],
+      "walkTo": [
+       10,
+       0,
+       -5.2
+      ],
+      "walkDur": 5,
+      "tool": "sack"
      },
-     "s": 0.8
+     "s": 0.95
     },
     {
-     "k": "sack",
+     "k": "thief",
      "p": [
-      6,
-      -4.4,
-      -8
+      -18,
+      -6.3,
+      -5.2
      ],
-     "r": 0,
-     "o": {},
-     "s": 0.8
+     "r": 1.57,
+     "o": {
+      "act": "walk",
+      "role": "engineer",
+      "walkFrom": [
+       -18,
+       0,
+       -5.2
+      ],
+      "walkTo": [
+       6,
+       0,
+       -5.2
+      ],
+      "walkDur": 5,
+      "seed": 2,
+      "tool": "sack"
+     },
+     "s": 0.95
     }
    ],
    "actors": [],
@@ -1423,13 +1616,13 @@
     }
    ],
    "cam": "truck",
-   "d": 40,
-   "h": 4,
+   "d": 24,
+   "h": 2,
    "a": 0,
    "focus": [
     0,
-    -3,
-    -8
+    -5.0,
+    -5.2
    ],
    "eo": {
     "nofloor": true,
@@ -1465,6 +1658,55 @@
       "label": "BANCO CENTRAL"
      },
      "s": 0.8
+    },
+    {
+     "k": "thief",
+     "p": [
+      -6,
+      0,
+      -2
+     ],
+     "r": 1.57,
+     "o": {
+      "act": "run",
+      "walkFrom": [
+       -8,
+       0,
+       -2
+      ],
+      "walkTo": [
+       -3,
+       0,
+       -2
+      ],
+      "walkDur": 3
+     },
+     "s": 1.4
+    },
+    {
+     "k": "thief",
+     "p": [
+      -9,
+      0,
+      -3
+     ],
+     "r": 1.57,
+     "o": {
+      "act": "run",
+      "walkFrom": [
+       -12,
+       0,
+       -3
+      ],
+      "walkTo": [
+       -4,
+       0,
+       -3
+      ],
+      "walkDur": 3,
+      "seed": 2
+     },
+     "s": 1.4
     }
    ],
    "actors": [],
@@ -1479,13 +1721,13 @@
     }
    ],
    "cam": "truck",
-   "d": 28,
+   "d": 24,
    "h": 5,
    "a": 0,
    "focus": [
     0,
     3,
-    -8
+    -6
    ]
   },
   {
@@ -1506,30 +1748,32 @@
      "s": 0.9
     },
     {
-     "k": "person",
+     "k": "thief",
      "p": [
-      -6,
+      -5,
       0,
       -1
      ],
-     "r": 0.3,
+     "r": 0,
      "o": {
+      "act": "shock",
       "seed": 3
      },
-     "s": 1.0
+     "s": 1.5
     },
     {
-     "k": "person",
+     "k": "thief",
      "p": [
-      6,
+      5,
       0,
       -1
      ],
-     "r": -0.3,
+     "r": 0,
      "o": {
+      "act": "worry",
       "seed": 5
      },
-     "s": 1.0
+     "s": 1.5
     }
    ],
    "actors": [],
@@ -1553,13 +1797,13 @@
     }
    ],
    "cam": "push",
-   "d": 28,
+   "d": 26,
    "h": 4,
    "a": 0,
    "focus": [
     0,
     4,
-    -6
+    -4
    ]
   },
   {
@@ -1577,7 +1821,9 @@
      ],
      "r": 0,
      "o": {
-      "len": 60
+      "th": 4.4,
+      "len": 60,
+      "frac": 0.95
      }
     },
     {
@@ -1592,17 +1838,53 @@
      "s": 0.9
     },
     {
-     "k": "signboard",
+     "k": "cop",
      "p": [
-      -24,
-      0.4,
-      -4
+      -6,
+      -6.3,
+      -5.2
      ],
-     "r": 0,
+     "r": -1.57,
      "o": {
-      "text": "GRAMA SINTÉTICA",
-      "y": 7
-     }
+      "act": "walk",
+      "walkFrom": [
+       8,
+       0,
+       -5.2
+      ],
+      "walkTo": [
+       -12,
+       0,
+       -5.2
+      ],
+      "walkDur": 6
+     },
+     "s": 1.5
+    },
+    {
+     "k": "cop",
+     "p": [
+      -2,
+      -6.3,
+      -5.2
+     ],
+     "r": -1.57,
+     "o": {
+      "act": "walk",
+      "walkFrom": [
+       12,
+       0,
+       -5.2
+      ],
+      "walkTo": [
+       -8,
+       0,
+       -5.2
+      ],
+      "walkDur": 6,
+      "seed": 2
+     },
+     "s": 1.5
     }
    ],
    "actors": [],
@@ -1626,13 +1908,13 @@
     }
    ],
    "cam": "truck",
-   "d": 46,
-   "h": 8,
+   "d": 24,
+   "h": 2,
    "a": 0,
    "focus": [
     0,
-    -1,
-    -8
+    -5.0,
+    -5.2
    ],
    "eo": {
     "nofloor": true,
@@ -1646,30 +1928,57 @@
    "look": "ex_gray",
    "props": [
     {
-     "k": "gavel",
+     "k": "cop",
+     "p": [
+      -5,
+      0,
+      -3
+     ],
+     "r": 0.4,
+     "o": {
+      "act": "point",
+      "seed": 1
+     },
+     "s": 1.6
+    },
+    {
+     "k": "thief",
      "p": [
       0,
       0,
       -3
      ],
      "r": 0,
-     "o": {},
-     "s": 1.5
+     "o": {
+      "act": "sad",
+      "seed": 2
+     },
+     "s": 1.6
     },
     {
-     "k": "crowd",
+     "k": "cop",
+     "p": [
+      5,
+      0,
+      -3
+     ],
+     "r": -0.4,
+     "o": {
+      "act": "point",
+      "seed": 3
+     },
+     "s": 1.6
+    },
+    {
+     "k": "gavel",
      "p": [
       0,
       0,
-      -12
+      -10
      ],
      "r": 0,
-     "o": {
-      "n": 20,
-      "cols": 7,
-      "face": 0
-     },
-     "s": 0.9
+     "o": {},
+     "s": 1.5
     }
    ],
    "actors": [],
@@ -1693,13 +2002,13 @@
     }
    ],
    "cam": "push",
-   "d": 18,
+   "d": 20,
    "h": 4,
    "a": 0,
    "focus": [
     0,
     3,
-    -4
+    -3
    ]
   },
   {
