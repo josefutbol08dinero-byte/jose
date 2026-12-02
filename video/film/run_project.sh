@@ -15,6 +15,6 @@ cnt=$(ls proyectos/$id/frames | wc -l)
 echo "$id frames $cnt/$n"
 ffmpeg -v error -y -framerate 24 -i proyectos/$id/frames/f%05d.jpg -i proyectos/$id/voz.wav \
  -af "apad=pad_dur=1,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100" \
- -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -t $total -movflags +faststart out/$id.mp4
+ -c:v libx264 -preset slow -crf 27 -maxrate 2200k -bufsize 4400k -pix_fmt yuv420p -c:a aac -b:a 128k -t $total -movflags +faststart out/$id.mp4
 rm -rf proyectos/$id/frames
 echo "$id LISTO"
