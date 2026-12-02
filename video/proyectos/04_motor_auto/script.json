@@ -53,14 +53,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "point",
-    "side": -1,
-    "seed": 0,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Todo ocurre dentro de unos cilindros de metal, donde se mueven los pistones.",
@@ -111,14 +104,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "hold",
-    "side": 1,
-    "seed": 1,
-    "hold": "LOS PISTONES"
-   }
+   ]
   },
   {
    "text": "La mayoría de los autos usa un motor de cuatro tiempos, un ciclo que se repite sin parar.",
@@ -171,14 +157,7 @@
     4,
     -5
    ],
-   "sp": 0.12,
-   "hero": {
-    "role": "mechanic",
-    "act": "talk",
-    "side": -1,
-    "seed": 2,
-    "hold": null
-   }
+   "sp": 0.12
   },
   {
    "text": "Primer tiempo, la admisión: el pistón baja y aspira una mezcla de aire y gasolina.",
@@ -230,14 +209,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "point",
-    "side": 1,
-    "seed": 3,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Segundo tiempo, la compresión: el pistón sube y aprieta esa mezcla en un espacio diminuto.",
@@ -289,14 +261,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "hold",
-    "side": -1,
-    "seed": 4,
-    "hold": "APRIETA ESA MEZCLA"
-   }
+   ]
   },
   {
    "text": "Tercer tiempo, la explosión: la bujía lanza una chispa, y la mezcla se enciende.",
@@ -349,14 +314,7 @@
     4,
     -5
    ],
-   "sp": 0.15,
-   "hero": {
-    "role": "mechanic",
-    "act": "point",
-    "side": 1,
-    "seed": 5,
-    "hold": null
-   }
+   "sp": 0.15
   },
   {
    "text": "La fuerza empuja el pistón hacia abajo con muchísima presión. Esa es la fuerza que mueve tu auto.",
@@ -401,14 +359,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "talk",
-    "side": -1,
-    "seed": 6,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Y cuarto tiempo, el escape: el pistón sube de nuevo y expulsa los gases quemados.",
@@ -460,14 +411,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "hold",
-    "side": 1,
-    "seed": 7,
-    "hold": "LOS GASES QUEMADOS"
-   }
+   ]
   },
   {
    "text": "Luego todo se repite. Una y otra vez, cientos de veces por segundo entre todos los cilindros.",
@@ -512,14 +456,7 @@
     4,
     -5
    ],
-   "sp": 0.12,
-   "hero": {
-    "role": "mechanic",
-    "act": "point",
-    "side": -1,
-    "seed": 8,
-    "hold": null
-   }
+   "sp": 0.12
   },
   {
    "text": "Pero un pistón sube y baja. ¿Cómo hace girar las ruedas? Con una pieza llamada cigüeñal.",
@@ -570,14 +507,7 @@
     0,
     2,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "think",
-    "side": 1,
-    "seed": 9,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "El cigüeñal convierte ese movimiento de ida y vuelta, en un giro continuo.",
@@ -621,14 +551,7 @@
     0,
     2,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "hold",
-    "side": -1,
-    "seed": 10,
-    "hold": "UN GIRO CONTINUO"
-   }
+   ]
   },
   {
    "text": "A tres mil revoluciones por minuto, cada cilindro explota mil quinientas veces por minuto.",
@@ -692,14 +615,7 @@
     0,
     5,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "shock",
-    "side": 1,
-    "seed": 11,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Pero, ¿qué pasa cuando pisas el pedal del acelerador?",
@@ -748,14 +664,7 @@
     3,
     -4
    ],
-   "sp": 0.15,
-   "hero": {
-    "role": "mechanic",
-    "act": "think",
-    "side": -1,
-    "seed": 12,
-    "hold": null
-   }
+   "sp": 0.15
   },
   {
    "text": "Ese pedal abre una compuerta, llamada mariposa, que deja pasar más aire hacia el motor.",
@@ -803,14 +712,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "present",
-    "side": 1,
-    "seed": 13,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Una computadora lo detecta, e inyecta más gasolina, en la proporción exacta.",
@@ -869,14 +771,7 @@
     2,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "talk",
-    "side": -1,
-    "seed": 14,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Más aire y más gasolina significan explosiones más fuertes, y más fuerza para tu auto.",
@@ -938,14 +833,7 @@
     3,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "point",
-    "side": 1,
-    "seed": 15,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Esa fuerza pasa por el embrague hasta la caja de cambios, formada por engranajes.",
@@ -993,14 +881,7 @@
     2,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "hold",
-    "side": -1,
-    "seed": 16,
-    "hold": "ENGRANAJES"
-   }
+   ]
   },
   {
    "text": "Cada engranaje cambia la relación entre la fuerza y la velocidad: más fuerza para arrancar, más velocidad para correr.",
@@ -1048,14 +929,7 @@
     4,
     -5
    ],
-   "sp": 0.14,
-   "hero": {
-    "role": "mechanic",
-    "act": "present",
-    "side": 1,
-    "seed": 17,
-    "hold": null
-   }
+   "sp": 0.14
   },
   {
    "text": "Después, un eje lleva ese giro hasta las ruedas, y el auto avanza.",
@@ -1105,14 +979,7 @@
     0,
     2,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "point",
-    "side": -1,
-    "seed": 18,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Pero hay un detalle curioso: solo una cuarta parte de la energía de la gasolina mueve al auto.",
@@ -1153,14 +1020,7 @@
     0,
     2,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "hold",
-    "side": 1,
-    "seed": 19,
-    "hold": "UNA CUARTA PARTE"
-   }
+   ]
   },
   {
    "text": "El resto se pierde en forma de calor, que sale por el escape y por el radiador.",
@@ -1237,14 +1097,7 @@
     2,
     -5
    ],
-   "sp": 0.12,
-   "hero": {
-    "role": "mechanic",
-    "act": "worry",
-    "side": -1,
-    "seed": 20,
-    "hold": null
-   }
+   "sp": 0.12
   },
   {
    "text": "Por eso el motor necesita refrigerante, y aceite, para no fundirse por el calor y el roce.",
@@ -1327,14 +1180,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "worry",
-    "side": 1,
-    "seed": 21,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Los cuatro cilindros no explotan al mismo tiempo, sino por turnos, para que el motor sea suave.",
@@ -1386,14 +1232,7 @@
     4,
     -5
    ],
-   "sp": 0.14,
-   "hero": {
-    "role": "mechanic",
-    "act": "shock",
-    "side": -1,
-    "seed": 22,
-    "hold": null
-   }
+   "sp": 0.14
   },
   {
    "text": "Así, el empujón nunca se detiene, y el auto avanza sin sacudidas.",
@@ -1434,14 +1273,7 @@
     0,
     2,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "shock",
-    "side": 1,
-    "seed": 23,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Cada vez que aceleras, una danza perfecta de piezas ocurre bajo el capó.",
@@ -1485,14 +1317,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "talk",
-    "side": -1,
-    "seed": 24,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Ahora ya sabes qué pasa cuando pisas el pedal.",
@@ -1542,14 +1367,7 @@
     0,
     2,
     -5
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "point",
-    "side": 1,
-    "seed": 25,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "¿Qué otra máquina quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1602,14 +1420,7 @@
     0,
     3,
     -8
-   ],
-   "hero": {
-    "role": "mechanic",
-    "act": "wave",
-    "side": -1,
-    "seed": 26,
-    "hold": null
-   }
+   ]
   }
  ]
 }

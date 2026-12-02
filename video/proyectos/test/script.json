@@ -1,1 +1,114 @@
-{"title": "pt", "style": "explain", "scenes": [{"text": "¿Sabías que esto es una prueba?", "key": "prueba", "env": "diorama", "look": "ex_day", "props": [], "actors": [], "fx": [], "ov": [{"k": "pill", "text": "PRUEBA", "style": "navy", "t": 0.3, "d": 3.8}], "cam": "push", "d": 14, "h": 3, "a": 0, "focus": [0, 3.5, -4], "hero": {"role": "engineer", "act": "present", "side": -1, "hold": null}}, {"text": "Segunda", "key": "x", "env": "diorama", "look": "ex_day", "props": [], "actors": [], "fx": [], "ov": [{"k": "pill", "text": "DOS", "style": "navy", "t": 0.3, "d": 3.8}], "cam": "push", "d": 16, "h": 3, "a": 0, "focus": [0, 3.5, -4], "hero": {"role": "scientist", "act": "point", "side": 1, "hold": null}}, {"text": "Tercera", "key": "x", "env": "diorama", "look": "ex_sunset", "props": [], "actors": [], "fx": [], "ov": [{"k": "pill", "text": "TRES", "style": "navy", "t": 0.3, "d": 3.8}], "cam": "push", "d": 14, "h": 3, "a": 0, "focus": [0, 3.5, -4], "hero": {"role": "thief", "act": "hold", "side": -1, "hold": "LA CLAVE"}}, {"text": "Cuarta", "key": "x", "env": "diorama", "look": "ex_night", "props": [], "actors": [], "fx": [], "ov": [{"k": "pill", "text": "CUATRO", "style": "navy", "t": 0.3, "d": 3.8}], "cam": "push", "d": 18, "h": 3, "a": 0, "focus": [0, 3.5, -4], "hero": {"role": "doctor", "act": "shock", "side": 1, "hold": null}}]}
+{
+ "title": "pt",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que esto es una prueba?",
+   "key": "prueba",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "PRUEBA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ]
+  },
+  {
+   "text": "Segunda",
+   "key": "x",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "DOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ]
+  },
+  {
+   "text": "Tercera",
+   "key": "x",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "TRES",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ]
+  },
+  {
+   "text": "Cuarta",
+   "key": "x",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CUATRO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ]
+  }
+ ]
+}

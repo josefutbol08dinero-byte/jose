@@ -66,14 +66,7 @@
     0,
     6,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": -1,
-    "seed": 0,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Allá arriba, a unos veinte mil kilómetros de altura, giran más de treinta satélites del sistema GPS.",
@@ -124,14 +117,7 @@
     6,
     -8
    ],
-   "sp": 0.1,
-   "hero": {
-    "role": "traveler",
-    "act": "present",
-    "side": 1,
-    "seed": 1,
-    "hold": null
-   }
+   "sp": 0.1
   },
   {
    "text": "Cada uno viaja a unos catorce mil kilómetros por hora, y da dos vueltas a la Tierra cada día.",
@@ -181,14 +167,7 @@
     0,
     6,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "talk",
-    "side": -1,
-    "seed": 2,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Están colocados de tal forma, que desde casi cualquier punto del planeta, siempre puedes ver al menos cuatro.",
@@ -249,14 +228,7 @@
     0,
     5,
     -6
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": 1,
-    "seed": 3,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Cada satélite emite, una y otra vez, un mensaje muy sencillo: quién soy, y qué hora es exacta.",
@@ -306,14 +278,7 @@
     0,
     8,
     -6
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "shrug",
-    "side": -1,
-    "seed": 4,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Para eso, cada satélite lleva relojes atómicos, tan precisos que fallan un segundo cada millones de años.",
@@ -375,14 +340,7 @@
     5,
     -6
    ],
-   "sp": 0.16,
-   "hero": {
-    "role": "traveler",
-    "act": "shock",
-    "side": 1,
-    "seed": 5,
-    "hold": null
-   }
+   "sp": 0.16
   },
   {
    "text": "Tu teléfono capta esas señales, y mide cuánto tardó cada mensaje en llegar.",
@@ -455,14 +413,7 @@
     0,
     8,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "talk",
-    "side": -1,
-    "seed": 6,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "La señal viaja a la velocidad de la luz: unos trescientos mil kilómetros por segundo.",
@@ -527,14 +478,7 @@
     0,
     6,
     -6
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": 1,
-    "seed": 7,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Si sabes cuánto tarda, puedes calcular la distancia, porque distancia es velocidad por tiempo.",
@@ -588,14 +532,7 @@
     0,
     4.5,
     -4
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "talk",
-    "side": -1,
-    "seed": 8,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Un solo satélite te dice que estás en algún punto de una gigantesca esfera a esa distancia.",
@@ -658,14 +595,7 @@
     0,
     6,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "present",
-    "side": 1,
-    "seed": 9,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Con dos satélites, la esfera se cruza con otra, y queda un círculo de posibles lugares.",
@@ -729,14 +659,7 @@
     6,
     -8
    ],
-   "sp": 0.12,
-   "hero": {
-    "role": "traveler",
-    "act": "talk",
-    "side": -1,
-    "seed": 10,
-    "hold": null
-   }
+   "sp": 0.12
   },
   {
    "text": "Con tres satélites, se reduce a solo dos puntos, y uno suele estar muy lejos, en el espacio.",
@@ -813,14 +736,7 @@
     8,
     -8
    ],
-   "sp": 0.12,
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": 1,
-    "seed": 11,
-    "hold": null
-   }
+   "sp": 0.12
   },
   {
    "text": "Y el cuarto satélite sirve para corregir el reloj de tu teléfono, que no es atómico.",
@@ -895,14 +811,7 @@
     0,
     8,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": -1,
-    "seed": 12,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Así, tu teléfono calcula latitud, longitud, y altura, con un error de unos pocos metros.",
@@ -962,14 +871,7 @@
     0,
     6,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "hold",
-    "side": 1,
-    "seed": 13,
-    "hold": "UNOS POCOS METROS"
-   }
+   ]
   },
   {
    "text": "Todo esto ocurre varias veces por segundo, y sin que tu teléfono transmita nada.",
@@ -1043,14 +945,7 @@
     8,
     -8
    ],
-   "sp": 0.12,
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": -1,
-    "seed": 14,
-    "hold": null
-   }
+   "sp": 0.12
   },
   {
    "text": "Luego, un mapa en tu pantalla, muestra ese punto, y te guía calle por calle.",
@@ -1100,14 +995,7 @@
     0,
     0,
     -4
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": 1,
-    "seed": 15,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Pero hay un truco aún más impresionante: los satélites se mueven muy rápido, y están lejos de la gravedad terrestre.",
@@ -1158,14 +1046,7 @@
     6,
     -8
    ],
-   "sp": 0.1,
-   "hero": {
-    "role": "traveler",
-    "act": "hold",
-    "side": -1,
-    "seed": 16,
-    "hold": "MUY RÁPIDO"
-   }
+   "sp": 0.1
   },
   {
    "text": "Según la relatividad de Einstein, eso hace que sus relojes avancen distinto que los de la Tierra.",
@@ -1224,14 +1105,7 @@
     0,
     4,
     -4
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "present",
-    "side": 1,
-    "seed": 17,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "La diferencia es de millonésimas de segundo por día, pero si no se corrigiera, tu ubicación fallaría kilómetros.",
@@ -1306,14 +1180,7 @@
     0,
     4,
     -4
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "worry",
-    "side": -1,
-    "seed": 18,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Por eso los ingenieros ajustan los relojes del satélite, antes de lanzarlos.",
@@ -1366,14 +1233,7 @@
     6,
     -6
    ],
-   "sp": 0.14,
-   "hero": {
-    "role": "traveler",
-    "act": "hold",
-    "side": 1,
-    "seed": 19,
-    "hold": "AJUSTAN LOS RELOJES"
-   }
+   "sp": 0.14
   },
   {
    "text": "El GPS lo creó Estados Unidos para uso militar, pero hoy lo usa todo el mundo, gratis.",
@@ -1436,14 +1296,7 @@
     0,
     5,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "worry",
-    "side": -1,
-    "seed": 20,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Otros países tienen sus propios sistemas, como Galileo en Europa, y Glonass en Rusia.",
@@ -1494,14 +1347,7 @@
     6,
     -8
    ],
-   "sp": 0.1,
-   "hero": {
-    "role": "traveler",
-    "act": "present",
-    "side": 1,
-    "seed": 21,
-    "hold": null
-   }
+   "sp": 0.1
   },
   {
    "text": "Tu teléfono usa varios a la vez, y por eso cada vez es más preciso.",
@@ -1545,14 +1391,7 @@
     0,
     4,
     -4
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "talk",
-    "side": -1,
-    "seed": 22,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Así que la próxima vez que abras un mapa, recuerda: decenas de relojes atómicos, trabajando para ti.",
@@ -1607,14 +1446,7 @@
     0,
     6,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "point",
-    "side": 1,
-    "seed": 23,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "¿Qué otra tecnología quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1670,14 +1502,7 @@
     0,
     4,
     -8
-   ],
-   "hero": {
-    "role": "traveler",
-    "act": "wave",
-    "side": -1,
-    "seed": 24,
-    "hold": null
-   }
+   ]
   }
  ]
 }

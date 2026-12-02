@@ -64,14 +64,7 @@
     0,
     3,
     -4
-   ],
-   "hero": {
-    "role": "thief",
-    "act": "point",
-    "side": -1,
-    "seed": 0,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Pasó en Amberes, Bélgica, la capital mundial del diamante.",
@@ -133,14 +126,7 @@
     0,
     4,
     -10
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "present",
-    "side": 1,
-    "seed": 1,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Por esas calles pasa cerca del ochenta por ciento de los diamantes en bruto del mundo.",
@@ -198,14 +184,7 @@
     0,
     4,
     -8
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "talk",
-    "side": -1,
-    "seed": 2,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "En el Centro de Diamantes, una bóveda subterránea guardaba más de cien cajas fuertes.",
@@ -256,14 +235,7 @@
     0,
     6,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "point",
-    "side": 1,
-    "seed": 3,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Estaba considerada imposible de robar: tenía diez capas de seguridad.",
@@ -312,14 +284,7 @@
     0,
     8,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "shock",
-    "side": -1,
-    "seed": 4,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Había cámaras, sensores de calor, de luz, de movimiento, y hasta de campos magnéticos.",
@@ -382,14 +347,7 @@
     0,
     4,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "worry",
-    "side": 1,
-    "seed": 5,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Además, la puerta tenía una cerradura con cien millones de combinaciones posibles.",
@@ -432,14 +390,7 @@
     8,
     -6
    ],
-   "sp": 0.12,
-   "hero": {
-    "role": "detective",
-    "act": "shock",
-    "side": -1,
-    "seed": 6,
-    "hold": null
-   }
+   "sp": 0.12
   },
   {
    "text": "Pero un grupo de ladrones italianos, conocido como la Escuela de Turín, tenía un plan.",
@@ -526,14 +477,7 @@
     0,
     3,
     -5
-   ],
-   "hero": {
-    "role": "thief",
-    "act": "worry",
-    "side": 1,
-    "seed": 7,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Su líder, Leonardo Notarbartolo, alquiló una oficina en el mismo edificio, haciéndose pasar por comerciante de diamantes.",
@@ -593,14 +537,7 @@
     0,
     4,
     -8
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "talk",
-    "side": -1,
-    "seed": 8,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Durante casi dos años, entró y salió todos los días, y se ganó la confianza de todos.",
@@ -665,14 +602,7 @@
     0,
     3,
     -4
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "cheer",
-    "side": 1,
-    "seed": 9,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Mientras tanto, estudió cada detalle de la seguridad, como cliente de la bóveda.",
@@ -721,14 +651,7 @@
     0,
     6,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "talk",
-    "side": -1,
-    "seed": 10,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Eran cuatro hombres, y cada uno tenía un papel: el líder, el experto en cerraduras, el de las alarmas, y el vigía.",
@@ -816,14 +739,7 @@
     3,
     -5
    ],
-   "sp": 0.16,
-   "hero": {
-    "role": "detective",
-    "act": "point",
-    "side": 1,
-    "seed": 11,
-    "hold": null
-   }
+   "sp": 0.16
   },
   {
    "text": "Lo planearon durante meses, cada paso, cada minuto.",
@@ -882,14 +798,7 @@
     0,
     3,
     -5
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "talk",
-    "side": -1,
-    "seed": 12,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Y llegó el momento: un fin de semana de febrero de dos mil tres, cuando el edificio estaba vacío.",
@@ -938,14 +847,7 @@
     0,
     4,
     -12
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "present",
-    "side": 1,
-    "seed": 13,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Primero, taparon con laca para el cabello el sensor de calor, para dejarlo ciego.",
@@ -1006,14 +908,7 @@
     0,
     5,
     -5
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "worry",
-    "side": -1,
-    "seed": 14,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Después, con cinta, taparon la cámara, y con un imán engañaron el sensor magnético.",
@@ -1072,14 +967,7 @@
     0,
     4,
     -5
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "point",
-    "side": 1,
-    "seed": 15,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Así lograron abrir la puerta de la bóveda, sin forzarla.",
@@ -1128,14 +1016,7 @@
     0,
     8,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "cheer",
-    "side": -1,
-    "seed": 16,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Dentro, forzaron ciento veintitrés de las ciento sesenta cajas fuertes, una por una.",
@@ -1192,14 +1073,7 @@
     0,
     6,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "present",
-    "side": 1,
-    "seed": 17,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Se llevaron diamantes, oro, y joyas por unos cien millones de dólares.",
@@ -1264,14 +1138,7 @@
     0,
     2,
     -5
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "shock",
-    "side": -1,
-    "seed": 18,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Y se fueron sin que sonara ni una sola alarma.",
@@ -1327,14 +1194,7 @@
     0,
     4,
     -8
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "point",
-    "side": 1,
-    "seed": 19,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "El lunes, los dueños llegaron y encontraron cajas abiertas, y el suelo cubierto de papeles.",
@@ -1385,14 +1245,7 @@
     0,
     6,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "talk",
-    "side": -1,
-    "seed": 20,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Pero los ladrones cometieron un error: tiraron una bolsa de basura en un bosque, cerca de la autopista.",
@@ -1454,14 +1307,7 @@
     0,
     3,
     -4
-   ],
-   "hero": {
-    "role": "thief",
-    "act": "worry",
-    "side": 1,
-    "seed": 21,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Un vecino la encontró, y dentro había un sándwich a medio comer, y papeles de la oficina de Notarbartolo.",
@@ -1520,14 +1366,7 @@
     0,
     1.5,
     -3
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "talk",
-    "side": -1,
-    "seed": 22,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Y el ADN del sándwich los delató.",
@@ -1576,14 +1415,7 @@
     6,
     -5
    ],
-   "sp": 0.2,
-   "hero": {
-    "role": "detective",
-    "act": "point",
-    "side": 1,
-    "seed": 23,
-    "hold": null
-   }
+   "sp": 0.2
   },
   {
    "text": "Cuatro hombres fueron condenados, y Notarbartolo recibió diez años de prisión.",
@@ -1633,14 +1465,7 @@
     0,
     2,
     -3
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "talk",
-    "side": -1,
-    "seed": 24,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "Pero la mayoría de los diamantes jamás apareció.",
@@ -1691,14 +1516,7 @@
     0,
     5,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "hold",
-    "side": 1,
-    "seed": 25,
-    "hold": "JAMÁS APARECIÓ"
-   }
+   ]
   },
   {
    "text": "Años después, Notarbartolo aseguró que todo fue un montaje para cobrar un seguro, aunque nunca se probó.",
@@ -1764,14 +1582,7 @@
     3,
     -4
    ],
-   "sp": 0.14,
-   "hero": {
-    "role": "thief",
-    "act": "shock",
-    "side": -1,
-    "seed": 26,
-    "hold": null
-   }
+   "sp": 0.14
   },
   {
    "text": "Así que la pregunta sigue en el aire: ¿dónde están los diamantes?",
@@ -1826,14 +1637,7 @@
     0,
     3,
     -4
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "think",
-    "side": 1,
-    "seed": 27,
-    "hold": null
-   }
+   ]
   },
   {
    "text": "¿Qué crimen quieres que te cuente después? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1888,14 +1692,7 @@
     0,
     3,
     -6
-   ],
-   "hero": {
-    "role": "detective",
-    "act": "wave",
-    "side": -1,
-    "seed": 28,
-    "hold": null
-   }
+   ]
   }
  ]
 }
