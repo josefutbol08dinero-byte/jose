@@ -1,0 +1,1387 @@
+{
+ "title": "El robo de arte del Museo Gardner",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que en un museo de Boston cuelgan marcos vacíos desde hace más de treinta años, y nadie sabe dónde están las pinturas?",
+   "key": "marcos vacíos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "empty",
+       "empty",
+       "empty"
+      ]
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "MARCOS VACÍOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¿DÓNDE ESTÁN?",
+     "x": 50,
+     "y": 50,
+     "t": 2.0,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Es el Museo Isabella Stewart Gardner, un palacio de estilo veneciano en pleno Boston.",
+   "key": "Isabella Stewart Gardner",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "MUSEO GARDNER"
+     },
+     "s": 1.1
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 30,
+      "cols": 10,
+      "face": 0
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MUSEO ISABELLA STEWART GARDNER",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "BOSTON",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Su fundadora dejó escrito en su testamento, que nada debía cambiar de lugar, jamás.",
+   "key": "nada debía cambiar de lugar",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "storm",
+       "concert",
+       "portrait"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SU TESTAMENTO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "NADA DEBÍA CAMBIAR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 34,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Por eso, cuando desapareció algo, el museo dejó los marcos colgados, esperando que vuelvan.",
+   "key": "esperando que vuelvan",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "storm",
+       "empty",
+       "portrait"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LOS MARCOS ESPERAN",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 34,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Todo ocurrió en la madrugada del dieciocho de marzo de mil novecientos noventa, tras una noche de fiesta en la ciudad.",
+   "key": "dieciocho de marzo",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "MUSEO GARDNER"
+     },
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "18 MARZO 1990",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "MADRUGADA · BOSTON",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Eran la una y veinte, cuando dos hombres tocaron el timbre de la puerta lateral.",
+   "key": "tocaron el timbre",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "MUSEO GARDNER"
+     },
+     "s": 1.1
+    },
+    {
+     "k": "cop",
+     "p": [
+      -4,
+      0,
+      -3
+     ],
+     "r": 0.3,
+     "o": {
+      "knock": true
+     },
+     "s": 1.2
+    },
+    {
+     "k": "cop",
+     "p": [
+      4,
+      0,
+      -3
+     ],
+     "r": -0.3,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "1:20 AM",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA PUERTA LATERAL",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Vestían uniformes de policía, y dijeron que respondían a un reporte de disturbios.",
+   "key": "uniformes de policía",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "cop",
+     "p": [
+      -3,
+      0,
+      -3
+     ],
+     "r": 0.3,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "cop",
+     "p": [
+      3,
+      0,
+      -3
+     ],
+     "r": -0.3,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "“RESPONDEMOS A UN DISTURBIO”",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "FALSOS POLICÍAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -3
+   ]
+  },
+  {
+   "text": "El guardia nocturno, un joven de veintitrés años, rompió el protocolo, y los dejó entrar.",
+   "key": "rompió el protocolo",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "cop",
+     "p": [
+      -5,
+      0,
+      -3
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.3
+    },
+    {
+     "k": "cop",
+     "p": [
+      5,
+      0,
+      -3
+     ],
+     "r": -0.4,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.3
+    },
+    {
+     "k": "person",
+     "p": [
+      0,
+      0,
+      -1
+     ],
+     "r": 0,
+     "o": {
+      "seed": 4
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "ERROR FATAL",
+     "x": 50,
+     "y": 46,
+     "t": 0.9,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "EL GUARDIA, DE 23 AÑOS",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 18,
+   "h": 3,
+   "a": 5,
+   "focus": [
+    0,
+    4,
+    -3
+   ]
+  },
+  {
+   "text": "Una vez dentro, lo esposaron, lo amordazaron con cinta, y lo llevaron al sótano.",
+   "key": "lo llevaron al sótano",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "person",
+     "p": [
+      -4,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "seed": 4
+     },
+     "s": 1.3
+    },
+    {
+     "k": "tape",
+     "p": [
+      4,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "cop",
+     "p": [
+      6,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ESPOSADO Y AMORDAZADO",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "AL SÓTANO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -3
+   ],
+   "sp": 0.15
+  },
+  {
+   "text": "A otro guardia le hicieron lo mismo, y en minutos, el museo quedó solo para ellos.",
+   "key": "el museo quedó solo para ellos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "MUSEO GARDNER"
+     },
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL MUSEO, SOLO PARA ELLOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Pasaron ochenta y un minutos dentro, escogiendo con calma cada obra.",
+   "key": "ochenta y un minutos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "storm",
+       "concert",
+       "portrait"
+      ]
+     }
+    },
+    {
+     "k": "cop",
+     "p": [
+      -8,
+      0,
+      -2
+     ],
+     "r": 0.2,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "81 MINUTOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ESCOGIENDO CON CALMA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 34,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Cortaron de sus marcos dos pinturas de Rembrandt, una de Vermeer, y otra de Manet.",
+   "key": "Rembrandt",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "storm",
+       "concert",
+       "portrait"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "REMBRANDT · VERMEER · MANET",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "CORTADAS DE SUS MARCOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Una de ellas era La tormenta en el mar de Galilea, el único paisaje marino que pintó Rembrandt.",
+   "key": "el único paisaje marino",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "frame",
+     "p": [
+      0,
+      6,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "art": "storm",
+      "sway": true
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA TORMENTA EN EL MAR DE GALILEA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "REMBRANDT",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "Otra era El concierto, de Vermeer, uno de los poquísimos cuadros que se conservan de ese pintor.",
+   "key": "El concierto",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "frame",
+     "p": [
+      0,
+      6,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "art": "concert",
+      "sway": true
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CONCIERTO · VERMEER",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "POQUÍSIMOS EN EL MUNDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "También se llevaron dibujos de Degas, un jarrón chino de bronce, y una figura de águila.",
+   "key": "un jarrón chino de bronce",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "vase",
+     "p": [
+      -5,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    },
+    {
+     "k": "eagle",
+     "p": [
+      5,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "JARRÓN CHINO · ÁGUILA DE BRONCE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -5
+   ],
+   "sp": 0.16
+  },
+  {
+   "text": "En total, trece obras, valoradas en unos quinientos millones de dólares.",
+   "key": "quinientos millones de dólares",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "empty",
+       "empty",
+       "empty"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "13 OBRAS",
+     "sub": "≈ 500 MILLONES DE DÓLARES",
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Incluso se llevaron la cinta del sistema de seguridad, para no dejar pruebas.",
+   "key": "la cinta del sistema de seguridad",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "seccam",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 2.0
+    },
+    {
+     "k": "tape",
+     "p": [
+      6,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "SIN PRUEBAS",
+     "x": 50,
+     "y": 46,
+     "t": 0.9,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "SE LLEVARON LA CINTA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 18,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Cuando llegó el turno de la mañana, encontraron a los guardias atados, y las paredes sin sus tesoros.",
+   "key": "las paredes sin sus tesoros",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "empty",
+       "concert",
+       "empty"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA MAÑANA SIGUIENTE",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ESPACIOS VACÍOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 32,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Fue el mayor robo de arte en una propiedad privada de toda la historia.",
+   "key": "el mayor robo de arte",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "MUSEO GARDNER"
+     },
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "EL MAYOR ROBO DE ARTE",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Desde entonces, cientos de agentes han investigado, y siguen apareciendo pistas.",
+   "key": "han investigado",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "news",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "title": "FBI",
+      "lines": [
+       "CASO",
+       "SIN RESOLVER",
+       "DESDE 1990"
+      ]
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL FBI INVESTIGA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Se han mencionado mafiosos de Boston, y hasta grupos criminales de otros países, pero nada se ha comprobado.",
+   "key": "nada se ha comprobado",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "hood",
+     "p": [
+      -4,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    },
+    {
+     "k": "hood",
+     "p": [
+      4,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "NADA COMPROBADO",
+     "x": 50,
+     "y": 46,
+     "t": 0.9,
+     "d": 2.8,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "¿QUIÉNES FUERON?",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -3
+   ]
+  },
+  {
+   "text": "El museo ofrece una recompensa de diez millones de dólares, por información que lleve a recuperarlas.",
+   "key": "diez millones de dólares",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "hpile",
+     "p": [
+      -4,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 9
+     },
+     "s": 1.5
+    },
+    {
+     "k": "bundle",
+     "p": [
+      5,
+      1.2,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$10.000.000",
+     "sub": "DE RECOMPENSA",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Y cada día, los marcos vacíos siguen allí, como un recordatorio de lo que se perdió.",
+   "key": "los marcos vacíos siguen allí",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "empty",
+       "empty",
+       "empty"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SIGUEN COLGADOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 34,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -10
+   ]
+  },
+  {
+   "text": "Quizá alguien, en algún lugar, tenga una obra maestra escondida en un armario.",
+   "key": "una obra maestra escondida",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "frame",
+     "p": [
+      0,
+      6,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "art": "storm"
+     },
+     "s": 1.3
+    },
+    {
+     "k": "hood",
+     "p": [
+      9,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "¿ESCONDIDA?",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "¿Qué crimen quieres que te cuente después? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "gallery",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "arts": [
+       "empty",
+       "empty",
+       "empty"
+      ]
+     },
+     "s": 0.9
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -1
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 34,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ]
+  }
+ ]
+}

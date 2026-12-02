@@ -1,0 +1,1508 @@
+{
+ "title": "Cómo sabe tu teléfono dónde estás",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que tu teléfono sabe dónde estás sin enviar ninguna señal a los satélites, y que solo escucha?",
+   "key": "solo escucha",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "orbits",
+     "p": [
+      0,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 6
+     },
+     "s": 1.2
+    },
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "📍"
+     },
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "SOLO ESCUCHA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¿SIN ENVIAR NADA?",
+     "x": 50,
+     "y": 50,
+     "t": 2.0,
+     "d": 2.8,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 34,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ]
+  },
+  {
+   "text": "Allá arriba, a unos veinte mil kilómetros de altura, giran más de treinta satélites del sistema GPS.",
+   "key": "más de treinta satélites",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "orbits",
+     "p": [
+      0,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 8
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "20.000 KM",
+     "sub": "DE ALTURA",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "+30 SATÉLITES GPS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 40,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Cada uno viaja a unos catorce mil kilómetros por hora, y da dos vueltas a la Tierra cada día.",
+   "key": "dos vueltas a la Tierra",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "orbits",
+     "p": [
+      0,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 6
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "2 VUELTAS AL DÍA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "14.000 KM/H",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 38,
+   "h": 8,
+   "a": 8,
+   "focus": [
+    0,
+    6,
+    -8
+   ]
+  },
+  {
+   "text": "Están colocados de tal forma, que desde casi cualquier punto del planeta, siempre puedes ver al menos cuatro.",
+   "key": "al menos cuatro",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "orbits",
+     "p": [
+      0,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 8
+     },
+     "s": 1.2
+    },
+    {
+     "k": "pin",
+     "p": [
+      -18,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "AL MENOS 4",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "SIEMPRE A LA VISTA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 36,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Cada satélite emite, una y otra vez, un mensaje muy sencillo: quién soy, y qué hora es exacta.",
+   "key": "qué hora es exacta",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "satellite",
+     "p": [
+      0,
+      10,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "sp": 0.5
+     },
+     "s": 1.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "“SOY EL SATÉLITE 7”",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "HORA EXACTA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 2,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Para eso, cada satélite lleva relojes atómicos, tan precisos que fallan un segundo cada millones de años.",
+   "key": "relojes atómicos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "clock",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.8
+    },
+    {
+     "k": "satellite",
+     "p": [
+      10,
+      8,
+      -9
+     ],
+     "r": 0,
+     "o": {
+      "signal": false
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RELOJES ATÓMICOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "PRECISIÓN EXTREMA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    2,
+    5,
+    -6
+   ],
+   "sp": 0.16
+  },
+  {
+   "text": "Tu teléfono capta esas señales, y mide cuánto tardó cada mensaje en llegar.",
+   "key": "cuánto tardó cada mensaje",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "satellite",
+     "p": [
+      -10,
+      14,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "satellite",
+     "p": [
+      10,
+      14,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "📡"
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MIDE EL TIEMPO DE LLEGADA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "¿CUÁNTO TARDÓ?",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -8
+   ]
+  },
+  {
+   "text": "La señal viaja a la velocidad de la luz: unos trescientos mil kilómetros por segundo.",
+   "key": "velocidad de la luz",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "flow",
+     "p": [
+      -12,
+      6,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        24,
+        0,
+        0
+       ]
+      ],
+      "n": 18,
+      "col": "#7dffb0",
+      "speed": 1.2,
+      "rad": 0.2,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "300.000 KM/S",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA VELOCIDAD DE LA LUZ",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "dolly",
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "Si sabes cuánto tarda, puedes calcular la distancia, porque distancia es velocidad por tiempo.",
+   "key": "velocidad por tiempo",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "news",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "title": "FÓRMULA",
+      "lines": [
+       "DISTANCIA =",
+       "VELOCIDAD × TIEMPO"
+      ]
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "d = v × t",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LA FÓRMULA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4.5,
+    -4
+   ]
+  },
+  {
+   "text": "Un solo satélite te dice que estás en algún punto de una gigantesca esfera a esa distancia.",
+   "key": "una gigantesca esfera",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "satellite",
+     "p": [
+      0,
+      16,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "signal": false
+     },
+     "s": 1.2
+    },
+    {
+     "k": "sphereshell",
+     "p": [
+      0,
+      2,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "rad": 14,
+      "col": "#7dffb0"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "1 SATÉLITE: UNA ESFERA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UNA ESFERA DE POSIBILIDADES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "pull",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ]
+  },
+  {
+   "text": "Con dos satélites, la esfera se cruza con otra, y queda un círculo de posibles lugares.",
+   "key": "un círculo de posibles lugares",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "sphereshell",
+     "p": [
+      -6,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "rad": 9,
+      "col": "#7dffb0"
+     }
+    },
+    {
+     "k": "sphereshell",
+     "p": [
+      6,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "rad": 9,
+      "col": "#ffd23a"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "2 SATÉLITES: UN CÍRCULO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "DOS ESFERAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 34,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Con tres satélites, se reduce a solo dos puntos, y uno suele estar muy lejos, en el espacio.",
+   "key": "solo dos puntos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "sphereshell",
+     "p": [
+      -6,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "rad": 9,
+      "col": "#7dffb0"
+     }
+    },
+    {
+     "k": "sphereshell",
+     "p": [
+      6,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "rad": 9,
+      "col": "#ffd23a"
+     }
+    },
+    {
+     "k": "sphereshell",
+     "p": [
+      0,
+      12,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "rad": 9,
+      "col": "#ff6a8a"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "3 SATÉLITES: 2 PUNTOS",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "TRES ESFERAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 34,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -8
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Y el cuarto satélite sirve para corregir el reloj de tu teléfono, que no es atómico.",
+   "key": "corregir el reloj",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "⏱"
+     },
+     "s": 1.0
+    },
+    {
+     "k": "satellite",
+     "p": [
+      -10,
+      14,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "satellite",
+     "p": [
+      10,
+      14,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "col": "#ffd23a"
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "4.º SATÉLITE: CORRIGE EL RELOJ",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "RELOJ DE TU TELÉFONO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -8
+   ]
+  },
+  {
+   "text": "Así, tu teléfono calcula latitud, longitud, y altura, con un error de unos pocos metros.",
+   "key": "unos pocos metros",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "globe",
+     "p": [
+      0,
+      8,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "rad": 7
+     }
+    },
+    {
+     "k": "pin",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "±5 METROS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LATITUD · LONGITUD · ALTURA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ]
+  },
+  {
+   "text": "Todo esto ocurre varias veces por segundo, y sin que tu teléfono transmita nada.",
+   "key": "sin que tu teléfono transmita nada",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "📍"
+     },
+     "s": 1.1
+    },
+    {
+     "k": "satellite",
+     "p": [
+      -10,
+      14,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "satellite",
+     "p": [
+      10,
+      14,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SOLO RECIBE · NO ENVÍA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "VARIAS VECES POR SEGUNDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -8
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Luego, un mapa en tu pantalla, muestra ese punto, y te guía calle por calle.",
+   "key": "calle por calle",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "map",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "pin",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL MAPA TE GUÍA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "top",
+   "d": 26,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    0,
+    -4
+   ]
+  },
+  {
+   "text": "Pero hay un truco aún más impresionante: los satélites se mueven muy rápido, y están lejos de la gravedad terrestre.",
+   "key": "muy rápido",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "orbits",
+     "p": [
+      0,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 6
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RELATIVIDAD · EINSTEIN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "EL TRUCO MÁS LOCO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 36,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Según la relatividad de Einstein, eso hace que sus relojes avancen distinto que los de la Tierra.",
+   "key": "relatividad de Einstein",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "clock",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    },
+    {
+     "k": "clock",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "DOS RELOJES · DOS TIEMPOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "RELATIVIDAD",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 20,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "La diferencia es de millonésimas de segundo por día, pero si no se corrigiera, tu ubicación fallaría kilómetros.",
+   "key": "fallaría kilómetros",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "❌"
+     },
+     "s": 1.1
+    },
+    {
+     "k": "pin",
+     "p": [
+      10,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "pin",
+     "p": [
+      -10,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "KILÓMETROS DE ERROR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "SIN CORRECCIÓN",
+     "x": 50,
+     "y": 46,
+     "t": 1.2,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Por eso los ingenieros ajustan los relojes del satélite, antes de lanzarlos.",
+   "key": "ajustan los relojes",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "satellite",
+     "p": [
+      0,
+      6,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "signal": false
+     },
+     "s": 1.5
+    },
+    {
+     "k": "clock",
+     "p": [
+      8,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RELOJES AJUSTADOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    2,
+    6,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "El GPS lo creó Estados Unidos para uso militar, pero hoy lo usa todo el mundo, gratis.",
+   "key": "uso militar",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "globe",
+     "p": [
+      0,
+      8,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "rad": 7
+     }
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "GRATIS PARA TODOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "NACIÓ PARA USO MILITAR",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ]
+  },
+  {
+   "text": "Otros países tienen sus propios sistemas, como Galileo en Europa, y Glonass en Rusia.",
+   "key": "Galileo en Europa",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "orbits",
+     "p": [
+      0,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 8
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "GALILEO · GLONASS · BEIDOU",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "NO SOLO GPS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 38,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Tu teléfono usa varios a la vez, y por eso cada vez es más preciso.",
+   "key": "cada vez es más preciso",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "📍"
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "MÁS SATÉLITES, MÁS PRECISIÓN",
+     "sub": null,
+     "t": 0.2,
+     "d": 4.0,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Así que la próxima vez que abras un mapa, recuerda: decenas de relojes atómicos, trabajando para ti.",
+   "key": "relojes atómicos",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "📍"
+     },
+     "s": 1.2
+    },
+    {
+     "k": "orbits",
+     "p": [
+      0,
+      6,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 8
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "TRABAJANDO PARA TI",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -8
+   ]
+  },
+  {
+   "text": "¿Qué otra tecnología quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "phone",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "charge": false,
+      "txt": "?"
+     },
+     "s": 1.2
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 28,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  }
+ ]
+}
