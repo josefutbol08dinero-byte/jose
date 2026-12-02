@@ -94,8 +94,12 @@ for b in range(bars):
 mus *= np.interp(np.arange(N)/SR,[0,1.2,TOTAL-3.5,TOTAL],[0.2,1,1,0])
 
 vabs=np.convolve(np.abs(voice),np.ones(2205)/2205,"same"); vd=np.clip(vabs/0.05,0,1)
-mix = voice*1.15 + mus*0.5*(1-0.62*vd) + sfx*0.8*(1-0.35*vd)
+mix = voice*1.0   # SOLO narración: sin música ni efectos
 mix = np.tanh(mix*1.05)*0.95
 with wave.open("build/audio.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
-print("audio ok")
+import subprocess
+subprocess.run(["ffmpeg","-v","error","-y","-i","build/audio.wav","-af",
+ "highpass=f=70,afftdn=nr=10:nf=-45,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100",
+ "build/audio_clean.wav"],check=True)
+print("audio ok (solo voz)")

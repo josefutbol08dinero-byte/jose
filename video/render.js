@@ -1,6 +1,6 @@
 const {chromium}=require('playwright-core');const http=require('http');const fs=require('fs');const path=require('path');
 const [,, a0, a1, outDir, step] = process.argv; // frame range
-const FPS=24;
+const FPS=+(process.env.FPS||24);
 const srv=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}
  r.writeHead(200,{'Content-Type':f.endsWith('.html')?'text/html':f.endsWith('.json')?'application/json':'text/javascript'});r.end(d)})}).listen(0);
 (async()=>{const port=srv.address().port;
