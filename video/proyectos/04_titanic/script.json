@@ -1,0 +1,664 @@
+{
+ "title": "Titanic: lo que no sabías",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "El Titanic tenía todo para ser perfecto… menos botes salvavidas para todos.",
+   "key": "menos botes salvavidas para todos",
+   "env": "ocean",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "liner",
+     "p": [
+      0,
+      0,
+      -40
+     ],
+     "r": 0.7,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    8,
+    -40
+   ],
+   "d": 100,
+   "h": 14,
+   "a": 0,
+   "eo": {
+    "stars": true
+   },
+   "sp": 0.1,
+   "hit": [
+    0.2
+   ]
+  },
+  {
+   "text": "Zarpó de Inglaterra el 10 de abril de 1912, con más de dos mil personas a bordo.",
+   "key": "10 de abril de 1912",
+   "env": "ocean",
+   "look": "golden",
+   "props": [
+    {
+     "k": "liner",
+     "p": [
+      0,
+      0,
+      -34
+     ],
+     "r": 1.3,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "truck",
+   "focus": [
+    0,
+    8,
+    -34
+   ],
+   "d": 90,
+   "h": 12,
+   "a": 0,
+   "eo": {
+    "sun": true
+   }
+  },
+  {
+   "text": "Lo llamaban «el barco insumergible», y su lujo era el más grande jamás visto.",
+   "key": "el barco insumergible",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "w": 14,
+      "l": 30
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "suit",
+     "p": [
+      -2,
+      -12
+     ],
+     "act": "talk",
+     "y": 1.4
+    },
+    {
+     "k": "woman",
+     "p": [
+      1,
+      -12
+     ],
+     "act": "cheer",
+     "y": 1.4,
+     "o": {
+      "shirt": "#d04a8a"
+     }
+    },
+    {
+     "k": "captain",
+     "p": [
+      3,
+      -11
+     ],
+     "act": "salute",
+     "y": 1.4
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    4,
+    -12
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "amp": 0.3
+   }
+  },
+  {
+   "text": "Los pasajeros de primera clase disfrutaban de piscina, gimnasio y hasta una cancha de squash.",
+   "key": "hasta una cancha de squash",
+   "env": "ocean",
+   "look": "golden",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "w": 14,
+      "l": 30
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "suit",
+     "p": [
+      -3,
+      -12
+     ],
+     "act": "cheer",
+     "y": 1.4
+    },
+    {
+     "k": "woman",
+     "p": [
+      0,
+      -12
+     ],
+     "act": "wave",
+     "y": 1.4,
+     "o": {
+      "shirt": "#d04a8a"
+     }
+    },
+    {
+     "k": "suit",
+     "p": [
+      3,
+      -12
+     ],
+     "act": "talk",
+     "y": 1.4,
+     "o": {
+      "shirt": "#355"
+     }
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    4,
+    -12
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "amp": 0.3,
+    "sun": true
+   },
+   "sp": 0.25
+  },
+  {
+   "text": "Pero recibió varias alertas de hielo, y aun así siguió navegando a toda velocidad.",
+   "key": "alertas de hielo",
+   "env": "ocean",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "w": 14,
+      "l": 30
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "sailor",
+     "p": [
+      -2,
+      -12
+     ],
+     "act": "point",
+     "y": 1.4
+    },
+    {
+     "k": "captain",
+     "p": [
+      2,
+      -12
+     ],
+     "act": "think",
+     "y": 1.4
+    }
+   ],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    4,
+    -12
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "amp": 0.3
+   },
+   "hit": [
+    2.5
+   ]
+  },
+  {
+   "text": "A las 11:40 de la noche, el vigía gritó: ¡iceberg al frente!",
+   "key": "¡iceberg al frente!",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "iceberg",
+     "p": [
+      10,
+      0,
+      -60
+     ],
+     "r": 0.3,
+     "o": {},
+     "s": 1.4
+    },
+    {
+     "k": "liner",
+     "p": [
+      -18,
+      0,
+      -30
+     ],
+     "r": 0.1,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "dolly",
+   "focus": [
+    2,
+    8,
+    -45
+   ],
+   "d": 70,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true
+   },
+   "hit": [
+    3.0
+   ]
+  },
+  {
+   "text": "El impacto abrió una grieta en el casco, y el agua comenzó a entrar sin parar.",
+   "key": "el agua comenzó a entrar",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "liner",
+     "p": [
+      0,
+      0,
+      -30
+     ],
+     "r": 0.0,
+     "o": {
+      "tilt": 0.06
+     }
+    },
+    {
+     "k": "iceberg",
+     "p": [
+      22,
+      0,
+      -30
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    6,
+    -30
+   ],
+   "d": 70,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true
+   },
+   "hit": [
+    0.5
+   ]
+  },
+  {
+   "text": "Había veinte botes, pero solo cabían la mitad de los pasajeros.",
+   "key": "solo cabían la mitad",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "lifeboat",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "lifeboat",
+     "p": [
+      -9,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "liner",
+     "p": [
+      0,
+      0,
+      -70
+     ],
+     "r": 0,
+     "o": {
+      "tilt": 0.1
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "woman",
+     "p": [
+      -1,
+      -12
+     ],
+     "act": "panic",
+     "y": 1
+    },
+    {
+     "k": "suit",
+     "p": [
+      1,
+      -12
+     ],
+     "act": "shock",
+     "y": 1
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -12
+   ],
+   "d": 20,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true,
+    "amp": 0.4
+   },
+   "sp": 0.25
+  },
+  {
+   "text": "La orquesta siguió tocando hasta el final, para calmar a la gente.",
+   "key": "siguió tocando hasta el final",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "w": 14,
+      "l": 30
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "suit",
+     "p": [
+      -2,
+      -12
+     ],
+     "act": "talk",
+     "y": 1.4
+    },
+    {
+     "k": "suit",
+     "p": [
+      0,
+      -12
+     ],
+     "act": "talk",
+     "y": 1.4,
+     "o": {
+      "shirt": "#444"
+     }
+    },
+    {
+     "k": "suit",
+     "p": [
+      2,
+      -12
+     ],
+     "act": "talk",
+     "y": 1.4,
+     "o": {
+      "shirt": "#333"
+     }
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    4,
+    -12
+   ],
+   "d": 15,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true,
+    "amp": 0.2
+   }
+  },
+  {
+   "text": "Más de mil quinientas personas murieron, y el Carpathia rescató a unos setecientos sobrevivientes.",
+   "key": "setecientos sobrevivientes",
+   "env": "ocean",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "lifeboat",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "lifeboat",
+     "p": [
+      -8,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "sailship",
+     "p": [
+      20,
+      0,
+      -60
+     ],
+     "r": 0.5,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "woman",
+     "p": [
+      -1,
+      -10
+     ],
+     "act": "sad",
+     "y": 1
+    },
+    {
+     "k": "kid",
+     "p": [
+      1,
+      -10
+     ],
+     "act": "sad",
+     "y": 1
+    }
+   ],
+   "fx": [
+    "fog"
+   ],
+   "cam": "pull",
+   "focus": [
+    0,
+    3,
+    -10
+   ],
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "amp": 0.5
+   }
+  },
+  {
+   "text": "El naufragio se descubrió en 1985, a casi cuatro kilómetros de profundidad. Una lección que el mundo jamás olvidó.",
+   "key": "cuatro kilómetros de profundidad",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "liner",
+     "p": [
+      0,
+      -8,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "tilt": 0.25
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    0,
+    -30
+   ],
+   "d": 70,
+   "h": 10,
+   "a": 0,
+   "eo": {
+    "water": "#04101f",
+    "amp": 0.15
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "liner",
+     "p": [
+      0,
+      -8,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "tilt": 0.25
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    0,
+    -30
+   ],
+   "d": 73.5,
+   "h": 10,
+   "a": 0,
+   "eo": {
+    "water": "#04101f",
+    "amp": 0.15
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

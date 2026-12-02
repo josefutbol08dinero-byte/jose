@@ -1,0 +1,641 @@
+{
+ "title": "Cómo construyeron la Gran Pirámide",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "Hace 4500 años, miles de personas levantaron una montaña de piedra… ¡y todavía no sabemos cómo lo lograron!",
+   "key": "todavía no sabemos cómo",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -260
+     ],
+     "r": 0,
+     "o": {
+      "base": 60,
+      "h": 47
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "dust"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    14,
+    -260
+   ],
+   "d": 150,
+   "h": 14,
+   "a": 0,
+   "hit": [
+    0.2
+   ]
+  },
+  {
+   "text": "Es la Gran Pirámide de Guiza, construida para el faraón Keops, en Egipto.",
+   "key": "faraón Keops",
+   "env": "desert",
+   "look": "day",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -210
+     ],
+     "r": 0,
+     "o": {
+      "base": 55,
+      "h": 44
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "pharaoh",
+     "p": [
+      0,
+      0
+     ],
+     "act": "talk"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "low",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 20,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Tiene más de dos millones de bloques, y cada uno pesa, en promedio, dos toneladas y media.",
+   "key": "dos millones de bloques",
+   "env": "desert",
+   "look": "day",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      -40,
+      0,
+      -200
+     ],
+     "r": 0,
+     "o": {
+      "base": 40,
+      "h": 32
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "push",
+     "to": [
+      3,
+      -6
+     ]
+    },
+    {
+     "k": "worker",
+     "p": [
+      0,
+      3
+     ],
+     "act": "push",
+     "to": [
+      6,
+      -3
+     ]
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "truck",
+   "focus": [
+    0,
+    2,
+    -2
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Durante casi cuatro mil años, fue la construcción más alta del planeta.",
+   "key": "la construcción más alta del planeta",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -230
+     ],
+     "r": 0,
+     "o": {
+      "base": 50,
+      "h": 40
+     }
+    },
+    {
+     "k": "camel",
+     "p": [
+      10,
+      0,
+      -20
+     ],
+     "r": 0.5,
+     "o": {}
+    },
+    {
+     "k": "camel",
+     "p": [
+      -8,
+      0,
+      -24
+     ],
+     "r": -0.4,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    12,
+    -150
+   ],
+   "d": 120,
+   "h": 8,
+   "a": 0
+  },
+  {
+   "text": "Y no la hicieron esclavos. Eran obreros pagados, que comían pan, carne y cerveza.",
+   "key": "obreros pagados",
+   "env": "desert",
+   "look": "day",
+   "props": [
+    {
+     "k": "campfire",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "barrel",
+     "p": [
+      4,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "celebrate"
+    },
+    {
+     "k": "worker",
+     "p": [
+      2,
+      1
+     ],
+     "act": "talk",
+     "o": {
+      "shirt": "#a06a3a"
+     }
+    },
+    {
+     "k": "worker",
+     "p": [
+      0,
+      -3
+     ],
+     "act": "cheer"
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "sp": 0.3
+  },
+  {
+   "text": "Los arqueólogos hallaron su aldea, con panaderías, cervecerías y hasta tumbas junto a la pirámide.",
+   "key": "su aldea",
+   "env": "desert",
+   "look": "day",
+   "props": [
+    {
+     "k": "house",
+     "p": [
+      -8,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "house",
+     "p": [
+      8,
+      0,
+      -10
+     ],
+     "r": 0.3,
+     "o": {}
+    },
+    {
+     "k": "house",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      0,
+      2
+     ],
+     "act": "walk",
+     "to": [
+      -3,
+      4
+     ]
+    }
+   ],
+   "fx": [],
+   "cam": "dolly",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 26,
+   "h": 5,
+   "a": 0
+  },
+  {
+   "text": "En el interior, la cámara del faraón está a más de cuarenta metros de altura, rodeada de pasadizos secretos.",
+   "key": "pasadizos secretos",
+   "env": "room",
+   "look": "lab",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "pharaoh",
+     "p": [
+      0,
+      0
+     ],
+     "act": "idle"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Aun así, nadie sabe con certeza cómo subieron bloques tan pesados a esa altura.",
+   "key": "cómo subieron bloques",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -120
+     ],
+     "r": 0,
+     "o": {
+      "base": 28,
+      "h": 22
+     }
+    },
+    {
+     "k": "crate",
+     "p": [
+      -3,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {},
+     "s": 2
+    },
+    {
+     "k": "crate",
+     "p": [
+      3,
+      0,
+      -6
+     ],
+     "r": 0.3,
+     "o": {},
+     "s": 2
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -4,
+      2
+     ],
+     "act": "think"
+    },
+    {
+     "k": "explorer",
+     "p": [
+      3,
+      2
+     ],
+     "act": "point"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    -4
+   ],
+   "d": 22,
+   "h": 4,
+   "a": 0
+  },
+  {
+   "text": "Algunos creen que usaron rampas gigantes. Otros, palancas, trineos, y agua para deslizar la arena.",
+   "key": "rampas gigantes",
+   "env": "desert",
+   "look": "day",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -110
+     ],
+     "r": 0,
+     "o": {
+      "base": 26,
+      "h": 21
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -5,
+      0
+     ],
+     "act": "push",
+     "to": [
+      -1,
+      -8
+     ]
+    },
+    {
+     "k": "worker",
+     "p": [
+      -2,
+      2
+     ],
+     "act": "push",
+     "to": [
+      2,
+      -6
+     ]
+    },
+    {
+     "k": "worker",
+     "p": [
+      2,
+      3
+     ],
+     "act": "push",
+     "to": [
+      5,
+      -5
+     ]
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "top",
+   "focus": [
+    0,
+    3,
+    -4
+   ],
+   "d": 26,
+   "h": 5,
+   "a": 0
+  },
+  {
+   "text": "Lo más increíble: sus lados apuntan casi perfectamente al norte, sur, este y oeste.",
+   "key": "norte, sur, este y oeste",
+   "env": "desert",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -150
+     ],
+     "r": 0,
+     "o": {
+      "base": 34,
+      "h": 27
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    10,
+    -150
+   ],
+   "d": 100,
+   "h": 14,
+   "a": 0,
+   "eo": {
+    "stars": true
+   },
+   "sp": 0.12
+  },
+  {
+   "text": "Una obra maestra de hace 4500 años, que sigue desafiando a los ingenieros de hoy.",
+   "key": "desafiando a los ingenieros de hoy",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -240
+     ],
+     "r": 0,
+     "o": {
+      "base": 60,
+      "h": 47
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "pharaoh",
+     "p": [
+      0,
+      0
+     ],
+     "act": "salute"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "pull",
+   "focus": [
+    0,
+    10,
+    -120
+   ],
+   "d": 70,
+   "h": 10,
+   "a": 0
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pyramid",
+     "p": [
+      0,
+      0,
+      -240
+     ],
+     "r": 0,
+     "o": {
+      "base": 60,
+      "h": 47
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "pharaoh",
+     "p": [
+      0,
+      0
+     ],
+     "act": "salute"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    10,
+    -120
+   ],
+   "d": 73.5,
+   "h": 10,
+   "a": 0,
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

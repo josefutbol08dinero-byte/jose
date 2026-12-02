@@ -1,0 +1,629 @@
+{
+ "title": "Tesla contra Edison",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "Dos genios, una guerra secreta, y el futuro de la electricidad en juego.",
+   "key": "una guerra secreta",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "tesla",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      -8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "flicker": true
+     }
+    },
+    {
+     "k": "bulb",
+     "p": [
+      8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "flicker": true
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "sparks"
+   ],
+   "cam": "push",
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "hit": [
+    0.3
+   ]
+  },
+  {
+   "text": "Thomas Edison defendía la corriente continua, y ya era famoso en todo el mundo.",
+   "key": "la corriente continua",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      -4,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      4,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "scientist",
+     "p": [
+      0,
+      0
+     ],
+     "act": "talk",
+     "o": {
+      "beard": "#999"
+     }
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Nikola Tesla, un inventor serbio, llegó a Nueva York con apenas unos centavos y una idea brillante.",
+   "key": "una idea brillante",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "tesla",
+     "p": [
+      -9,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.7
+    }
+   ],
+   "actors": [
+    {
+     "k": "scientist",
+     "p": [
+      0,
+      0
+     ],
+     "act": "think",
+     "o": {
+      "shirt": "#222",
+      "beard": "#222"
+     }
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "sp": 0.3
+  },
+  {
+   "text": "Trabajó para Edison, pero tuvieron un desacuerdo, y Tesla se marchó.",
+   "key": "Tesla se marchó",
+   "env": "lab",
+   "look": "lab",
+   "props": [],
+   "actors": [
+    {
+     "k": "scientist",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "talk",
+     "o": {
+      "beard": "#999"
+     }
+    },
+    {
+     "k": "scientist",
+     "p": [
+      3,
+      0
+     ],
+     "act": "walk",
+     "to": [
+      9,
+      -2
+     ],
+     "o": {
+      "shirt": "#222",
+      "beard": "#222"
+     }
+    }
+   ],
+   "fx": [],
+   "cam": "truck",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "hit": [
+    2.0
+   ]
+  },
+  {
+   "text": "Tesla se alió con George Westinghouse, y apostó por la corriente alterna, que viaja mucho más lejos.",
+   "key": "corriente alterna",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "tesla",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "scientist",
+     "p": [
+      -4,
+      0
+     ],
+     "act": "point",
+     "o": {
+      "shirt": "#222",
+      "beard": "#222"
+     }
+    },
+    {
+     "k": "suit",
+     "p": [
+      4,
+      1
+     ],
+     "act": "talk"
+    }
+   ],
+   "fx": [
+    "sparks"
+   ],
+   "cam": "push",
+   "focus": [
+    0,
+    4,
+    -4
+   ],
+   "d": 20,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Edison respondió con una campaña de miedo: demostró en público lo peligrosa que podía ser.",
+   "key": "una campaña de miedo",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "flicker": true
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "scientist",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "point",
+     "o": {
+      "beard": "#999"
+     }
+    },
+    {
+     "k": "local",
+     "p": [
+      3,
+      1
+     ],
+     "act": "shock"
+    }
+   ],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 12,
+   "h": 2,
+   "a": 0
+  },
+  {
+   "text": "Pero Tesla no se rindió, y en la Feria de Chicago de 1893 iluminó el mundo con miles de bombillas.",
+   "key": "iluminó el mundo",
+   "env": "city",
+   "look": "night",
+   "props": [
+    {
+     "k": "building",
+     "p": [
+      -14,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "h": 18
+     }
+    },
+    {
+     "k": "building",
+     "p": [
+      -2,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "h": 26
+     }
+    },
+    {
+     "k": "building",
+     "p": [
+      12,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "h": 20
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "local",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "cheer"
+    },
+    {
+     "k": "woman",
+     "p": [
+      3,
+      0
+     ],
+     "act": "celebrate"
+    }
+   ],
+   "fx": [
+    "confetti"
+   ],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    5,
+    -8
+   ],
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "volcano": false,
+    "stars": true,
+    "n": 0
+   }
+  },
+  {
+   "text": "La corriente alterna ganó la guerra, y en 1895 llevó electricidad desde las cataratas del Niágara.",
+   "key": "cataratas del Niágara",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "building",
+     "p": [
+      -30,
+      0,
+      -40
+     ],
+     "r": 0,
+     "o": {
+      "h": 14
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "pull",
+   "focus": [
+    0,
+    6,
+    -20
+   ],
+   "d": 50,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "amp": 0.9,
+    "water": "#4aa0d0"
+   }
+  },
+  {
+   "text": "Tesla soñaba con regalar energía inalámbrica gratis a todo el planeta, pero nadie quiso financiar su sueño.",
+   "key": "energía inalámbrica gratis",
+   "env": "lab",
+   "look": "night",
+   "props": [
+    {
+     "k": "tesla",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.6
+    },
+    {
+     "k": "bulb",
+     "p": [
+      -10,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "flicker": true
+     }
+    },
+    {
+     "k": "bulb",
+     "p": [
+      10,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "flicker": true
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "sparks"
+   ],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    8,
+    -10
+   ],
+   "d": 34,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Edison murió rico y famoso, pero Tesla murió pobre, solo, en un hotel de Nueva York.",
+   "key": "murió pobre, solo",
+   "env": "lab",
+   "look": "night",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      -3,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "scientist",
+     "p": [
+      0,
+      0
+     ],
+     "act": "sad",
+     "o": {
+      "shirt": "#222",
+      "beard": "#222"
+     }
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Hoy cada enchufe de tu casa funciona gracias a su idea. Nunca subestimes a un genio.",
+   "key": "cada enchufe de tu casa",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "tesla",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      -8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "sparks"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "d": 26,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "tesla",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      -8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "sparks"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "d": 27.3,
+   "h": 3,
+   "a": 0,
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

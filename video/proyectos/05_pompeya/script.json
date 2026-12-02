@@ -1,0 +1,504 @@
+{
+ "title": "El último día de Pompeya",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "Era un día normal en Pompeya, y nadie imaginaba que el volcán estaba a punto de despertar.",
+   "key": "a punto de despertar",
+   "env": "city",
+   "look": "day",
+   "props": [],
+   "actors": [
+    {
+     "k": "roman",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "talk"
+    },
+    {
+     "k": "woman",
+     "p": [
+      2,
+      1
+     ],
+     "act": "walk",
+     "to": [
+      -2,
+      3
+     ]
+    },
+    {
+     "k": "local",
+     "p": [
+      6,
+      -2
+     ],
+     "act": "idle"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": true
+   },
+   "hit": [
+    0.2
+   ]
+  },
+  {
+   "text": "En el año 79, el Vesubio explotó con una fuerza miles de veces mayor que la bomba de Hiroshima.",
+   "key": "el Vesubio explotó",
+   "env": "city",
+   "look": "golden",
+   "props": [],
+   "actors": [
+    {
+     "k": "roman",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "shock"
+    }
+   ],
+   "fx": [
+    "ash",
+    "embers"
+   ],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": true,
+    "erupt": true
+   },
+   "hit": [
+    0.3
+   ]
+  },
+  {
+   "text": "Una columna de ceniza subió treinta kilómetros hacia el cielo, y oscureció el día.",
+   "key": "oscureció el día",
+   "env": "city",
+   "look": "dusk",
+   "props": [],
+   "actors": [
+    {
+     "k": "local",
+     "p": [
+      0,
+      0
+     ],
+     "act": "panic"
+    },
+    {
+     "k": "woman",
+     "p": [
+      3,
+      2
+     ],
+     "act": "panic"
+    }
+   ],
+   "fx": [
+    "ash"
+   ],
+   "cam": "low",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": true,
+    "erupt": true
+   }
+  },
+  {
+   "text": "Durante horas llovieron piedras pómez y ceniza sobre las casas, enterrando las calles.",
+   "key": "enterrando las calles",
+   "env": "city",
+   "look": "red",
+   "props": [],
+   "actors": [
+    {
+     "k": "roman",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "run",
+     "to": [
+      6,
+      -4
+     ]
+    },
+    {
+     "k": "woman",
+     "p": [
+      1,
+      2
+     ],
+     "act": "run",
+     "to": [
+      7,
+      -2
+     ],
+     "o": {
+      "shirt": "#b04a8a"
+     }
+    }
+   ],
+   "fx": [
+    "ash",
+    "embers"
+   ],
+   "cam": "truck",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": true,
+    "erupt": true
+   }
+  },
+  {
+   "text": "Muchos habitantes huyeron a tiempo, pero unos dos mil se quedaron en la ciudad.",
+   "key": "unos dos mil se quedaron",
+   "env": "city",
+   "look": "red",
+   "props": [],
+   "actors": [
+    {
+     "k": "local",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "sad"
+    },
+    {
+     "k": "woman",
+     "p": [
+      0,
+      1
+     ],
+     "act": "sad"
+    },
+    {
+     "k": "kid",
+     "p": [
+      3,
+      0
+     ],
+     "act": "shock"
+    }
+   ],
+   "fx": [
+    "ash"
+   ],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": true,
+    "erupt": true
+   }
+  },
+  {
+   "text": "Entonces llegó una nube de gas ardiente, que arrasó todo en cuestión de minutos.",
+   "key": "nube de gas ardiente",
+   "env": "city",
+   "look": "red",
+   "props": [],
+   "actors": [],
+   "fx": [
+    "ash",
+    "embers"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    12,
+    -60
+   ],
+   "d": 70,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "volcano": true,
+    "erupt": true
+   },
+   "hit": [
+    0.5,
+    2.5
+   ]
+  },
+  {
+   "text": "Pompeya quedó sepultada bajo seis metros de ceniza, y el mundo la olvidó durante casi mil setecientos años.",
+   "key": "seis metros de ceniza",
+   "env": "city",
+   "look": "dusk",
+   "props": [],
+   "actors": [],
+   "fx": [
+    "ash"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "volcano": true
+   }
+  },
+  {
+   "text": "Hasta que en 1748 los arqueólogos comenzaron a excavar, y apareció una ciudad intacta.",
+   "key": "una ciudad intacta",
+   "env": "city",
+   "look": "golden",
+   "props": [],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "dig"
+    },
+    {
+     "k": "explorer",
+     "p": [
+      2,
+      2
+     ],
+     "act": "point",
+     "o": {
+      "shirt": "#6a5a3a"
+     }
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": true
+   },
+   "sp": 0.3
+  },
+  {
+   "text": "Los arqueólogos vertieron yeso en los huecos que dejaron los cuerpos, y obtuvieron moldes asombrosamente detallados.",
+   "key": "moldes asombrosamente detallados",
+   "env": "city",
+   "look": "golden",
+   "props": [
+    {
+     "k": "statue",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "house",
+     "p": [
+      -8,
+      0,
+      -9
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      3,
+      1
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    2.5,
+    -4
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": false,
+    "n": 8
+   }
+  },
+  {
+   "text": "Encontraron pan en los hornos, grafitis en las paredes y hasta las huellas de los habitantes.",
+   "key": "grafitis en las paredes",
+   "env": "city",
+   "look": "day",
+   "props": [
+    {
+     "k": "house",
+     "p": [
+      -6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "house",
+     "p": [
+      6,
+      0,
+      -7
+     ],
+     "r": 0.3,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      0,
+      1
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    2.5,
+    -2
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": false
+   }
+  },
+  {
+   "text": "Pompeya es una cápsula del tiempo: la vida romana, congelada en un solo instante.",
+   "key": "una cápsula del tiempo",
+   "env": "city",
+   "look": "golden",
+   "props": [
+    {
+     "k": "statue",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "pull",
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "volcano": true
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "city",
+   "look": "golden",
+   "props": [
+    {
+     "k": "statue",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "d": 21.0,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "volcano": true
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

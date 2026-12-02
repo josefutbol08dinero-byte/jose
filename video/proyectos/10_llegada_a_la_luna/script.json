@@ -1,0 +1,538 @@
+{
+ "title": "El día que pisamos la Luna",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "El 20 de julio de 1969, una persona dio el paso más importante de toda la historia humana.",
+   "key": "el paso más importante",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "lander",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "flag",
+     "p": [
+      8,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "still": true
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      -5,
+      0
+     ],
+     "act": "walk",
+     "to": [
+      2,
+      3
+     ]
+    }
+   ],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    3,
+    -4
+   ],
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "hit": [
+    0.3
+   ]
+  },
+  {
+   "text": "Estados Unidos y la Unión Soviética competían por llegar primero a la Luna.",
+   "key": "competían por llegar primero",
+   "env": "field",
+   "look": "golden",
+   "props": [
+    {
+     "k": "rocket",
+     "p": [
+      -14,
+      0,
+      -30
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    10,
+    -30
+   ],
+   "d": 50,
+   "h": 6,
+   "a": 0
+  },
+  {
+   "text": "Así nació el Apolo 11, una misión con tres astronautas: Armstrong, Aldrin y Collins.",
+   "key": "tres astronautas",
+   "env": "field",
+   "look": "day",
+   "props": [
+    {
+     "k": "rocket",
+     "p": [
+      0,
+      0,
+      -24
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.4
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      -4,
+      2
+     ],
+     "act": "wave"
+    },
+    {
+     "k": "astro",
+     "p": [
+      0,
+      3
+     ],
+     "act": "wave"
+    },
+    {
+     "k": "astro",
+     "p": [
+      4,
+      2
+     ],
+     "act": "wave"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    6,
+    -12
+   ],
+   "d": 30,
+   "h": 4,
+   "a": 0
+  },
+  {
+   "text": "Despegaron en un cohete gigante, con más potencia que cualquier otro en la historia.",
+   "key": "cohete gigante",
+   "env": "field",
+   "look": "golden",
+   "props": [
+    {
+     "k": "rocket",
+     "p": [
+      0,
+      12,
+      -24
+     ],
+     "r": 0,
+     "o": {
+      "fire": true
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "dust",
+    "sparks"
+   ],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    14,
+    -24
+   ],
+   "d": 40,
+   "h": 2,
+   "a": 0,
+   "hit": [
+    0.3,
+    2.0
+   ]
+  },
+  {
+   "text": "Cuatro días después, el módulo lunar Eagle comenzó a descender hacia la superficie.",
+   "key": "el módulo lunar Eagle",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "lander",
+     "p": [
+      0,
+      8,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    8,
+    -12
+   ],
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "moon": false,
+    "er": 40
+   },
+   "sp": 0.2
+  },
+  {
+   "text": "Pero faltaba poco combustible, y la computadora lanzó alarmas en pleno aterrizaje.",
+   "key": "la computadora lanzó alarmas",
+   "env": "room",
+   "look": "lab",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "flicker": true
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      0,
+      0
+     ],
+     "act": "panic"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 12,
+   "h": 3,
+   "a": 0,
+   "hit": [
+    2.0
+   ]
+  },
+  {
+   "text": "Neil Armstrong tomó el control manual, y logró posarse con apenas segundos de margen.",
+   "key": "tomó el control manual",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "lander",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "dust"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "earth": true
+   }
+  },
+  {
+   "text": "Al bajar, dijo la frase que recordaremos siempre: «Un pequeño paso para el hombre, un salto gigante para la humanidad».",
+   "key": "un salto gigante para la humanidad",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "lander",
+     "p": [
+      -10,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      0,
+      0
+     ],
+     "act": "walk",
+     "to": [
+      4,
+      2
+     ]
+    }
+   ],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Caminaron unas dos horas y media, plantaron la bandera y recogieron más de veinte kilos de rocas.",
+   "key": "plantaron la bandera",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "lander",
+     "p": [
+      -12,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "flag",
+     "p": [
+      6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "still": true
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "cheer"
+    },
+    {
+     "k": "astro",
+     "p": [
+      2,
+      2
+     ],
+     "act": "point"
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -2
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "sp": 0.28
+  },
+  {
+   "text": "Dejaron una placa en la Luna que dice: vinimos en son de paz, en nombre de toda la humanidad.",
+   "key": "vinimos en son de paz",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "lander",
+     "p": [
+      -10,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "flag",
+     "p": [
+      6,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "still": true
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      0,
+      0
+     ],
+     "act": "salute"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    -4
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Más de seiscientos millones de personas lo vieron en vivo. Y jamás volvimos a sentirnos tan cerca de las estrellas.",
+   "key": "seiscientos millones de personas",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "earth",
+     "p": [
+      -20,
+      30,
+      -100
+     ],
+     "r": 0,
+     "o": {
+      "rad": 30
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      0,
+      0
+     ],
+     "act": "salute"
+    }
+   ],
+   "fx": [],
+   "cam": "pull",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "earth": false
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "space",
+   "look": "space",
+   "props": [
+    {
+     "k": "earth",
+     "p": [
+      -20,
+      30,
+      -100
+     ],
+     "r": 0,
+     "o": {
+      "rad": 30
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "astro",
+     "p": [
+      0,
+      0
+     ],
+     "act": "salute"
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 18.900000000000002,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "earth": false
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

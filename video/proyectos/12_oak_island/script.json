@@ -1,0 +1,628 @@
+{
+ "title": "El tesoro de Oak Island",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "Hace más de doscientos años, alguien enterró algo tan valioso que cientos de personas llevan siglos cavando para encontrarlo.",
+   "key": "siglos cavando",
+   "env": "island",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 30,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "palms": 6,
+    "stars": true
+   },
+   "hit": [
+    0.3
+   ]
+  },
+  {
+   "text": "Todo comenzó en 1795, cuando un joven llamado Daniel McGinnis vio una extraña depresión en el suelo de Oak Island.",
+   "key": "una extraña depresión",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "kid",
+     "p": [
+      -3,
+      2
+     ],
+     "act": "point"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    2.5,
+    -4
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6
+   }
+  },
+  {
+   "text": "Junto con sus amigos empezó a cavar, y a los tres metros hallaron una plataforma de troncos de roble.",
+   "key": "plataforma de troncos de roble",
+   "env": "island",
+   "look": "day",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "kid",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "dig"
+    },
+    {
+     "k": "worker",
+     "p": [
+      3,
+      1
+     ],
+     "act": "dig"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    -4
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6
+   },
+   "sp": 0.3
+  },
+  {
+   "text": "Y cada tres metros más, volvían a encontrar otra plataforma, como si alguien hubiera protegido algo.",
+   "key": "como si alguien hubiera protegido algo",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "bob": 3
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "dig"
+    },
+    {
+     "k": "worker",
+     "p": [
+      3,
+      1
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    2.5,
+    -4
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6
+   }
+  },
+  {
+   "text": "Pero cada vez que cavaban más profundo, el pozo se inundaba de agua salada.",
+   "key": "se inundaba de agua salada",
+   "env": "island",
+   "look": "storm",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "panic"
+    },
+    {
+     "k": "worker",
+     "p": [
+      3,
+      1
+     ],
+     "act": "shock"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "cam": "push",
+   "focus": [
+    0,
+    2.5,
+    -4
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6,
+    "amp": 1
+   },
+   "hit": [
+    1.5
+   ]
+  },
+  {
+   "text": "Se cree que había túneles secretos que conectaban el pozo con el mar, como una trampa.",
+   "key": "una trampa",
+   "env": "island",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      0,
+      0
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [
+    "fog"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    2.5,
+    -4
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6
+   }
+  },
+  {
+   "text": "Hasta el futuro presidente Franklin D. Roosevelt participó, de joven, en una expedición para encontrar el tesoro.",
+   "key": "Franklin D. Roosevelt",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "suit",
+     "p": [
+      -3,
+      0
+     ],
+     "act": "point"
+    },
+    {
+     "k": "worker",
+     "p": [
+      3,
+      1
+     ],
+     "act": "dig"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    -4
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6
+   },
+   "sp": 0.3
+  },
+  {
+   "text": "Seis personas murieron en los intentos por llegar al fondo, y la leyenda del tesoro creció.",
+   "key": "la leyenda del tesoro",
+   "env": "island",
+   "look": "night",
+   "props": [
+    {
+     "k": "campfire",
+     "p": [
+      -4,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "pit",
+     "p": [
+      6,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "sad"
+    },
+    {
+     "k": "worker",
+     "p": [
+      2,
+      1
+     ],
+     "act": "sad"
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    -2
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6,
+    "stars": true
+   },
+   "sp": 0.2
+  },
+  {
+   "text": "Unos dicen que es el botín del pirata Kidd. Otros, los tesoros de los templarios… o manuscritos de Shakespeare.",
+   "key": "tesoros de los templarios",
+   "env": "island",
+   "look": "day",
+   "props": [
+    {
+     "k": "chest",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "open": 0.2
+     }
+    },
+    {
+     "k": "pit",
+     "p": [
+      8,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "pirate",
+     "p": [
+      -4,
+      0
+     ],
+     "act": "point"
+    },
+    {
+     "k": "king",
+     "p": [
+      4,
+      2
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    2,
+    -2
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6
+   }
+  },
+  {
+   "text": "Hasta hoy se han encontrado monedas y objetos antiguos, pero nada parecido a un tesoro enorme.",
+   "key": "nada parecido a un tesoro enorme",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "chest",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "open": 1
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      -3,
+      2
+     ],
+     "act": "celebrate"
+    },
+    {
+     "k": "worker",
+     "p": [
+      3,
+      2
+     ],
+     "act": "shock"
+    }
+   ],
+   "fx": [
+    "sparks"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2,
+    -2
+   ],
+   "d": 12,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "palms": 6
+   },
+   "sp": 0.3
+  },
+  {
+   "text": "Y la búsqueda continúa. Quizá el mayor tesoro de Oak Island sea el misterio mismo.",
+   "key": "el misterio mismo",
+   "env": "island",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "chest",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": 0.3,
+     "o": {
+      "open": 0.4
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "pirate",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "idle"
+    }
+   ],
+   "fx": [],
+   "cam": "pull",
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "d": 26,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "palms": 6,
+    "stars": true,
+    "moon": true
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "island",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "pit",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "chest",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": 0.3,
+     "o": {
+      "open": 0.4
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "pirate",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "idle"
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "d": 27.3,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "palms": 6,
+    "stars": true,
+    "moon": true
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

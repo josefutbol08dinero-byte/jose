@@ -1,0 +1,609 @@
+{
+ "title": "Roswell: ¿qué cayó del cielo?",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "En 1947, algo cayó del cielo en el desierto de Nuevo México, y el ejército dijo que era un platillo volador.",
+   "key": "un platillo volador",
+   "env": "desert",
+   "look": "night",
+   "props": [
+    {
+     "k": "ufo",
+     "p": [
+      0,
+      14,
+      -22
+     ],
+     "r": 0,
+     "o": {
+      "beam": true,
+      "y": 14
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    7,
+    -22
+   ],
+   "d": 34,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "sun": false,
+    "cactus": 3
+   },
+   "hit": [
+    0.3
+   ]
+  },
+  {
+   "text": "Un ranchero llamado Mac Brazel encontró restos extraños esparcidos por su terreno.",
+   "key": "restos extraños",
+   "env": "desert",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "rock",
+     "p": [
+      -4,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "crate",
+     "p": [
+      3,
+      0,
+      -6
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "k": "farmer",
+     "p": [
+      0,
+      0
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "stars": true
+   },
+   "sp": 0.25
+  },
+  {
+   "text": "Los llevó al sheriff, y el ejército de Roswell anunció que había recuperado un disco volador.",
+   "key": "recuperado un disco volador",
+   "env": "desert",
+   "look": "day",
+   "props": [
+    {
+     "k": "tent",
+     "p": [
+      -6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "soldier",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "talk"
+    },
+    {
+     "k": "soldier",
+     "p": [
+      2,
+      1
+     ],
+     "act": "point"
+    },
+    {
+     "k": "farmer",
+     "p": [
+      5,
+      2
+     ],
+     "act": "idle"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "push",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "La noticia dio la vuelta al mundo en menos de un día.",
+   "key": "dio la vuelta al mundo",
+   "env": "city",
+   "look": "golden",
+   "props": [
+    {
+     "k": "building",
+     "p": [
+      -12,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "h": 16
+     }
+    },
+    {
+     "k": "building",
+     "p": [
+      2,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "h": 22
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "reporter",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "talk"
+    },
+    {
+     "k": "local",
+     "p": [
+      2,
+      2
+     ],
+     "act": "shock"
+    },
+    {
+     "k": "woman",
+     "p": [
+      -5,
+      2
+     ],
+     "act": "cheer"
+    }
+   ],
+   "fx": [],
+   "cam": "truck",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "volcano": false,
+    "n": 10
+   }
+  },
+  {
+   "text": "Pero horas después, el ejército cambió la versión: solo era un globo meteorológico.",
+   "key": "un globo meteorológico",
+   "env": "desert",
+   "look": "day",
+   "props": [
+    {
+     "k": "crate",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [
+    {
+     "k": "soldier",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "talk"
+    },
+    {
+     "k": "soldier",
+     "p": [
+      2,
+      1
+     ],
+     "act": "salute"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "low",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Durante décadas nadie volvió a hablar del tema… hasta que en 1978 un investigador reabrió el caso.",
+   "key": "reabrió el caso",
+   "env": "room",
+   "look": "lab",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "reporter",
+     "p": [
+      0,
+      0
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 12,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "En los noventa, la Fuerza Aérea admitió que era un proyecto ultrasecreto: globos para espiar pruebas nucleares soviéticas.",
+   "key": "ultrasecreto",
+   "env": "desert",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "rock",
+     "p": [
+      -5,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "crate",
+     "p": [
+      4,
+      0,
+      -5
+     ],
+     "r": 0.3,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "soldier",
+     "p": [
+      0,
+      0
+     ],
+     "act": "point"
+    }
+   ],
+   "fx": [],
+   "cam": "dolly",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 22,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "stars": true
+   }
+  },
+  {
+   "text": "Por eso los militares ocultaron todo: no era un platillo, era un secreto de guerra.",
+   "key": "un secreto de guerra",
+   "env": "desert",
+   "look": "night",
+   "props": [
+    {
+     "k": "tent",
+     "p": [
+      -7,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "soldier",
+     "p": [
+      -2,
+      0
+     ],
+     "act": "idle"
+    },
+    {
+     "k": "soldier",
+     "p": [
+      2,
+      0
+     ],
+     "act": "salute"
+    }
+   ],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "stars": true
+   },
+   "sp": 0.2
+  },
+  {
+   "text": "En 1997, la Fuerza Aérea explicó que muchos testigos habían visto muñecos de prueba lanzados desde globos.",
+   "key": "muñecos de prueba",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "crate",
+     "p": [
+      -3,
+      0,
+      -4
+     ],
+     "r": 0.4,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "rock",
+     "p": [
+      5,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "soldier",
+     "p": [
+      0,
+      0
+     ],
+     "act": "talk"
+    },
+    {
+     "k": "reporter",
+     "p": [
+      3,
+      2
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    -2
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "sp": 0.25
+  },
+  {
+   "text": "Aun así, miles de personas juran haber visto algo extraño esa noche sobre Roswell.",
+   "key": "algo extraño",
+   "env": "desert",
+   "look": "night",
+   "props": [
+    {
+     "k": "ufo",
+     "p": [
+      10,
+      18,
+      -30
+     ],
+     "r": 0,
+     "o": {
+      "beam": false,
+      "y": 18
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "crane_up",
+   "focus": [
+    4,
+    8,
+    -20
+   ],
+   "d": 36,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "sun": false
+   }
+  },
+  {
+   "text": "Un globo, un platillo o una mentira bien contada. ¿Tú qué crees?",
+   "key": "¿Tú qué crees?",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "ufo",
+     "p": [
+      -8,
+      12,
+      -28
+     ],
+     "r": 0,
+     "o": {
+      "y": 12
+     },
+     "s": 1.1
+    }
+   ],
+   "actors": [
+    {
+     "k": "farmer",
+     "p": [
+      0,
+      0
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "pull",
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "sun": true
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "desert",
+   "look": "golden",
+   "props": [
+    {
+     "k": "ufo",
+     "p": [
+      -8,
+      12,
+      -28
+     ],
+     "r": 0,
+     "o": {
+      "y": 12
+     },
+     "s": 1.1
+    }
+   ],
+   "actors": [
+    {
+     "k": "farmer",
+     "p": [
+      0,
+      0
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -6
+   ],
+   "d": 25.200000000000003,
+   "h": 4,
+   "a": 0,
+   "eo": {
+    "sun": true
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

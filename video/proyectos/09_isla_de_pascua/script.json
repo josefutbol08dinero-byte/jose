@@ -1,0 +1,576 @@
+{
+ "title": "Los gigantes de la Isla de Pascua",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "En medio del océano Pacífico hay una isla remota custodiada por casi mil gigantes de piedra.",
+   "key": "casi mil gigantes de piedra",
+   "env": "island",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      -10,
+      0,
+      -18
+     ],
+     "r": 0.2,
+     "o": {
+      "top": true
+     }
+    },
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "moai",
+     "p": [
+      11,
+      0,
+      -18
+     ],
+     "r": -0.2,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    5,
+    -14
+   ],
+   "d": 30,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "moon": true,
+    "stars": true
+   },
+   "hit": [
+    0.3
+   ]
+  },
+  {
+   "text": "Se llama Rapa Nui, y es una de las islas más aisladas del planeta.",
+   "key": "una de las islas más aisladas del planeta",
+   "env": "island",
+   "look": "day",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    4,
+    -14
+   ],
+   "d": 44,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "sun": true
+   },
+   "sp": 0.12
+  },
+  {
+   "text": "Los holandeses la descubrieron el Domingo de Pascua de 1722, y por eso hoy se llama Isla de Pascua.",
+   "key": "Domingo de Pascua de 1722",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -26
+     ],
+     "r": 0.5,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    6,
+    -26
+   ],
+   "d": 46,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "amp": 0.5
+   }
+  },
+  {
+   "text": "Los moáis son estatuas gigantes, con cabezas enormes, que miden en promedio cuatro metros de altura.",
+   "key": "estatuas gigantes",
+   "env": "island",
+   "look": "day",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      4,
+      2
+     ],
+     "act": "point"
+    }
+   ],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    4,
+    -10
+   ],
+   "d": 20,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Muchos moáis están enterrados hasta los hombros, y algunos llevan un enorme gorro rojo de piedra volcánica.",
+   "key": "gorro rojo",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      -6,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "top": true
+     },
+     "s": 1.1
+    },
+    {
+     "k": "moai",
+     "p": [
+      6,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    6,
+    -10
+   ],
+   "d": 22,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Los tallaron con herramientas de piedra, directamente en la roca de un volcán.",
+   "key": "en la roca de un volcán",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      -5,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      3,
+      0
+     ],
+     "act": "dig"
+    },
+    {
+     "k": "worker",
+     "p": [
+      6,
+      2
+     ],
+     "act": "dig"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "sp": 0.3
+  },
+  {
+   "text": "Algunos pesan más de ochenta toneladas, y los transportaron a kilómetros de distancia.",
+   "key": "ochenta toneladas",
+   "env": "island",
+   "look": "day",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -4,
+      2
+     ],
+     "act": "push"
+    },
+    {
+     "k": "worker",
+     "p": [
+      4,
+      2
+     ],
+     "act": "push"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "cam": "truck",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 22,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "¿Cómo los movieron sin ruedas ni animales? La tradición dice que los hacían caminar.",
+   "key": "los hacían caminar",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -4,
+      2
+     ],
+     "act": "push"
+    },
+    {
+     "k": "worker",
+     "p": [
+      4,
+      2
+     ],
+     "act": "push"
+    },
+    {
+     "k": "worker",
+     "p": [
+      0,
+      4
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 22,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Con cuerdas, los balanceaban de lado a lado, avanzando como si dieran pasos.",
+   "key": "dieran pasos",
+   "env": "island",
+   "look": "day",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0.15,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "k": "worker",
+     "p": [
+      -5,
+      0
+     ],
+     "act": "push"
+    },
+    {
+     "k": "worker",
+     "p": [
+      5,
+      0
+     ],
+     "act": "push"
+    }
+   ],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 20,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Un experimento moderno lo confirmó: unas dieciocho personas movieron una réplica solo con cuerdas.",
+   "key": "lo confirmó",
+   "env": "island",
+   "look": "golden",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      -3,
+      2
+     ],
+     "act": "celebrate"
+    },
+    {
+     "k": "worker",
+     "p": [
+      3,
+      2
+     ],
+     "act": "cheer"
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "sp": 0.25
+  },
+  {
+   "text": "Hoy, los gigantes siguen mirando al horizonte, guardando el secreto de un pueblo extraordinario.",
+   "key": "un pueblo extraordinario",
+   "env": "island",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      -9,
+      0,
+      -18
+     ],
+     "r": 0.2,
+     "o": {
+      "top": true
+     }
+    },
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "moai",
+     "p": [
+      10,
+      0,
+      -18
+     ],
+     "r": -0.2,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "pull",
+   "focus": [
+    0,
+    5,
+    -14
+   ],
+   "d": 36,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "moon": true,
+    "stars": true
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "island",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "moai",
+     "p": [
+      -9,
+      0,
+      -18
+     ],
+     "r": 0.2,
+     "o": {
+      "top": true
+     }
+    },
+    {
+     "k": "moai",
+     "p": [
+      0,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "moai",
+     "p": [
+      10,
+      0,
+      -18
+     ],
+     "r": -0.2,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    5,
+    -14
+   ],
+   "d": 37.800000000000004,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "moon": true,
+    "stars": true
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

@@ -1,0 +1,515 @@
+{
+ "title": "El Triángulo de las Bermudas",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "¿Sabías que existe un lugar del océano donde aviones y barcos desaparecen sin dejar rastro?",
+   "key": "desaparecen sin dejar rastro",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -30
+     ],
+     "r": 0.6,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    6,
+    -30
+   ],
+   "d": 60,
+   "h": 12,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true
+   },
+   "sp": 0.1
+  },
+  {
+   "text": "Se llama el Triángulo de las Bermudas, y está entre Miami, Puerto Rico y las islas Bermudas.",
+   "key": "Triángulo de las Bermudas",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      -6,
+      0,
+      -26
+     ],
+     "r": 1.0,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    5,
+    -26
+   ],
+   "d": 50,
+   "h": 10,
+   "a": 0,
+   "hit": [
+    0.2
+   ]
+  },
+  {
+   "text": "El 5 de diciembre de 1945, cinco bombarderos de la Marina despegaron para un vuelo de entrenamiento.",
+   "key": "cinco bombarderos",
+   "env": "sky",
+   "look": "golden",
+   "props": [
+    {
+     "k": "plane",
+     "p": [
+      -12,
+      3,
+      -22
+     ],
+     "r": 1.57,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "plane",
+     "p": [
+      -2,
+      5,
+      -36
+     ],
+     "r": 1.57,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "plane",
+     "p": [
+      10,
+      2,
+      -28
+     ],
+     "r": 1.57,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "plane",
+     "p": [
+      2,
+      9,
+      -46
+     ],
+     "r": 1.57,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "plane",
+     "p": [
+      -14,
+      10,
+      -52
+     ],
+     "r": 1.57,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "truck",
+   "focus": [
+    0,
+    5,
+    -34
+   ],
+   "d": 46,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "y": -30
+   }
+  },
+  {
+   "text": "Perdieron la brújula, el mar no se veía como debía, y el líder ordenó seguir volando… hacia ningún lado.",
+   "key": "Perdieron la brújula",
+   "env": "sky",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "plane",
+     "p": [
+      0,
+      2,
+      -20
+     ],
+     "r": 1.57,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2,
+    -20
+   ],
+   "d": 36,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "y": -30
+   },
+   "sp": 0.25,
+   "hit": [
+    3.0
+   ]
+  },
+  {
+   "text": "Nunca regresaron. Ni los cinco aviones, ni los catorce pilotos.",
+   "key": "Nunca regresaron",
+   "env": "ocean",
+   "look": "night",
+   "props": [],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    3,
+    -10
+   ],
+   "d": 50,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true,
+    "amp": 0.8
+   }
+  },
+  {
+   "text": "Un avión de rescate salió a buscarlos, y también se esfumó, con trece hombres a bordo.",
+   "key": "también se esfumó",
+   "env": "ocean",
+   "look": "storm",
+   "props": [
+    {
+     "k": "plane",
+     "p": [
+      0,
+      6,
+      -30
+     ],
+     "r": 1.2,
+     "o": {},
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "rain",
+    "lightning"
+   ],
+   "cam": "low",
+   "focus": [
+    0,
+    6,
+    -30
+   ],
+   "d": 40,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "amp": 1.4
+   },
+   "hit": [
+    2.5
+   ]
+  },
+  {
+   "text": "Años antes, en 1918, el buque Cyclops desapareció con más de trescientas personas.",
+   "key": "el buque Cyclops",
+   "env": "ocean",
+   "look": "storm",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -25
+     ],
+     "r": 0.4,
+     "o": {
+      "sail": "#bbb"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "rain",
+    "lightning"
+   ],
+   "cam": "push",
+   "focus": [
+    0,
+    6,
+    -25
+   ],
+   "d": 46,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "amp": 1.8
+   },
+   "hit": [
+    1.8
+   ]
+  },
+  {
+   "text": "Surgieron mil teorías: gas metano, tormentas gigantes, extraterrestres, hasta la Atlántida.",
+   "key": "hasta la Atlántida",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "ufo",
+     "p": [
+      0,
+      16,
+      -22
+     ],
+     "r": 0,
+     "o": {
+      "beam": true,
+      "y": 16
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "crane_up",
+   "focus": [
+    0,
+    8,
+    -22
+   ],
+   "d": 40,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true
+   }
+  },
+  {
+   "text": "Cada año cruzan esta zona miles de barcos y aviones, y la gran mayoría llega a su destino sin ningún problema.",
+   "key": "sin ningún problema",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      -14,
+      0,
+      -30
+     ],
+     "r": 0.9,
+     "o": {}
+    },
+    {
+     "k": "liner",
+     "p": [
+      22,
+      0,
+      -60
+     ],
+     "r": 1.6,
+     "o": {},
+     "s": 0.8
+    },
+    {
+     "k": "plane",
+     "p": [
+      0,
+      18,
+      -50
+     ],
+     "r": 1.57,
+     "o": {},
+     "s": 0.6
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "truck",
+   "focus": [
+    0,
+    6,
+    -32
+   ],
+   "d": 70,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "amp": 0.4
+   }
+  },
+  {
+   "text": "Pero la Guardia Costera asegura que allí no desaparece más gente que en cualquier otra zona muy transitada.",
+   "key": "no desaparece más gente",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "w": 12,
+      "l": 26
+     }
+    },
+    {
+     "k": "sailship",
+     "p": [
+      30,
+      0,
+      -70
+     ],
+     "r": 0.4,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "captain",
+     "p": [
+      -2,
+      -14
+     ],
+     "act": "talk",
+     "y": 1.4
+    },
+    {
+     "k": "sailor",
+     "p": [
+      2,
+      -12
+     ],
+     "act": "point",
+     "y": 1.4
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    4,
+    -14
+   ],
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "amp": 0.3
+   }
+  },
+  {
+   "text": "Entonces, ¿gran misterio, o simple mala suerte en un océano enorme? Tú decides.",
+   "key": "Tú decides",
+   "env": "ocean",
+   "look": "golden",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -34
+     ],
+     "r": 0.8,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "pull",
+   "focus": [
+    0,
+    6,
+    -34
+   ],
+   "d": 50,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "sun": true
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "ocean",
+   "look": "golden",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -34
+     ],
+     "r": 0.8,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    6,
+    -34
+   ],
+   "d": 52.5,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "sun": true
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

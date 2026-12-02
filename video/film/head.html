@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px}
+canvas#c{display:block;width:1080px;height:1920px}
+#grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;background:linear-gradient(180deg,#1f6f8f 0%,rgba(0,0,0,0) 45%,#ff8a3c 100%)}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+#sub{position:absolute;left:110px;right:110px;top:1150px;height:240px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 16px;text-align:center;
+ font-family:"Inter","DejaVu Sans",Arial,sans-serif;font-weight:800;font-size:74px;line-height:1.12;color:#fff}
+#sub span{display:inline-block;-webkit-text-stroke:10px #0b0b0f;paint-order:stroke fill;filter:drop-shadow(0 4px 0 rgba(0,0,0,.5)) drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+#sub span.k{color:#FFD21F}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 46%,rgba(0,0,0,.6) 100%);pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+</style></head><body><div id="wrap"><canvas id="c"></canvas><div id="grade"></div><canvas id="grain" width="270" height="480"></canvas><div id="vig"></div><div id="sub"></div><div id="fade"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">

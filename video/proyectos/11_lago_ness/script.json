@@ -1,0 +1,504 @@
+{
+ "title": "El monstruo del Lago Ness",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "En un lago de Escocia, dicen que vive una criatura antigua que nadie ha podido atrapar.",
+   "key": "una criatura antigua",
+   "env": "loch",
+   "look": "mist",
+   "props": [
+    {
+     "k": "nessie",
+     "p": [
+      0,
+      0,
+      -26
+     ],
+     "r": 0,
+     "o": {
+      "rise": 0.5
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    4,
+    -26
+   ],
+   "d": 44,
+   "h": 6,
+   "a": 0,
+   "sp": 0.1,
+   "hit": [
+    0.3
+   ]
+  },
+  {
+   "text": "Es el Lago Ness, tan profundo que guarda más agua que todos los lagos de Inglaterra y Gales juntos.",
+   "key": "más agua que todos los lagos",
+   "env": "loch",
+   "look": "mist",
+   "props": [],
+   "actors": [],
+   "fx": [
+    "fog",
+    "birds"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    3,
+    -20
+   ],
+   "d": 60,
+   "h": 8,
+   "a": 0,
+   "eo": {}
+  },
+  {
+   "text": "La leyenda es muy antigua: en el año 565, un monje dijo haber ahuyentado a una bestia del agua.",
+   "key": "un monje",
+   "env": "loch",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "nessie",
+     "p": [
+      0,
+      0,
+      -22
+     ],
+     "r": 0,
+     "o": {
+      "rise": 1
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      0,
+      2
+     ],
+     "act": "point",
+     "o": {
+      "shirt": "#6b4a2e"
+     }
+    }
+   ],
+   "fx": [
+    "fog"
+   ],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    -10
+   ],
+   "d": 26,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Pero la fiebre llegó en 1933, cuando abrieron una carretera junto al lago, y la gente empezó a verlo.",
+   "key": "la fiebre llegó en 1933",
+   "env": "loch",
+   "look": "mist",
+   "props": [
+    {
+     "k": "nessie",
+     "p": [
+      0,
+      0,
+      -26
+     ],
+     "r": 0,
+     "o": {
+      "rise": 1
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [
+    {
+     "k": "local",
+     "p": [
+      -3,
+      2
+     ],
+     "act": "shock"
+    },
+    {
+     "k": "woman",
+     "p": [
+      3,
+      3
+     ],
+     "act": "point"
+    }
+   ],
+   "fx": [
+    "fog"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    4,
+    -14
+   ],
+   "d": 30,
+   "h": 4,
+   "a": 0
+  },
+  {
+   "text": "En 1934 apareció la famosa «foto del cirujano», con un largo cuello saliendo del agua.",
+   "key": "la famosa foto del cirujano",
+   "env": "loch",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "nessie",
+     "p": [
+      0,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {
+      "rise": 1
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "low",
+   "focus": [
+    0,
+    4,
+    -18
+   ],
+   "d": 28,
+   "h": 4,
+   "a": 0,
+   "hit": [
+    1.5
+   ]
+  },
+  {
+   "text": "Décadas después se supo la verdad: era un submarino de juguete con una cabeza de cartón.",
+   "key": "un submarino de juguete",
+   "env": "room",
+   "look": "lab",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "local",
+     "p": [
+      0,
+      0
+     ],
+     "act": "celebrate"
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 12,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "Aun así, científicos usaron sonar, submarinos y cientos de expediciones para buscarlo.",
+   "key": "cientos de expediciones",
+   "env": "loch",
+   "look": "mist",
+   "props": [
+    {
+     "k": "lifeboat",
+     "p": [
+      0,
+      0,
+      -14
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "explorer",
+     "p": [
+      -1,
+      -14
+     ],
+     "act": "point",
+     "y": 1
+    },
+    {
+     "k": "scientist",
+     "p": [
+      1,
+      -14
+     ],
+     "act": "think",
+     "y": 1
+    }
+   ],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -14
+   ],
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "eo": {},
+   "sp": 0.25
+  },
+  {
+   "text": "En 2018, un estudio analizó el ADN de todo el lago, y encontró muchísimo ADN de anguila.",
+   "key": "ADN de anguila",
+   "env": "lab",
+   "look": "lab",
+   "props": [
+    {
+     "k": "bulb",
+     "p": [
+      -8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bulb",
+     "p": [
+      8,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "scientist",
+     "p": [
+      0,
+      0
+     ],
+     "act": "think"
+    }
+   ],
+   "fx": [],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    3,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0
+  },
+  {
+   "text": "¿Será entonces una anguila gigante? Los científicos no descartan nada.",
+   "key": "una anguila gigante",
+   "env": "loch",
+   "look": "night",
+   "props": [
+    {
+     "k": "nessie",
+     "p": [
+      0,
+      0,
+      -24
+     ],
+     "r": 0,
+     "o": {
+      "rise": 0.7
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    4,
+    -24
+   ],
+   "d": 40,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "stars": true
+   }
+  },
+  {
+   "text": "Cada año llegan miles de turistas con cámaras y binoculares, esperando ver aunque sea una sombra.",
+   "key": "esperando ver aunque sea una sombra",
+   "env": "loch",
+   "look": "mist",
+   "props": [
+    {
+     "k": "lifeboat",
+     "p": [
+      -6,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "lifeboat",
+     "p": [
+      8,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "local",
+     "p": [
+      -3,
+      2
+     ],
+     "act": "point"
+    },
+    {
+     "k": "woman",
+     "p": [
+      3,
+      3
+     ],
+     "act": "wave"
+    }
+   ],
+   "fx": [
+    "fog",
+    "birds"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    3,
+    -8
+   ],
+   "d": 28,
+   "h": 4,
+   "a": 0
+  },
+  {
+   "text": "Quizá el verdadero misterio no sea el monstruo, sino cuánto queremos creer en él.",
+   "key": "cuánto queremos creer en él",
+   "env": "loch",
+   "look": "golden",
+   "props": [
+    {
+     "k": "nessie",
+     "p": [
+      0,
+      0,
+      -28
+     ],
+     "r": 0,
+     "o": {
+      "rise": 0.4
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "pull",
+   "focus": [
+    0,
+    3,
+    -28
+   ],
+   "d": 50,
+   "h": 6,
+   "a": 0
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "loch",
+   "look": "golden",
+   "props": [
+    {
+     "k": "nessie",
+     "p": [
+      0,
+      0,
+      -28
+     ],
+     "r": 0,
+     "o": {
+      "rise": 0.4
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    3,
+    -28
+   ],
+   "d": 52.5,
+   "h": 6,
+   "a": 0,
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

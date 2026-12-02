@@ -1,0 +1,643 @@
+{
+ "title": "Mary Celeste, el barco fantasma",
+ "speed": 1.1,
+ "scenes": [
+  {
+   "text": "En 1872 encontraron un barco navegando solo en medio del Atlántico, y a bordo no había absolutamente nadie.",
+   "key": "a bordo no había absolutamente nadie",
+   "env": "ocean",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -30
+     ],
+     "r": 0.9,
+     "o": {
+      "sail": "#d8cdb0"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    6,
+    -30
+   ],
+   "d": 55,
+   "h": 8,
+   "a": 0,
+   "sp": 0.12
+  },
+  {
+   "text": "Se llamaba Mary Celeste, y la tripulación del Dei Gratia la divisó cerca de las islas Azores.",
+   "key": "Mary Celeste",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -26
+     ],
+     "r": 0.5,
+     "o": {
+      "sail": "#d8cdb0"
+     }
+    },
+    {
+     "k": "sailship",
+     "p": [
+      36,
+      0,
+      -60
+     ],
+     "r": 2.4,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    6,
+    -30
+   ],
+   "d": 60,
+   "h": 10,
+   "a": 0,
+   "eo": {
+    "amp": 0.5
+   },
+   "hit": [
+    0.2
+   ]
+  },
+  {
+   "text": "Subieron a bordo y todo estaba en su sitio: la comida, la ropa, incluso seis meses de provisiones.",
+   "key": "seis meses de provisiones",
+   "env": "room",
+   "look": "day",
+   "props": [
+    {
+     "k": "barrel",
+     "p": [
+      -6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "barrel",
+     "p": [
+      -4.5,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "crate",
+     "p": [
+      6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "crate",
+     "p": [
+      7.6,
+      0,
+      -5.6
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "lifeboat",
+     "p": [
+      0,
+      0,
+      -40
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "sailor",
+     "p": [
+      -1,
+      1
+     ],
+     "act": "think"
+    },
+    {
+     "k": "sailor",
+     "p": [
+      2,
+      2
+     ],
+     "act": "point",
+     "o": {
+      "shirt": "#6b4a2e"
+     }
+    }
+   ],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    2.5,
+    0
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "sp": 0.25
+  },
+  {
+   "text": "Pero el bote salvavidas había desaparecido, y la brújula estaba rota.",
+   "key": "el bote salvavidas había desaparecido",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "w": 12,
+      "l": 26
+     }
+    },
+    {
+     "k": "crate",
+     "p": [
+      3,
+      1.4,
+      -10
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "sailor",
+     "p": [
+      -1,
+      -12
+     ],
+     "act": "shock",
+     "y": 1.4
+    }
+   ],
+   "fx": [],
+   "cam": "low",
+   "focus": [
+    0,
+    4,
+    -12
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "amp": 0.3
+   }
+  },
+  {
+   "text": "El capitán Benjamin Briggs navegaba con su esposa, su hija de dos años y siete marineros.",
+   "key": "su hija de dos años",
+   "env": "ocean",
+   "look": "golden",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "w": 12,
+      "l": 26
+     }
+    }
+   ],
+   "actors": [
+    {
+     "k": "captain",
+     "p": [
+      -2,
+      -12
+     ],
+     "act": "idle",
+     "y": 1.4
+    },
+    {
+     "k": "woman",
+     "p": [
+      0,
+      -12
+     ],
+     "act": "idle",
+     "y": 1.4
+    },
+    {
+     "k": "kid",
+     "p": [
+      2,
+      -12
+     ],
+     "act": "wave",
+     "y": 1.4
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    4,
+    -12
+   ],
+   "d": 14,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "amp": 0.3,
+    "sun": true
+   }
+  },
+  {
+   "text": "La última anotación del diario era del 25 de noviembre. Después, el silencio total.",
+   "key": "el silencio total",
+   "env": "ocean",
+   "look": "night",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -26
+     ],
+     "r": 0.7,
+     "o": {
+      "sail": "#9aa0b0"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "dolly",
+   "focus": [
+    0,
+    6,
+    -26
+   ],
+   "d": 46,
+   "h": 6,
+   "a": 0,
+   "eo": {
+    "stars": true,
+    "moon": true
+   }
+  },
+  {
+   "text": "El capitán del Dei Gratia reclamó un premio por salvar el barco, y muchos sospecharon de él, aunque nunca se probó nada.",
+   "key": "nunca se probó nada",
+   "env": "ocean",
+   "look": "dusk",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -26
+     ],
+     "r": 0.5,
+     "o": {
+      "sail": "#d8cdb0"
+     }
+    },
+    {
+     "k": "sailship",
+     "p": [
+      22,
+      0,
+      -34
+     ],
+     "r": -2.4,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "cam": "orbit",
+   "focus": [
+    0,
+    6,
+    -30
+   ],
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "eo": {
+    "amp": 0.6
+   },
+   "sp": 0.15
+  },
+  {
+   "text": "¿Piratas? No faltaba nada de valor. ¿Un monstruo marino? Tampoco hay rastro de lucha.",
+   "key": "¿Piratas?",
+   "env": "ocean",
+   "look": "storm",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -24
+     ],
+     "r": 0.5,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "rain",
+    "lightning"
+   ],
+   "cam": "low",
+   "focus": [
+    0,
+    6,
+    -24
+   ],
+   "d": 44,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "amp": 1.6
+   },
+   "hit": [
+    2.2
+   ]
+  },
+  {
+   "text": "La teoría más sólida: llevaban miles de barriles de alcohol, y el capitán temió que el barco fuera a explotar.",
+   "key": "temió que el barco fuera a explotar",
+   "env": "ocean",
+   "look": "day",
+   "props": [
+    {
+     "k": "deck",
+     "p": [
+      0,
+      1.4,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "w": 12,
+      "l": 26
+     }
+    },
+    {
+     "k": "barrel",
+     "p": [
+      -3,
+      1.4,
+      -16
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "barrel",
+     "p": [
+      -1.6,
+      1.4,
+      -16.4
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "barrel",
+     "p": [
+      1,
+      1.4,
+      -16
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "barrel",
+     "p": [
+      2.4,
+      1.4,
+      -16.5
+     ],
+     "r": 0,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "captain",
+     "p": [
+      0,
+      -10
+     ],
+     "act": "panic",
+     "y": 1.4
+    }
+   ],
+   "fx": [],
+   "cam": "push",
+   "focus": [
+    0,
+    4,
+    -13
+   ],
+   "d": 15,
+   "h": 3,
+   "a": 0,
+   "eo": {
+    "amp": 0.3
+   },
+   "hit": [
+    2.0
+   ]
+  },
+  {
+   "text": "Así que ordenó abandonar el barco en un bote, atado con una cuerda… que quizá se rompió.",
+   "key": "quizá se rompió",
+   "env": "ocean",
+   "look": "storm",
+   "props": [
+    {
+     "k": "lifeboat",
+     "p": [
+      0,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {
+      "y": 0
+     }
+    },
+    {
+     "k": "sailship",
+     "p": [
+      -30,
+      0,
+      -60
+     ],
+     "r": 0.5,
+     "o": {}
+    }
+   ],
+   "actors": [
+    {
+     "k": "sailor",
+     "p": [
+      -1,
+      -18
+     ],
+     "act": "panic",
+     "y": 1.2
+    },
+    {
+     "k": "woman",
+     "p": [
+      1,
+      -18
+     ],
+     "act": "shock",
+     "y": 1.2
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "cam": "crane_down",
+   "focus": [
+    0,
+    3,
+    -18
+   ],
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "eo": {
+    "amp": 1.5
+   }
+  },
+  {
+   "text": "Nadie los volvió a ver. Y el Mary Celeste sigue siendo el barco fantasma más famoso de la historia.",
+   "key": "el barco fantasma más famoso",
+   "env": "ocean",
+   "look": "golden",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -34
+     ],
+     "r": 0.8,
+     "o": {
+      "sail": "#d8cdb0"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "pull",
+   "focus": [
+    0,
+    6,
+    -34
+   ],
+   "d": 48,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "sun": true
+   }
+  },
+  {
+   "text": "¿Quieres más misterios como este? Sígueme, y no te pierdas el siguiente.",
+   "key": "Sígueme",
+   "env": "ocean",
+   "look": "golden",
+   "props": [
+    {
+     "k": "sailship",
+     "p": [
+      0,
+      0,
+      -34
+     ],
+     "r": 0.8,
+     "o": {
+      "sail": "#d8cdb0"
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [
+    "fog"
+   ],
+   "cam": "orbit",
+   "focus": [
+    0,
+    6,
+    -34
+   ],
+   "d": 50.400000000000006,
+   "h": 8,
+   "a": 0,
+   "eo": {
+    "sun": true
+   },
+   "sp": 0.12,
+   "th0": -0.3
+  }
+ ]
+}

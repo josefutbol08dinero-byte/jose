@@ -3,3 +3,9 @@ build/
 out/
 cooper/build/
 cooper/out_cooper.mp4
+proyectos/*/frames/
+proyectos/*/prev/
+proyectos/*/prev.png
+proyectos/*/voz.wav
+proyectos/*/r?.log
+film.html
