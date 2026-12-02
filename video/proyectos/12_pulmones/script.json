@@ -50,7 +50,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": -1,
+    "seed": 0,
+    "hold": null
+   }
   },
   {
    "text": "Respirar parece simple, pero es un trabajo en equipo entre tus músculos, tus pulmones y tu sangre.",
@@ -90,7 +97,14 @@
     8,
     -6
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "doctor",
+    "act": "worry",
+    "side": 1,
+    "seed": 1,
+    "hold": null
+   }
   },
   {
    "text": "Todo empieza con un músculo en forma de cúpula, bajo tus pulmones, llamado diafragma.",
@@ -140,7 +154,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 2,
+    "hold": null
+   }
   },
   {
    "text": "Cuando inhalas, el diafragma se contrae y baja, y tus costillas se abren hacia afuera.",
@@ -190,7 +211,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": 1,
+    "seed": 3,
+    "hold": null
+   }
   },
   {
    "text": "Eso agranda el espacio dentro de tu pecho, y baja la presión, así que el aire entra, empujado por la atmósfera.",
@@ -233,7 +261,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": -1,
+    "seed": 4,
+    "hold": "BAJA LA PRESIÓN"
+   }
   },
   {
    "text": "El aire pasa por la nariz, donde se calienta, se humedece, y se filtra.",
@@ -302,7 +337,14 @@
     0,
     5,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 5,
+    "hold": null
+   }
   },
   {
    "text": "Después baja por la tráquea, un tubo reforzado con anillos de cartílago, para que no se cierre.",
@@ -352,7 +394,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": -1,
+    "seed": 6,
+    "hold": null
+   }
   },
   {
    "text": "Por dentro está cubierta de mucosidad, y de pelitos diminutos llamados cilios, que atrapan el polvo y los gérmenes.",
@@ -402,7 +451,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 7,
+    "hold": "LOS CILIOS"
+   }
   },
   {
    "text": "Los cilios empujan ese moco hacia arriba, y por eso a veces toses o carraspeas.",
@@ -452,7 +508,14 @@
     0,
     5,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 8,
+    "hold": null
+   }
   },
   {
    "text": "La tráquea se divide en dos bronquios, uno para cada pulmón, y estos se ramifican como un árbol al revés.",
@@ -503,7 +566,14 @@
     8,
     -6
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 9,
+    "hold": null
+   }
   },
   {
    "text": "Esas ramas se hacen cada vez más delgadas, hasta llegar a unos veintitrés niveles de ramificación.",
@@ -553,7 +623,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": -1,
+    "seed": 10,
+    "hold": "VEINTITRÉS NIVELES"
+   }
   },
   {
    "text": "Y en la punta de cada ramita, hay un racimo de bolsitas llamadas alvéolos.",
@@ -601,7 +678,14 @@
     0,
     5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": 1,
+    "seed": 11,
+    "hold": null
+   }
   },
   {
    "text": "Tienes cerca de cuatrocientos ochenta millones, y si los desplegaras, cubrirían unos setenta metros cuadrados.",
@@ -665,7 +749,14 @@
     5,
     -8
    ],
-   "sp": 0.1
+   "sp": 0.1,
+   "hero": {
+    "role": "doctor",
+    "act": "shock",
+    "side": -1,
+    "seed": 12,
+    "hold": null
+   }
   },
   {
    "text": "Cada alvéolo está rodeado de capilares, unos vasos sanguíneos tan finos, que los glóbulos rojos pasan en fila.",
@@ -713,7 +804,14 @@
     0,
     5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 13,
+    "hold": "EN FILA"
+   }
   },
   {
    "text": "Entre el aire y la sangre, solo hay una pared más delgada que una hoja de papel, millones de veces.",
@@ -761,7 +859,14 @@
     0,
     5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "shock",
+    "side": -1,
+    "seed": 14,
+    "hold": null
+   }
   },
   {
    "text": "Ahí ocurre la magia: el oxígeno pasa del aire a la sangre, y el dióxido de carbono sale de la sangre al aire.",
@@ -810,7 +915,14 @@
     5,
     -6
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": 1,
+    "seed": 15,
+    "hold": null
+   }
   },
   {
    "text": "Este proceso se llama intercambio de gases, y ocurre de forma natural, sin gastar energía.",
@@ -849,7 +961,14 @@
     0,
     5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": -1,
+    "seed": 16,
+    "hold": "SIN GASTAR ENERGÍA"
+   }
   },
   {
    "text": "El oxígeno se pega a una proteína de los glóbulos rojos, llamada hemoglobina, que lo transporta por todo el cuerpo.",
@@ -899,7 +1018,14 @@
     0,
     5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 17,
+    "hold": null
+   }
   },
   {
    "text": "La sangre rica en oxígeno vuelve al corazón, y este la bombea hacia cada célula de tu cuerpo.",
@@ -963,7 +1089,14 @@
     0,
     5,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 18,
+    "hold": null
+   }
   },
   {
    "text": "Al exhalar, el diafragma se relaja y sube, los pulmones se encogen, y el aire sale, cargado de dióxido de carbono.",
@@ -1013,7 +1146,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 19,
+    "hold": "DIÓXIDO DE CARBONO"
+   }
   },
   {
    "text": "Curiosamente, el aire que exhalas todavía tiene cerca de un dieciséis por ciento de oxígeno.",
@@ -1086,7 +1226,14 @@
     0,
     4,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 20,
+    "hold": null
+   }
   },
   {
    "text": "Por eso la respiración de boca a boca puede salvar una vida.",
@@ -1140,7 +1287,14 @@
     0,
     4,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 21,
+    "hold": null
+   }
   },
   {
    "text": "Y lo que te obliga a respirar no es la falta de oxígeno, sino el exceso de dióxido de carbono.",
@@ -1212,7 +1366,14 @@
     5,
     -6
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 22,
+    "hold": null
+   }
   },
   {
    "text": "Por eso, cuando aguantas la respiración, sientes ese deseo urgente de respirar: es tu cerebro, avisando.",
@@ -1255,7 +1416,14 @@
     0,
     5,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": 1,
+    "seed": 23,
+    "hold": null
+   }
   },
   {
    "text": "Tus pulmones trabajan sin descanso, desde tu primer llanto hasta tu último aliento.",
@@ -1296,7 +1464,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 24,
+    "hold": null
+   }
   },
   {
    "text": "Así que respira profundo, y agradécele a esos millones de bolsitas, que hoy te mantienen vivo.",
@@ -1346,7 +1521,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "shock",
+    "side": 1,
+    "seed": 25,
+    "hold": null
+   }
   },
   {
    "text": "¿Qué otra parte de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1399,7 +1581,14 @@
     0,
     8,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "wave",
+    "side": -1,
+    "seed": 26,
+    "hold": null
+   }
   }
  ]
 }

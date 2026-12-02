@@ -92,6 +92,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "thief",
+    "act": "point",
+    "side": -1,
+    "seed": 0,
+    "hold": null
    }
   },
   {
@@ -154,7 +161,14 @@
     0,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "present",
+    "side": 1,
+    "seed": 1,
+    "hold": null
+   }
   },
   {
    "text": "El objetivo era el Banco Central: un edificio con vigilancia, cámaras, y una bóveda de concreto reforzado.",
@@ -216,7 +230,14 @@
     0,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 2,
+    "hold": null
+   }
   },
   {
    "text": "Pero los ladrones no iban a entrar por la puerta. Iban a llegar por debajo.",
@@ -275,6 +296,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "thief",
+    "act": "worry",
+    "side": 1,
+    "seed": 3,
+    "hold": null
    }
   },
   {
@@ -338,7 +366,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "thief",
+    "act": "hold",
+    "side": -1,
+    "seed": 4,
+    "hold": "VEINTICINCO PERSONAS"
+   }
   },
   {
    "text": "Fingieron ser una empresa de césped artificial, llamada Grama Sintética.",
@@ -412,7 +447,14 @@
     3,
     -8
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "detective",
+    "act": "present",
+    "side": 1,
+    "seed": 5,
+    "hold": null
+   }
   },
   {
    "text": "Con esa tapadera, nadie sospechó de lo que pasaba en el patio.",
@@ -477,7 +519,14 @@
     0,
     3,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shrug",
+    "side": -1,
+    "seed": 6,
+    "hold": null
+   }
   },
   {
    "text": "Mientras tanto, bajo el piso de la casa, empezaron a cavar.",
@@ -555,6 +604,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "hold",
+    "side": 1,
+    "seed": 7,
+    "hold": "BAJO EL PISO"
    }
   },
   {
@@ -636,6 +692,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 8,
+    "hold": null
    }
   },
   {
@@ -703,6 +766,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "present",
+    "side": 1,
+    "seed": 9,
+    "hold": null
    }
   },
   {
@@ -765,7 +835,14 @@
     2,
     -8
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "detective",
+    "act": "hold",
+    "side": -1,
+    "seed": 10,
+    "hold": "SIN LEVANTAR SOSPECHAS"
+   }
   },
   {
    "text": "El túnel tenía luz eléctrica, ventilación, y soportes de madera para que no se derrumbara.",
@@ -819,6 +896,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "point",
+    "side": 1,
+    "seed": 11,
+    "hold": null
    }
   },
   {
@@ -889,6 +973,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "thief",
+    "act": "talk",
+    "side": -1,
+    "seed": 12,
+    "hold": null
    }
   },
   {
@@ -968,6 +1059,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "cheer",
+    "side": 1,
+    "seed": 13,
+    "hold": null
    }
   },
   {
@@ -1033,6 +1131,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "shock",
+    "side": -1,
+    "seed": 14,
+    "hold": null
    }
   },
   {
@@ -1114,6 +1219,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "worry",
+    "side": 1,
+    "seed": 15,
+    "hold": null
    }
   },
   {
@@ -1176,7 +1288,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "hold",
+    "side": -1,
+    "seed": 16,
+    "hold": "BILLETES USADOS"
+   }
   },
   {
    "text": "Eran billetes sin números de serie consecutivos, así que casi nadie podría rastrearlos.",
@@ -1247,7 +1366,14 @@
     1.5,
     -5
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "detective",
+    "act": "shrug",
+    "side": 1,
+    "seed": 17,
+    "hold": null
+   }
   },
   {
    "text": "Se llevaron ciento sesenta y cuatro millones de reales, unos setenta millones de dólares.",
@@ -1291,7 +1417,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shock",
+    "side": -1,
+    "seed": 18,
+    "hold": null
+   }
   },
   {
    "text": "El botín pesaba unas tres toneladas y media.",
@@ -1365,7 +1498,14 @@
     0,
     2,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shock",
+    "side": 1,
+    "seed": 19,
+    "hold": null
+   }
   },
   {
    "text": "Los cargaron en bolsas, y los sacaron por el mismo túnel.",
@@ -1434,6 +1574,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 20,
+    "hold": null
    }
   },
   {
@@ -1486,7 +1633,14 @@
     0,
     3,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shrug",
+    "side": 1,
+    "seed": 21,
+    "hold": null
+   }
   },
   {
    "text": "El lunes, los empleados abrieron la bóveda, y encontraron un enorme hueco en el suelo.",
@@ -1560,7 +1714,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shock",
+    "side": -1,
+    "seed": 22,
+    "hold": null
+   }
   },
   {
    "text": "La policía siguió el túnel hasta la casa del césped artificial, y entendió todo.",
@@ -1637,6 +1798,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "cop",
+    "act": "point",
+    "side": 1,
+    "seed": 23,
+    "hold": null
    }
   },
   {
@@ -1700,7 +1868,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "cop",
+    "act": "worry",
+    "side": -1,
+    "seed": 24,
+    "hold": null
+   }
   },
   {
    "text": "La mayor parte del botín nunca se recuperó.",
@@ -1763,7 +1938,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shock",
+    "side": 1,
+    "seed": 25,
+    "hold": null
+   }
   },
   {
    "text": "Hoy se recuerda como uno de los robos más ingeniosos del mundo.",
@@ -1840,6 +2022,13 @@
    "eo": {
     "nofloor": true,
     "hills": false
+   },
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 26,
+    "hold": null
    }
   },
   {
@@ -1893,7 +2082,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "wave",
+    "side": 1,
+    "seed": 27,
+    "hold": null
+   }
   }
  ]
 }

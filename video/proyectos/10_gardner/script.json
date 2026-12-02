@@ -56,7 +56,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "point",
+    "side": -1,
+    "seed": 0,
+    "hold": null
+   }
   },
   {
    "text": "Es el Museo Isabella Stewart Gardner, un palacio de estilo veneciano en pleno Boston.",
@@ -121,7 +128,14 @@
     0,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "hold",
+    "side": 1,
+    "seed": 1,
+    "hold": "ISABELLA STEWART GARDNER"
+   }
   },
   {
    "text": "Su fundadora dejó escrito en su testamento, que nada debía cambiar de lugar, jamás.",
@@ -174,7 +188,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 2,
+    "hold": null
+   }
   },
   {
    "text": "Por eso, cuando desapareció algo, el museo dejó los marcos colgados, esperando que vuelvan.",
@@ -218,7 +239,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "point",
+    "side": 1,
+    "seed": 3,
+    "hold": null
+   }
   },
   {
    "text": "Todo ocurrió en la madrugada del dieciocho de marzo de mil novecientos noventa, tras una noche de fiesta en la ciudad.",
@@ -268,7 +296,14 @@
     0,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "hold",
+    "side": -1,
+    "seed": 4,
+    "hold": "DIECIOCHO DE MARZO"
+   }
   },
   {
    "text": "Eran la una y veinte, cuando dos hombres tocaron el timbre de la puerta lateral.",
@@ -344,7 +379,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "present",
+    "side": 1,
+    "seed": 5,
+    "hold": null
+   }
   },
   {
    "text": "Vestían uniformes de policía, y dijeron que respondían a un reporte de disturbios.",
@@ -405,7 +447,14 @@
     0,
     4,
     -3
-   ]
+   ],
+   "hero": {
+    "role": "cop",
+    "act": "talk",
+    "side": -1,
+    "seed": 6,
+    "hold": null
+   }
   },
   {
    "text": "El guardia nocturno, un joven de veintitrés años, rompió el protocolo, y los dejó entrar.",
@@ -479,7 +528,14 @@
     0,
     4,
     -3
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "hold",
+    "side": 1,
+    "seed": 7,
+    "hold": "ROMPIÓ EL PROTOCOLO"
+   }
   },
   {
    "text": "Una vez dentro, lo esposaron, lo amordazaron con cinta, y lo llevaron al sótano.",
@@ -552,7 +608,14 @@
     3,
     -3
    ],
-   "sp": 0.15
+   "sp": 0.15,
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 8,
+    "hold": null
+   }
   },
   {
    "text": "A otro guardia le hicieron lo mismo, y en minutos, el museo quedó solo para ellos.",
@@ -593,7 +656,14 @@
     0,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "present",
+    "side": 1,
+    "seed": 9,
+    "hold": null
+   }
   },
   {
    "text": "Pasaron ochenta y un minutos dentro, escogiendo con calma cada obra.",
@@ -657,7 +727,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 10,
+    "hold": null
+   }
   },
   {
    "text": "Cortaron de sus marcos dos pinturas de Rembrandt, una de Vermeer, y otra de Manet.",
@@ -710,7 +787,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "point",
+    "side": 1,
+    "seed": 11,
+    "hold": null
+   }
   },
   {
    "text": "Una de ellas era La tormenta en el mar de Galilea, el único paisaje marino que pintó Rembrandt.",
@@ -761,7 +845,14 @@
     0,
     6,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 12,
+    "hold": null
+   }
   },
   {
    "text": "Otra era El concierto, de Vermeer, uno de los poquísimos cuadros que se conservan de ese pintor.",
@@ -812,7 +903,14 @@
     0,
     6,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "hold",
+    "side": 1,
+    "seed": 13,
+    "hold": "EL CONCIERTO"
+   }
   },
   {
    "text": "También se llevaron dibujos de Degas, un jarrón chino de bronce, y una figura de águila.",
@@ -863,7 +961,14 @@
     3,
     -5
    ],
-   "sp": 0.16
+   "sp": 0.16,
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 14,
+    "hold": null
+   }
   },
   {
    "text": "En total, trece obras, valoradas en unos quinientos millones de dólares.",
@@ -909,7 +1014,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shock",
+    "side": 1,
+    "seed": 15,
+    "hold": null
+   }
   },
   {
    "text": "Incluso se llevaron la cinta del sistema de seguridad, para no dejar pruebas.",
@@ -968,7 +1080,14 @@
     0,
     5,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 16,
+    "hold": null
+   }
   },
   {
    "text": "Cuando llegó el turno de la mañana, encontraron a los guardias atados, y las paredes sin sus tesoros.",
@@ -1021,7 +1140,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "present",
+    "side": 1,
+    "seed": 17,
+    "hold": null
+   }
   },
   {
    "text": "Fue el mayor robo de arte en una propiedad privada de toda la historia.",
@@ -1064,7 +1190,14 @@
     0,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 18,
+    "hold": null
+   }
   },
   {
    "text": "Desde entonces, cientos de agentes han investigado, y siguen apareciendo pistas.",
@@ -1110,7 +1243,14 @@
     0,
     4,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "cop",
+    "act": "hold",
+    "side": 1,
+    "seed": 19,
+    "hold": "HAN INVESTIGADO"
+   }
   },
   {
    "text": "Se han mencionado mafiosos de Boston, y hasta grupos criminales de otros países, pero nada se ha comprobado.",
@@ -1169,7 +1309,14 @@
     0,
     4,
     -3
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "worry",
+    "side": -1,
+    "seed": 20,
+    "hold": null
+   }
   },
   {
    "text": "El museo ofrece una recompensa de diez millones de dólares, por información que lleve a recuperarlas.",
@@ -1223,7 +1370,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "shock",
+    "side": 1,
+    "seed": 21,
+    "hold": null
+   }
   },
   {
    "text": "Y cada día, los marcos vacíos siguen allí, como un recordatorio de lo que se perdió.",
@@ -1267,7 +1421,14 @@
     0,
     6,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "talk",
+    "side": -1,
+    "seed": 22,
+    "hold": null
+   }
   },
   {
    "text": "Quizá alguien, en algún lugar, tenga una obra maestra escondida en un armario.",
@@ -1322,7 +1483,14 @@
     5,
     -6
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "detective",
+    "act": "point",
+    "side": 1,
+    "seed": 23,
+    "hold": null
+   }
   },
   {
    "text": "¿Qué crimen quieres que te cuente después? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1381,7 +1549,14 @@
     0,
     5,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "detective",
+    "act": "wave",
+    "side": -1,
+    "seed": 24,
+    "hold": null
+   }
   }
  ]
 }

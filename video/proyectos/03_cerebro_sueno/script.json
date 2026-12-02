@@ -52,7 +52,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "point",
+    "side": -1,
+    "seed": 0,
+    "hold": null
+   }
   },
   {
    "text": "Cuando apagas la luz, tu cerebro no se apaga: apenas está empezando su turno de noche.",
@@ -113,7 +120,14 @@
     3,
     -6
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "sleeper",
+    "act": "present",
+    "side": 1,
+    "seed": 1,
+    "hold": null
+   }
   },
   {
    "text": "Primero, al oscurecer, una pequeña glándula llamada pineal libera melatonina, la hormona del sueño.",
@@ -163,7 +177,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "point",
+    "side": -1,
+    "seed": 2,
+    "hold": null
+   }
   },
   {
    "text": "Tu temperatura baja un poco, tu corazón late más lento, y tus músculos se relajan.",
@@ -202,7 +223,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "point",
+    "side": 1,
+    "seed": 3,
+    "hold": null
+   }
   },
   {
    "text": "Con los ojos cerrados, tu cerebro emite ondas alfa, un ritmo tranquilo de unas diez vibraciones por segundo.",
@@ -255,7 +283,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "hold",
+    "side": -1,
+    "seed": 4,
+    "hold": "ONDAS ALFA"
+   }
   },
   {
    "text": "Entonces llega la primera etapa: el sueño ligero, que dura apenas unos minutos.",
@@ -303,7 +338,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "point",
+    "side": 1,
+    "seed": 5,
+    "hold": null
+   }
   },
   {
    "text": "A veces, justo ahí, sientes que caes y das un respingo. Se llama sacudida hípnica.",
@@ -351,7 +393,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "talk",
+    "side": -1,
+    "seed": 6,
+    "hold": null
+   }
   },
   {
    "text": "Después viene la segunda etapa, donde tu cerebro lanza ráfagas rápidas llamadas husos del sueño.",
@@ -405,7 +454,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "hold",
+    "side": 1,
+    "seed": 7,
+    "hold": "HUSOS DEL SUEÑO"
+   }
   },
   {
    "text": "Ahí pasas casi la mitad de la noche.",
@@ -458,7 +514,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "talk",
+    "side": -1,
+    "seed": 8,
+    "hold": null
+   }
   },
   {
    "text": "Luego llega el sueño profundo, con ondas delta, lentas y enormes.",
@@ -511,7 +574,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "shock",
+    "side": 1,
+    "seed": 9,
+    "hold": null
+   }
   },
   {
    "text": "En esa fase es casi imposible despertarte, y tu cuerpo libera hormona de crecimiento para reparar tejidos.",
@@ -560,7 +630,14 @@
     3,
     -6
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "sleeper",
+    "act": "shock",
+    "side": -1,
+    "seed": 10,
+    "hold": null
+   }
   },
   {
    "text": "Pero ahí ocurre algo asombroso: tus células cerebrales se encogen, y se abren canales entre ellas.",
@@ -610,7 +687,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "worry",
+    "side": 1,
+    "seed": 11,
+    "hold": null
+   }
   },
   {
    "text": "Por esos canales corre el líquido cefalorraquídeo, que arrastra los residuos acumulados durante el día.",
@@ -662,7 +746,14 @@
     4,
     -6
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "sleeper",
+    "act": "talk",
+    "side": -1,
+    "seed": 12,
+    "hold": null
+   }
   },
   {
    "text": "Entre ellos, una proteína llamada beta amiloide, relacionada con el alzhéimer.",
@@ -712,7 +803,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "hold",
+    "side": 1,
+    "seed": 13,
+    "hold": "BETA AMILOIDE"
+   }
   },
   {
    "text": "Por eso, dormir mal durante años se asocia con más riesgo de enfermedades cerebrales.",
@@ -761,7 +859,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "worry",
+    "side": -1,
+    "seed": 14,
+    "hold": null
+   }
   },
   {
    "text": "Después de unos noventa minutos, llega la fase REM.",
@@ -809,7 +914,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "point",
+    "side": 1,
+    "seed": 15,
+    "hold": null
+   }
   },
   {
    "text": "Aquí tu cerebro se activa casi como si estuvieras despierto, y es cuando tienes los sueños más vívidos.",
@@ -876,7 +988,14 @@
     5,
     -6
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "sleeper",
+    "act": "talk",
+    "side": -1,
+    "seed": 16,
+    "hold": null
+   }
   },
   {
    "text": "Tus ojos se mueven rápido bajo los párpados, y tu cuerpo se paraliza, para que no actúes tus sueños.",
@@ -924,7 +1043,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "present",
+    "side": 1,
+    "seed": 17,
+    "hold": null
+   }
   },
   {
    "text": "Mientras sueñas, tu hipocampo repasa lo que viviste, y lo guarda en la memoria a largo plazo.",
@@ -975,7 +1101,14 @@
     0,
     5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "talk",
+    "side": -1,
+    "seed": 18,
+    "hold": null
+   }
   },
   {
    "text": "Este ciclo se repite entre cuatro y seis veces por noche, cada uno de unos noventa minutos.",
@@ -1041,7 +1174,14 @@
     4,
     -5
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "sleeper",
+    "act": "point",
+    "side": 1,
+    "seed": 19,
+    "hold": null
+   }
   },
   {
    "text": "Por eso, para sentirte descansado, los adultos necesitan entre siete y nueve horas.",
@@ -1101,7 +1241,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "talk",
+    "side": -1,
+    "seed": 20,
+    "hold": null
+   }
   },
   {
    "text": "Y cuando no duermes, tu cerebro lo paga caro.",
@@ -1144,7 +1291,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "present",
+    "side": 1,
+    "seed": 21,
+    "hold": null
+   }
   },
   {
    "text": "Después de veinticuatro horas sin dormir, tus reflejos empeoran como si estuvieras ebrio.",
@@ -1205,7 +1359,14 @@
     0,
     3,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "point",
+    "side": -1,
+    "seed": 22,
+    "hold": null
+   }
   },
   {
    "text": "Tu atención falla, tu memoria se debilita, y tu estado de ánimo se desploma.",
@@ -1257,7 +1418,14 @@
     0,
     4,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "worry",
+    "side": 1,
+    "seed": 23,
+    "hold": null
+   }
   },
   {
    "text": "El sueño no es tiempo perdido: es el mantenimiento que tu cerebro necesita.",
@@ -1308,7 +1476,14 @@
     4,
     -6
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "sleeper",
+    "act": "talk",
+    "side": -1,
+    "seed": 24,
+    "hold": null
+   }
   },
   {
    "text": "Así que esta noche, cuando cierres los ojos, recuerda todo el trabajo que empieza.",
@@ -1359,7 +1534,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "present",
+    "side": 1,
+    "seed": 25,
+    "hold": null
+   }
   },
   {
    "text": "¿Qué otra cosa de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1412,7 +1594,14 @@
     0,
     4,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "sleeper",
+    "act": "wave",
+    "side": -1,
+    "seed": 26,
+    "hold": null
+   }
   }
  ]
 }

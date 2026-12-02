@@ -59,7 +59,8 @@ TL.scenes.forEach((sc,i)=>{const g=new THREE.Group();g.position.x=i*800;scene.ad
  (sc.props||[]).forEach(pp=>{const ob=P[pp.k](pp.o||{});ob.position.set(...(pp.p||[0,0,0]));ob.rotation.y=pp.r||0;if(pp.s)ob.scale.multiplyScalar(pp.s);g.add(ob);if(ob.userData&&ob.userData.upd)ups.push(ob.userData.upd);if(pp.id)ob.userData.id=pp.id});
  const acts=(sc.actors||[]).map((ac,k)=>{const a=actor(ac.k,ac.o||{});a.g.position.set(ac.p[0],ac.y||0,ac.p[1]);a.g.rotation.y=ac.r||0;if(ac.s)a.g.scale.setScalar(ac.s);g.add(a.g);return {a,ac,k}});
  const fxs=(sc.fx||[]).map(f=>{const name=typeof f==='string'?f:f.k;const fn=FX[name](g,F,typeof f==='string'?{}:f);return fn}).filter(Boolean);
- SC.push({g,sc,L,ups,acts,fxs});});
+ let hero=null;if(sc.hero){hero=makeHero(sc.hero);g.add(hero)}
+ SC.push({g,sc,L,ups,acts,fxs,hero});});
 // =============== CÁMARA ===============
 function rig(sc,F,lt,dur){const type=sc.cam||'push',d=sc.d||16,h=sc.h||4,a=sc.a||0;const u=clamp(lt/dur,0,1),e=sm(u);let p,l=F.slice();let f0=(sc.fov||[48,40]);
  switch(type){
@@ -92,6 +93,7 @@ function drawSub(t){const ch=chunks.find(c=>t>=c.t0&&t<c.t1);if(!ch){subEl.style
 const gradeEl=document.getElementById('grade');const fadeEl=document.getElementById('fade');
 const tmpV=new THREE.Vector3();
 window.renderAt=(t)=>{
+ SPEAK=TL.words.some(r=>r.some(w=>t>=w[1]&&t<=w[2]+0.05));
  let si=0;for(let i=0;i<SC.length;i++){if(t>=SC[i].sc.t0)si=i}
  const S_=SC[si],sc=S_.sc;SC.forEach((s,i)=>s.g.visible=i===si);
  const lt=t-sc.t0,dur=Math.max(0.5,(sc.t1||TL.total)-sc.t0),L=S_.L,px=si*800;
@@ -120,7 +122,8 @@ window.renderAt=(t)=>{
  cam.position.set(px+c.p[0]+Math.sin(t*9.1)*sh,c.p[1]+Math.cos(t*7.3)*sh,c.p[2]);cam.lookAt(px+c.l[0],c.l[1],c.l[2]);
  const wh=Math.max(0,1-lt/0.32);cam.rotateY((si%2?1:-1)*wh*wh*0.5);cam.rotateZ((si%2?-1:1)*wh*wh*0.05);
  let amp=0;(sc.hit||[]).forEach(ti=>{const a=lt-ti;if(a>=0&&a<0.7)amp+=0.5*Math.exp(-a*8)});if(amp){cam.rotateX(Math.sin(t*61)*0.014*amp);cam.rotateY(Math.cos(t*53)*0.014*amp);cam.position.y+=Math.sin(t*67)*0.09*amp}
- cam.fov=c.f/punch;cam.updateProjectionMatrix();
+ cam.fov=c.f/punch;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ if(S_.hero){const hp=S_.hero,H=sc.hero;const D=9,hh=Math.tan(cam.fov*Math.PI/360)*D,hw=hh*cam.aspect;const fw=new THREE.Vector3(),rt=new THREE.Vector3(),upv=new THREE.Vector3();cam.getWorldDirection(fw);rt.crossVectors(fw,cam.up).normalize();upv.crossVectors(rt,fw).normalize();const s=(H.hs||0.15)*hh;const side=H.side||-1;const enter=sm(clamp(lt/0.35,0,1));hp.scale.setScalar(s);hp.position.copy(cam.position).addScaledVector(fw,D).addScaledVector(rt,side*hw*(H.x||0.40)).addScaledVector(upv,-hh*(1.2-0.5*enter)-1.95*s);hp.position.sub(S_.g.position);hp.rotation.y=Math.atan2(-fw.x,-fw.z)-side*0.3;hp.userData.upd(lt,t)}
  // luz
  sun.position.set(px+F[0]+L.sun[2][0],L.sun[2][1],F[2]+L.sun[2][2]);sun.target.position.set(px+F[0],0,F[2]);sun.target.updateMatrixWorld();
  {const d=new THREE.Vector3();cam.getWorldDirection(d);const tg=new THREE.Vector3(px+F[0],F[1],F[2]);rim.position.copy(tg).addScaledVector(d,38).add(new THREE.Vector3(10,22,0));rim.target.position.copy(tg);rim.target.updateMatrixWorld();rim.intensity=L.rim}

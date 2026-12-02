@@ -60,7 +60,14 @@
     0,
     6,
     -14
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "point",
+    "side": -1,
+    "seed": 0,
+    "hold": null
+   }
   },
   {
    "text": "Todo empieza en una central eléctrica, donde enormes turbinas giran sin parar.",
@@ -122,7 +129,14 @@
     0,
     6,
     -14
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "shock",
+    "side": 1,
+    "seed": 1,
+    "hold": null
+   }
   },
   {
    "text": "Pueden moverlas con vapor, con el agua de una presa, o con la fuerza del viento.",
@@ -198,7 +212,14 @@
     0,
     8,
     -14
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "talk",
+    "side": -1,
+    "seed": 2,
+    "hold": null
+   }
   },
   {
    "text": "Esas turbinas hacen girar enormes imanes dentro de bobinas de cobre.",
@@ -246,7 +267,14 @@
     0,
     5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "shock",
+    "side": 1,
+    "seed": 3,
+    "hold": null
+   }
   },
   {
    "text": "Y según la ley de Faraday, un imán en movimiento empuja a los electrones del cobre.",
@@ -297,7 +325,14 @@
     5,
     -6
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "engineer",
+    "act": "talk",
+    "side": -1,
+    "seed": 4,
+    "hold": null
+   }
   },
   {
    "text": "Así nace la corriente eléctrica, un río de electrones que empieza a fluir.",
@@ -382,7 +417,14 @@
     2,
     4,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "cheer",
+    "side": 1,
+    "seed": 5,
+    "hold": null
+   }
   },
   {
    "text": "Pero sale con un voltaje enorme: cientos de miles de voltios.",
@@ -445,7 +487,14 @@
     0,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "shock",
+    "side": -1,
+    "seed": 6,
+    "hold": null
+   }
   },
   {
    "text": "¿Por qué tanto? Porque con alto voltaje se pierde mucha menos energía por el camino.",
@@ -494,7 +543,14 @@
     0,
     8,
     -12
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "hold",
+    "side": 1,
+    "seed": 7,
+    "hold": "MUCHA MENOS ENERGÍA"
+   }
   },
   {
    "text": "Por eso viaja por cables gigantes colgados de torres, a veces durante cientos de kilómetros.",
@@ -545,7 +601,14 @@
     0,
     8,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "talk",
+    "side": -1,
+    "seed": 8,
+    "hold": null
+   }
   },
   {
    "text": "Al llegar a tu ciudad, unos transformadores bajan el voltaje poco a poco.",
@@ -608,7 +671,14 @@
     0,
     3,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "present",
+    "side": 1,
+    "seed": 9,
+    "hold": null
+   }
   },
   {
    "text": "Primero a unos once mil voltios, y luego a doscientos veinte, o ciento veinte, según tu país.",
@@ -668,7 +738,14 @@
     0,
     4,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "hold",
+    "side": -1,
+    "seed": 10,
+    "hold": "DOSCIENTOS VEINTE"
+   }
   },
   {
    "text": "Los cables de tu calle llevan esa corriente hasta el transformador que está cerca de tu casa.",
@@ -747,7 +824,14 @@
     2,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "point",
+    "side": 1,
+    "seed": 11,
+    "hold": null
+   }
   },
   {
    "text": "Y entra por la pared, hasta el enchufe.",
@@ -795,7 +879,14 @@
     0,
     4.5,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "talk",
+    "side": -1,
+    "seed": 12,
+    "hold": null
+   }
   },
   {
    "text": "Dentro del enchufe hay dos o tres contactos: fase, neutro, y a veces tierra.",
@@ -836,7 +927,14 @@
     0,
     4.5,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "present",
+    "side": 1,
+    "seed": 13,
+    "hold": null
+   }
   },
   {
    "text": "Pero tu celular no puede usar esa corriente, porque la de la pared cambia de dirección cincuenta o sesenta veces por segundo.",
@@ -928,7 +1026,14 @@
     0,
     4,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "worry",
+    "side": -1,
+    "seed": 14,
+    "hold": null
+   }
   },
   {
    "text": "Por eso existe el cargador: un pequeño aparato que convierte esa corriente alterna en continua.",
@@ -983,7 +1088,14 @@
     2,
     -6
    ],
-   "sp": 0.15
+   "sp": 0.15,
+   "hero": {
+    "role": "engineer",
+    "act": "point",
+    "side": 1,
+    "seed": 15,
+    "hold": null
+   }
   },
   {
    "text": "Además, baja el voltaje a solo cinco voltios.",
@@ -1031,7 +1143,14 @@
     0,
     2,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "hold",
+    "side": -1,
+    "seed": 16,
+    "hold": "CINCO VOLTIOS"
+   }
   },
   {
    "text": "Eso viaja por el cable USB hasta tu teléfono.",
@@ -1106,7 +1225,14 @@
     2,
     2,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "present",
+    "side": 1,
+    "seed": 17,
+    "hold": null
+   }
   },
   {
    "text": "Dentro, la batería de ion de litio guarda esa energía.",
@@ -1156,7 +1282,14 @@
     0,
     3.5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "talk",
+    "side": -1,
+    "seed": 18,
+    "hold": null
+   }
   },
   {
    "text": "Mientras carga, los iones de litio viajan del polo positivo al negativo, y quedan almacenados.",
@@ -1206,7 +1339,14 @@
     0,
     3.5,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "hold",
+    "side": 1,
+    "seed": 19,
+    "hold": "QUEDAN ALMACENADOS"
+   }
   },
   {
    "text": "Cuando usas el teléfono, el proceso se invierte: los iones regresan, y liberan electrones.",
@@ -1257,7 +1397,14 @@
     3.5,
     -6
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "engineer",
+    "act": "talk",
+    "side": -1,
+    "seed": 20,
+    "hold": null
+   }
   },
   {
    "text": "Esos electrones alimentan la pantalla, el procesador, y todo lo que hace tu celular.",
@@ -1299,7 +1446,14 @@
     0,
     5,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "present",
+    "side": 1,
+    "seed": 21,
+    "hold": null
+   }
   },
   {
    "text": "Un dato curioso: los electrones se mueven muy lento, apenas unos milímetros por segundo.",
@@ -1363,7 +1517,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "point",
+    "side": -1,
+    "seed": 22,
+    "hold": null
+   }
   },
   {
    "text": "Lo que viaja casi a la velocidad de la luz es la energía, como una ola.",
@@ -1428,7 +1589,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "point",
+    "side": 1,
+    "seed": 23,
+    "hold": null
+   }
   },
   {
    "text": "Por eso, cuando enciendes un interruptor, la luz aparece al instante.",
@@ -1476,7 +1644,14 @@
     0,
     3,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "talk",
+    "side": -1,
+    "seed": 24,
+    "hold": null
+   }
   },
   {
    "text": "Y por eso tu cargador se calienta un poco: parte de la energía se pierde en forma de calor.",
@@ -1553,7 +1728,14 @@
     3,
     -6
    ],
-   "sp": 0.15
+   "sp": 0.15,
+   "hero": {
+    "role": "engineer",
+    "act": "worry",
+    "side": 1,
+    "seed": 25,
+    "hold": null
+   }
   },
   {
    "text": "Una cadena increíble: del río, el viento, o el gas, hasta tu bolsillo.",
@@ -1617,7 +1799,14 @@
     0,
     6,
     -12
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "shock",
+    "side": -1,
+    "seed": 26,
+    "hold": null
+   }
   },
   {
    "text": "Ahora, cada vez que cargues tu celular, sabrás todo el viaje que hizo esa energía.",
@@ -1671,7 +1860,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "point",
+    "side": 1,
+    "seed": 27,
+    "hold": null
+   }
   },
   {
    "text": "¿Qué otra cosa quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1727,7 +1923,14 @@
     0,
     4,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "engineer",
+    "act": "wave",
+    "side": -1,
+    "seed": 28,
+    "hold": null
+   }
   }
  ]
 }

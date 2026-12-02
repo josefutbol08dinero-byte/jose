@@ -63,7 +63,14 @@
     0,
     6,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "point",
+    "side": -1,
+    "seed": 0,
+    "hold": null
+   }
   },
   {
    "text": "El primer cajero automático del mundo apareció en Londres, en mil novecientos sesenta y siete.",
@@ -111,7 +118,14 @@
     0,
     5,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "present",
+    "side": 1,
+    "seed": 1,
+    "hold": null
+   }
   },
   {
    "text": "Su inventor, John Shepherd-Barron, eligió un código de cuatro dígitos, porque su esposa dijo que no podía recordar más.",
@@ -174,7 +188,14 @@
     0,
     3,
     -3
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "talk",
+    "side": -1,
+    "seed": 2,
+    "hold": null
+   }
   },
   {
    "text": "Hoy, todo empieza con tu tarjeta. Tiene una banda magnética, y un chip con tus datos protegidos.",
@@ -223,7 +244,14 @@
     3,
     -4
    ],
-   "sp": 0.15
+   "sp": 0.15,
+   "hero": {
+    "role": "thief",
+    "act": "point",
+    "side": 1,
+    "seed": 3,
+    "hold": null
+   }
   },
   {
    "text": "Cuando la insertas, el cajero lee ese chip, pero no sabe quién eres todavía.",
@@ -277,7 +305,14 @@
     0,
     5,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "worry",
+    "side": -1,
+    "seed": 4,
+    "hold": null
+   }
   },
   {
    "text": "Por eso te pide tu PIN, un número que solo tú conoces.",
@@ -320,7 +355,14 @@
     0,
     5,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "present",
+    "side": 1,
+    "seed": 5,
+    "hold": null
+   }
   },
   {
    "text": "Mientras lo escribes, el teclado lo cifra al instante, y lo convierte en un código secreto.",
@@ -403,7 +445,14 @@
     5,
     -5
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "banker",
+    "act": "talk",
+    "side": -1,
+    "seed": 6,
+    "hold": null
+   }
   },
   {
    "text": "Eliges cuánto dinero quieres, y es entonces cuando el cajero hace lo más importante: preguntar.",
@@ -453,7 +502,14 @@
     0,
     5,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "hold",
+    "side": 1,
+    "seed": 7,
+    "hold": "PREGUNTAR"
+   }
   },
   {
    "text": "Envía un mensaje seguro, con tu tarjeta, tu PIN cifrado y el monto, hacia la red del banco.",
@@ -564,7 +620,14 @@
     2,
     4,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "talk",
+    "side": -1,
+    "seed": 8,
+    "hold": null
+   }
   },
   {
    "text": "Ese mensaje pasa por una central, y llega hasta el banco que emitió tu tarjeta, esté donde esté.",
@@ -647,7 +710,14 @@
     6,
     -14
    ],
-   "sp": 0.12
+   "sp": 0.12,
+   "hero": {
+    "role": "banker",
+    "act": "present",
+    "side": 1,
+    "seed": 9,
+    "hold": null
+   }
   },
   {
    "text": "Allí, un sistema verifica tres cosas en milisegundos: que tu PIN sea correcto, que tengas saldo, y que no parezca un fraude.",
@@ -700,7 +770,14 @@
     0,
     4,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "point",
+    "side": -1,
+    "seed": 10,
+    "hold": null
+   }
   },
   {
    "text": "Si todo está bien, el banco responde: aprobado, y reserva ese dinero en tu cuenta.",
@@ -776,7 +853,14 @@
     0,
     5,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "point",
+    "side": 1,
+    "seed": 11,
+    "hold": null
+   }
   },
   {
    "text": "Esa respuesta regresa por el mismo camino hasta el cajero, todo en unos dos o tres segundos.",
@@ -869,7 +953,14 @@
     0,
     4,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "point",
+    "side": -1,
+    "seed": 12,
+    "hold": null
+   }
   },
   {
    "text": "Recién entonces, el cajero recibe permiso para soltar el efectivo.",
@@ -920,7 +1011,14 @@
     0,
     4,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "point",
+    "side": 1,
+    "seed": 13,
+    "hold": null
+   }
   },
   {
    "text": "Dentro hay cajas llamadas casetes, llenas de billetes ordenados.",
@@ -969,7 +1067,14 @@
     3,
     -6
    ],
-   "sp": 0.14
+   "sp": 0.14,
+   "hero": {
+    "role": "banker",
+    "act": "talk",
+    "side": -1,
+    "seed": 14,
+    "hold": null
+   }
   },
   {
    "text": "Unos rodillos toman los billetes uno por uno, y los empujan hacia la salida.",
@@ -1008,7 +1113,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "point",
+    "side": 1,
+    "seed": 15,
+    "hold": null
+   }
   },
   {
    "text": "Un sensor mide el grosor de cada billete, para asegurarse de que no se pegue ninguno.",
@@ -1056,7 +1168,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "talk",
+    "side": -1,
+    "seed": 16,
+    "hold": null
+   }
   },
   {
    "text": "Si detecta uno doblado, o dos pegados, los manda a un depósito de rechazo.",
@@ -1105,7 +1224,14 @@
     3,
     -6
    ],
-   "sp": 0.15
+   "sp": 0.15,
+   "hero": {
+    "role": "banker",
+    "act": "present",
+    "side": 1,
+    "seed": 17,
+    "hold": null
+   }
   },
   {
    "text": "Los billetes buenos llegan a la ranura, y por fin ves tu dinero.",
@@ -1156,7 +1282,14 @@
     0,
     4,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "cheer",
+    "side": -1,
+    "seed": 18,
+    "hold": null
+   }
   },
   {
    "text": "Tu cuenta se actualiza, y el banco registra cada retiro en un historial.",
@@ -1202,7 +1335,14 @@
     0,
     4,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "hold",
+    "side": 1,
+    "seed": 19,
+    "hold": "UN HISTORIAL"
+   }
   },
   {
    "text": "Pero ahí no acaba el trabajo: cada cajero tiene cámaras, alarmas, y una caja fuerte de acero.",
@@ -1252,7 +1392,14 @@
     0,
     5,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "worry",
+    "side": -1,
+    "seed": 20,
+    "hold": null
+   }
   },
   {
    "text": "Cuando se acaba el efectivo, un camión blindado llega a rellenarlo, con guardias armados.",
@@ -1311,7 +1458,14 @@
     4,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "present",
+    "side": 1,
+    "seed": 21,
+    "hold": null
+   }
   },
   {
    "text": "Los ladrones también inventaron trucos, como poner lectores falsos sobre la ranura de la tarjeta.",
@@ -1370,7 +1524,14 @@
     0,
     5,
     -5
-   ]
+   ],
+   "hero": {
+    "role": "thief",
+    "act": "hold",
+    "side": -1,
+    "seed": 22,
+    "hold": "LECTORES FALSOS"
+   }
   },
   {
    "text": "Por eso conviene tapar el teclado al escribir tu PIN, y revisar que nada parezca raro.",
@@ -1433,7 +1594,14 @@
     2,
     4,
     -4
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "point",
+    "side": 1,
+    "seed": 23,
+    "hold": null
+   }
   },
   {
    "text": "Un cajero parece una simple puerta al dinero, pero es una máquina conectada al mundo entero.",
@@ -1486,7 +1654,14 @@
     0,
     5,
     -10
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "worry",
+    "side": -1,
+    "seed": 24,
+    "hold": null
+   }
   },
   {
    "text": "¿Qué otra cosa cotidiana quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1541,7 +1716,14 @@
     0,
     5,
     -8
-   ]
+   ],
+   "hero": {
+    "role": "banker",
+    "act": "wave",
+    "side": 1,
+    "seed": 25,
+    "hold": null
+   }
   }
  ]
 }

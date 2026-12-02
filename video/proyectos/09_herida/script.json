@@ -56,7 +56,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": -1,
+    "seed": 0,
+    "hold": null
+   }
   },
   {
    "text": "Todo empieza con un corte, y con algo que ya conoces: la sangre.",
@@ -111,7 +118,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 1,
+    "hold": "LA SANGRE"
+   }
   },
   {
    "text": "La piel tiene tres capas: la epidermis, la dermis, y la grasa que está debajo.",
@@ -169,7 +183,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 2,
+    "hold": null
+   }
   },
   {
    "text": "Un corte profundo rompe pequeños vasos sanguíneos, y la sangre empieza a salir.",
@@ -223,7 +244,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": 1,
+    "seed": 3,
+    "hold": null
+   }
   },
   {
    "text": "Pero en menos de un segundo, el primer sistema de defensa ya se activó.",
@@ -277,7 +305,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "worry",
+    "side": -1,
+    "seed": 4,
+    "hold": null
+   }
   },
   {
    "text": "Los vasos se contraen, se estrechan, para que salga menos sangre.",
@@ -332,7 +367,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 5,
+    "hold": null
+   }
   },
   {
    "text": "Al mismo tiempo, llegan las plaquetas, unos fragmentos diminutos de células, que flotan en tu sangre.",
@@ -386,7 +428,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 6,
+    "hold": null
+   }
   },
   {
    "text": "Al detectar el daño, se pegan a la herida, y se pegan entre sí, formando un tapón.",
@@ -440,7 +489,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 7,
+    "hold": "FORMANDO UN TAPÓN"
+   }
   },
   {
    "text": "Luego, una cadena de reacciones químicas, llamada coagulación, fabrica unas hebras de proteína, la fibrina.",
@@ -495,7 +551,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": -1,
+    "seed": 8,
+    "hold": null
+   }
   },
   {
    "text": "Esas hebras forman una red, que atrapa glóbulos rojos, y el tapón se endurece en un coágulo.",
@@ -549,7 +612,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 9,
+    "hold": null
+   }
   },
   {
    "text": "En pocos minutos, la sangre deja de salir, y la herida queda sellada.",
@@ -603,7 +673,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "worry",
+    "side": -1,
+    "seed": 10,
+    "hold": null
+   }
   },
   {
    "text": "Al secarse, ese coágulo forma la costra, una tirita natural que protege lo que hay debajo.",
@@ -657,7 +734,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": 1,
+    "seed": 11,
+    "hold": null
+   }
   },
   {
    "text": "Pero ahora viene el peligro: la herida es una puerta abierta, y las bacterias intentan entrar.",
@@ -711,7 +795,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "worry",
+    "side": -1,
+    "seed": 12,
+    "hold": null
+   }
   },
   {
    "text": "Entonces llegan los glóbulos blancos, los soldados de tu sistema inmune.",
@@ -760,7 +851,14 @@
     4,
     -6
    ],
-   "sp": 0.16
+   "sp": 0.16,
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 13,
+    "hold": "LOS GLÓBULOS BLANCOS"
+   }
   },
   {
    "text": "Los primeros en llegar son los neutrófilos, que rodean a las bacterias, y se las tragan.",
@@ -814,7 +912,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": -1,
+    "seed": 14,
+    "hold": null
+   }
   },
   {
    "text": "Después aparecen los macrófagos, que limpian restos de células muertas, y dan órdenes para empezar a reconstruir.",
@@ -862,7 +967,14 @@
     0,
     4,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "worry",
+    "side": 1,
+    "seed": 15,
+    "hold": null
+   }
   },
   {
    "text": "Esa lucha es la que causa el enrojecimiento, el calor, y la hinchazón alrededor de una herida.",
@@ -916,7 +1028,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "worry",
+    "side": -1,
+    "seed": 16,
+    "hold": null
+   }
   },
   {
    "text": "Pasados unos días, empiezan a trabajar unas células llamadas fibroblastos.",
@@ -970,7 +1089,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 17,
+    "hold": null
+   }
   },
   {
    "text": "Fabrican colágeno, la proteína que da fuerza a la piel, y rellenan el hueco poco a poco.",
@@ -1024,7 +1150,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 18,
+    "hold": null
+   }
   },
   {
    "text": "También crecen nuevos vasos sanguíneos, que llevan oxígeno y alimento al tejido nuevo.",
@@ -1082,7 +1215,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 19,
+    "hold": "NUEVOS VASOS SANGUÍNEOS"
+   }
   },
   {
    "text": "Mientras tanto, las células de la superficie se mueven, hasta cubrir la herida por completo.",
@@ -1137,7 +1277,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "worry",
+    "side": -1,
+    "seed": 20,
+    "hold": null
+   }
   },
   {
    "text": "Por eso la costra pica: tus nervios y tus células se están regenerando.",
@@ -1187,7 +1334,14 @@
     0,
     5,
     -3
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "present",
+    "side": 1,
+    "seed": 21,
+    "hold": null
+   }
   },
   {
    "text": "Y es mejor no arrancarla, porque romperías la reparación, y podría quedar una cicatriz más grande.",
@@ -1234,7 +1388,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "talk",
+    "side": -1,
+    "seed": 22,
+    "hold": null
+   }
   },
   {
    "text": "En las siguientes semanas, el colágeno se reorganiza, y la nueva piel se vuelve más resistente.",
@@ -1289,7 +1450,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "point",
+    "side": 1,
+    "seed": 23,
+    "hold": null
+   }
   },
   {
    "text": "Pero la piel reparada nunca queda igual: alcanza cerca del ochenta por ciento de su fuerza original.",
@@ -1336,7 +1504,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "shock",
+    "side": -1,
+    "seed": 24,
+    "hold": null
+   }
   },
   {
    "text": "Esa es la cicatriz: una marca pálida, que cuenta la historia de tu herida.",
@@ -1390,7 +1565,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "hold",
+    "side": 1,
+    "seed": 25,
+    "hold": "UNA MARCA PÁLIDA"
+   }
   },
   {
    "text": "Y todo eso ocurrió sin que pensaras en nada: un equipo perfecto, trabajando por ti.",
@@ -1455,7 +1637,14 @@
     0,
     3,
     -6
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "cheer",
+    "side": -1,
+    "seed": 26,
+    "hold": null
+   }
   },
   {
    "text": "¿Qué otra cosa de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
@@ -1514,7 +1703,14 @@
    "fov": [
     44,
     38
-   ]
+   ],
+   "hero": {
+    "role": "doctor",
+    "act": "wave",
+    "side": 1,
+    "seed": 27,
+    "hold": null
+   }
   }
  ]
 }
