@@ -18,7 +18,9 @@ ends = starts[1:] + [TOTAL]
 words = []
 for i, (txt, d) in enumerate(zip(meta["text"], meta["dur"])):
     ws = txt.split()
-    wt = np.array([len(w) + 2 for w in ws], float); wt = wt / wt.sum() * (d - 0.15)
+    import re as _re
+    syl = lambda w: max(1, len(_re.findall(r'[aeiouáéíóúü]+', w.lower()))) + (1.2 if w[-1] in ',.:;' else 0)
+    wt = np.array([syl(w) + 0.5 for w in ws], float); wt = wt / wt.sum() * (d - 0.15)
     t0 = starts[i] + 0.2; out = []
     for w, dw in zip(ws, wt):
         out.append([w, round(t0, 3), round(t0 + dw, 3)]); t0 += dw

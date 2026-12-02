@@ -2,8 +2,11 @@
 html,body{margin:0;background:#000;overflow:hidden}
 #wrap{position:relative;width:1080px;height:1920px}
 canvas{display:block;width:1080px;height:1920px}
-#sub{position:absolute;left:40px;right:40px;top:1290px;text-align:center;font:900 92px/1.05 "DejaVu Sans","Liberation Sans",Arial,sans-serif;font-weight:900;color:#fff;
- -webkit-text-stroke:14px #000;paint-order:stroke fill;letter-spacing:1px;text-shadow:0 8px 0 #000;text-transform:none}
+#sub{position:absolute;left:60px;right:60px;top:1130px;height:300px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 40px;text-align:center;
+ font-family:"Inter","DejaVu Sans",Arial,sans-serif;font-weight:900;font-size:104px;line-height:1.08;text-transform:uppercase;letter-spacing:-1px;color:#fff}
+#sub span{display:inline-block;-webkit-text-stroke:16px #0b0b0f;paint-order:stroke fill;filter:drop-shadow(0 10px 0 rgba(0,0,0,.55)) drop-shadow(0 14px 18px rgba(0,0,0,.45));transition:none}
+#sub span.on{color:#FFD21F}
+#sub span.off{color:#fff}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);pointer-events:none}
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 </style></head><body><div id="wrap"><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div><div id="fade"></div></div>
@@ -241,10 +244,22 @@ const st=[];
    const k=keyCam(lt,[[0,[4,2.6,15],[0,2.8,0],54],[3.5,[-2.5,3.2,8],[0,2.8,0],46],[7,[0,2.0,6],[0,3,0],40],[11,[0,3,4],[0,3,0],40]]);
    return{p:[k.p[0],k.p[1],z0+k.p[2]],l:[k.l[0],k.l[1],z0+k.l[2]],f:k.f}},light:[30,60,10+0]};}
 
-// ---------- subtítulos ----------
+// ---------- subtítulos (palabra activa resaltada) ----------
 const subEl=document.getElementById('sub');const chunks=[];
-TL.words.forEach(sc=>{let i=0;while(i<sc.length){const n=(sc.length-i>=4&&sc[i][0].length<5)?3:(sc.length-i===3?3:2);const grp=sc.slice(i,i+Math.min(n,sc.length-i));chunks.push({t0:grp[0][1],t1:grp[grp.length-1][2]+0.25,txt:grp.map(w=>w[0]).join(' ')});i+=grp.length}});
-for(let i=0;i<chunks.length-1;i++)chunks[i].t1=Math.min(chunks[i].t1,chunks[i+1].t0+0.02);
+TL.words.forEach(sc=>{let i=0;while(i<sc.length){let n=2;const rest=sc.length-i;if(rest===3||rest===5)n=3;else if(sc[i][0].length<=3&&rest>=3)n=3;n=Math.min(n,rest);
+ let grp=sc.slice(i,i+n);const cut=grp.findIndex((w,k)=>k<grp.length-1&&/[.:?!]$/.test(w[0]));if(cut>=0){grp=grp.slice(0,cut+1);n=grp.length}const txt=grp.map(w=>w[0]).join(' ');if(txt.length>22&&grp.length>1){grp.pop();n--}
+ chunks.push({t0:grp[0][1],t1:grp[grp.length-1][2]+0.3,ws:grp});i+=n}});
+for(let i=0;i<chunks.length-1;i++)chunks[i].t1=Math.min(chunks[i].t1,chunks[i+1].t0);
+let lastChunk=null;
+function drawSub(t){const ch=chunks.find(c=>t>=c.t0&&t<c.t1);
+ if(!ch){subEl.style.opacity=0;lastChunk=null;return}
+ if(lastChunk!==ch){subEl.innerHTML=ch.ws.map(w=>`<span>${w[0].replace(/[¡¿]/g,m=>m)}</span>`).join('');lastChunk=ch}
+ subEl.style.opacity=1;
+ [...subEl.children].forEach((sp,k)=>{const w=ch.ws[k];const act=t>=w[1]&&t<w[2]+0.02;const age=clamp((t-w[1])/0.14,0,1);
+  sp.className=act?'on':(t>=w[2]?'off':'off');
+  const pop=act?1+0.16*Math.sin(Math.min(age,1)*Math.PI)*(1-age*0.2)+0.04:1;sp.style.transform=`scale(${pop})`;
+  sp.style.opacity=t>=w[1]-0.02?1:0.35});
+ const a=clamp((t-ch.t0)/0.1,0,1);subEl.style.transform=`translateY(${(1-a)*18}px)`;}
 
 // ---------- render ----------
 window.renderAt=(t)=>{
@@ -259,8 +274,7 @@ window.renderAt=(t)=>{
  const L=st[si].light;sun.position.set(px+L[0]+c.p[0]*0.0,L[1],L[2]);sun.target.position.set(px+c.l[0],0,c.l[2]);sun.target.updateMatrixWorld();
  sun.shadow.camera.left=sun.shadow.camera.bottom=-30;sun.shadow.camera.right=sun.shadow.camera.top=30;sun.shadow.camera.updateProjectionMatrix();
  renderer.render(scene,cam);
- const ch=chunks.find(c=>t>=c.t0&&t<c.t1);
- if(ch){subEl.textContent=ch.txt;const a=clamp((t-ch.t0)/0.12,0,1);subEl.style.opacity=1;subEl.style.transform=`scale(${0.8+0.2*(1+Math.sin((a-1)*1.57))})`}else subEl.style.opacity=0;
+ drawSub(t);
  return si;};
 window.ready=true;
 </script></body></html>
