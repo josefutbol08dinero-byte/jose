@@ -20,6 +20,27 @@
       "stage": "cut"
      },
      "s": 1.2
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 0,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -76,6 +97,27 @@
       "stage": "cut"
      },
      "s": 1.3
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -5.06,
+      0,
+      7.2
+     ],
+     "r": 0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "present",
+      "seed": 1,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -189,6 +231,27 @@
       "stage": "cut"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -5.06,
+      0,
+      7.2
+     ],
+     "r": 0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 3,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -243,6 +306,27 @@
       "stage": "cut"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 4,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -352,6 +436,27 @@
       "stage": "platelets"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "talk",
+      "seed": 6,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -406,6 +511,27 @@
       "stage": "platelets"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -5.06,
+      0,
+      7.2
+     ],
+     "r": 0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 7,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -515,6 +641,27 @@
       "stage": "clot"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -5.06,
+      0,
+      7.2
+     ],
+     "r": 0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "present",
+      "seed": 9,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -569,6 +716,27 @@
       "stage": "clot"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 10,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -677,6 +845,27 @@
       "stage": "wbc"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 12,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -729,6 +918,27 @@
      "r": 0,
      "o": {},
      "s": 1.2
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -2.53,
+      0,
+      0.6
+     ],
+     "r": 0.45,
+     "s": 1.1,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 13,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -832,6 +1042,27 @@
      "r": 0,
      "o": {},
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -2.3,
+      0,
+      0.0
+     ],
+     "r": 0.45,
+     "s": 1.0,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 15,
+      "look": [
+       0,
+       4,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -882,6 +1113,27 @@
       "stage": "wbc"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 16,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -990,6 +1242,27 @@
       "stage": "heal"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "talk",
+      "seed": 18,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1057,6 +1330,27 @@
       "stage": "heal"
      },
      "s": 1.0
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -5.06,
+      0,
+      7.2
+     ],
+     "r": 0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "point",
+      "seed": 19,
+      "look": [
+       0,
+       3,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1207,6 +1501,27 @@
       "stage": "heal"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "talk",
+      "seed": 22,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1309,6 +1624,27 @@
       "stage": "scar"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      5.06,
+      0,
+      7.2
+     ],
+     "r": -0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "shock",
+      "seed": 24,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],
@@ -1356,6 +1692,27 @@
       "stage": "scar"
      },
      "s": 1.4
+    },
+    {
+     "k": "puppet",
+     "p": [
+      -5.06,
+      0,
+      7.2
+     ],
+     "r": 0.45,
+     "s": 1.8,
+     "auto": true,
+     "o": {
+      "role": "doctor",
+      "act": "worry",
+      "seed": 25,
+      "look": [
+       0,
+       2,
+       -6
+      ]
+     }
     }
    ],
    "actors": [],

@@ -77,7 +77,7 @@ function drawOverlays(t,sc){const lt=t-sc.t0;const list=sc.ov||[];let html='';
   else if(o.k==='panel')html+=`<div class="panel" style="opacity:${op};transform:translateX(-50%) scale(${sc_})">${(o.rows||[]).map(r=>`<div class="row ${r[1]||''}">${r[0]}</div>`).join('')}</div>`});
  ovEl.innerHTML=html}
 const subTop=document.createElement('div');subTop.id='subtop';document.getElementById('wrap').appendChild(subTop);
-const xchunks=[];TL.words.forEach(sc=>{let i=0;while(i<sc.length){let n=0,len=0;while(i+n<sc.length&&n<6&&len+sc[i+n][0].length<=30){len+=sc[i+n][0].length+1;n++;if(/[.!?…]$/.test(sc[i+n-1][0]))break}if(n===0)n=1;const grp=sc.slice(i,i+n);xchunks.push(grp);i+=n}});
+const xchunks=[];TL.words.forEach(sc=>{let i=0;while(i<sc.length){let n=0,len=0;while(i+n<sc.length&&n<9&&len+sc[i+n][0].length<=44){len+=sc[i+n][0].length+1;n++;if(/[.!?…]$/.test(sc[i+n-1][0]))break}if(n===0)n=1;const grp=sc.slice(i,i+n);xchunks.push(grp);i+=n}});
 function drawSubTop(t){let ch=null,ci=0;for(const g of xchunks){const t0=g[0][1],t1=g[g.length-1][2]+0.35;if(t>=t0&&t<t1){ch=g;break}}
  if(!ch){subTop.style.opacity=0;return}
  let cur=0;for(let k=0;k<ch.length;k++)if(t>=ch[k][1])cur=k;
