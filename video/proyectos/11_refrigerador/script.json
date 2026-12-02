@@ -1,0 +1,1555 @@
+{
+ "title": "Cómo funciona un refrigerador",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que tu refrigerador no crea frío, sino que roba el calor de tu comida, y lo saca a la cocina?",
+   "key": "roba el calor",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "fridge",
+     "p": [
+      0,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "thermo",
+     "p": [
+      9,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "col": "#5ab0ff",
+      "level": 0.2
+     },
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "NO CREA FRÍO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¡LO ROBA!",
+     "x": 50,
+     "y": 50,
+     "t": 1.8,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -7
+   ]
+  },
+  {
+   "text": "Parece magia, pero en realidad el frío no existe: solo existe más o menos calor.",
+   "key": "más o menos calor",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "thermo",
+     "p": [
+      -5,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "col": "#5ab0ff",
+      "level": 0.15
+     },
+     "s": 1.2
+    },
+    {
+     "k": "thermo",
+     "p": [
+      5,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "col": "#d9301e",
+      "level": 0.85
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL FRÍO NO EXISTE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SOLO MÁS O MENOS CALOR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Y el calor siempre se mueve solo de lo caliente a lo frío, nunca al revés.",
+   "key": "de lo caliente a lo frío",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "thermo",
+     "p": [
+      -7,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "col": "#d9301e",
+      "level": 0.85
+     },
+     "s": 1.2
+    },
+    {
+     "k": "thermo",
+     "p": [
+      7,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "col": "#5ab0ff",
+      "level": 0.2
+     },
+     "s": 1.2
+    },
+    {
+     "k": "flow",
+     "p": [
+      -4,
+      5,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        0,
+        0
+       ]
+      ],
+      "n": 8,
+      "col": "#ff8a3a",
+      "speed": 0.3,
+      "rad": 0.3,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CALOR SE VA A LO FRÍO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Para forzarlo a ir al revés, necesitas gastar energía, y eso hace un motor eléctrico llamado compresor.",
+   "key": "un motor eléctrico llamado compresor",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL COMPRESOR",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "GASTAR ENERGÍA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Dentro de los tubos circula un líquido especial, llamado refrigerante, que cambia entre líquido y gas.",
+   "key": "el refrigerante",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL REFRIGERANTE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LÍQUIDO ↔ GAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 52,
+   "h": 7,
+   "a": 6,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Empecemos por el compresor. Aprieta el gas, y lo calienta mucho, como cuando inflas una pelota con una bomba.",
+   "key": "lo calienta mucho",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "1 · COMPRESIÓN",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "GAS CALIENTE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Ese gas caliente y a presión sube a unos tubos que están detrás, o debajo de tu refrigerador.",
+   "key": "detrás, o debajo",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    },
+    {
+     "k": "person",
+     "p": [
+      -18,
+      0,
+      -3
+     ],
+     "r": 0.5,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "2 · EL CONDENSADOR",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LOS TUBOS DE ATRÁS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Allí, el calor se escapa al aire de la cocina, y el gas se enfría hasta convertirse en líquido.",
+   "key": "se enfría hasta convertirse en líquido",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CALOR SALE A LA COCINA",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "GAS → LÍQUIDO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Por eso, la parte de atrás de tu refrigerador siempre está tibia.",
+   "key": "siempre está tibia",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "fridge",
+     "p": [
+      0,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {
+      "open": 0
+     },
+     "s": 1.0
+    },
+    {
+     "k": "flow",
+     "p": [
+      -4,
+      16,
+      -9
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        5,
+        0
+       ]
+      ],
+      "n": 6,
+      "col": "#ff6a3a",
+      "speed": 0.35,
+      "rad": 0.35,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA PARTE DE ATRÁS, TIBIA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "CALOR AFUERA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -7
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Ahora viene el truco: el líquido pasa por una válvula muy estrecha, y su presión cae de golpe.",
+   "key": "su presión cae de golpe",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "3 · LA VÁLVULA DE EXPANSIÓN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LA PRESIÓN CAE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Al bajar la presión, el líquido se enfría muchísimo, y empieza a evaporarse.",
+   "key": "se enfría muchísimo",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SE ENFRÍA MUCHÍSIMO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "EMPIEZA A EVAPORARSE",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 52,
+   "h": 7,
+   "a": 5,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Ese líquido helado entra a unos tubos que están dentro de tu refrigerador, llamados evaporador.",
+   "key": "el evaporador",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    },
+    {
+     "k": "fridge",
+     "p": [
+      18,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "4 · EL EVAPORADOR",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "DENTRO DEL REFRIGERADOR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Como está más frío que tu comida, absorbe su calor, igual que una esponja absorbe agua.",
+   "key": "absorbe su calor",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ABSORBE EL CALOR DE TU COMIDA",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "COMO UNA ESPONJA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Al absorber ese calor, el líquido se evapora por completo, y vuelve a ser gas.",
+   "key": "vuelve a ser gas",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LÍQUIDO → GAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SE EVAPORA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 52,
+   "h": 7,
+   "a": 5,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Ese gas frío regresa al compresor, y todo el ciclo vuelve a empezar, una y otra vez.",
+   "key": "una y otra vez",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UN CICLO SIN FIN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 52,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Así, el calor viaja de dentro hacia afuera, y tu comida se mantiene fría.",
+   "key": "de dentro hacia afuera",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "fridge",
+     "p": [
+      0,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {
+      "open": 0
+     },
+     "s": 1.0
+    },
+    {
+     "k": "flow",
+     "p": [
+      -8,
+      6,
+      -7
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -10,
+        0,
+        0
+       ]
+      ],
+      "n": 6,
+      "col": "#ff8a3a",
+      "speed": 0.3,
+      "rad": 0.35,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CALOR VIAJA HACIA AFUERA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "COMIDA FRÍA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -7
+   ]
+  },
+  {
+   "text": "Un termostato mide la temperatura, y apaga el compresor cuando ya hace suficiente frío.",
+   "key": "un termostato",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "thermo",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "col": "#5ab0ff"
+     },
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL TERMOSTATO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "APAGA EL COMPRESOR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ]
+  },
+  {
+   "text": "Por eso a veces escuchas un zumbido que de pronto se detiene: es el compresor, encendiéndose y apagándose.",
+   "key": "un zumbido",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "cycle",
+     "p": [
+      0,
+      8,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "ZUMBIDO → SILENCIO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ENCIENDE Y APAGA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 52,
+   "h": 7,
+   "a": 5,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Normalmente, el refrigerador está a unos cuatro grados, y el congelador, a menos dieciocho.",
+   "key": "menos dieciocho",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "thermo",
+     "p": [
+      -5,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "col": "#5ab0ff",
+      "level": 0.35
+     },
+     "s": 1.2
+    },
+    {
+     "k": "thermo",
+     "p": [
+      5,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "col": "#5ab0ff",
+      "level": 0.12
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "4 °C  ·  −18 °C",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "REFRIGERADOR · CONGELADOR",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -5
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Antes de los refrigeradores, la gente guardaba bloques de hielo, en cajas de madera llamadas neveras.",
+   "key": "bloques de hielo",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "icebox",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "person",
+     "p": [
+      -8,
+      0,
+      -3
+     ],
+     "r": 0.3,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA NEVERA DE HIELO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ANTES DEL REFRIGERADOR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "El principio del refrigerador moderno se patentó en mil ochocientos treinta y cuatro, y llegó a las casas muchas décadas después.",
+   "key": "mil ochocientos treinta y cuatro",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "news",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "title": "PATENTE",
+      "lines": [
+       "1834",
+       "COMPRESIÓN DE",
+       "VAPOR"
+      ]
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "1834",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "LA PATENTE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Los primeros refrigerantes dañaban la capa de ozono, y por eso el mundo acordó dejar de usarlos.",
+   "key": "la capa de ozono",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "globe",
+     "p": [
+      0,
+      6,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "rad": 7
+     }
+    },
+    {
+     "k": "flow",
+     "p": [
+      0,
+      12,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        6,
+        0
+       ]
+      ],
+      "n": 6,
+      "col": "#ff6a3a",
+      "speed": 0.3,
+      "rad": 0.3,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA CAPA DE OZONO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SE DEJARON DE USAR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 28,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -12
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Hoy se usan gases más seguros, y los refrigeradores son mucho más eficientes que antes.",
+   "key": "más eficientes",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "fridge",
+     "p": [
+      0,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {
+      "open": 0
+     },
+     "s": 1.0
+    },
+    {
+     "k": "bars",
+     "p": [
+      14,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       10,
+       8,
+       6,
+       4,
+       3
+      ],
+      "h": 8,
+      "colors": [
+       "#3aa56b"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MÁS EFICIENTES",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "GASES MÁS SEGUROS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 36,
+   "h": 6,
+   "a": 6,
+   "focus": [
+    4,
+    6,
+    -6
+   ]
+  },
+  {
+   "text": "Un buen consejo: no pongas comida caliente dentro, y mantén limpios los tubos de atrás.",
+   "key": "los tubos de atrás",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "fridge",
+     "p": [
+      0,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {
+      "open": 0
+     },
+     "s": 1.0
+    },
+    {
+     "k": "person",
+     "p": [
+      9,
+      0,
+      -3
+     ],
+     "r": -0.4,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "TIP: COMIDA FRÍA, TUBOS LIMPIOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 34,
+   "h": 6,
+   "a": 6,
+   "focus": [
+    2,
+    8,
+    -7
+   ]
+  },
+  {
+   "text": "Así ahorras energía, y tu refrigerador te dura más.",
+   "key": "ahorras energía",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       10,
+       7,
+       5
+      ],
+      "h": 8,
+      "colors": [
+       "#3aa56b",
+       "#e8c23a",
+       "#d9301e"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "AHORRA ENERGÍA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -5
+   ]
+  },
+  {
+   "text": "La próxima vez que abras la puerta, recuerda: dentro hay una bomba de calor, trabajando para ti.",
+   "key": "una bomba de calor",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "fridge",
+     "p": [
+      0,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "UNA BOMBA DE CALOR",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -7
+   ]
+  },
+  {
+   "text": "¿Qué otro aparato quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "fridge",
+     "p": [
+      0,
+      0,
+      -7
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 34,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -9
+   ]
+  }
+ ]
+}

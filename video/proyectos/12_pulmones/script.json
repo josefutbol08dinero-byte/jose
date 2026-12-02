@@ -1,0 +1,1405 @@
+{
+ "title": "Qué pasa dentro de tus pulmones cuando respiras",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "¿Sabías que tus pulmones tienen unos cuatrocientos ochenta millones de bolsitas diminutas, y que respiras unas veinte mil veces al día?",
+   "key": "veinte mil veces al día",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "20.000 RESPIRACIONES",
+     "sub": "AL DÍA",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "¡SIN PARAR!",
+     "x": 50,
+     "y": 52,
+     "t": 2.0,
+     "d": 2.4,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Respirar parece simple, pero es un trabajo en equipo entre tus músculos, tus pulmones y tu sangre.",
+   "key": "un trabajo en equipo",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MÚSCULOS · PULMONES · SANGRE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Todo empieza con un músculo en forma de cúpula, bajo tus pulmones, llamado diafragma.",
+   "key": "el diafragma",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "opacity": 0.5
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL DIAFRAGMA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UN MÚSCULO EN CÚPULA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Cuando inhalas, el diafragma se contrae y baja, y tus costillas se abren hacia afuera.",
+   "key": "se contrae y baja",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "rate": 1.0
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "INHALAR: EL DIAFRAGMA BAJA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SE ABRE EL PECHO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 44,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Eso agranda el espacio dentro de tu pecho, y baja la presión, así que el aire entra, empujado por la atmósfera.",
+   "key": "baja la presión",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "rate": 1.0
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "MENOS PRESIÓN",
+     "sub": "EL AIRE ENTRA SOLO",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "El aire pasa por la nariz, donde se calienta, se humedece, y se filtra.",
+   "key": "se calienta, se humedece, y se filtra",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "person",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.8
+    },
+    {
+     "k": "flow",
+     "p": [
+      2,
+      5.5,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "pts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        -1.5,
+        0,
+        0
+       ]
+      ],
+      "n": 6,
+      "col": "#9fe8ff",
+      "speed": 0.5,
+      "rad": 0.2,
+      "tube": false
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA NARIZ: CALIENTA Y FILTRA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -4
+   ]
+  },
+  {
+   "text": "Después baja por la tráquea, un tubo reforzado con anillos de cartílago, para que no se cierre.",
+   "key": "la tráquea",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "opacity": 0.4
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA TRÁQUEA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ANILLOS DE CARTÍLAGO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Por dentro está cubierta de mucosidad, y de pelitos diminutos llamados cilios, que atrapan el polvo y los gérmenes.",
+   "key": "los cilios",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "opacity": 0.4
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MOCO + CILIOS: UNA TRAMPA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "ATRAPAN EL POLVO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 44,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Los cilios empujan ese moco hacia arriba, y por eso a veces toses o carraspeas.",
+   "key": "toses o carraspeas",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "person",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡COF!",
+     "x": 50,
+     "y": 46,
+     "t": 0.8,
+     "d": 2.4,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "LA TOS EXPULSA EL MOCO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -4
+   ]
+  },
+  {
+   "text": "La tráquea se divide en dos bronquios, uno para cada pulmón, y estos se ramifican como un árbol al revés.",
+   "key": "un árbol al revés",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "opacity": 0.35
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LOS BRONQUIOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UN ÁRBOL AL REVÉS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Esas ramas se hacen cada vez más delgadas, hasta llegar a unos veintitrés niveles de ramificación.",
+   "key": "veintitrés niveles",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "opacity": 0.3
+     },
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "23 NIVELES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "RAMAS CADA VEZ MÁS FINAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Y en la punta de cada ramita, hay un racimo de bolsitas llamadas alvéolos.",
+   "key": "los alvéolos",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "alveoli",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LOS ALVÉOLOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "UN RACIMO DE BOLSITAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Tienes cerca de cuatrocientos ochenta millones, y si los desplegaras, cubrirían unos setenta metros cuadrados.",
+   "key": "setenta metros cuadrados",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "alveoli",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {
+      "n": 40,
+      "cols": 10,
+      "face": 0
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "480 MILLONES",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "≈ 70 m² DE SUPERFICIE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 34,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ],
+   "sp": 0.1
+  },
+  {
+   "text": "Cada alvéolo está rodeado de capilares, unos vasos sanguíneos tan finos, que los glóbulos rojos pasan en fila.",
+   "key": "en fila",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "alveoli",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "CAPILARES: VASOS FINÍSIMOS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "PASAN EN FILA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 30,
+   "h": 3,
+   "a": 5,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Entre el aire y la sangre, solo hay una pared más delgada que una hoja de papel, millones de veces.",
+   "key": "más delgada que una hoja de papel",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "alveoli",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "PARED ULTRAFINA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "AIRE ↔ SANGRE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "Ahí ocurre la magia: el oxígeno pasa del aire a la sangre, y el dióxido de carbono sale de la sangre al aire.",
+   "key": "el oxígeno pasa del aire a la sangre",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "alveoli",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "O₂ ENTRA · CO₂ SALE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "EL INTERCAMBIO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ],
+   "sp": 0.14
+  },
+  {
+   "text": "Este proceso se llama intercambio de gases, y ocurre de forma natural, sin gastar energía.",
+   "key": "sin gastar energía",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "alveoli",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "INTERCAMBIO DE GASES · DIFUSIÓN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 26,
+   "h": 3,
+   "a": 5,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "El oxígeno se pega a una proteína de los glóbulos rojos, llamada hemoglobina, que lo transporta por todo el cuerpo.",
+   "key": "la hemoglobina",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "capillary",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 14
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "HEMOGLOBINA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "TRANSPORTA EL OXÍGENO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -6
+   ]
+  },
+  {
+   "text": "La sangre rica en oxígeno vuelve al corazón, y este la bombea hacia cada célula de tu cuerpo.",
+   "key": "hacia cada célula",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 12,
+      "face": 0
+     }
+    },
+    {
+     "k": "rbc",
+     "p": [
+      0,
+      6,
+      -14
+     ],
+     "r": 0,
+     "o": {
+      "n": 18
+     },
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "CADA CÉLULA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "SANGRE OXIGENADA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 30,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ]
+  },
+  {
+   "text": "Al exhalar, el diafragma se relaja y sube, los pulmones se encogen, y el aire sale, cargado de dióxido de carbono.",
+   "key": "dióxido de carbono",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "rate": 1.0
+     },
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EXHALAR: EL DIAFRAGMA SUBE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "SALE EL CO₂",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "drift",
+   "d": 44,
+   "h": 4,
+   "a": 6,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Curiosamente, el aire que exhalas todavía tiene cerca de un dieciséis por ciento de oxígeno.",
+   "key": "dieciséis por ciento de oxígeno",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      -6,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       21
+      ],
+      "h": 8,
+      "colors": [
+       "#5ab0ff"
+      ]
+     }
+    },
+    {
+     "k": "bars",
+     "p": [
+      6,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       16
+      ],
+      "h": 6.095238095238095,
+      "colors": [
+       "#9fe8ff"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "21 %  →  16 %",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "OXÍGENO: INHALAS → EXHALAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -5
+   ]
+  },
+  {
+   "text": "Por eso la respiración de boca a boca puede salvar una vida.",
+   "key": "salvar una vida",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "person",
+     "p": [
+      -4,
+      0,
+      -4
+     ],
+     "r": 0.4,
+     "o": {
+      "seed": 2
+     },
+     "s": 1.5
+    },
+    {
+     "k": "person",
+     "p": [
+      4,
+      0,
+      -4
+     ],
+     "r": -0.4,
+     "o": {
+      "seed": 5
+     },
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA RESPIRACIÓN DE BOCA A BOCA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ]
+  },
+  {
+   "text": "Y lo que te obliga a respirar no es la falta de oxígeno, sino el exceso de dióxido de carbono.",
+   "key": "el exceso de dióxido de carbono",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "brain",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "spot": true
+     },
+     "s": 1.1
+    },
+    {
+     "k": "bars",
+     "p": [
+      12,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       3,
+       5,
+       8,
+       12
+      ],
+      "h": 9,
+      "colors": [
+       "#9aa0aa"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EL CEREBRO MIDE EL CO₂",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "NO ES EL OXÍGENO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "orbit",
+   "d": 30,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    2,
+    5,
+    -6
+   ],
+   "sp": 0.12
+  },
+  {
+   "text": "Por eso, cuando aguantas la respiración, sientes ese deseo urgente de respirar: es tu cerebro, avisando.",
+   "key": "tu cerebro, avisando",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "person",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¡NECESITO AIRE!",
+     "x": 50,
+     "y": 44,
+     "t": 0.8,
+     "d": 2.6,
+     "r": -6
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -4
+   ]
+  },
+  {
+   "text": "Tus pulmones trabajan sin descanso, desde tu primer llanto hasta tu último aliento.",
+   "key": "sin descanso",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "SIN DESCANSO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "pull",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "Así que respira profundo, y agradécele a esos millones de bolsitas, que hoy te mantienen vivo.",
+   "key": "millones de bolsitas",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.3
+    },
+    {
+     "k": "alveoli",
+     "p": [
+      0,
+      5,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RESPIRA PROFUNDO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 44,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  },
+  {
+   "text": "¿Qué otra parte de tu cuerpo quieres entender? Escríbelo en los comentarios, y sígueme para el siguiente video.",
+   "key": "Escríbelo en los comentarios",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "lungs",
+     "p": [
+      0,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -22
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.0,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 44,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    8,
+    -6
+   ]
+  }
+ ]
+}
