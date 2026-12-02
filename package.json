@@ -4,7 +4,11 @@
   "description": "Animaciones 3D",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Test3D out/test3d.mp4",
+    "still": "remotion still src/index.ts Test3D out/test3d.png --frame=60",
+    "typecheck": "tsc"
   },
   "repository": {
     "type": "git",
