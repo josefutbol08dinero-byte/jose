@@ -5,12 +5,11 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 const QS=new URLSearchParams(location.search);const PROJ=QS.get('proj');const POST=QS.get('post')!=='0';const DOF=QS.get('dof')!=='0';
-const TL=await (await fetch(`proyectos/${PROJ}/timeline.json`)).json();
 const rt=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:4});
 const composer=new EffectComposer(renderer,rt);composer.setPixelRatio(1);composer.setSize(W,H);
 composer.addPass(new RenderPass(scene,cam));
 const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),0.3,0.6,0.9);composer.addPass(bloom);
-const bokeh=new BokehPass(scene,cam,{focus:20,aperture:0.00006,maxblur:0.006});if(DOF)composer.addPass(bokeh);
+const bokeh=new BokehPass(scene,cam,{focus:20,aperture:0.00006,maxblur:0.006});if(DOF&&!SOFT)composer.addPass(bokeh);
 composer.addPass(new OutputPass());
 
 // =============== ACCIONES ===============
@@ -73,6 +72,7 @@ function rig(sc,F,lt,dur){const type=sc.cam||'push',d=sc.d||16,h=sc.h||4,a=sc.a|
   case 'truck':{const x=lerp(-d*0.5,d*0.5,e);p=[F[0]+x+a,F[1]+h,F[2]+d];l=[F[0]+x*0.85,F[1],F[2]];break}
   case 'top':p=[F[0],F[1]+d*1.1,F[2]+3+d*0.25*(1-e)];break;
   case 'dolly':p=[F[0]+a,F[1]+h,F[2]+lerp(d*1.3,d*0.55,e)];f0=[lerp(30,60,e),lerp(30,60,e)];break;
+  case 'drift':p=[F[0]+lerp(-a,a,e),F[1]+h,F[2]+d];l=[F[0]+lerp(a*0.3,-a*0.3,e),F[1],F[2]];break;
   case 'static':p=[F[0]+a,F[1]+h,F[2]+d];break;
   default:p=[F[0],F[1]+h,F[2]+d];
  }
@@ -100,8 +100,9 @@ window.renderAt=(t)=>{
  hemi.color.set(L.hemi[0]);hemi.groundColor.set(L.hemi[1]);hemi.intensity=L.hemi[2];sun.color.set(L.sun[0]);sun.intensity=L.sun[1];
  let flash=0;if(sc.fx&&sc.fx.some(f=>(f.k||f)==='lightning')){flash=(Math.sin(t*17)>0.96||Math.sin(t*7+2)>0.985)?1:0}
  if(flash){hemi.intensity*=2.6;sun.intensity*=2.5;scene.background=gradBg('#cfe0ff','#eaf2ff')}
- bloom.strength=L.bloom+(flash?0.4:0);gradeEl.style.background=`linear-gradient(180deg,${L.grade[0]} 0%,rgba(0,0,0,0) 45%,${L.grade[1]} 100%)`;
+ bloom.strength=L.bloom+(flash?0.4:0);gradeEl.style.background=`linear-gradient(180deg,${L.grade[0]} 0%,rgba(0,0,0,0) 45%,${L.grade[1]} 100%)`;gradeEl.style.opacity=SOFT?0:0.55;
  // update
+ if(SOFT){hemi.intensity*=1.45;sun.intensity*=1.3}
  S_.ups.forEach(u=>u(lt,t));S_.fxs.forEach(u=>u(lt,t));
  const F0=sc.focus||[0,2.5,0];
  // actores
@@ -130,5 +131,5 @@ window.renderAt=(t)=>{
  {const gc=document.getElementById('grain'),g2=gc.getContext('2d'),im=g2.createImageData(270,480);let q=(Math.floor(t*48)*2654435761)>>>0;for(let i=0;i<im.data.length;i+=4){q=(q*1664525+1013904223)>>>0;const v=q>>>24;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g2.putImageData(im,0,0)}
  fadeEl.style.opacity=clamp((t-(TL.total-0.9))/0.8,0,1);
  if(POST)composer.render();else renderer.render(scene,cam);
- drawSub(t);return si};
+ if(SOFT){drawSubTop(t);drawOverlays(t,sc);subEl.style.opacity=0}else drawSub(t);return si};
 window.ready=true;

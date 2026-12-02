@@ -1,10 +1,16 @@
-import re
-c=open('cooper.html').read()
-a=c.index("import * as THREE from 'three';")
-b=c.index("const stages=[];")
+c=open('cooper.html').read() if False else open('/home/user/jose/video/cooper.html').read()
+a=c.index("import * as THREE from 'three';");b=c.index("const stages=[];")
 core=c[a:b]
-core=core.replace("const TL = await (await fetch('cooper/build/timeline.json')).json();","")
-# quita el bloque de render específico antiguo no incluido; conserva helpers
-parts=[open('film/head.html').read(),core,open('film/fxlib.js').read(),open('film/props.js').read(),open('film/envs.js').read(),open('film/director.js').read(),"</script></body></html>"]
+old="const TL = await (await fetch('cooper/build/timeline.json')).json();"
+assert old in core
+core=core.replace(old,"const TL=await (await fetch('proyectos/'+new URLSearchParams(location.search).get('proj')+'/timeline.json')).json();let SOFT=TL.style==='explain';")
+t="const toonMat=c=>new THREE.MeshToonMaterial({color:c,gradientMap:grad});";assert t in core
+core=core.replace(t,"const toonMat=c=>SOFT?new THREE.MeshStandardMaterial({color:c,roughness:0.9,metalness:0,flatShading:true}):new THREE.MeshToonMaterial({color:c,gradientMap:grad});")
+o="if(o.out!==0){const ou=new THREE.Mesh(geo,outMat);ou.scale.set(...k);m.add(ou);}";assert o in core
+core=core.replace(o,"if(o.out!==0&&!SOFT){const ou=new THREE.Mesh(geo,outMat);ou.scale.set(...k);m.add(ou);}")
+fx=open('film/fxlib.js').read()
+tm="new THREE.MeshToonMaterial({color:vcol?'#ffffff':color,vertexColors:!!vcol,gradientMap:grad})";assert tm in fx
+fx=fx.replace(tm,"(SOFT?new THREE.MeshStandardMaterial({color:vcol?'#ffffff':color,vertexColors:!!vcol,roughness:1,flatShading:true}):new THREE.MeshToonMaterial({color:vcol?'#ffffff':color,vertexColors:!!vcol,gradientMap:grad}))")
+parts=[open('film/head.html').read(),core,fx,open('film/props.js').read(),open('film/envs.js').read(),open('film/explain.js').read(),open('film/director.js').read(),"</script></body></html>"]
 open('film.html','w').write("\n".join(parts))
 print("film.html",len(open('film.html').read()))
