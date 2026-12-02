@@ -48,5 +48,5 @@ for i,s in enumerate(scenes):
     wt=np.array([syl(w)+0.5 for w in ws],float);a0,a1=sp_start[i],sp_end[i];wt=wt/wt.sum()*(a1-a0);t=a0;row=[]
     for k,(w,d) in enumerate(zip(ws,wt)):row.append([w,round(t,3),round(t+d,3),k in kidx]);t+=d
     words.append(row)
-json.dump({"total":TOTAL,"scenes":out_scenes,"words":words},open(f"{D}/timeline.json","w"),ensure_ascii=False)
+json.dump({"total":TOTAL,"style":scr.get("style","film"),"scenes":out_scenes,"words":words},open(f"{D}/timeline.json","w"),ensure_ascii=False)
 print(pid,"duración voz",round(dur,2),"total",TOTAL,"escenas",len(scenes),"pausas",len(inner))

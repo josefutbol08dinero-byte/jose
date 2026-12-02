@@ -1,0 +1,2019 @@
+{
+ "title": "La historia de Bitcoin",
+ "style": "explain",
+ "scenes": [
+  {
+   "text": "En 2008, el sistema financiero mundial se estaba derrumbando.",
+   "key": "se estaba derrumbando",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO",
+      "tilt": 0.14,
+      "sink": 0.8
+     }
+    },
+    {
+     "k": "bank",
+     "p": [
+      -18,
+      0,
+      -22
+     ],
+     "r": 0.2,
+     "o": {
+      "label": "BANCO",
+      "tilt": -0.1,
+      "sink": 0.5
+     },
+     "s": 0.8
+    },
+    {
+     "k": "factory",
+     "p": [
+      20,
+      0,
+      -24
+     ],
+     "r": -0.4,
+     "o": {}
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "2008",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "CRISIS",
+     "x": 50,
+     "y": 50,
+     "t": 1.2,
+     "d": 2.8,
+     "r": -8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 36,
+   "h": 9,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -14
+   ]
+  },
+  {
+   "text": "Los bancos quebraban, y los gobiernos usaron dinero público para salvarlos.",
+   "key": "dinero público",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -15
+     ],
+     "r": 0,
+     "o": {
+      "label": "GOBIERNO"
+     }
+    },
+    {
+     "k": "moneypile",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "n": 380,
+      "layout": "pyramid"
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RESCATE BANCARIO",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 30,
+   "h": 8,
+   "a": 5,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "Millones de personas perdieron sus casas y sus ahorros.",
+   "key": "sus casas y sus ahorros",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bluehouse",
+     "p": [
+      -14,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      0,
+      0,
+      -24
+     ],
+     "r": 0.1,
+     "o": {
+      "col": "#d89a6a"
+     }
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      14,
+      0,
+      -20
+     ],
+     "r": -0.2,
+     "o": {}
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {
+      "n": 60,
+      "cols": 15,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "MILLONES DE FAMILIAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "stamp",
+     "text": "EN VENTA",
+     "x": 70,
+     "y": 38,
+     "t": 1.3,
+     "d": 2.4,
+     "r": 6
+    }
+   ],
+   "cam": "drift",
+   "d": 22,
+   "h": 5,
+   "a": 6,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "Y mucha gente se preguntó: ¿por qué debemos confiar en los bancos?",
+   "key": "confiar en los bancos",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -26
+     ],
+     "r": 0,
+     "o": {
+      "label": "BANCO"
+     }
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 110,
+      "cols": 18,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "¿CONFIAR EN LOS BANCOS?",
+     "style": "white",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -10
+   ]
+  },
+  {
+   "text": "Entonces, el 31 de octubre de 2008, apareció un documento misterioso.",
+   "key": "documento misterioso",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "monitor",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {
+      "title": "BITCOIN"
+     },
+     "s": 1.4
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "31 OCT 2008",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "DOCUMENTO MISTERIOSO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -2
+   ]
+  },
+  {
+   "text": "Lo firmaba alguien llamado Satoshi Nakamoto, y proponía un dinero digital sin bancos.",
+   "key": "Satoshi Nakamoto",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "hood",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SATOSHI NAKAMOTO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "DINERO DIGITAL",
+       "navy"
+      ],
+      [
+       "SIN BANCOS",
+       "red"
+      ]
+     ],
+     "t": 2.4,
+     "d": 2.6
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ]
+  },
+  {
+   "text": "Hasta hoy, nadie sabe quién es realmente.",
+   "key": "nadie sabe quién es",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "hood",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "¿QUIÉN?",
+     "x": 50,
+     "y": 42,
+     "t": 0.5,
+     "d": 2.6,
+     "r": -6
+    },
+    {
+     "k": "pill",
+     "text": "IDENTIDAD DESCONOCIDA",
+     "style": "white",
+     "t": 1.0,
+     "d": 2.4
+    }
+   ],
+   "cam": "orbit",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ],
+   "sp": 0.22
+  },
+  {
+   "text": "La idea era simple: una libreta pública, que todos pueden ver, y que nadie puede borrar.",
+   "key": "nadie puede borrar",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "chain",
+     "p": [
+      0,
+      3.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 5,
+      "gap": 4.4
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LA BLOCKCHAIN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "LIBRETA PÚBLICA",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "dolly",
+   "d": 24,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -6
+   ]
+  },
+  {
+   "text": "Cada grupo de transacciones forma un bloque, y los bloques se enlazan formando una cadena.",
+   "key": "una cadena",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "chain",
+     "p": [
+      0,
+      3.5,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 7,
+      "gap": 4.4
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "BLOQUE + BLOQUE = CADENA",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 26,
+   "h": 4,
+   "a": 8,
+   "focus": [
+    0,
+    3.5,
+    -6
+   ]
+  },
+  {
+   "text": "Miles de computadoras alrededor del mundo verifican cada operación.",
+   "key": "verifican cada operación",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "rack",
+     "p": [
+      0,
+      0,
+      -8
+     ],
+     "r": 0,
+     "o": {
+      "n": 5
+     }
+    },
+    {
+     "k": "globe",
+     "p": [
+      14,
+      18,
+      -40
+     ],
+     "r": 0,
+     "o": {
+      "rad": 6
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "LOS MINEROS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "MILES DE COMPUTADORAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "low",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ]
+  },
+  {
+   "text": "A cambio, ganan bitcoins nuevos. Por eso se llama minería.",
+   "key": "se llama minería",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "rack",
+     "p": [
+      0,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "n": 4
+     }
+    },
+    {
+     "k": "btcrow",
+     "p": [
+      0,
+      2.5,
+      -1
+     ],
+     "r": 0,
+     "o": {
+      "n": 5
+     },
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "RECOMPENSA: BITCOINS",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "+ ₿",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "crane_down",
+   "d": 22,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "El 3 de enero de 2009 se creó el primer bloque, llamado bloque génesis.",
+   "key": "bloque génesis",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "chain",
+     "p": [
+      0,
+      3.5,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "n": 1
+     },
+     "s": 1.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "3 ENE 2009",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "BLOQUE GÉNESIS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 18,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ]
+  },
+  {
+   "text": "Dentro dejó un mensaje oculto: un titular de periódico sobre el rescate a los bancos.",
+   "key": "titular de periódico",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "paper",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "THE TIMES · 03/ENE/2009",
+     "style": "white",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "MENSAJE OCULTO",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4.5,
+    -3
+   ]
+  },
+  {
+   "text": "Pocos días después, Satoshi envió los primeros bitcoins a un programador llamado Hal Finney.",
+   "key": "Hal Finney",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "hood",
+     "p": [
+      -6,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    },
+    {
+     "k": "person",
+     "p": [
+      6,
+      0,
+      -4
+     ],
+     "r": -0.5,
+     "o": {
+      "seed": 3
+     },
+     "s": 1.1
+    },
+    {
+     "k": "btc",
+     "p": [
+      0,
+      2.8,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "HAL FINNEY",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "10 BTC",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "drift",
+   "d": 24,
+   "h": 4,
+   "a": 5,
+   "focus": [
+    0,
+    3.5,
+    -4
+   ]
+  },
+  {
+   "text": "Durante meses, un bitcoin no valía prácticamente nada.",
+   "key": "no valía prácticamente nada",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "btc",
+     "p": [
+      0,
+      2.8,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$0",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.2,
+     "pos": "top",
+     "gold": false
+    },
+    {
+     "k": "pill",
+     "text": "SIN VALOR",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 16,
+   "h": 3,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Hasta que en 2010, un programador pagó diez mil bitcoins por dos pizzas.",
+   "key": "dos pizzas",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "pizza",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "n": 2
+     },
+     "s": 1.1
+    },
+    {
+     "k": "btcrow",
+     "p": [
+      0,
+      7,
+      -9
+     ],
+     "r": 0,
+     "o": {
+      "n": 5
+     },
+     "s": 0.9
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "10.000 BTC",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    },
+    {
+     "k": "pill",
+     "text": "DOS PIZZAS",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 20,
+   "h": 7,
+   "a": 5,
+   "focus": [
+    0,
+    3,
+    -4
+   ]
+  },
+  {
+   "text": "Hoy, esas pizzas valdrían cientos de millones de dólares.",
+   "key": "cientos de millones",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "pizza",
+     "p": [
+      0,
+      0,
+      -2
+     ],
+     "r": 0,
+     "o": {
+      "n": 2
+     },
+     "s": 0.9
+    },
+    {
+     "k": "moneypile",
+     "p": [
+      0,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "n": 520,
+      "layout": "pyramid"
+     },
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "CIENTOS DE MILLONES",
+     "sub": "DE DÓLARES",
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 9,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "En 2011, Satoshi desapareció para siempre, y dejó el proyecto en manos de la comunidad.",
+   "key": "desapareció para siempre",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "hood",
+     "p": [
+      0,
+      0,
+      -4
+     ],
+     "r": 0,
+     "o": {
+      "fade": true,
+      "walk": true
+     },
+     "s": 1.1
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "n": 50,
+      "cols": 14,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "2011 · SATOSHI DESAPARECE",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 22,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3.5,
+    -6
+   ]
+  },
+  {
+   "text": "Bitcoin empezó a crecer: en 2013 superó los mil dólares por primera vez.",
+   "key": "mil dólares",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       1,
+       2,
+       3,
+       5,
+       9,
+       15,
+       24
+      ],
+      "h": 13,
+      "colors": [
+       "#F7931A",
+       "#F7B04A",
+       "#e8820e"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$1.000",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "2013",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 26,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -5
+   ],
+   "sp": 0.15
+  },
+  {
+   "text": "Pero hubo caídas: en 2014 quebró Mount Gox, la mayor casa de cambio, y miles perdieron sus bitcoins.",
+   "key": "Mount Gox",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "MT. GOX",
+      "tilt": 0.28,
+      "sink": 2.2
+     }
+    },
+    {
+     "k": "btcrow",
+     "p": [
+      -12,
+      1.4,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "n": 3
+     },
+     "s": 0.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "QUIEBRA",
+     "x": 50,
+     "y": 46,
+     "t": 1.2,
+     "d": 2.8,
+     "r": -8
+    },
+    {
+     "k": "pill",
+     "text": "2014 · MT. GOX",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -14
+   ]
+  },
+  {
+   "text": "En 2017 llegó la locura: casi veinte mil dólares por moneda.",
+   "key": "veinte mil dólares",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       2,
+       3,
+       5,
+       8,
+       14,
+       26,
+       44,
+       70
+      ],
+      "h": 16,
+      "colors": [
+       "#F7931A",
+       "#F7B04A",
+       "#e8820e"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$20.000",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "2017",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 8,
+   "a": 6,
+   "focus": [
+    0,
+    8,
+    -5
+   ]
+  },
+  {
+   "text": "Y después, otra caída: el precio se desplomó más del setenta por ciento.",
+   "key": "más del setenta por ciento",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       70,
+       52,
+       36,
+       24,
+       15
+      ],
+      "h": 15,
+      "colors": [
+       "#d9301e",
+       "#e8603a",
+       "#e8803a"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "stamp",
+     "text": "-70%",
+     "x": 50,
+     "y": 44,
+     "t": 0.8,
+     "d": 2.8,
+     "r": -8
+    },
+    {
+     "k": "pill",
+     "text": "EL GRAN DESPLOME",
+     "style": "red",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "pull",
+   "d": 24,
+   "h": 7,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -5
+   ]
+  },
+  {
+   "text": "Pero Bitcoin sobrevivió, y cada vez más empresas empezaron a comprarlo.",
+   "key": "empresas empezaron a comprarlo",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "factory",
+     "p": [
+      -14,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "bank",
+     "p": [
+      14,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {
+      "label": "EMPRESA"
+     },
+     "s": 0.8
+    },
+    {
+     "k": "btc",
+     "p": [
+      0,
+      3,
+      -4
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.1
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "EMPRESAS COMPRAN BITCOIN",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "drift",
+   "d": 26,
+   "h": 6,
+   "a": 7,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "En 2021, El Salvador fue el primer país en aceptarlo como moneda oficial.",
+   "key": "primer país",
+   "env": "diorama",
+   "look": "ex_green",
+   "props": [
+    {
+     "k": "flagbar",
+     "p": [
+      -4,
+      0,
+      -10
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.4
+    },
+    {
+     "k": "bluehouse",
+     "p": [
+      10,
+      0,
+      -18
+     ],
+     "r": 0,
+     "o": {}
+    },
+    {
+     "k": "btc",
+     "p": [
+      4,
+      3,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.0
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "PRIMER PAÍS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": false
+    },
+    {
+     "k": "pill",
+     "text": "EL SALVADOR · 2021",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 26,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  },
+  {
+   "text": "En noviembre de 2021 alcanzó casi setenta mil dólares, y un año después cayó con la quiebra de FTX.",
+   "key": "quiebra de FTX",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       8,
+       16,
+       28,
+       45,
+       69,
+       38,
+       20,
+       16
+      ],
+      "h": 15,
+      "colors": [
+       "#F7931A",
+       "#F7B04A",
+       "#e8820e"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$69.000",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.0,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "stamp",
+     "text": "FTX",
+     "x": 65,
+     "y": 46,
+     "t": 3.0,
+     "d": 2.6,
+     "r": -8
+    },
+    {
+     "k": "pill",
+     "text": "NOV 2021",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "orbit",
+   "d": 28,
+   "h": 8,
+   "a": 0,
+   "focus": [
+    0,
+    6,
+    -5
+   ],
+   "sp": 0.15
+  },
+  {
+   "text": "En 2024, Estados Unidos aprobó los fondos cotizados de Bitcoin, y Wall Street abrió sus puertas.",
+   "key": "Wall Street",
+   "env": "diorama",
+   "look": "ex_day",
+   "props": [
+    {
+     "k": "bank",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "label": "WALL STREET"
+     }
+    },
+    {
+     "k": "building",
+     "p": [
+      -18,
+      0,
+      -20
+     ],
+     "r": 0,
+     "o": {
+      "h": 22
+     }
+    },
+    {
+     "k": "building",
+     "p": [
+      18,
+      0,
+      -22
+     ],
+     "r": 0,
+     "o": {
+      "h": 28
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "ETF DE BITCOIN",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    },
+    {
+     "k": "pill",
+     "text": "2024",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "crane_down",
+   "d": 34,
+   "h": 9,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -14
+   ]
+  },
+  {
+   "text": "Ese año también ocurrió un halving: la recompensa de los mineros se redujo a la mitad.",
+   "key": "a la mitad",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "rack",
+     "p": [
+      -12,
+      0,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "n": 3
+     }
+    },
+    {
+     "k": "btc",
+     "p": [
+      2,
+      3,
+      -5
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "ANTES: 6,25 ₿ POR BLOQUE",
+       "navy"
+      ],
+      [
+       "AHORA: 3,125 ₿ POR BLOQUE",
+       "red"
+      ]
+     ],
+     "t": 0.8,
+     "d": 3.4
+    }
+   ],
+   "cam": "push",
+   "d": 24,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -6
+   ]
+  },
+  {
+   "text": "Porque solo existirán veintiún millones de bitcoins, y el último se minará hacia el año 2140.",
+   "key": "veintiún millones",
+   "env": "diorama",
+   "look": "ex_gray",
+   "props": [
+    {
+     "k": "btcrow",
+     "p": [
+      0,
+      3,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 7,
+      "gap": 3.2
+     },
+     "s": 0.7
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "21.000.000",
+     "sub": "LÍMITE TOTAL",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "ÚLTIMO BITCOIN · AÑO 2140",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "dolly",
+   "d": 30,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "A finales de 2024, Bitcoin superó los cien mil dólares por primera vez.",
+   "key": "cien mil dólares",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "bars",
+     "p": [
+      0,
+      0,
+      -5
+     ],
+     "r": 0,
+     "o": {
+      "values": [
+       10,
+       20,
+       35,
+       50,
+       70,
+       100
+      ],
+      "h": 17,
+      "colors": [
+       "#F7931A",
+       "#F7B04A",
+       "#e8820e"
+      ]
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "$100.000",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.6,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "DIC 2024",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 28,
+   "h": 8,
+   "a": 6,
+   "focus": [
+    0,
+    8,
+    -5
+   ]
+  },
+  {
+   "text": "Se calcula que Satoshi aún guarda cerca de un millón de bitcoins que jamás ha movido.",
+   "key": "jamás ha movido",
+   "env": "diorama",
+   "look": "ex_night",
+   "props": [
+    {
+     "k": "hood",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    },
+    {
+     "k": "btcrow",
+     "p": [
+      0,
+      9,
+      -10
+     ],
+     "r": 0,
+     "o": {
+      "n": 7,
+      "gap": 3
+     },
+     "s": 0.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "~1.000.000 BTC SIN MOVER",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    },
+    {
+     "k": "big",
+     "text": "JAMÁS MOVIDOS",
+     "sub": null,
+     "t": 0.2,
+     "d": 3.4,
+     "pos": "top",
+     "gold": false
+    }
+   ],
+   "cam": "orbit",
+   "d": 22,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -4
+   ],
+   "sp": 0.2
+  },
+  {
+   "text": "Para algunos, es oro digital. Para otros, una burbuja peligrosa.",
+   "key": "oro digital",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "hpile",
+     "p": [
+      -6,
+      0,
+      -6
+     ],
+     "r": 0,
+     "o": {
+      "n": 9
+     },
+     "s": 1.4
+    },
+    {
+     "k": "btc",
+     "p": [
+      6,
+      3,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.2
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "panel",
+     "rows": [
+      [
+       "ORO DIGITAL",
+       "navy"
+      ],
+      [
+       "BURBUJA PELIGROSA",
+       "red"
+      ]
+     ],
+     "t": 0.6,
+     "d": 3.6
+    }
+   ],
+   "cam": "push",
+   "d": 22,
+   "h": 5,
+   "a": 0,
+   "focus": [
+    0,
+    3,
+    -6
+   ]
+  },
+  {
+   "text": "Lo cierto es que en solo quince años pasó de una idea desconocida a un activo de más de un billón de dólares.",
+   "key": "más de un billón de dólares",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "globe",
+     "p": [
+      0,
+      5,
+      -12
+     ],
+     "r": 0,
+     "o": {
+      "rad": 6
+     }
+    },
+    {
+     "k": "moneypile",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {
+      "n": 300,
+      "layout": "pyramid"
+     },
+     "s": 0.8
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "+ DE 1 BILLÓN",
+     "sub": "DE DÓLARES",
+     "t": 0.2,
+     "d": 3.8,
+     "pos": "top",
+     "gold": true
+    }
+   ],
+   "cam": "crane_down",
+   "d": 30,
+   "h": 9,
+   "a": 0,
+   "focus": [
+    0,
+    5,
+    -8
+   ]
+  },
+  {
+   "text": "Y todo empezó con un documento de nueve páginas.",
+   "key": "nueve páginas",
+   "env": "diorama",
+   "look": "ex_dark",
+   "props": [
+    {
+     "k": "paper",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.5
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "big",
+     "text": "9 PÁGINAS",
+     "sub": null,
+     "t": 0.2,
+     "d": 2.8,
+     "pos": "top",
+     "gold": true
+    },
+    {
+     "k": "pill",
+     "text": "EL LIBRO BLANCO",
+     "style": "navy",
+     "t": 0.3,
+     "d": 3.8
+    }
+   ],
+   "cam": "push",
+   "d": 20,
+   "h": 4,
+   "a": 0,
+   "focus": [
+    0,
+    4.5,
+    -3
+   ]
+  },
+  {
+   "text": "¿Será el dinero del futuro? Cuéntamelo en los comentarios, y sígueme para la siguiente historia.",
+   "key": "dinero del futuro",
+   "env": "diorama",
+   "look": "ex_sunset",
+   "props": [
+    {
+     "k": "btc",
+     "p": [
+      0,
+      3.4,
+      -6
+     ],
+     "r": 0,
+     "o": {},
+     "s": 1.8
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0,
+      0,
+      -16
+     ],
+     "r": 0,
+     "o": {
+      "n": 90,
+      "cols": 18,
+      "face": 0
+     }
+    }
+   ],
+   "actors": [],
+   "fx": [],
+   "ov": [
+    {
+     "k": "pill",
+     "text": "SÍGUEME",
+     "style": "red",
+     "t": 1.2,
+     "d": 3.6
+    }
+   ],
+   "cam": "pull",
+   "d": 26,
+   "h": 6,
+   "a": 0,
+   "focus": [
+    0,
+    4,
+    -8
+   ]
+  }
+ ]
+}
