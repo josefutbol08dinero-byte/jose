@@ -47,3 +47,4 @@ const wifi = (x, y, s) => G(x, y, s, `<path d="M-44,-18 Q0,-60 44,-18 M-28,-2 Q0
 const target = (x, y, s, lt = 0) => G(x, y, s, `<circle r="34" fill="none" stroke="#3ddc84" stroke-width="5"/><circle r="14" fill="none" stroke="#3ddc84" stroke-width="5"/><path d="M-50,0 H-20 M20,0 H50 M0,-50 V-20 M0,20 V50" stroke="#3ddc84" stroke-width="5"/><circle r="5" fill="#3ddc84"/>`);
 const pin = (x, y, s, color = '#e63946') => G(x, y, s, `<path d="M0,0 C-30,-34 -26,-66 0,-66 C26,-66 30,-34 0,0Z" fill="${color}" stroke="#fff" stroke-width="3"/><circle cy="-44" r="9" fill="#fff"/>`);
 const bad = (x, y, s) => x_(x, y, s);
+const cnt_ = (t, t0, t1, a, b) => Math.round(lerp(a, b, clamp((t - t0) / Math.max(.1, t1 - t0))));

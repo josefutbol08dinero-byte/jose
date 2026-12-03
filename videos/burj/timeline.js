@@ -18,7 +18,6 @@ const truck = (x, y, s, drum = 0, lt = 0) => G(x, y, s, `<rect x="-90" y="-46" w
 const person2 = (x, y, s, lt, i, c) => G(x, y + Math.abs(Math.sin(lt * 5 + i)) * -6, s, `<circle cy="-120" r="16" fill="#f1c7a1"/><path d="M-18,-132 Q0,-158 18,-132Z" fill="#ffd166"/><rect x="-16" y="-104" width="32" height="56" rx="10" fill="${c}"/><rect x="-14" y="-50" width="12" height="50" fill="#264653"/><rect x="2" y="-50" width="12" height="50" fill="#264653"/>`);
 const tree = (x, yb, h, rot) => G(x, yb, 1, `<rect x="-6" y="${-h}" width="12" height="${h}" fill="#7a5230"/><circle cy="${-h}" r="${h * .3}" fill="#3dbb6a"/><circle cx="${h * .18}" cy="${-h + 14}" r="${h * .22}" fill="#2f9e5a"/>`, rot);
 const wpos = (t, t0, t1, a, b) => lerp(a, b, E.inOut(clamp((t - t0) / Math.max(.1, t1 - t0))));
-const cnt_ = (t, t0, t1, a, b) => Math.round(lerp(a, b, clamp((t - t0) / Math.max(.1, t1 - t0))));
 const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const thermo = (x, y, s, hot = 1) => G(x, y, s, `<rect x="-14" y="-90" width="28" height="140" rx="14" fill="#fff"/><circle cy="58" r="26" fill="#fff"/><rect x="-7" y="${-50 + 60 * (1 - hot)}" width="14" height="${100 - 60 * (1 - hot)}" fill="#e63946"/><circle cy="58" r="17" fill="#e63946"/>`);
 const sway = (t, k) => Math.sin(t * 3) * k;

@@ -49,6 +49,7 @@ const wifi = (x, y, s) => G(x, y, s, `<path d="M-44,-18 Q0,-60 44,-18 M-28,-2 Q0
 const target = (x, y, s, lt = 0) => G(x, y, s, `<circle r="34" fill="none" stroke="#3ddc84" stroke-width="5"/><circle r="14" fill="none" stroke="#3ddc84" stroke-width="5"/><path d="M-50,0 H-20 M20,0 H50 M0,-50 V-20 M0,20 V50" stroke="#3ddc84" stroke-width="5"/><circle r="5" fill="#3ddc84"/>`);
 const pin = (x, y, s, color = '#e63946') => G(x, y, s, `<path d="M0,0 C-30,-34 -26,-66 0,-66 C26,-66 30,-34 0,0Z" fill="${color}" stroke="#fff" stroke-width="3"/><circle cy="-44" r="9" fill="#fff"/>`);
 const bad = (x, y, s) => x_(x, y, s);
+const cnt_ = (t, t0, t1, a, b) => Math.round(lerp(a, b, clamp((t - t0) / Math.max(.1, t1 - t0))));
 // Burj Khalifa (words.js + ../motor2d/common.js + timeline.js)
 const TIERS = [[0, .16, 130], [.16, .3, 108], [.3, .42, 88], [.42, .52, 72], [.52, .6, 58], [.6, .66, 46], [.66, .7, 36]];
 const burj = (x, yb, H, p = 1, o = {}) => { const top = yb - H * p; let s = `<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#d8eeff"/><stop offset=".45" stop-color="#7fb6e8"/><stop offset="1" stop-color="#3a78bd"/></linearGradient></defs>`;
@@ -69,7 +70,6 @@ const truck = (x, y, s, drum = 0, lt = 0) => G(x, y, s, `<rect x="-90" y="-46" w
 const person2 = (x, y, s, lt, i, c) => G(x, y + Math.abs(Math.sin(lt * 5 + i)) * -6, s, `<circle cy="-120" r="16" fill="#f1c7a1"/><path d="M-18,-132 Q0,-158 18,-132Z" fill="#ffd166"/><rect x="-16" y="-104" width="32" height="56" rx="10" fill="${c}"/><rect x="-14" y="-50" width="12" height="50" fill="#264653"/><rect x="2" y="-50" width="12" height="50" fill="#264653"/>`);
 const tree = (x, yb, h, rot) => G(x, yb, 1, `<rect x="-6" y="${-h}" width="12" height="${h}" fill="#7a5230"/><circle cy="${-h}" r="${h * .3}" fill="#3dbb6a"/><circle cx="${h * .18}" cy="${-h + 14}" r="${h * .22}" fill="#2f9e5a"/>`, rot);
 const wpos = (t, t0, t1, a, b) => lerp(a, b, E.inOut(clamp((t - t0) / Math.max(.1, t1 - t0))));
-const cnt_ = (t, t0, t1, a, b) => Math.round(lerp(a, b, clamp((t - t0) / Math.max(.1, t1 - t0))));
 const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const thermo = (x, y, s, hot = 1) => G(x, y, s, `<rect x="-14" y="-90" width="28" height="140" rx="14" fill="#fff"/><circle cy="58" r="26" fill="#fff"/><rect x="-7" y="${-50 + 60 * (1 - hot)}" width="14" height="${100 - 60 * (1 - hot)}" fill="#e63946"/><circle cy="58" r="17" fill="#e63946"/>`);
 const sway = (t, k) => Math.sin(t * 3) * k;
