@@ -194,7 +194,7 @@ def s3(cv, t, dur):
     if t > tc: chip(cv, 520, 830, 'LA CATEDRAL', back((t - tc) / 0.4))
     if t > tm:
         k = back((t - tm) / 0.5); sx, sy = 590, 600
-        cv.poly([(sx - 60 * k, sy - 70 * k), (sx + 60 * k, sy - 70 * k), (sx + 60 * k, sy + 10 * k), (sx, sy + 70 * k), (sx - 60 * k, sy + 10 * k)], (40, 70, 110), (210, 220, 240), 5)
+        sh = [(sx - 60 * k, sy - 70 * k), (sx + 60 * k, sy - 70 * k), (sx + 60 * k, sy + 10 * k), (sx, sy + 70 * k), (sx - 60 * k, sy + 10 * k)]; cv.poly(sh, (40, 70, 110)); cv.ln(sh + [sh[0]], (210, 220, 240), 5)
         cv.rr(sx - 20 * k, sy - 20 * k, sx + 20 * k, sy + 20 * k, 5, GOLD, OUT, 2); cv.d.arc([cv.P(sx - 14 * k, sy - 44 * k)[0], cv.P(sx - 14 * k, sy - 44 * k)[1], cv.P(sx + 14 * k, sy - 8 * k)[0], cv.P(sx + 14 * k, sy - 8 * k)[1]], 180, 360, fill=GOLD, width=int(6 * S))
         if t > tpap: cv.ln([(sx - 10, sy - 66), (sx + 8, sy - 20), (sx - 8, sy + 4), (sx + 10, sy + 50)], (255, 90, 90), 5); cv.ln([(sx + 8, sy - 20), (sx + 40, sy - 30)], (255, 90, 90), 4)
     return {'zoom': 1.0 + 0.04 * eio(t / dur), 'cy': 0.5}
