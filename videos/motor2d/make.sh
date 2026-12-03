@@ -1,7 +1,7 @@
 #!/bin/bash
 # uso: make.sh <carpeta>  -> renderiza, genera SFX y mezcla: <carpeta>/<nombre>.mp4
 S=${VIDEO_TMP:-/tmp/vid}; mkdir -p $S; E=$(dirname $(realpath $0)); D=$(realpath $1); N=$(basename $D)
-cd $D && cat words.js ../motor2d/common.js ../motor2d/cine.js timeline.js > bundle.js
+cd $D && cat words.js $E/common.js $E/cine.js $E/story.js timeline.js > bundle.js
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 voz.wav)
 cd $E && node -e "global.window={};global.document={createElement:()=>({getContext:()=>({measureText:s=>({width:s.length*10}),set font(v){}})})};const fs=require('fs');eval(fs.readFileSync('lib.js','utf8')+fs.readFileSync('$D/bundle.js','utf8'));fs.writeFileSync('$D/sfx.json',JSON.stringify(window.TIMELINE.sfx))"
 python3 sfx.py $D/sfx.json $D/sfx.wav $DUR

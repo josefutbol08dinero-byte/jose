@@ -1,7 +1,7 @@
 #!/bin/bash
 # uso: stills.sh <carpeta>   -> genera hojas de contacto en $S/<nombre>_sheetN.png (2 fotogramas por escena)
 S=${VIDEO_TMP:-/tmp/vid}; mkdir -p $S; E=$(dirname $(realpath $0)); D=$(realpath $1); N=$(basename $D)
-cd $D && cat words.js ../motor2d/common.js ../motor2d/cine.js timeline.js > bundle.js
+cd $D && cat words.js $E/common.js $E/cine.js $E/story.js timeline.js > bundle.js
 mkdir -p $S/st_$N && rm -f $S/st_$N/*.png
 if [ -n "$3" ]; then T=$3; else T=$(node -e "eval(require('fs').readFileSync('words.js','utf8').replace(/const /g,'var ')+';global.PARAS=PARAS');const P=global.PARAS.concat([+(require('child_process').execSync('ffprobe -v error -show_entries format=duration -of csv=p=0 voz.wav').toString())]);const o=[];for(let i=0;i<P.length-1;i++){o.push((P[i]+(P[i+1]-P[i])*(+process.argv[1]||.5)).toFixed(2));o.push((P[i+1]-.5).toFixed(2))}console.log(o.join(','))" ${2:-.5}); fi
 cd $E && node render.js $D/bundle.js $S/st_$N 1 --stills $T && cd $S/st_$N && python3 -c "
