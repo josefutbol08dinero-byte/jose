@@ -14,8 +14,7 @@ def silences(path, dur):
 durs, timing = [], []
 for k, text in enumerate(segs):
     src = f'fish/seg_{k}.wav'; out = f'audio/seg_{k}.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-ar', '44100', '-ac', '1',
-                    '-af', 'aecho=0.8:0.55:70|140:0.22|0.12,acompressor=threshold=-18dB:ratio=3,volume=1.6', out], check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-ar','44100','-ac','1','-c:a','pcm_s16le',out],check=True)   # solo normaliza el formato, sin efectos
     with wave.open(out) as w: dur = w.getnframes() / w.getframerate()
     sil = silences(src, dur)
     lead = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
