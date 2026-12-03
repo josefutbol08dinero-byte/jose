@@ -1,0 +1,14 @@
+Tu celular sabe exactamente dónde estás, aunque no tenga internet. Y lo hace escuchando a unos satélites que están a veinte mil kilómetros sobre tu cabeza. ¿Cómo lo logra?
+El sistema GPS tiene unos treinta satélites dando vueltas alrededor de la Tierra. Cada uno da dos vueltas completas al día, y siempre hay varios sobre tu cielo.
+Adentro de cada satélite hay relojes atómicos, muy precisos. Y su única tarea es repetir un mensaje, una y otra vez: soy este satélite, estoy en este lugar, y son exactamente estas horas.
+Tu celular no le envía nada a los satélites. Solo escucha. Por eso el GPS funciona gratis, y para millones de personas al mismo tiempo.
+El truco está en el tiempo. La señal viaja a la velocidad de la luz, pero aun así tarda unos setenta milisegundos en llegar desde el satélite hasta tu mano.
+Tu celular compara la hora que dice el mensaje con la hora a la que lo recibió. Esa diferencia, multiplicada por la velocidad de la luz, es la distancia hasta el satélite.
+Con un solo satélite, sabes que estás en algún punto de una esfera gigante. Con dos, las esferas se cruzan y forman un círculo. Con tres, quedan solo dos puntos posibles, y uno de ellos está en el espacio.
+Entonces, ¿para qué sirve el cuarto satélite? Para corregir el reloj de tu celular, que no es atómico y se equivoca. Con cuatro satélites o más, tu posición queda fijada, con un error de apenas unos metros.
+Pero hay un detalle increíble. Según la teoría de la relatividad de Einstein, el tiempo pasa distinto allá arriba. Los relojes de los satélites se adelantan casi cuarenta microsegundos cada día.
+Parece muy poco, pero si nadie lo corrigiera, el error en tu posición crecería unos diez kilómetros por día. Por eso los relojes de los satélites se ajustan a propósito antes de lanzarlos.
+Entre edificios, o dentro de un túnel, la señal rebota o se bloquea, y tu ubicación se desvía. Para ayudarse, el celular usa también las antenas de telefonía y las redes Wi-Fi cercanas.
+Hoy no existe un solo sistema, sino varios. Estados Unidos tiene el GPS, Rusia tiene Glonass, Europa tiene Galileo y China tiene Beidou. Tu celular puede escuchar a todos a la vez.
+El GPS lo creó el ejército de Estados Unidos para uso militar, y se abrió a todo el mundo en los años ochenta. Hoy lo usan los mapas, los aviones, las apps de comida y hasta los tractores.
+Así que la próxima vez que abras un mapa, recuerda: no sabes dónde estás porque alguien te vea, sino porque tu celular escucha la hora que llega desde el espacio.
