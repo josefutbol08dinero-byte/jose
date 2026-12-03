@@ -1,0 +1,14 @@
+Acercas la tarjeta, suena un beep... y tu dinero ya está viajando. ¿Qué pasa en esos segundos?
+Dentro de la tarjeta hay un chip del tamaño de una uña, con memoria segura y un secreto que nunca sale de ahí.
+No tiene batería. Su antena capta la energía del datáfono, y por eso solo funciona a unos cuatro centímetros.
+En cuanto el chip despierta, el datáfono le pregunta: ¿qué tarjeta eres? Y la tarjeta responde: soy Visa, o soy Mastercard.
+Después, la tarjeta muestra un certificado firmado por tu banco. Así el datáfono comprueba que no es una copia, sin llamar a nadie todavía.
+Y aquí viene el truco. Con su clave secreta, el chip crea un código único para este pago. Si un ladrón lo copia, no le sirve de nada: ese código ya se usó.
+Por eso hoy casi nadie clona tarjetas con chip. Lo que sí se podía copiar era la banda magnética de atrás, porque sus datos nunca cambian.
+Si la compra es pequeña, no te pide PIN. Pero si pasa de cierto monto, el datáfono te lo pide para confirmar que eres tú. Así, si pierdes la tarjeta, nadie puede hacer compras grandes con ella.
+Ahora el pago sale de la tienda. Viaja al banco del comercio, luego a la red de Visa o Mastercard, y de ahí a tu banco.
+Tu banco revisa tres cosas: que tengas saldo, que no pases tu límite, y que no parezca un fraude. Por ejemplo, una compra en otro país cinco minutos después de pagar aquí.
+Si todo está bien, responde: aprobado. Y la respuesta hace el camino de vuelta en un par de segundos.
+Pero ojo: en ese momento el dinero todavía no se mueve. Tu banco solo lo aparta. El comercio lo recibe días después, cuando los bancos liquidan las cuentas.
+¿Y si pagas con el celular? Ahí tu número real ni siquiera viaja. Viaja un token, un número de reemplazo que solo sirve en ese teléfono. Si alguien lo roba, no puede usarlo en ningún otro lado.
+Así que la próxima vez que escuches ese beep, recuerda: un chip sin batería, un código de un solo uso, y un viaje de ida y vuelta en dos segundos. Todo eso, en lo que dura un beep.

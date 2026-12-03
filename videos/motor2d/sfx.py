@@ -35,6 +35,9 @@ def make(kind):
     if kind == 'shimmer':
         n = int(.8 * SR); t = np.arange(n) / SR
         return sum(tone(n, f) for f in (1318, 1661, 1976, 2637)) * np.sin(np.pi * t / t[-1]) * .05
+    if kind == 'error':
+        n = int(.16 * SR); a = (np.sign(tone(n, 220)) * .5 + tone(n, 220) * .5) * env(n, .003, .12) * .22
+        return np.concatenate([a, np.zeros(int(.04 * SR)), a * .9])
     raise ValueError(kind)
 for t, kind in ev:
     s = make(kind); i = int(t * SR); out[i:i + len(s)] += s[:len(out) - i]
