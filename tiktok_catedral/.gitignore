@@ -1,0 +1,6 @@
+__pycache__/
+video_silent.mp4
+audio/raw_*.wav
+preview/
+*.log
+fish/

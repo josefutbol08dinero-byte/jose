@@ -191,11 +191,13 @@ def man(cv, x, y, s=1.0, turn=1.0, t=0.0, walk=0.0, mood='n', look=(0, 0), arm='
                 cv.ell(px - 7 * s * fw, py - 8 * s, px + 7 * s * fw, py + 9 * s, (86, 52, 34)); cv.ell(px - 4 * s * fw, py - 5 * s, px + 4 * s * fw, py + 6 * s, (18, 14, 14))
                 cv.ell(px - 5 * s * fw, py - 7 * s, px - 1 * s * fw, py - 3 * s, (255, 255, 255))
             lift = -11 * s if mood in ('wow', 'up') else -3 * s
-            cv.ln([(ex - rw, hy - 15 * s + lift * (0.4 if sx == 1 else 1)), (ex + rw, hy - 17 * s + lift * (1 if sx == 1 else 0.4))], hair, 5 * s)
+            ia = 9 * s if mood == 'angry' else 0
+            cv.ln([(ex - rw, hy - 15 * s + lift * (0.4 if sx == 1 else 1) + (ia if sx == 1 else 0)), (ex + rw, hy - 17 * s + lift * (1 if sx == 1 else 0.4) + (ia if sx == -1 else 0))], hair, 5 * s)
             cv.ell(ex - 9 * s * fw, hy + 17 * s, ex + 9 * s * fw, hy + 29 * s, (240, 120, 110, 55))
         outline_ell(cv, x + fx - 7 * s, hy + 4 * s, x + fx + 9 * s, hy + 22 * s, shade(SKIN, 0.9), 1.6)
         cv.ell(x + fx - 28 * s * fw, hy + 14 * s, x + fx + 3 * s, hy + 30 * s, (34, 22, 20), OUT, 1.2); cv.ell(x + fx - 3 * s, hy + 14 * s, x + fx + 28 * s * fw, hy + 30 * s, (34, 22, 20), OUT, 1.2)
         if mood == 'wow': cv.ell(x + fx - 8 * s, hy + 31 * s, x + fx + 8 * s, hy + 47 * s, (120, 36, 36), OUT, 1.6)
+        elif mood == 'angry': cv.ln([(x + fx - 9 * s, hy + 39 * s), (x + fx, hy + 34 * s), (x + fx + 9 * s, hy + 39 * s)], (120, 56, 52), 3 * s)
         else: cv.ln([(x + fx - 9 * s, hy + 35 * s), (x + fx, hy + 38 * s), (x + fx + 9 * s, hy + 35 * s)], (120, 56, 52), 3 * s)
     cv.ell(x - 64 * s, hy - 38 * s, x + 64 * s, hy - 12 * s, shade(HATC, 0.72), OUT, 2.2)                  # sombrero
     cv.ell(x - 62 * s, hy - 42 * s, x + 62 * s, hy - 20 * s, HATC, OUT, 2.2)
