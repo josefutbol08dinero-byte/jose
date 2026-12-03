@@ -331,12 +331,12 @@ function table(cx, y, w) {
 function topShade() { return `<rect x="0" y="0" width="576" height="360" fill="url(#topShade)"/>`; }
 
 // ---------------------------------------------------------------- render
-function cam(c) { return `translate(288,512) scale(${c.s}) translate(${-c.cx},${-c.cy})`; }
+function cam(c) { return `translate(288,512) rotate(${c.r || 0}) scale(${c.s}) translate(${-c.cx},${-c.cy})`; }
 function renderAt(t) {
   const tl = window.TIMELINE;
   const sc = tl.scenes.find(s => t >= s.t0 && t < s.t1) || tl.scenes[tl.scenes.length - 1];
   const lt = t - sc.t0, c = sc.cam(lt, t);
-  document.getElementById('world').innerHTML = `<g transform="${cam(c)}">${sc.draw(lt, t, c)}</g>${topShade()}`;
+  document.getElementById('world').innerHTML = `<g transform="${cam(c)}">${sc.draw(lt, t, c)}</g>${topShade()}${tl.post ? tl.post(t, sc, lt) : ''}`;
   document.getElementById('subs').innerHTML = renderSubs(t, tl.words, tl.emph);
 }
 
