@@ -1,6 +1,6 @@
 import json, subprocess
 T = json.load(open('audio/timing.json')); D = T['durs']
-PAD, VD = 0.35, 0.12
+PAD, VD = 0.5, 0.12
 starts, acc = [], 0.0
 for d in D: starts.append(acc); acc += d + PAD
 total = acc + 0.4

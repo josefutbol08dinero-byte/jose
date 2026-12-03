@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H, S, FPS = 720, 1280, 2, 30
 T = json.load(open('audio/timing.json'))
 DURS, WORDS = T['durs'], T['words']
-PAD, VOICE_DELAY = 0.35, 0.12
+PAD, VOICE_DELAY = 0.5, 0.12
 START, acc = [], 0.0
 for d in DURS:
     START.append(acc); acc += d + PAD
