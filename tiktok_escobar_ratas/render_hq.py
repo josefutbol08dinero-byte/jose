@@ -3,7 +3,7 @@ Uso: python3 render_hq.py preview | python3 render_hq.py
 """
 import sys, os, math, random, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from render import (W, H, S, FPS, START, DURS, WORDS, NFR, TOTAL, CHUNKS, KEY, norm, font, Cv, stamp, grad, clamp, lerp, eo, eio, back,
                     mix, shade, wtime, GOLD, RED, BILL, SKIN, HATC, JACK, scene_at)
 
@@ -500,23 +500,58 @@ def post(im, zoom, cy, n, fade=1.0, glitch=0.0):
     a = a * fade
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
+_SUBFONT = {}
+def sfont(sz):
+    sz = int(sz)
+    if sz not in _SUBFONT:
+        try: _SUBFONT[sz] = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', sz)
+        except Exception: _SUBFONT[sz] = font(sz)
+    return _SUBFONT[sz]
+
+def build_chunks2():
+    import render as R
+    ch = []
+    for si, ws in enumerate(R.WORDS):
+        cur = []
+        for j, w in enumerate(ws):
+            cur.append(w)
+            txt = ' '.join(x['w'] for x in cur)
+            last = j == len(ws) - 1
+            if last or len(cur) >= 4 or w['w'][-1:] in '.,:?!…' or len(txt) + len(ws[j + 1]['w']) > 25:
+                t0 = R.START[si] + R.VOICE_DELAY + cur[0]['t']
+                nxt = ws[j + 1]['t'] if not last else R.DURS[si]
+                ch.append({'t0': t0, 't1': R.START[si] + R.VOICE_DELAY + nxt + 0.05, 'words': [(x['w'], R.START[si] + R.VOICE_DELAY + x['t']) for x in cur]})
+                cur = []
+    return ch
+CHUNKS2 = build_chunks2()
+
 def subs_final(img, t):
+    """Subtítulos pequeños y elegantes, siempre dentro del área segura (máx. 520 px de ancho)."""
     c = None
-    for ch in CHUNKS:
+    for ch in CHUNKS2:
         if ch['t0'] - 0.05 <= t < ch['t1']: c = ch; break
     if not c: return
-    al = clamp((t - c['t0'] + 0.05) / 0.18)
-    lay = Image.new('RGBA', (W * S, 200 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); f = font(46 * S)
-    ws = [w for w, _ in c['words']]; widths = [d.textlength(w + ' ', font=f) for w in ws]
-    tot = sum(widths) - d.textlength(' ', font=f); x = (W * S - tot) / 2; y = 100 * S
+    al = clamp((t - c['t0'] + 0.05) / 0.16)
+    base = 31 * S; f = sfont(base); ws = [w for w, _ in c['words']]
+    tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
+    sp = tmp.textlength(' ', font=f); widths = [tmp.textlength(w, font=f) for w in ws]; tot = sum(widths) + sp * (len(ws) - 1)
+    maxw = 520 * S
+    if tot > maxw:
+        f = sfont(base * maxw / tot); sp = tmp.textlength(' ', font=f); widths = [tmp.textlength(w, font=f) for w in ws]; tot = sum(widths) + sp * (len(ws) - 1)
+    LH = 120 * S; lay = Image.new('RGBA', (W * S, LH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); cy = LH // 2
+    px, py = 20 * S, 13 * S; x0 = (W * S - tot) / 2
+    d.rounded_rectangle([x0 - px, cy - 25 * S - py + 6 * S, x0 + tot + px, cy + 25 * S + py - 6 * S], radius=26 * S, fill=(6, 10, 16, 92))
+    sh = Image.new('RGBA', lay.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); x = x0
+    for (w, tw), wd in zip(c['words'], widths):
+        sd.text((x, cy + 2 * S), w, font=f, fill=(0, 0, 0, 150), anchor='lm'); x += wd + sp
+    sh = sh.filter(ImageFilter.GaussianBlur(2.2 * S)); lay = Image.alpha_composite(lay, sh); d = ImageDraw.Draw(lay); x = x0
     for (w, tw), wd in zip(c['words'], widths):
         spoken = t >= tw - 0.02; key = norm(w) in KEY or any(ch.isdigit() for ch in w)
-        col = (246, 198, 66) if key and spoken else (255, 255, 255); a2 = 238 if spoken else 105
-        if key and spoken: d.rounded_rectangle([x - 8 * S, y - 34 * S, x + wd - d.textlength(' ', font=f) + 8 * S, y + 34 * S], radius=14 * S, fill=(8, 14, 18, 120))
-        d.text((x + 2 * S, y + 3 * S), w, font=f, fill=(0, 0, 0, int(a2 * 0.55)), anchor='lm'); d.text((x, y), w, font=f, fill=col + (a2,), anchor='lm'); x += wd
-    lay = lay.filter(ImageFilter.GaussianBlur(0.4 * S)).resize((W, 200), Image.LANCZOS)
+        col = (244, 200, 96) if key else (255, 255, 255); a2 = 245 if spoken else 120
+        d.text((x, cy), w, font=f, fill=col + (a2,), anchor='lm'); x += wd + sp
+    lay = lay.resize((W, LH // S), Image.LANCZOS)
     if al < 1: lay.putalpha(lay.getchannel('A').point(lambda v: int(v * al)))
-    img.paste(lay, (0, 60), lay)
+    img.paste(lay, (0, 150 - (LH // S) // 2 + int((1 - al) * 6)), lay)
 
 def frame(n):
     t = n / FPS; i = scene_at(t); end = START[i + 1] if i + 1 < len(START) else TOTAL
