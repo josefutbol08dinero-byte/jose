@@ -1,0 +1,13 @@
+[
+ "Tu teléfono puede ubicarte en el planeta con una precisión sorprendente... pero ¿cómo lo hace?",
+ "Todo empieza a unos veinte mil kilómetros sobre tu cabeza, donde una red de satélites GPS da vueltas alrededor de la Tierra.",
+ "Y aquí va un dato clave: tu teléfono no le envía nada a esos satélites. Solo escucha. Cada satélite transmite una señal con la hora exacta en que fue enviada.",
+ "Cuando la señal llega al teléfono, este compara la hora de salida con la de llegada. Como la señal viaja a la velocidad de la luz, ese pequeñísimo retraso le dice a qué distancia está cada satélite.",
+ "Con un solo satélite, sabes que estás en algún punto de una esfera. Con dos, en un círculo. Con tres, tu posición queda casi exacta. Esto se llama trilateración.",
+ "¿Y por qué se necesitan cuatro satélites? Porque el reloj de tu teléfono no es atómico y no está sincronizado con los de los satélites. El cuarto satélite permite corregir ese error de tiempo.",
+ "Y el tiempo importa muchísimo: un error de apenas un nanosegundo, una milmillonésima de segundo, equivale a unos treinta centímetros de error.",
+ "En exteriores, la precisión suele ser de uno a diez metros.",
+ "Pero dentro de un edificio las señales se debilitan y el GPS se complica. Ahí entran las antenas de telefonía y las redes wifi cercanas, que ayudan al teléfono a estimar dónde está.",
+ "Servicios como Google Maps combinan todas estas fuentes. Se sabe que usan datos anónimos de muchos teléfonos, pero no explican en detalle cómo lo hacen.",
+ "Así que cuando ves ese puntito azul, en realidad estás viendo el trabajo silencioso de varios satélites, antenas y redes... encontrándote sin que tú hagas nada."
+]
