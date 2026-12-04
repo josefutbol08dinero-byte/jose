@@ -9,6 +9,9 @@ import render_cat
 from render_cat import paper_sprite, paste_rot, chip, partial, ridge, pine, man2, blueprint_bg
 import render as R
 
+_of = R.font
+R.font = lambda sz, *a, **k: _of(max(int(sz), 2), *a, **k)
+
 def old(name):
     sp = importlib.util.spec_from_file_location('old_' + name, f'/home/user/jose/serie/{name}/scenes.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
