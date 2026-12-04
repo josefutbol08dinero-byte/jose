@@ -55,7 +55,11 @@ class Cv:
     def ell(s, x0, y0, x1, y1, f, o=None, w=1):
         s.d.ellipse([*s.P(x0, y0), *s.P(x1, y1)], fill=f, outline=o, width=int(w * S))
     def rr(s, x0, y0, x1, y1, r, f, o=None, w=1):
-        s.d.rounded_rectangle([*s.P(x0, y0), *s.P(x1, y1)], radius=r * S, fill=f, outline=o, width=int(w * S))
+        (a0, b0), (a1, b1) = s.P(x0, y0), s.P(x1, y1)
+        if a1 < a0: a0, a1 = a1, a0
+        if b1 < b0: b0, b1 = b1, b0
+        rr_ = max(0, min(r * S, (a1 - a0) / 2, (b1 - b0) / 2))
+        s.d.rounded_rectangle([a0, b0, a1, b1], radius=rr_, fill=f, outline=o, width=int(w * S))
     def ln(s, pts, f, w=2):
         s.d.line([s.P(*p) for p in pts], fill=f, width=int(w * S), joint='curve')
     def tx(s, x, y, t, sz, f=(255, 255, 255), a='mm', sh=None):
