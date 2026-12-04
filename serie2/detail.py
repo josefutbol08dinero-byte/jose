@@ -11,6 +11,7 @@ def smooth(pts, n=8):
     return out
 
 def limb(cv, p0, p1, w, col, edge=OUT, hl=True):
+    w = max(abs(w), 2)
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(dx, dy) or 1; nx, ny = -dy / L * w / 2, dx / L * w / 2
     cv.ell(p0[0] - w / 2, p0[1] - w / 2, p0[0] + w / 2, p0[1] + w / 2, col, edge, 2); cv.ell(p1[0] - w / 2, p1[1] - w / 2, p1[0] + w / 2, p1[1] + w / 2, col, edge, 2)
     q = [(p0[0] + nx, p0[1] + ny), (p1[0] + nx, p1[1] + ny), (p1[0] - nx, p1[1] - ny), (p0[0] - nx, p0[1] - ny)]
@@ -21,6 +22,8 @@ def limb(cv, p0, p1, w, col, edge=OUT, hl=True):
 
 SKIN = [(236, 190, 156), (206, 156, 120), (170, 118, 86), (244, 208, 178)]
 def head(cv, x, y, s, skin, hair=(52, 36, 26), turn=0.0, mood='n', cap=None, look=0.0, hairstyle='short', blink=0.0, a=0.0, badge=False):
+    s = abs(s)
+    if s < 0.03: return
     r = 34 * s
     cv.rr(x - 12 * s, y + r * 0.7, x + 12 * s, y + r * 1.4, 6 * s, shade(skin, 0.82), OUT, 2)
     cv.ell(x - r * 0.98, y - r * 0.1, x - r * 0.82 + 0, y + r * 0.5, shade(skin, 0.95), OUT, 2); cv.ell(x + r * 0.82, y - r * 0.1, x + r * 0.98, y + r * 0.5, shade(skin, 0.95), OUT, 2)
@@ -45,6 +48,8 @@ def head(cv, x, y, s, skin, hair=(52, 36, 26), turn=0.0, mood='n', cap=None, loo
 
 def figure(cv, x, y, s=1.0, a=0.0, kind='inmate', pose='stand', skin=0, hair=(52, 36, 26), mood='n', turn=0.0, uniform=None, prop=None, face='front'):
     """Personaje de cuerpo entero. (x,y)=pies. Altura ≈ 300*s. pose: stand|walk|bars|sit|crouch|climb|hands_up"""
+    s = abs(s)
+    if s < 0.03: return
     sk = SKIN[skin % 4]; sw = math.sin(a * 6.5) if pose == 'walk' else 0.0; br = math.sin(a * 2.2) * 1.5 * s
     ucol = uniform or ((104, 128, 160) if kind == 'inmate' else (32, 46, 88)); pcol = (74, 92, 124) if kind == 'inmate' else (26, 34, 62)
     cv.ell(x - 60 * s, y - 8 * s, x + 60 * s, y + 10 * s, (0, 0, 0, 110))
