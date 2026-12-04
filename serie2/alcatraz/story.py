@@ -4,6 +4,7 @@ import kit
 _sp = importlib.util.spec_from_file_location('chapostory', '/home/user/jose/serie2/chapo/story.py'); _m = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m)   # registra torre, celda, barrotes, calendario, etc.
 RQ.SUB_Y, RQ.SUB_SIZE, RQ.SUB_ALPHA = 270, 34, 150
 I, Sh = _m.I, _m.Sh
+import detail   # personajes, celdas, bloque de celdas, isla detallada (sobrescribe 'cell')
 GR = (110, 230, 150); RD = (236, 60, 54); AM = (255, 184, 48); TEAL = (90, 200, 210)
 KEYS = {'alcatraz', 'inexpugnable', 'fuga', 'presos', 'isla', 'bahía', 'frank', 'morris', 'anglin', 'allen', 'west', 'cucharas', 'aspiradora', 'acordeón', 'cabezas', 'balsa', 'impermeables', 'cincuenta', 'alarma', 'fbi', 'ahogaron', 'cuerpos', 'misterio', 'mil', 'sesenta', 'dos', 'tres', 'junio', 'once', 'cerró'}
 PUSH = (1.1, 1.28, .5, .5, .5, .5); PULL = (1.3, 1.12, .5, .5, .5, .5); PANR = (1.22, 1.22, .3, .7, .5, .5); PANL = (1.22, 1.22, .7, .3, .5, .5); UP = (1.2, 1.2, .5, .5, .75, .3); DOWN = (1.2, 1.2, .5, .5, .3, .75)
@@ -141,48 +142,49 @@ def e_debris(cv, x, y, s, a, **k):
 @elem
 def e_qmark(cv, x, y, s, a, **k): cv.tx(x, y + math.sin(a * 2) * 8, '?', int(220 * s), (255, 255, 255, 220), sh=(0, 0, 0, 180))
 
-# ---------------- escenas ----------------
+# ---------------- escenas (versión detallada) ----------------
+def skyline(y=860): return [I('sfcity', 360, y, 1.0, par=.1), I('golden', 560, y - 20, 0.7, par=.15)]
 SEG = [
 # 0 gancho
-[Sh('bay', [I('island', 360, 880, 1.0, par=.2), I('label', 360, 330, text='ALCATRAZ · 1962', col=AM, t=0.4)], ('fog', 'dust'), PUSH),
- Sh('dark', [I('person', 160, 1000, 2.0, col=(46, 52, 72), out=2.4), I('person', 360, 1000, 2.0, col=(46, 52, 72), out=3.0), I('person', 560, 1000, 2.0, col=(46, 52, 72), out=3.6), I('big', 360, 460, text='3 PRESOS', col=(255, 255, 255), size=96, t=0.2), I('chip', 360, 1170, text='DESAPARECIERON', col=RD, t=2.4)], ('dust', 'fog'), PULL, at='una'),
- Sh('bay', [I('big', 360, 500, text='LA FUGA DE', col=(255, 255, 255), size=52, t=0.1), I('big', 360, 620, text='ALCATRAZ', col=AM, size=84, t=0.4, sub='LA PRISIÓN INEXPUGNABLE'), I('raft', 360, 1050, 0.9, bob=(3, 1))], ('fog', 'dust'), PULL, at='inexpugnable')],
+[Sh('bay', skyline(780) + [I('alcatraz', 360, 960, 1.05, par=.25), I('label', 360, 330, text='ALCATRAZ · 1962', col=AM, t=0.4)], ('fog', 'dust'), PUSH),
+ Sh('night', [I('cellblock', 360, 640, 1.0), I('big', 360, 420, text='3 PRESOS', col=(255, 255, 255), size=96, t=0.2), I('chip', 360, 1220, text='DESAPARECIERON', col=RD, t=2.4)], ('dust',), PULL, at='una'),
+ Sh('bay', skyline(780) + [I('big', 360, 470, text='LA FUGA DE', col=(255, 255, 255), size=52, t=0.1), I('big', 360, 580, text='ALCATRAZ', col=AM, size=84, t=0.4, sub='LA PRISIÓN INEXPUGNABLE'), I('alcatraz', 360, 1010, 1.0, par=.3)], ('fog', 'dust'), PULL, at='inexpugnable')],
 # 1 la isla
 [Sh('dark', [I('baymap', 360, 640, 1.0, route=False), I('label', 360, 330, text='BAHÍA DE SAN FRANCISCO', col=TEAL, t=0.3)], ('dust',), PUSH),
- Sh('bay', [I('island', 360, 900, 1.1), I('currents', 360, 1100, 1.0), I('chip', 360, 330, text='AGUAS FRÍAS', col=TEAL, t='frías'), I('chip', 360, 1220, text='CORRIENTES FUERTES', col=TEAL, t='corrientes')], ('fog',), PULL, at='rodeada')],
+ Sh('bay', skyline(700) + [I('alcatraz', 360, 930, 1.15), I('currents', 360, 1150, 1.0), I('chip', 360, 330, text='AGUAS FRÍAS', col=TEAL, t='frías'), I('chip', 360, 1240, text='CORRIENTES FUERTES', col=TEAL, t='corrientes')], ('fog',), PULL, at='rodeada')],
 # 2 prisión a prueba de fugas
-[Sh('night', [I('prison', 360, 1020, 1.3), I('tower', 80, 1050, 1.2), I('tower', 640, 1050, 1.2), I('wire', 360, 1040), I('label', 360, 330, text='A PRUEBA DE FUGAS', col=RD, t=0.3)], ('fog', 'rain'), UP),
- Sh('bay', [I('boat', 200, 880, 1.2, mv=[(0, -120, 880), (4, 440, 880)]), I('crowd', 360, 1100, 1.1, n=5, t=1.0), I('label', 360, 330, text='LOS MÁS DIFÍCILES', col=GOLD, t=0.3)], ('fog', 'dust'), PANR, at='enviaban'),
- Sh('dark', [I('cross', 360, 700, 3.0, t='nadie'), I('big', 360, 420, text='¿ESCAPAR?', col=(255, 255, 255), size=84, t=0.2)], ('dust',), PULL, at='decía')],
+[Sh('night', [I('alcatraz', 360, 960, 1.3), I('tower', 70, 1100, 1.1), I('wire', 360, 1100), I('label', 360, 330, text='A PRUEBA DE FUGAS', col=RD, t=0.3)], ('fog', 'rain'), UP),
+ Sh('bay', [I('boat', 200, 880, 1.2, mv=[(0, -120, 880), (4, 440, 880)]), I('guard', 560, 1100, 1.1, pose='stand', prop='baton'), I('inmate', 180, 1120, 1.2, pose='walk', skin=1, mv=[(0, 100, 1120), (4, 380, 1120)]), I('label', 360, 330, text='LOS MÁS DIFÍCILES', col=GOLD, t=0.3)], ('fog', 'dust'), PANR, at='enviaban'),
+ Sh('night', [I('cellblock', 360, 640, 1.0), I('big', 360, 420, text='¿ESCAPAR?', col=(255, 255, 255), size=84, t=0.2), I('cross', 360, 800, 2.4, t='nadie')], ('dust',), PULL, at='decía')],
 # 3 los cuatro
-[Sh('dark', [I('walker', 150, 1020, 1.5, jack=(70, 76, 96), hatc=(60, 66, 86), t=0.4), I('walker', 360, 1020, 1.5, jack=(70, 76, 96), hatc=(60, 66, 86), t='hermanos'), I('walker', 570, 1020, 1.5, jack=(70, 76, 96), hatc=(60, 66, 86), t='Clarence'), I('chip', 200, 780, text='FRANK MORRIS', col=GOLD, t='Frank'), I('chip', 360, 640, text='JOHN ANGLIN', col=GOLD, t='hermanos'), I('chip', 520, 520, text='CLARENCE ANGLIN', col=GOLD, t='Clarence')], ('dust', 'rays'), PUSH),
- Sh('dark', [I('walker', 360, 1020, 1.8, jack=(70, 76, 96), hatc=(60, 66, 86)), I('chip', 360, 620, text='ALLEN WEST', col=(255, 255, 255), t=0.4), I('chip', 360, 330, text='UN CUARTO PRESO', col=GOLD, t='cuarto')], ('dust',), PULL, at='cuarto')],
+[Sh('dark', [I('mugshot', 130, 800, 0.85, name='F. MORRIS', skin=0, hair=(60, 44, 30), t=0.3), I('mugshot', 360, 800, 0.85, name='J. ANGLIN', skin=3, hair=(110, 78, 40), t='hermanos'), I('mugshot', 590, 800, 0.85, name='C. ANGLIN', skin=3, hair=(100, 70, 36), t='Clarence'), I('chip', 130, 1010, text='FRANK MORRIS', col=GOLD, t='Frank'), I('chip', 360, 1010, text='JOHN ANGLIN', col=GOLD, t='hermanos'), I('chip', 590, 1010, text='CLARENCE ANGLIN', col=GOLD, t='Clarence')], ('dust', 'rays'), PUSH),
+ Sh('dark', [I('mugshot', 360, 760, 1.3, name='ALLEN WEST', skin=2, hair=(30, 24, 20)), I('chip', 360, 330, text='UN CUARTO PRESO', col=GOLD, t='cuarto'), I('chip', 360, 1120, text='ALLEN WEST', col=(255, 255, 255), t=0.4)], ('dust',), PULL, at='cuarto')],
 # 4 paredes deterioradas
-[Sh('dark', [I('vent', 360, 700, 1.0), I('label', 360, 330, text='REJILLA DE VENTILACIÓN', col=TEAL, t=0.4)], ('dust',), PUSH),
- Sh('dark', [I('vent', 360, 700, 1.0, hole=1.0), I('chip', 360, 330, text='PAREDES CON HUMEDAD', col=AM, t='humedad'), I('chip', 360, 1200, text='UNA ZONA PARA CAVAR', col=GR, t='cavar')], ('dust',), (1.2, 1.4, .5, .5, .6, .8), at='detrás')],
+[Sh('dark', [I('cell', 360, 760, 1.3, vent=True, who='stand', pose='bars'), I('label', 360, 330, text='REJILLA DE VENTILACIÓN', col=TEAL, t=0.4)], ('dust',), PUSH),
+ Sh('dark', [I('cell', 360, 780, 1.6, vent=True, hole=1.0, bars=False), I('chip', 360, 330, text='PAREDES CON HUMEDAD', col=AM, t='humedad'), I('chip', 360, 1230, text='UNA ZONA PARA CAVAR', col=GR, t='cavar')], ('dust',), (1.1, 1.5, .5, .5, .62, .68), at='detrás')],
 # 5 cucharas, taladro, acordeón
-[Sh('dark', [I('vent', 360, 700, 1.0, hole=0.6), I('spoon', 360, 760, 1.6), I('chip', 360, 330, text='CUCHARAS AFILADAS', col=AM, t='cucharas')], ('dust',), PUSH),
- Sh('dark', [I('drill', 260, 760, 1.6), I('chip', 360, 330, text='TALADRO IMPROVISADO', col=AM, t='taladro'), I('chip', 360, 1100, text='MOTOR DE ASPIRADORA (SE REPORTÓ)', col=WH if False else (255, 255, 255), t='aspiradora')], ('dust', 'sparkle'), PULL, at='taladro'),
- Sh('dark', [I('accordion', 360, 760, 1.6), I('chip', 360, 330, text='ACORDEÓN PARA TAPAR EL RUIDO', col=AM, t='acordeón'), I('chip', 360, 1100, text='SEGÚN SE CUENTA', col=(255, 255, 255), t='cuenta')], ('dust',), PUSH, at='acordeón')],
+[Sh('dark', [I('cell', 360, 760, 1.35, vent=True, hole=0.5, bars=False, who='stand', pose='crouch'), I('hands_dig', 360, 880, 1.5, t=0.6), I('chip', 360, 330, text='CUCHARAS AFILADAS', col=AM, t='cucharas')], ('dust',), PUSH),
+ Sh('dark', [I('cell', 360, 780, 1.35, vent=True, hole=0.8, bars=False, who='stand', pose='crouch'), I('drill', 260, 900, 1.3), I('chip', 360, 330, text='TALADRO IMPROVISADO', col=AM, t='taladro'), I('chip', 360, 1230, text='MOTOR DE ASPIRADORA (SE REPORTÓ)', col=(255, 255, 255), t='aspiradora')], ('dust', 'sparkle'), PULL, at='taladro'),
+ Sh('dark', [I('cell', 360, 780, 1.35, vent=True, hole=0.8, bars=False), I('inmate', 250, 1000, 1.5, pose='sit', skin=0, mood='smile'), I('accordion', 440, 900, 1.3), I('chip', 360, 330, text='ACORDEÓN PARA TAPAR EL RUIDO', col=AM, t='acordeón'), I('chip', 360, 1230, text='SEGÚN SE CUENTA', col=(255, 255, 255), t='cuenta')], ('dust',), PUSH, at='acordeón')],
 # 6 cabezas falsas
-[Sh('dark', [I('dummy', 360, 760, 1.3), I('chip', 360, 330, text='CABEZAS FALSAS', col=RD, t='cabezas'), I('chip', 360, 1120, text='JABÓN · YESO · PAPEL', col=GOLD, t='jabón')], ('dust',), PUSH),
- Sh('dark', [I('scissors', 250, 640, 1.4), I('person', 560, 1000, 1.8, col=(90, 70, 50)), I('chip', 360, 330, text='CABELLO REAL', col=AM, t='cabello')], ('dust',), PULL, at='cabello'),
- Sh('dark', [I('dummy', 360, 900, 1.0), I('walker', 120, 1000, 1.5, jack=(40, 60, 100), hatc=(40, 60, 100), mv=[(0, 120, 1000), (4, 600, 1000)]), I('check', 360, 450, 2.0, t=2.0), I('chip', 360, 330, text='LOS GUARDIAS NO NOTAN NADA', col=GR, t='notaran' if False else 1.5)], ('dust', 'scan'), PANR, at='notaran')],
+[Sh('dark', [I('dummy', 360, 760, 1.3), I('inmate', 140, 1050, 1.3, pose='crouch', skin=3), I('chip', 360, 330, text='CABEZAS FALSAS', col=RD, t='cabezas'), I('chip', 360, 1230, text='JABÓN · YESO · PAPEL', col=GOLD, t='jabón')], ('dust',), PUSH),
+ Sh('dark', [I('scissors', 250, 640, 1.4), I('inmate', 560, 1090, 1.5, pose='stand', skin=1, mood='smile'), I('chip', 360, 330, text='CABELLO REAL', col=AM, t='cabello')], ('dust',), PULL, at='cabello'),
+ Sh('night', [I('cellblock', 360, 640, 1.0), I('dummy', 360, 900, 0.9), I('check', 360, 450, 2.0, t=2.0), I('chip', 360, 330, text='LOS GUARDIAS NO NOTAN NADA', col=GR, t=1.5)], ('dust', 'scan'), PANR, at='notaran')],
 # 7 salida y balsa
-[Sh('dark', [I('cutaway', 360, 760, 1.0, prog=1.0), I('label', 360, 330, text='PASILLO → TECHO', col=GR, t=0.4)], ('dust',), PUSH),
+[Sh('dark', [I('cutaway', 360, 760, 1.0, prog=1.0), I('inmate', 120, 1150, 1.0, pose='climb', skin=0), I('label', 360, 330, text='PASILLO → TECHO', col=GR, t=0.4)], ('dust',), PUSH),
  Sh('dark', [I('coats', 360, 700, 1.4), I('counter', 360, 1100, 0.8, to=50, dur=2.5, fmt='{}', pre='≈ ', sub='IMPERMEABLES PEGADOS CON CALOR', size=80, t='cincuenta'), I('label', 360, 330, text='UNA BALSA CASERA', col=AM, t='balsa')], ('dust',), PULL, at='balsa'),
  Sh('bay', [I('raft', 360, 900, 1.2, inflate=1.0), I('vest', 160, 1090, 1.0, t='chalecos'), I('vest', 570, 1090, 1.0, t='chalecos'), I('label', 360, 330, text='+ CHALECOS SALVAVIDAS', col=(240, 130, 40), t='chalecos')], ('fog',), PUSH, at='chalecos')],
 # 8 la noche del 11 de junio
 [Sh('dark', [I('cal2', 360, 640, 0.9, month='JUNIO 1962', hi=(11,), start=5, days=30), I('label', 360, 330, text='LA NOCHE DEL 11 DE JUNIO', col=AM, t=0.3)], ('dust',), PUSH),
- Sh('dark', [I('dummy', 360, 760, 1.3), I('chip', 360, 330, text='LAS CABEZAS EN LAS CAMAS', col=GOLD, t='cabezas')], ('dust',), PULL, at='cabezas'),
- Sh('dark', [I('cell', 200, 760, 0.7), I('walker', 160, 1000, 1.4, mv=[(0, 100, 1000), (3, 560, 1000)], jack=(70, 76, 96), hatc=(60, 66, 86)), I('walker', 280, 1000, 1.4, mv=[(0.3, 40, 1000), (3.3, 520, 1000)], jack=(70, 76, 96), hatc=(60, 66, 86)), I('chip', 360, 330, text='MORRIS Y LOS ANGLIN SALEN', col=GR, t='lograron')], ('dust',), PANR, at='lograron'),
- Sh('dark', [I('person', 360, 1000, 2.0, col=(70, 76, 96)), I('cross', 360, 700, 2.0, t=1.0), I('chip', 360, 330, text='ALLEN WEST NO LOGRÓ SALIR', col=RD, t='West')], ('dust', 'scan'), PULL, at='West')],
+ Sh('night', [I('cellblock', 360, 640, 1.0), I('dummy', 360, 980, 0.9), I('chip', 360, 330, text='LAS CABEZAS EN LAS CAMAS', col=GOLD, t='cabezas')], ('dust',), PULL, at='cabezas'),
+ Sh('dark', [I('cell', 360, 780, 1.4, vent=True, hole=1.0, bars=False), I('inmate', 200, 1100, 1.4, pose='climb', skin=0, mv=[(0, 200, 1100), (3, 480, 1000)]), I('inmate', 480, 1150, 1.4, pose='walk', skin=3, mv=[(0.3, 560, 1150), (3.3, 330, 1100)]), I('chip', 360, 330, text='MORRIS Y LOS ANGLIN SALEN', col=GR, t='lograron')], ('dust',), PANR, at='lograron'),
+ Sh('dark', [I('cell', 360, 780, 1.3, vent=True, hole=1.0, who='stand', pose='bars', bars=True, fig=dict(skin=2, mood='tense')), I('cross', 360, 700, 2.0, t=1.0), I('chip', 360, 330, text='ALLEN WEST NO LOGRÓ SALIR', col=RD, t='West')], ('dust', 'scan'), PULL, at='West')],
 # 9 techo y orilla
-[Sh('night', [I('cutaway', 360, 760, 1.0), I('label', 360, 330, text='TECHO → ORILLA', col=GR, t=0.4)], ('fog', 'dust'), PUSH),
- Sh('bay', [I('raft', 360, 960, 1.3, inflate=0.2, mv=[(0, 360, 960)]), I('chip', 360, 330, text='LA BALSA, EN LA OSCURIDAD', col=GOLD, t='balsa')], ('fog', 'dust'), PULL, at='balsa')],
+[Sh('night', [I('cutaway', 360, 760, 1.0), I('inmate', 560, 1150, 1.0, pose='climb', skin=3), I('label', 360, 330, text='TECHO → ORILLA', col=GR, t=0.4)], ('fog', 'dust'), PUSH),
+ Sh('bay', skyline(740) + [I('alcatraz', 160, 900, 0.55, par=.2), I('raft', 380, 1000, 1.3, inflate=0.2, mv=[(0, 380, 1000), (6, 520, 1000)]), I('chip', 360, 330, text='LA BALSA, EN LA OSCURIDAD', col=GOLD, t='balsa')], ('fog', 'dust'), PULL, at='balsa')],
 # 10 la mañana
 [Sh('dark', [I('clock', 360, 640, 1.2, hm=0.0, h=7.0), I('label', 360, 330, text='LA MAÑANA', col=AM, t=0.3)], ('dust', 'rays'), PUSH),
- Sh('dark', [I('dummy', 360, 900, 1.2), I('walker', 140, 1000, 1.5, jack=(40, 60, 100), hatc=(40, 60, 100)), I('text', 360, 500, text='¡?', size=120, t=1.5), I('chip', 360, 330, text='UNA CABEZA NO SE MUEVE', col=RD, t='cabezas')], ('dust',), PULL, at='cabezas'),
+ Sh('dark', [I('cell', 360, 780, 1.4, bars=True), I('dummy', 300, 960, 1.0), I('guard', 560, 1150, 1.4, pose='bars', mood='wow', prop='baton'), I('text', 360, 500, text='¡?', size=120, t=1.5), I('chip', 360, 330, text='UNA CABEZA NO SE MUEVE', col=RD, t='cabezas')], ('dust',), PULL, at='cabezas'),
  Sh('bay', [I('boat', 100, 900, 1.2, mv=[(0, -100, 900), (5, 500, 900)]), I('boat', 560, 1010, 1.0, mv=[(0, 800, 1010), (5, 100, 1010)]), I('bell', 360, 540, 1.3), I('chip', 360, 330, text='BÚSQUEDA EN TODA LA BAHÍA', col=RD, t='búsqueda')], ('fog',), PANR, at='alarma')],
 # 11 objetos flotando
 [Sh('bay', [I('debris', 360, 900, 1.5), I('magnifier', 360, 880, 1.2, mv=[(0, 200, 920), (3, 520, 880)]), I('label', 360, 330, text='OBJETOS FLOTANDO', col=TEAL, t=0.3)], ('fog',), PUSH),
@@ -192,9 +194,9 @@ SEG = [
  Sh('bay', [I('currents', 360, 900, 1.0), I('chip', 360, 330, text='AGUAS HELADAS', col=TEAL, t='heladas'), I('chip', 360, 1170, text='CUERPOS JAMÁS ENCONTRADOS', col=RD, t='cuerpos')], ('fog',), PULL, at='heladas')],
 # 13 cierre de la prisión
 [Sh('dark', [I('cal2', 360, 640, 0.9, month='MARZO 1963', hi=(21,), start=5), I('stamp', 360, 1080, text='CERRADA', size=60, t='cerró'), I('label', 360, 330, text='ALCATRAZ CIERRA', col=AM, t=0.3)], ('dust',), PUSH),
- Sh('dark', [I('qmark', 190, 700, 0.8), I('qmark', 530, 700, 0.8), I('chip', 190, 960, text='MURIERON', col=RD, t='murieron' if False else 1.0), I('chip', 530, 960, text='LLEGARON', col=GR, t=1.6)], ('dust', 'fog'), PULL, at='teorías')],
+ Sh('dark', [I('mugshot', 190, 760, 0.8, name='¿?', skin=0), I('mugshot', 530, 760, 0.8, name='¿?', skin=3), I('chip', 190, 990, text='MURIERON', col=RD, t=1.0), I('chip', 530, 990, text='LLEGARON', col=GR, t=1.6)], ('dust', 'fog'), PULL, at='teorías')],
 # 14 loop
-[Sh('bay', [I('raft', 360, 1000, 1.1, mv=[(0, 360, 1000), (5, 360, 940)]), I('big', 360, 520, text='UN MISTERIO', col=AM, size=70, t=0.4), I('big', 360, 620, text='SIN RESPUESTA', col=(255, 255, 255), size=60, t=1.0), I('island', 360, 800, 0.5, par=.3, z=-1)], ('fog', 'dust'), PULL)],
+[Sh('bay', skyline(760) + [I('alcatraz', 140, 940, 0.6, par=.3), I('raft', 360, 1000, 1.1, mv=[(0, 360, 1000), (5, 360, 940)]), I('big', 360, 470, text='UN MISTERIO', col=AM, size=70, t=0.4), I('big', 360, 570, text='SIN RESPUESTA', col=(255, 255, 255), size=60, t=1.0)], ('fog', 'dust'), PULL)],
 ]
 
 if __name__ == '__main__': run(SEG, KEYS)
