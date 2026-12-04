@@ -138,7 +138,7 @@ def vlabel(cv, text, y=330, col=GOLD, size=26, x=360):
     cv.rr(x - w / 2, y - size, x + w / 2, y + size, 16, (8, 12, 18, 232), col, 3); cv.tx(x, y, text, size, col)
 
 @elem
-def e_label(cv, x, y, s, a, text='', col=GOLD, size=26, **k): vlabel(cv, text, max(y, 330), col, size, x)
+def e_label(cv, x, y, s, a, text='', col=GOLD, size=26, **k): vlabel(cv, text, y + 140 if y < 460 else y, col, size, x)
 
 @elem
 def e_big(cv, x, y, s, a, text='', col=GOLD, size=90, sub=None, **k):
@@ -151,7 +151,7 @@ def e_counter(cv, x, y, s, a, to=100, frm=0, dur=3.0, fmt='{:,}', pre='', post='
     plate(cv, x - 255, y - 80, x + 255, y + 80, col); cv.tx(x, y - 44, sub or '', 22, (186, 200, 206)); cv.tx(x, y + 12, txt, int(size * 0.62 * s), col, sh=(0, 0, 0, 170))
 
 @elem
-def e_chip(cv, x, y, s, a, text='', col=(255, 255, 255), **k): chip(cv, x, y, text, max(min(back(a / 0.4), 1.2), 0.01), col)
+def e_chip(cv, x, y, s, a, text='', col=(255, 255, 255), **k): chip(cv, x, y + 140 if y < 460 else y, text, max(min(back(a / 0.4), 1.2), 0.01), col)
 
 @elem
 def e_arrow(cv, x, y, s, a, dx=100, dy=0, col=GOLD, w=8, **k):

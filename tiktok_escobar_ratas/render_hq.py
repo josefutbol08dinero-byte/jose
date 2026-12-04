@@ -525,6 +525,7 @@ def build_chunks2():
     return ch
 CHUNKS2 = build_chunks2()
 
+SUB_Y, SUB_SIZE, SUB_ALPHA = 150, 31, 92
 def subs_final(img, t):
     """Subtítulos pequeños y elegantes, siempre dentro del área segura (máx. 520 px de ancho)."""
     c = None
@@ -532,7 +533,7 @@ def subs_final(img, t):
         if ch['t0'] - 0.05 <= t < ch['t1']: c = ch; break
     if not c: return
     al = clamp((t - c['t0'] + 0.05) / 0.16)
-    base = 31 * S; f = sfont(base); ws = [w for w, _ in c['words']]
+    base = SUB_SIZE * S; f = sfont(base); ws = [w for w, _ in c['words']]
     tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
     sp = tmp.textlength(' ', font=f); widths = [tmp.textlength(w, font=f) for w in ws]; tot = sum(widths) + sp * (len(ws) - 1)
     maxw = 520 * S
@@ -540,7 +541,7 @@ def subs_final(img, t):
         f = sfont(base * maxw / tot); sp = tmp.textlength(' ', font=f); widths = [tmp.textlength(w, font=f) for w in ws]; tot = sum(widths) + sp * (len(ws) - 1)
     LH = 120 * S; lay = Image.new('RGBA', (W * S, LH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); cy = LH // 2
     px, py = 20 * S, 13 * S; x0 = (W * S - tot) / 2
-    d.rounded_rectangle([x0 - px, cy - 25 * S - py + 6 * S, x0 + tot + px, cy + 25 * S + py - 6 * S], radius=26 * S, fill=(6, 10, 16, 92))
+    d.rounded_rectangle([x0 - px, cy - 25 * S - py + 6 * S, x0 + tot + px, cy + 25 * S + py - 6 * S], radius=26 * S, fill=(6, 10, 16, SUB_ALPHA))
     sh = Image.new('RGBA', lay.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); x = x0
     for (w, tw), wd in zip(c['words'], widths):
         sd.text((x, cy + 2 * S), w, font=f, fill=(0, 0, 0, 150), anchor='lm'); x += wd + sp
@@ -551,7 +552,7 @@ def subs_final(img, t):
         d.text((x, cy), w, font=f, fill=col + (a2,), anchor='lm'); x += wd + sp
     lay = lay.resize((W, LH // S), Image.LANCZOS)
     if al < 1: lay.putalpha(lay.getchannel('A').point(lambda v: int(v * al)))
-    img.paste(lay, (0, 150 - (LH // S) // 2 + int((1 - al) * 6)), lay)
+    img.paste(lay, (0, SUB_Y - (LH // S) // 2 + int((1 - al) * 6)), lay)
 
 def frame(n):
     t = n / FPS; i = scene_at(t); end = START[i + 1] if i + 1 < len(START) else TOTAL
