@@ -240,12 +240,15 @@ def draw_shot(cv, sh, seg, lt, sdur, base):
         if to is not None and it.get('shrink', True) and to - lt < 0.25: pk *= max((to - lt) / 0.25, 0.02)
         E[it['e']](cv, x, y, it.get('s', 1.0) * pk, a, **it.get('kw', {}))
 
-def camera(im, cam, p, lt, seed=0):
+def camera(im, cam, p, lt, seed=0, shake=0.0, kick=0.0, punch=0.0):
     z0, z1, x0, x1, y0, y1 = cam if cam else (1.12, 1.26, 0.5, 0.5, 0.5, 0.5)
     e = eio(clamp(p)); z = lerp(z0, z1, e); cx = lerp(x0, x1, e); cy = lerp(y0, y1, e)
-    rot = 0.45 * math.sin(lt * 0.9 + seed) + 0.25 * math.sin(lt * 2.3 + seed * 2)
+    if punch: z *= 1.0 + punch * math.exp(-lt * 7.0)          # golpe de zoom al entrar
+    amp = shake + kick * math.exp(-lt * 6.0)                    # sacudida continua + impacto que decae
+    rot = 0.45 * math.sin(lt * 0.9 + seed) + 0.25 * math.sin(lt * 2.3 + seed * 2) + amp * 0.08 * math.sin(lt * 41 + seed)
     im2 = im.rotate(rot, resample=Image.BICUBIC)
     w, h = im2.size; bw, bh = w / z, h / z; ox = (w - bw) * cx + math.sin(lt * 1.7 + seed) * 5; oy = (h - bh) * cy + math.sin(lt * 1.3 + seed) * 5
+    if amp: ox += amp * S * (math.sin(lt * 53 + seed) + 0.6 * math.sin(lt * 87)); oy += amp * S * (math.sin(lt * 61 + seed * 3) + 0.6 * math.sin(lt * 79))
     ox = clamp(ox, 0, w - bw); oy = clamp(oy, 0, h - bh)
     return im2.resize((W * S, H * S), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
 
@@ -268,7 +271,7 @@ class Story:
         sh = s.SEG[i][k]; st = s.starts[i][k]; en = s.starts[i][k + 1] if k + 1 < len(s.starts[i]) else s.seg_dur(i) + 2.0
         slt = lt - st; sdur = en - st
         cv = Cv(); draw_shot(cv, sh, i, slt, sdur, st)
-        return camera(cv.im, sh.get('cam'), slt / max(sdur, 0.5), slt, i * 3 + k), sh
+        return camera(cv.im, sh.get('cam'), slt / max(sdur, 0.5), slt, i * 3 + k, sh.get('shake', 0.0), sh.get('kick', 0.0), sh.get('punch', 0.0)), sh
     def frame(s, n):
         t = n / FPS; i = RQ.scene_at(t); lt = t - START[i]; st = s.starts[i]
         k = max(j for j in range(len(st)) if st[j] <= lt + 1e-6)
@@ -284,6 +287,13 @@ class Story:
             elif tr == 'pushup': c = Image.new('RGB', (Ws, Hs)); c.paste(prev, (0, int(-e * Hs))); c.paste(img, (0, int((1 - e) * Hs))); img = c
             elif tr == 'flash':
                 base_ = Image.blend(prev, img, clamp(e * 1.4 - 0.2)); fl = 1 - abs(e * 2 - 1); img = Image.blend(base_, Image.new('RGB', base_.size, (255, 255, 255)), fl * 0.8); glitch = 1.0 if 0.2 < p < 0.8 else 0.0
+            elif tr == 'whip':
+                c = Image.new('RGB', (Ws, Hs)); c.paste(prev, (int(-e * Ws), 0)); c.paste(img, (int((1 - e) * Ws), 0))
+                bl = 1 - abs(e * 2 - 1); k_ = max(1, int(Ws / (1 + bl * 40)))
+                img = c.resize((k_, Hs), Image.BILINEAR).resize((Ws, Hs), Image.BILINEAR) if bl > 0.05 else c
+            elif tr == 'slam':
+                z = 1.0 + (1 - e) * 0.6; w2, h2 = img.size; bw, bh = w2 / z, h2 / z; zi = img.resize((w2, h2), Image.BILINEAR, box=((w2 - bw) / 2, (h2 - bh) / 2, (w2 + bw) / 2, (h2 + bh) / 2))
+                img = Image.blend(prev, zi, clamp(e * 2.2)); fl = max(0.0, 1 - e * 2.5); img = Image.blend(img, Image.new('RGB', img.size, (255, 255, 255)), fl * 0.7); glitch = 0.6 if p < 0.4 else 0.0
             else:
                 z = 1.0 + (1 - e) * 0.25; w2, h2 = img.size; bw, bh = w2 / z, h2 / z; zi = img.resize((w2, h2), Image.BILINEAR, box=((w2 - bw) / 2, (h2 - bh) / 2, (w2 + bw) / 2, (h2 + bh) / 2)); img = Image.blend(prev, zi, e)
         fade = clamp(t / 0.5)
