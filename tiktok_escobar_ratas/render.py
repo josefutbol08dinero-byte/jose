@@ -53,7 +53,10 @@ class Cv:
     def bg(s, img, x=0, y=0): s.im.paste(img, (int((x + s.ox) * S), int((y + s.oy) * S))); s.d = ImageDraw.Draw(s.im, 'RGBA')
     def poly(s, pts, f): s.d.polygon([s.P(*p) for p in pts], fill=f)
     def ell(s, x0, y0, x1, y1, f, o=None, w=1):
-        s.d.ellipse([*s.P(x0, y0), *s.P(x1, y1)], fill=f, outline=o, width=int(w * S))
+        (a0, b0), (a1, b1) = s.P(x0, y0), s.P(x1, y1)
+        if a1 < a0: a0, a1 = a1, a0
+        if b1 < b0: b0, b1 = b1, b0
+        s.d.ellipse([a0, b0, a1, b1], fill=f, outline=o, width=int(w * S))
     def rr(s, x0, y0, x1, y1, r, f, o=None, w=1):
         (a0, b0), (a1, b1) = s.P(x0, y0), s.P(x1, y1)
         if a1 < a0: a0, a1 = a1, a0

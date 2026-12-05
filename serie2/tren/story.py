@@ -215,7 +215,7 @@ def e_gang(cv, x, y, s, a, hi=None, **k):
     for i in range(15):
         row, c = i // 5, i % 5; px = x + (c - 2) * 128 * s + (row % 2) * 40 * s; py = y + (row - 1) * 230 * s
         sc = ease((a - i * .06) / .3)
-        if sc <= .02: continue
+        if sc <= .15: continue
         dim = hi is not None and a > hi and i != 7
         body(cv, px, py, .52 * s * sc, POSES['stand'](a + i), face=1 if i % 2 else -1, a=a + i, **GANG, mood='tense')
         if dim: cv.rr(px - 60 * s, py - 260 * s, px + 60 * s, py + 10 * s, 10, (0, 0, 0, 140))
