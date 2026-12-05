@@ -6,7 +6,7 @@ from multiprocessing import Process
 
 BASE = os.path.abspath(sys.argv[1]); OUT = os.path.abspath(sys.argv[2])
 STILLS = sys.argv[3] if len(sys.argv) > 3 else None
-FPS, SR = 30, 44100
+FPS, SR = 60, 44100
 PRE, POST = 0.12, 0.25
 WORKERS = 4
 G = json.load(open(f"{BASE}/guion.json"))
@@ -17,7 +17,8 @@ CAPS = {  # caption text when it differs from what is spoken; "|n" = spoken syll
 HL = {"rayas", "ridículo", "payaso", "confundir", "torpedo", "periscopio", "engañaban", "largo", "zigzags", "chillones", "esconderse", "2.000", "1917"}
 
 def load(p):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-af", "highpass=f=70,afftdn=nr=18:nf=-38,agate=threshold=0.008:ratio=3:attack=5:release=120",
+                          "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 VO = [load(f"{BASE}/audio/{s['id']}.mp3") for s in G]
@@ -86,7 +87,9 @@ def env(i):
     for f in range(n):
         a = int((f / FPS - PRE) * SR)
         if 0 <= a < len(v): e[f] = np.sqrt(np.mean(v[a:a + SR // FPS] ** 2))
-    return (e / (e.max() + 1e-9)).round(3).tolist()
+    e = e / (e.max() + 1e-9); sm = np.zeros_like(e); y = 0
+    for k, x in enumerate(e): y += (0.55 if x > y else 0.18) * (x - y); sm[k] = y
+    return sm.round(3).tolist()
 
 def scene_end_for(tm):
     k = int(np.searchsorted(START, tm, side="right") - 1); return START[min(k + 1, len(START) - 1)]
@@ -127,10 +130,8 @@ def build_audio(path):
     for b in range(bars):
         root, notes = chords[b % 4]; t0 = b * beat * 4
         for q in range(4):
-            add(kick(), t0 + q * beat, .9 if q in (0, 2) else .0)
-            if q in (1, 3): add(snap(), t0 + q * beat, .7)
+            add(kick(), t0 + q * beat, .45 if q in (0, 2) else .0)
         for e8 in range(8):
-            add(hat(), t0 + e8 * beat / 2, .5 if e8 % 2 else .3)
             add(tone(mid(notes[arp[e8]]), .4, 11, (1, .5, .2, .1)), t0 + e8 * beat / 2, .28)   # marimba-ish pluck
         for q in (0, 1.5, 2, 3.5):
             add(tone(mid(root - 12), .45, 6, (1, .25)), t0 + q * beat, .55)                       # bass
@@ -143,11 +144,18 @@ def build_audio(path):
         a = int(at * SR); L = min(len(sig), n - a)
         if L > 0: sfx[a:a + L] += gain * sig[:L]
     def whoosh(d=.45, up=True):
+        L = int(d * SR); tt = np.arange(L) / SR
+        f = 300 + 900 * (tt / d if up else 1 - tt / d)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 2 * .6
+    def _old_whoosh(d=.45, up=True):
         L = int(d * SR); nz = rng.standard_normal(L); out = np.zeros(L); y = 0
         for k in range(L):
             c = .02 + .25 * (k / L if up else 1 - k / L); y += c * (nz[k] - y); out[k] = y
         return out * np.sin(np.pi * np.arange(L) / L) ** 2 * 3
     def boom():
+        L = int(1.4 * SR); tt = np.arange(L) / SR
+        return (np.sin(2 * np.pi * np.cumsum(38 + 90 * np.exp(-tt * 6)) / SR) * np.exp(-tt * 2.8) + .4 * np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 5)) * 1.4
+    def _old_boom():
         L = int(1.6 * SR); tt = np.arange(L) / SR; nz = rng.standard_normal(L)
         lp = np.zeros(L); y = 0
         for k in range(L): y += .04 * (nz[k] - y); lp[k] = y
@@ -159,6 +167,12 @@ def build_audio(path):
     def tick():
         tt = np.arange(int(.03 * SR)) / SR; return np.sin(2 * np.pi * 2500 * tt) * np.exp(-tt * 200)
     def splash():
+        out = np.zeros(int(.6 * SR))
+        for k in range(6):
+            tt = np.arange(int(.08 * SR)) / SR; a = int(k * .07 * SR); f = 500 + k * 180
+            out[a:a + len(tt)] += np.sin(2 * np.pi * (f + 2000 * tt) * tt) * np.exp(-tt * 40) * .6
+        return out
+    def _old_splash():
         L = int(.9 * SR); nz = rng.standard_normal(L); return np.convolve(nz, np.ones(8) / 8, "same") * np.exp(-np.arange(L) / SR * 5) * 1.5
     def sparkle():
         out = np.zeros(int(.8 * SR))
@@ -176,7 +190,7 @@ def build_audio(path):
     for k in range(18): put(pop(), START[sid["s9"]] + k * .1, .18)
     put(sparkle(), START[sid["s10"]] + DUR[sid["s10"]] * .45, .4)
     sfx /= np.abs(sfx).max() + 1e-9
-    mix = voice * 1.0 + mus * 0.16 + sfx * 0.32
+    mix = voice * 1.0 + mus * (0.0 if os.environ.get("NOMUSIC") else 0.11) + sfx * 0.22
     mix /= np.abs(mix).max() + 1e-9
     raw = path + ".raw.wav"
     with wave.open(raw, "wb") as w:

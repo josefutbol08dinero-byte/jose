@@ -14,7 +14,7 @@ const fs = require('fs');
     for (const f of frames) { await pg.evaluate(t => render(t), f / fps); await pg.screenshot({ path: out.replace('.png', `_${f}.png`) }); }
     await b.close(); return;
   }
-  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   let j = 0;
   for (const f of frames) {
     await pg.evaluate(t => render(t), f / fps);
