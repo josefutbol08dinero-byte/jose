@@ -603,8 +603,8 @@ def e_hooks(cv, x, y, s, a, hi_t=3.0, **k):
     for p, q in (((ex - 60, ey), (ex, ey - 420)), ((ex + 60, ey), (ex, ey - 420)), ((ex, ey + 10), (ex + 10, ey - 380))): cv.ln([p, q], (110, 76, 40), 8)
     gpoly(cv, [(ex - 80, ey - 380), (ex + 80, ey - 380), (ex + 80, ey - 170), (ex - 80, ey - 170)], (236, 226, 200), (196, 180, 150), OUT, 2)
     cv.rr(ex - 64, ey - 360, ex + 64, ey - 190, 2, None, (120, 80, 50), 3); cv.ln([(ex - 30, ey - 300), (ex + 30, ey - 300)], (140, 100, 60), 2)
-    man(cv, 130, 1420, 860, 'painter', 'point' if a > 1.2 else 'stand', 1, a)
-    man(cv, 610, 1440, 880, 'guard', 'shrug' if a > 1.8 else 'stand', -1, a)
+    man(cv, 130, 1420, 860, 'painter', 'pointup' if a > 1.2 else 'stand', 1, a)
+    man(cv, 610, 1440, 880, 'guard', 'hips' if a > 1.8 else 'stand', -1, a)
 # --- 5a: periódicos de todo el mundo ---
 PAPERS = [('LE PETIT PARISIEN', 'LA JOCONDE A DISPARU', 'Paris — 23 août 1911', (236, 228, 206), -8, (200, 780)),
           ('The New York Times', '"MONA LISA" STOLEN', 'New York — Aug. 23, 1911', (230, 226, 214), 7, (520, 840)),
