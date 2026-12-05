@@ -8,7 +8,7 @@ const fs = require('fs');
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   pg.on('pageerror', e => console.error('PAGEERR', e.message));
   await pg.goto('file://' + base + '/scene.html');
-  await pg.evaluate(() => document.fonts.load('100px IB')); await pg.waitForTimeout(300);
+  await pg.evaluate(async () => { await document.fonts.load('100px IB'); await document.fonts.load('60px IBo'); }); await pg.waitForTimeout(300);
   await pg.evaluate(d => setData(d), JSON.parse(fs.readFileSync(dataPath)));
   if (out.endsWith('.png')) {
     for (const f of frames) { await pg.evaluate(t => render(t), f / fps); await pg.screenshot({ path: out.replace('.png', `_${f}.png`) }); }

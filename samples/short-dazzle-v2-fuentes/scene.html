@@ -2,6 +2,7 @@
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:"IB";src:url("file:///usr/share/fonts/opentype/inter/Inter-Black.otf");}
+@font-face{font-family:"IBo";src:url("file:///usr/share/fonts/opentype/inter/Inter-Bold.otf");}
 html,body{margin:0;padding:0;background:#000;overflow:hidden}
 canvas{display:block}
 </style></head>
@@ -10,7 +11,7 @@ canvas{display:block}
 const W = 1080, H = 1920;
 const cv = document.getElementById('c');
 const g = cv.getContext('2d');
-const OL = '#1b1b24';
+const OL = '#26202e';
 let DATA = null;
 
 // ------------------------------------------------------------------ utils
@@ -28,19 +29,24 @@ function shade(c, f) { // f<0 darker, f>0 lighter
   r = Math.round(lerp(r, m, k)); gg = Math.round(lerp(gg, m, k)); b = Math.round(lerp(b, m, k));
   return `rgb(${r},${gg},${b})`;
 }
-function stroke(w = 7, c = OL) { g.lineWidth = w; g.strokeStyle = c; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); }
+function stroke(w = 7, c = OL) { g.lineWidth = Math.max(1.5, w * .68); g.strokeStyle = c; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); }
 function fill(c) { g.fillStyle = c; g.fill(); }
 function circle(x, y, r) { g.beginPath(); g.arc(x, y, Math.max(.1, r), 0, Math.PI * 2); }
 function ellipse(x, y, rx, ry, rot = 0) { g.beginPath(); g.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), rot, 0, Math.PI * 2); }
 function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 // cel shaded fill of current path: base, shadow on right/bottom, highlight top-left
 function cel(base, bx, by, bw, bh, opt = {}) {
-  fill(base);
+  if (base[0] === '#') {
+    const lg = g.createLinearGradient(bx, by, bx + bw * .6, by + bh);
+    lg.addColorStop(0, shade(base, .16)); lg.addColorStop(.45, base); lg.addColorStop(1, shade(base, -.22));
+    g.fillStyle = lg; g.fill();
+  } else fill(base);
   g.save(); g.clip();
-  const sh = new Path2D(); sh.ellipse(bx + bw * (opt.sx ?? .78), by + bh * (opt.sy ?? .62), Math.max(.1, bw * .62), Math.max(.1, bh * .75), 0, 0, Math.PI * 2);
-  g.fillStyle = 'rgba(20,10,40,0.20)'; g.fill(sh);
-  const hl = new Path2D(); hl.ellipse(bx + bw * .28, by + bh * .22, Math.max(.1, bw * .22), Math.max(.1, bh * .13), -.5, 0, Math.PI * 2);
-  g.fillStyle = 'rgba(255,255,255,0.22)'; g.fill(hl);
+  const sh = new Path2D(); sh.ellipse(bx + bw * (opt.sx ?? .82), by + bh * (opt.sy ?? .66), Math.max(.1, bw * .6), Math.max(.1, bh * .78), 0, 0, Math.PI * 2);
+  g.fillStyle = 'rgba(30,10,60,0.14)'; g.fill(sh);
+  if (bw > 400) { g.restore(); return; }
+  const hl = new Path2D(); hl.ellipse(bx + bw * .3, by + bh * .2, Math.max(.1, bw * .2), Math.max(.1, bh * .1), -.5, 0, Math.PI * 2);
+  g.fillStyle = 'rgba(255,255,255,0.28)'; g.fill(hl);
   g.restore();
 }
 function text(str, x, y, size, color, sw = 0, align = 'center', base = 'middle') {
@@ -77,6 +83,7 @@ function sky(t, hz, mood = 'day') {
     circle(sx, sy, 62); fill('#fff8d8');
   }
   if (!CLOUDS.length) for (let i = 0; i < 5; i++) CLOUDS.push(makeCloud(11 + i, 260 + i * 40));
+  g.filter = 'blur(2px)';
   const cl = [[-60, hz - 700, 0], [520, hz - 820, 1], [260, hz - 470, 2], [760, hz - 330, 3], [-120, hz - 260, 4]];
   for (const [x, y, k] of cl) {
     const c = CLOUDS[k]; const xx = ((x + t * (14 + k * 5)) % (W + 700)) - 250;
@@ -85,7 +92,8 @@ function sky(t, hz, mood = 'day') {
   // distant coast
   g.beginPath(); g.moveTo(-600, hz);
   for (let x = -600; x <= W + 600; x += 40) g.lineTo(x, hz - 18 - Math.max(0, Math.sin(x * .004 + 1) * 46 + Math.sin(x * .011) * 14));
-  g.lineTo(W + 600, hz); g.closePath(); fill(mood === 'storm' ? '#73859a' : '#8db8cf');
+  g.lineTo(W + 600, hz); g.closePath(); fill(mood === 'storm' ? '#73859a' : '#8db8cf'); g.filter = 'none';
+  const hg = g.createLinearGradient(0, hz - 160, 0, hz + 40); hg.addColorStop(0, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(255,255,255,.45)'); g.fillStyle = hg; g.fillRect(-600, hz - 160, W + 1200, 200);
 }
 // sea layers: objects [{y, draw}] interleaved by waterline
 function sea(t, hz, objs = [], mood = 'day', calm = 1) {
@@ -460,7 +468,7 @@ S.s2 = (t, d) => {
     for (let k = 0; k < 14; k++) { const a = -Math.PI * (k / 13); const v = 600 * e; circle(ex + Math.cos(a) * v, ey + Math.sin(a) * v + 900 * e * e - 200, 16 * (1 - e)); fill('#cfe9ff'); stroke(4); }
   }
   if (t < hit && t > 0) {}
-  stamp('1917', 540, 360, 230, '#ffe14d', .15, t, -.06);
+  stamp('1917', 540, 620, 200, '#ffe14d', .15, t, -.06);
   if (e > 0 && e < .12) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(255,255,230,${(.12 - e) * 7})`; g.fillRect(0, 0, W, H); g.restore(); }
   return cam;
 };
@@ -568,7 +576,7 @@ S.s6 = (t, d) => {
   // thought cloud with speed/direction
   const tc = eback(seg(t, 1.2, 1.6));
   if (tc > 0) {
-    g.save(); g.translate(300, 380); g.scale(tc, tc);
+    g.save(); g.translate(300, 600); g.scale(tc, tc);
     for (const [x, y, r] of [[-120, 10, 90], [-40, -50, 110], [80, -40, 100], [140, 30, 80], [10, 60, 100]]) { circle(x, y, r); fill('#ffffff'); }
     for (const [x, y, r] of [[-120, 10, 90], [-40, -50, 110], [80, -40, 100], [140, 30, 80], [10, 60, 100]]) { circle(x, y, r); stroke(7); }
     for (const [x, y, r] of [[-120, 10, 88], [-40, -50, 108], [80, -40, 98], [140, 30, 78], [10, 60, 98]]) { circle(x, y, r); fill('#ffffff'); }
@@ -611,10 +619,10 @@ S.s7 = (t, d) => {
   // labels toggling
   const flip = Math.floor(t / 1.15) % 2;
   const lp = eback(seg(t % 1.15, 0, .2));
-  g.save(); g.translate(cx, 300); g.scale(lp, lp);
+  g.save(); g.translate(cx, 1560); g.scale(lp, lp);
   arrow(0, 0, 420, flip ? -1 : 1, '#e5473f', 1);
   g.restore();
-  g.save(); g.translate(cx, 430); g.scale(lp, lp); text(flip ? '¿POPA?' : '¿PROA?', 0, 0, 92, '#ffffff', 14); g.restore();
+  g.save(); g.translate(cx, 1700); g.scale(lp, lp); text(flip ? '¿POPA?' : '¿PROA?', 0, 0, 80, '#ffffff', 10); g.restore();
   return cam;
 };
 S.s8 = (t, d) => {
@@ -638,7 +646,7 @@ S.s8 = (t, d) => {
   for (let k = 1; k < 60; k++) { const q = tp - k * .008; if (q < 0) break; circle(lerp(x0, x1, q) + Math.sin(k * 1.3) * 10, lerp(y0, y1, q), 14 - k * .2); g.fillStyle = 'rgba(235,248,255,.85)'; g.fill(); }
   g.save(); g.translate(tx, ty); g.rotate(Math.atan2(y1 - y0, x1 - x0)); rr(-70, -16, 140, 32, 16); cel('#c7cdd2', -70, -16, 140, 32); stroke(6); g.restore();
   const miss = seg(t, d * .55, d * .55 + .35);
-  if (miss > 0) stamp('¡FALLÓ!', 600, 560, 170, '#ff4d4d', d * .55, t, -.1);
+  if (miss > 0) stamp('¡FALLÓ!', 600, 1450, 160, '#ff4d4d', d * .55, t, -.1);
   speedLines(t < .3 ? .5 * (1 - t / .3) : 0, 3);
   return cam;
 };
@@ -685,20 +693,22 @@ function captions(T) {
   for (let k = 0; k < DATA.groups.length; k++) { const gr = DATA.groups[k]; if (T >= gr.s && T < gr.e) { gi = k; break; } }
   if (gi < 0) return;
   const gr = DATA.groups[gi]; const words = ws.slice(gr.a, gr.b);
-  const pop = eback(seg(T, gr.s, gr.s + .14));
-  const size = 104; g.font = `${size}px IB`;
-  const sp = 40; const widths = words.map(w => g.measureText(w.w).width);
-  let tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
-  const sc = Math.min(1, 940 / tot) * lerp(.7, 1, pop);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(540, 1240); g.rotate(-.025); g.scale(sc, sc);
+  const a = eout(seg(T, gr.s, gr.s + .16));
+  const size = 60; g.font = `${size}px IBo`;
+  const sp = 18; const widths = words.map(w => g.measureText(w.w).width);
+  const tot = widths.reduce((p, q) => p + q, 0) + sp * (words.length - 1);
+  const sc = Math.min(1, 860 / tot);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(540, 300 + (1 - a) * 14); g.scale(sc, sc); g.globalAlpha = a;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
   let x = -tot / 2;
   words.forEach((w, k) => {
     const act = T >= w.s && T < (words[k + 1] ? words[k + 1].s : gr.e);
-    const cx = x + widths[k] / 2; const bump = act ? 1 + .07 * eback(seg(T, w.s, w.s + .12)) : 1;
-    g.save(); g.translate(cx, 0); g.scale(bump, bump); g.rotate(act ? -.02 : 0);
-    text(w.w, 5, 9, size, 'rgba(0,0,0,.45)', 0);
-    text(w.w, 0, 0, size, act ? '#ffe14d' : (w.hl ? '#7fe3ff' : '#ffffff'), 20);
-    g.restore(); x += widths[k] + sp;
+    const cx = x + widths[k] / 2;
+    g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 14; g.shadowOffsetY = 3;
+    g.lineWidth = 7; g.strokeStyle = 'rgba(20,16,28,.85)'; g.lineJoin = 'round'; g.strokeText(w.w, cx, 0);
+    g.shadowColor = 'transparent';
+    g.fillStyle = act ? '#ffd84a' : '#ffffff'; g.fillText(w.w, cx, 0);
+    x += widths[k] + sp;
   });
   g.restore();
 }
@@ -710,6 +720,27 @@ function hook(T) {
   rr(-480, -150, 960, 300, 40); g.fillStyle = 'rgba(15,15,25,.55)'; g.fill();
   text('PINTÓ SU BARCO', 0, -58, 98, '#ffffff', 16);
   text('CON RAYAS…', 0, 58, 98, '#ffe14d', 16);
+  g.restore();
+}
+
+
+let GRAIN = null;
+function post(T) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // bloom
+  g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = .22; g.filter = 'blur(22px) brightness(1.1)'; g.drawImage(cv, 0, 0); g.restore();
+  // warm/cool grade: soft light overlay
+  g.save(); g.globalCompositeOperation = 'soft-light';
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,214,160,.35)'); gr.addColorStop(1, 'rgba(40,70,140,.35)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
+  // vignette
+  const vg = g.createRadialGradient(W / 2, H * .48, H * .32, W / 2, H * .5, H * .78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,5,25,.42)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  // film grain
+  if (!GRAIN) { GRAIN = document.createElement('canvas'); GRAIN.width = 512; GRAIN.height = 512; const x = GRAIN.getContext('2d'); const id = x.createImageData(512, 512); for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } x.putImageData(id, 0, 0); }
+  g.save(); g.globalAlpha = .045; g.globalCompositeOperation = 'overlay';
+  const ox = Math.floor((T * 997) % 512), oy = Math.floor((T * 613) % 512);
+  for (let y = -oy; y < H; y += 512) for (let x = -ox; x < W; x += 512) g.drawImage(GRAIN, x, y);
   g.restore();
 }
 
@@ -731,8 +762,8 @@ function render(T) {
     speedLines(tr * .7, i);
     g.fillStyle = `rgba(255,255,255,${tr * .35})`; g.fillRect(0, 0, W, H);
   }
+  post(T);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  hook(T);
   captions(T);
 }
 window.render = render;
