@@ -1,3 +1,4 @@
 gl3d/node_modules/
 serie2/*/render.log
 serie2/*/preview.log
+__pycache__/
