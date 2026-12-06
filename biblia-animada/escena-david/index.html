@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>David y Goliat · Historias de Fe</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  svg{width:100vw;height:100vh;display:block}
+  #hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);color:#fff;font:600 16px Inter,sans-serif;
+        background:#000a;border-radius:99px;padding:10px 20px;cursor:pointer;user-select:none}
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33498a"/><stop offset=".42" stop-color="#e58c63"/>
+      <stop offset=".72" stop-color="#ffcf8e"/><stop offset="1" stop-color="#ffe8bb"/>
+    </linearGradient>
+    <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff7d6" stop-opacity="1"/><stop offset=".25" stop-color="#ffd985" stop-opacity=".75"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0b05" stop-opacity=".55"/></radialGradient>
+    <radialGradient id="haloG"><stop offset="0" stop-color="#fffbe6" stop-opacity="1"/><stop offset=".4" stop-color="#ffe49a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <radialGradient id="closeBg" cx=".33" cy=".45" r=".85"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#f4a640"/><stop offset="1" stop-color="#7a2e18"/></radialGradient>
+    <radialGradient id="faceG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f2bf94"/><stop offset=".7" stop-color="#e7ae83"/><stop offset="1" stop-color="#d79a72"/></radialGradient>
+    <linearGradient id="stoneG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7d3cb"/><stop offset="1" stop-color="#7d7870"/></linearGradient>
+    <linearGradient id="bronzeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2bd62"/><stop offset=".55" stop-color="#b98a35"/><stop offset="1" stop-color="#7a5620"/></linearGradient>
+    <linearGradient id="tuniG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9733a"/><stop offset="1" stop-color="#a94b22"/></linearGradient>
+    <pattern id="scales" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0,12 Q8,-2 16,12" fill="none" stroke="#6a4a18" stroke-width="1.6" stroke-opacity=".7"/></pattern>
+    <filter id="blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
+    <filter id="blur10" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="blur30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <clipPath id="frameClip"><rect width="1920" height="1080"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <g id="world"></g>
+    <rect id="dark" width="1920" height="1080" fill="#1c1030" opacity="0"/>
+    <rect id="redGlow" width="1920" height="1080" fill="#8a1c14" opacity="0" style="mix-blend-mode:soft-light"/>
+    <g id="closeup" opacity="0"></g>
+    <rect width="1920" height="1080" fill="url(#vig)"/>
+    <g id="title" opacity="0">
+      <text x="960" y="170" text-anchor="middle" font-family="Bitstream Charter, DejaVu Serif, serif" font-weight="700" font-size="104" fill="#fff6dc" stroke="#5a2412" stroke-width="10" paint-order="stroke" letter-spacing="6">DAVID Y GOLIAT</text>
+      <path d="M700,208 H1220" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="960" cy="208" r="8" fill="#fff6dc"/>
+      <text x="960" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="34" fill="#fff6dc" stroke="#5a2412" stroke-width="6" paint-order="stroke" letter-spacing="10">HISTORIAS DE FE</text>
+    </g>
+    <g id="subs" opacity="0">
+      <rect id="subBox" rx="22" ry="22" height="96" fill="#140a06" fill-opacity=".55"/>
+      <text id="subText" x="960" y="1010" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="54" fill="#fff"></text>
+    </g>
+    <rect id="fade" width="1920" height="1080" fill="#000" opacity="0"/>
+  </g>
+</svg>
+<audio id="aud" src="../audio/david_goliat_valentino.mp3" preload="auto"></audio>
+<div id="hint">▶ Reproducir con voz</div>
+
+<script>
+/* ============================================================
+   Utilidades
+   ============================================================ */
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const defs = document.querySelector('defs');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const sm = (a, b, t) => ease(clamp((t - a) / (b - a)));
+const smo = (a, b, t) => easeOut(clamp((t - a) / (b - a)));
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function grad(id, c1, c2) {
+  const g = el('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el('stop', { offset: 0, 'stop-color': c1 }, g);
+  el('stop', { offset: 1, 'stop-color': c2 }, g);
+}
+function hillFn(y0, amp, seed) {
+  const r = rng(seed);
+  const f = [0, 1, 2].map(i => ({ a: r() * amp * .5 + amp * .25, k: (.0007 + r() * .0016) * (1 + i * .8), p: r() * 6.28 }));
+  return x => y0 + f.reduce((s, q) => s + q.a * Math.sin(x * q.k + q.p), 0);
+}
+function hillPath(fn, x0, x1, step = 24) {
+  let d = `M${x0},1100`;
+  for (let x = x0; x <= x1; x += step) d += ` L${x},${fn(x).toFixed(1)}`;
+  return d + ` L${x1},1100 Z`;
+}
+
+/* ============================================================
+   Línea de tiempo (sincronizada con la voz, ver silencedetect)
+   ============================================================ */
+const DUR = 22.6;
+const T = { walkEnd: 8.3, sling: 8.7, stones: 10.54, gol: 12.95, darkEnd: 16.8, close: 17.0 };
+const SUBS = [
+  [0.00, 1.07, 'Hace mucho tiempo,'],
+  [1.48, 2.59, 'en el valle de Ela,'],
+  [3.07, 4.95, 'un joven pastor llamado David'],
+  [5.25, 7.02, 'cuidaba las ovejas de su padre.'],
+  [7.66, 10.14, 'Nadie imaginaba que aquel muchacho sencillo,'],
+  [10.54, 12.95, 'con apenas una honda y cinco piedras,'],
+  [12.95, 16.80, 'enfrentaría al gigante que hacía temblar a todo un ejército.'],
+];
+
+/* ============================================================
+   Mundo: capas con parallax
+   ============================================================ */
+const world = $('world');
+const gy = x => 905 + 7 * Math.sin(x / 260) + 4 * Math.sin(x / 90);
+
+// Cielo
+const sky = el('g', {}, world);
+el('rect', { x: -100, y: -100, width: 2120, height: 1300, fill: 'url(#skyG)' }, sky);
+// estrellas tenues arriba (se ven al oscurecer)
+const starsG = el('g', { opacity: .0 }, sky);
+{ const r = rng(77); for (let i = 0; i < 70; i++) el('circle', { cx: r() * 1920, cy: r() * 360, r: r() * 1.8 + .5, fill: '#fff', opacity: r() * .8 + .2 }, starsG); }
+
+// Sol
+const sunG = el('g', { transform: 'translate(1450 330)' }, sky);
+el('circle', { r: 420, fill: 'url(#sunGlow)' }, sunG);
+const raysG = el('g', { style: 'mix-blend-mode:screen' }, sunG);
+for (let i = 0; i < 18; i++) {
+  const a = i / 18 * Math.PI * 2, w = .07;
+  el('path', { d: `M0,0 L${Math.cos(a - w) * 1700},${Math.sin(a - w) * 1700} L${Math.cos(a + w) * 1700},${Math.sin(a + w) * 1700} Z`, fill: '#fff1b8', 'fill-opacity': .065 }, raysG);
+}
+el('circle', { r: 92, fill: '#fff6cf' }, sunG);
+el('circle', { r: 92, fill: 'none', stroke: '#fff', 'stroke-opacity': .5, 'stroke-width': 10 }, sunG);
+
+// Nubes
+const cloudsG = el('g', {}, world);
+const clouds = [];
+{ const r = rng(5);
+  for (let i = 0; i < 7; i++) {
+    const g = el('g', {}, cloudsG), s = .8 + r() * .9, base = r() * 3000 - 300, y = 90 + r() * 300;
+    [[-78, 14, 32], [-38, -4, 44], [14, -16, 54], [66, -2, 42], [104, 14, 28]].forEach(([x, yy, rr]) => el('circle', { cx: x, cy: yy + 12, r: rr, fill: '#f3b98e', 'fill-opacity': .6 }, g));
+    el('ellipse', { cx: 14, cy: 34, rx: 124, ry: 22, fill: '#f3b98e', 'fill-opacity': .6 }, g);
+    [[-78, 14, 32], [-38, -4, 44], [14, -16, 54], [66, -2, 42], [104, 14, 28]].forEach(([x, yy, rr]) => el('circle', { cx: x, cy: yy, r: rr, fill: '#fff6e2', 'fill-opacity': .93 }, g));
+    el('ellipse', { cx: 14, cy: 22, rx: 124, ry: 22, fill: '#fff6e2', 'fill-opacity': .93 }, g);
+    clouds.push({ g, s, base, y, v: 5 + r() * 7 });
+  } }
+
+// Pájaros
+const birdsG = el('g', {}, world);
+const birds = [];
+{ const r = rng(21);
+  for (let i = 0; i < 6; i++) {
+    const p = el('path', { d: '', stroke: '#3a2430', 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, birdsG);
+    birds.push({ p, x: r() * 2000, y: 130 + r() * 230, v: 30 + r() * 30, ph: r() * 6, sc: .8 + r() * .7 });
+  } }
+
+// Capas de colinas
+const LAYERS = [
+  { id: 'L1', par: .12, y0: 640, amp: 60, seed: 3, c1: '#f2bd8f', c2: '#e6a679', step: 30 },
+  { id: 'L2', par: .25, y0: 700, amp: 70, seed: 8, c1: '#dd9768', c2: '#c9794f', step: 28 },
+  { id: 'L3', par: .45, y0: 765, amp: 55, seed: 14, c1: '#b4683f', c2: '#8d4a30', step: 24 },
+  { id: 'L4', par: .70, y0: 830, amp: 38, seed: 31, c1: '#8f8c45', c2: '#6a6e35', step: 22 },
+];
+const L = {};
+LAYERS.forEach(l => {
+  grad('g' + l.id, l.c1, l.c2);
+  l.fn = hillFn(l.y0, l.amp, l.seed);
+  l.g = el('g', {}, world);
+  l.back = el('g', {}, l.g);              // detrás de la cresta (Goliat)
+  el('path', { d: hillPath(l.fn, -100, 3600, l.step), fill: `url(#g${l.id})` }, l.g);
+  l.front = el('g', {}, l.g);             // sobre la ladera
+  // niebla suave al pie de cada colina
+  el('rect', { x: -100, y: l.y0 + l.amp, width: 3800, height: 120, fill: '#ffe2b4', 'fill-opacity': .13 + l.par * .05, filter: 'url(#blur30)' }, l.front);
+  L[l.id] = l;
+});
+
+// Árboles (olivos y cipreses) en L4 y L2
+function olive(parent, x, y, s, sway) {
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, parent);
+  el('path', { d: 'M0,0 C-8,-30 10,-52 -4,-92 M-2,-60 C-22,-70 -30,-84 -34,-100 M2,-70 C20,-82 30,-92 40,-108', stroke: '#5a4030', 'stroke-width': 11, fill: 'none', 'stroke-linecap': 'round' }, g);
+  const c = el('g', {}, g);
+  [['#6c8040', 0, -128, 70, 44], ['#869a52', -42, -108, 48, 32], ['#869a52', 46, -118, 52, 34], ['#a3b46f', -6, -142, 44, 26], ['#bccb8a', 22, -146, 26, 14]]
+    .forEach(([f, cx, cy, rx, ry]) => el('ellipse', { cx, cy, rx, ry, fill: f }, c));
+  g._c = c; g._sw = sway; return g;
+}
+function cypress(parent, x, y, s) {
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, parent);
+  el('rect', { x: -4, y: -16, width: 8, height: 18, fill: '#4a3626' }, g);
+  el('path', { d: 'M0,-190 C34,-130 34,-60 18,-14 L-18,-14 C-34,-60 -34,-130 0,-190Z', fill: '#3f5a37' }, g);
+  el('path', { d: 'M4,-186 C34,-130 34,-60 18,-14 L6,-14 C14,-70 12,-130 4,-186Z', fill: '#567348' }, g);
+  return g;
+}
+const trees = [];
+{ const r = rng(9);
+  for (let i = 0; i < 16; i++) {
+    const x = 120 + i * 205 + r() * 90, y = L.L4.fn(x) + 6;
+    trees.push(r() > .35 ? olive(L.L4.front, x, y, .8 + r() * .55, r() * 6) : cypress(L.L4.front, x, y, .9 + r() * .5));
+  }
+  for (let i = 0; i < 12; i++) {
+    const x = 60 + i * 280 + r() * 120, y = L.L2.fn(x) + 4;
+    const t = cypress(L.L2.front, x, y, .5 + r() * .25); t.setAttribute('opacity', .75);
+  }
+}
+
+// Campamento filisteo + Goliat sobre L3
+const GX = 1990;                                   // posición de Goliat en coordenadas de capa L3
+const GY = L.L3.fn(GX) + 18;
+function soldier(parent, x, y, s) {
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, parent);
+  el('line', { x1: 9, y1: -4, x2: 9, y2: -92, stroke: '#2c1a1c', 'stroke-width': 3 }, g);
+  el('path', { d: 'M9,-102 L5,-90 H13Z', fill: '#2c1a1c' }, g);
+  el('rect', { x: -8, y: -50, width: 16, height: 50, rx: 4, fill: '#2c1a1c' }, g);
+  el('circle', { cx: 0, cy: -58, r: 9, fill: '#2c1a1c' }, g);
+  el('path', { d: 'M-10,-60 A10,10 0 0 1 10,-60Z', fill: '#4a2a24' }, g);
+  el('circle', { cx: -9, cy: -30, r: 12, fill: '#3a2326' }, g);
+  return g;
+}
+const soldiers = el('g', { opacity: 0 }, L.L3.back);
+{ const r = rng(41);
+  for (let i = 0; i < 18; i++) { const x = 1740 + r() * 760; if (Math.abs(x - GX) < 120) continue; soldier(soldiers, x, L.L3.fn(x) + 10 + r() * 6, .75 + r() * .3); } }
+const tents = el('g', {}, L.L3.front);
+[1700, 1830, 2150, 2300, 2430].forEach((x, i) => {
+  const y = L.L3.fn(x) + 46 + (i % 2) * 14, s = .85 + (i % 3) * .2;
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, tents);
+  el('path', { d: 'M-48,0 L0,-72 L48,0Z', fill: i % 2 ? '#8e2f26' : '#d8c397' }, g);
+  el('path', { d: 'M0,-72 L48,0 L14,0Z', fill: '#000', 'fill-opacity': .18 }, g);
+  el('path', { d: 'M-8,0 L0,-30 L8,0Z', fill: '#2c1a1c', 'fill-opacity': .7 }, g);
+  el('line', { x1: 0, y1: -72, x2: 0, y2: -104, stroke: '#3a2a22', 'stroke-width': 3 }, g);
+  el('path', { d: 'M0,-104 L26,-98 L0,-91Z', fill: '#b02a1c' }, g);
+});
+
+function buildGoliath(parent) {
+  const root = el('g', { transform: `translate(${GX} ${GY})` }, parent);
+  const body = el('g', {}, root);
+  const rim = '#ffe7a6';
+  // sombra / halo trasero
+  el('ellipse', { cx: 0, cy: -230, rx: 190, ry: 260, fill: '#ffcf70', 'fill-opacity': .12, filter: 'url(#blur30)' }, body);
+  // lanza
+  el('line', { x1: 150, y1: -80, x2: 150, y2: -600, stroke: '#4a3320', 'stroke-width': 11, 'stroke-linecap': 'round' }, body);
+  el('path', { d: 'M150,-668 L134,-596 L150,-606 L166,-596Z', fill: '#cfd3d8' }, body);
+  el('path', { d: 'M150,-668 L166,-596 L150,-606Z', fill: '#8e949b' }, body);
+  // piernas
+  [-1, 1].forEach(sd => {
+    el('path', { d: `M${sd * 18},-210 L${sd * 60},-210 L${sd * 56},-30 L${sd * 22},-30Z`, fill: '#8f6a2c' }, body);
+    el('path', { d: `M${sd * 20},-210 L${sd * 36},-210 L${sd * 34},-30 L${sd * 22},-30Z`, fill: '#c19a45', 'fill-opacity': .55 }, body);
+    el('path', { d: `M${sd * 16},-34 H${sd * 66} L${sd * 72},0 H${sd * 12}Z`, fill: '#3a2616' }, body);
+  });
+  // falda de cuero
+  el('path', { d: 'M-72,-262 H72 L84,-168 H-84Z', fill: '#8a3a22' }, body);
+  for (let i = -5; i <= 5; i++) el('path', { d: `M${i * 14 - 7},-262 V-168`, stroke: '#5a2314', 'stroke-width': 3 }, body);
+  el('path', { d: 'M-84,-176 H84 V-168 H-84Z', fill: '#c19a45' }, body);
+  // torso
+  el('path', { d: 'M-92,-392 C-100,-340 -78,-290 -66,-258 H66 C78,-290 100,-340 92,-392 C50,-412 -50,-412 -92,-392Z', fill: 'url(#bronzeG)' }, body);
+  el('path', { d: 'M-92,-392 C-100,-340 -78,-290 -66,-258 H66 C78,-290 100,-340 92,-392 C50,-412 -50,-412 -92,-392Z', fill: 'url(#scales)' }, body);
+  el('path', { d: 'M22,-405 C60,-400 92,-390 92,-392 C100,-340 78,-290 66,-258 H40 C60,-300 54,-360 22,-405Z', fill: '#000', 'fill-opacity': .22 }, body);
+  el('rect', { x: -70, y: -276, width: 140, height: 16, fill: '#6a2a18' }, body);
+  el('circle', { cx: 0, cy: -268, r: 11, fill: '#e6c25e' }, body);
+  // brazos
+  el('path', { d: 'M-92,-392 L-132,-300 L-108,-290 L-74,-372Z', fill: '#b57a55' }, body);
+  el('path', { d: 'M92,-392 L134,-322 L158,-306 L150,-290 L112,-300 L76,-372Z', fill: '#b57a55' }, body);
+  el('circle', { cx: 150, cy: -300, r: 17, fill: '#a56a47' }, body);
+  // hombreras
+  [-1, 1].forEach(sd => { el('ellipse', { cx: sd * 100, cy: -392, rx: 40, ry: 30, fill: 'url(#bronzeG)' }, body); el('ellipse', { cx: sd * 100, cy: -392, rx: 40, ry: 30, fill: 'url(#scales)' }, body); });
+  // escudo
+  el('circle', { cx: -138, cy: -290, r: 92, fill: '#6a2a18' }, body);
+  el('circle', { cx: -138, cy: -290, r: 82, fill: 'url(#bronzeG)' }, body);
+  el('circle', { cx: -138, cy: -290, r: 60, fill: 'none', stroke: '#8e2f26', 'stroke-width': 10 }, body);
+  el('circle', { cx: -138, cy: -290, r: 24, fill: '#e6c25e' }, body);
+  el('circle', { cx: -146, cy: -298, r: 8, fill: '#fff', 'fill-opacity': .4 }, body);
+  // cuello y cabeza
+  el('rect', { x: -22, y: -430, width: 44, height: 40, fill: '#9a6444' }, body);
+  const head = el('g', { transform: 'translate(0 -468)' }, body);
+  el('ellipse', { cx: 0, cy: 0, rx: 44, ry: 50, fill: '#b57a55' }, head);
+  el('path', { d: 'M-46,6 C-52,52 -20,70 0,70 C20,70 52,52 46,6 C30,28 -30,28 -46,6Z', fill: '#241410' }, head);       // barba
+  el('path', { d: 'M-18,22 Q0,32 18,22', stroke: '#6a3a28', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, head);
+  el('path', { d: 'M-48,-8 C-50,-62 50,-62 48,-8 L40,-4 H-40Z', fill: 'url(#bronzeG)' }, head);                         // casco
+  el('path', { d: 'M-8,-62 C-6,-96 14,-120 30,-106 C20,-100 22,-82 14,-62Z', fill: '#a3221a' }, head);                 // cresta
+  el('rect', { x: -6, y: -20, width: 12, height: 34, rx: 4, fill: '#9d7a31' }, head);                                    // nariz del casco
+  el('path', { d: 'M-34,-12 L-10,-4 M34,-12 L10,-4', stroke: '#241410', 'stroke-width': 7, 'stroke-linecap': 'round' }, head);  // ceño
+  el('ellipse', { cx: -18, cy: 2, rx: 6, ry: 3.5, fill: '#fff' }, head); el('ellipse', { cx: 18, cy: 2, rx: 6, ry: 3.5, fill: '#fff' }, head);
+  el('circle', { cx: -17, cy: 2.4, r: 2.6, fill: '#220' }, head); el('circle', { cx: 19, cy: 2.4, r: 2.6, fill: '#220' }, head);
+  // luz de contorno (sol detrás)
+  el('path', { d: 'M92,-392 C100,-340 78,-290 66,-258', stroke: rim, 'stroke-width': 5, fill: 'none', 'stroke-opacity': .85 }, body);
+  el('path', { d: 'M44,-480 C48,-460 40,-440 30,-424', stroke: rim, 'stroke-width': 4, fill: 'none', 'stroke-opacity': .7 }, body);
+  el('path', { d: 'M60,-210 L56,-30', stroke: rim, 'stroke-width': 4, fill: 'none', 'stroke-opacity': .6 }, body);
+  return { root, body };
+}
+const goliath = buildGoliath(L.L3.back);
+
+// Suelo (parallax 1)
+const groundG = el('g', {}, world);
+grad('gGround', '#77873a', '#37431c');
+el('path', { d: (() => { let d = 'M-100,1100'; for (let x = -100; x <= 3600; x += 20) d += ` L${x},${gy(x).toFixed(1)}`; return d + ' L3600,1100Z'; })(), fill: 'url(#gGround)' }, groundG);
+// camino de tierra
+el('path', { d: (() => { let d = 'M-100,' + (gy(-100) + 30); for (let x = -100; x <= 3600; x += 20) d += ` L${x},${(gy(x) + 28 + Math.sin(x / 140) * 5).toFixed(1)}`;
+  for (let x = 3600; x >= -100; x -= 20) d += ` L${x},${(gy(x) + 74 + Math.sin(x / 110) * 6).toFixed(1)}`; return d + 'Z'; })(), fill: '#b79660', 'fill-opacity': .55 }, groundG);
+// brillo en el borde del césped
+el('path', { d: (() => { let d = `M-100,${gy(-100)}`; for (let x = -100; x <= 3600; x += 20) d += ` L${x},${gy(x).toFixed(1)}`; return d; })(), stroke: '#c8d56e', 'stroke-width': 4, fill: 'none', 'stroke-opacity': .7 }, groundG);
+// matas y flores
+{ const r = rng(55);
+  for (let i = 0; i < 150; i++) {
+    const x = r() * 3600, y = gy(x) + 14 + r() * 150, s = .55 + (y - 905) / 250;
+    const g = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, groundG);
+    for (let k = -2; k <= 2; k++) el('path', { d: `M${k * 5},0 Q${k * 8},-14 ${k * 12},${-22 - Math.abs(k) * -3}`, stroke: ['#9fb04a', '#7d9139', '#b9c85e'][(i + k + 6) % 3], 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round' }, g);
+    if (r() > .72) { el('circle', { cx: 6, cy: -26, r: 4.4, fill: ['#fff3c9', '#ffd35c', '#e98ab4'][i % 3] }, g); }
+  } }
+
+/* ---------- David ---------- */
+const C = { skin: '#e7ae83', skinD: '#cf8f66', hair: '#a8461f', hairH: '#d0702f', tunic: '#c9622e', tunicD: '#9f4620', sash: '#6e2a18', cape: '#efdcb0', capeD: '#d6bd86', sandal: '#4a2f1d' };
+function curls(parent, list) {
+  list.forEach(([x, y, r]) => { el('circle', { cx: x, cy: y, r, fill: C.hair }, parent); el('circle', { cx: x - r * .22, cy: y - r * .25, r: r * .48, fill: C.hairH, 'fill-opacity': .7 }, parent); });
+}
+function armShape(parent, back) {
+  const g = el('g', {}, parent);
+  el('rect', { x: -9, y: -4, width: 18, height: 100, rx: 9, fill: back ? C.skinD : C.skin }, g);
+  el('path', { d: 'M-12,-8 H12 V44 Q0,52 -12,44Z', fill: back ? C.tunicD : C.tunic }, g);
+  el('circle', { cx: 0, cy: 98, r: 11.5, fill: back ? C.skinD : C.skin }, g);
+  return g;
+}
+function legShape(parent, back) {
+  const g = el('g', {}, parent);
+  el('rect', { x: -12.5, y: -4, width: 25, height: 124, rx: 9, fill: back ? C.skinD : C.skin }, g);
+  el('path', { d: 'M-15,114 H20 Q27,114 27,122 V128 H-15Z', fill: C.sandal }, g);
+  el('path', { d: 'M-12,100 H12 M-12,90 H12', stroke: C.sandal, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+  return g;
+}
+function makeSling(parent, withTrail) {
+  const g = el('g', {}, parent);
+  const rope = el('line', { stroke: '#e6d6ad', 'stroke-width': 3.2, 'stroke-linecap': 'round' }, g);
+  const pouch = el('ellipse', { rx: 9, ry: 6, fill: '#7a5230' }, g);
+  const stone = el('circle', { r: 10, fill: 'url(#stoneG)' }, g);
+  const trail = [];
+  if (withTrail) for (let i = 0; i < 14; i++) trail.push(el('line', { stroke: '#fff', 'stroke-linecap': 'round' }, g));
+  return { g, rope, pouch, stone, trail };
+}
+function buildDavid(parent) {
+  const root = el('g', {}, parent);
+  el('ellipse', { cx: 6, cy: 6, rx: 82, ry: 12, fill: '#1d1208', 'fill-opacity': .32 }, root);
+  const body = el('g', {}, root);
+  // cayado
+  const staff = el('g', { transform: 'translate(34 0)' }, body);
+  el('path', { d: 'M0,8 L0,-400 C0,-446 40,-446 40,-410 C40,-396 28,-392 22,-398', stroke: '#6b4426', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }, staff);
+  el('path', { d: 'M-2.5,8 L-2.5,-396', stroke: '#9a6a3c', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, staff);
+  // pierna trasera, brazo trasero
+  const legB = legShape(body, true);
+  const armB = armShape(body, true);
+  // capa
+  const cape = el('g', { transform: 'translate(-34 -296)' }, body);
+  el('path', { d: 'M0,0 C-44,22 -56,100 -42,176 L-4,168 L22,10Z', fill: C.cape }, cape);
+  el('path', { d: 'M-12,18 C-30,60 -32,120 -26,170 L-4,168 L8,20Z', fill: C.capeD }, cape);
+  // cuello + torso
+  el('rect', { x: -9, y: -318, width: 20, height: 34, rx: 6, fill: C.skinD }, body);
+  el('path', { d: 'M-38,-296 C-46,-250 -52,-190 -55,-118 C-30,-110 30,-110 55,-118 C52,-190 46,-250 38,-296 C20,-304 -20,-304 -38,-296Z', fill: 'url(#tuniG)' }, body);
+  el('path', { d: 'M12,-298 C20,-250 26,-190 28,-114 C38,-114 48,-116 55,-118 C52,-190 46,-250 38,-296Z', fill: '#000', 'fill-opacity': .12 }, body);
+  el('path', { d: 'M-55,-132 H55 V-118 C30,-110 -30,-110 -55,-118Z', fill: C.tunicD }, body);
+  el('path', { d: 'M-26,-170 Q-18,-230 -22,-270 M4,-160 Q8,-220 2,-262', stroke: '#000', 'stroke-opacity': .1, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, body);
+  el('path', { d: 'M-16,-298 L2,-272 L20,-298Z', fill: C.skinD }, body);
+  // faja + zurrón con piedras
+  el('path', { d: 'M-52,-204 H52 L50,-178 H-50Z', fill: C.sash }, body);
+  el('path', { d: 'M-8,-204 L-18,-168 M6,-204 L16,-166', stroke: C.sash, 'stroke-width': 7, 'stroke-linecap': 'round' }, body);
+  const pouchG = el('g', { transform: 'translate(24 -168)' }, body);
+  el('path', { d: 'M-18,0 C-26,22 -20,44 0,46 C20,44 26,22 18,0Z', fill: '#7a5230' }, pouchG);
+  el('path', { d: 'M-18,0 H18 L14,8 H-14Z', fill: '#5a3a1e' }, pouchG);
+  el('circle', { cx: -4, cy: 26, r: 5, fill: '#fff', 'fill-opacity': .12 }, pouchG);
+  // pierna delantera
+  const legF = legShape(body, false);
+  // cabeza
+  const head = el('g', {}, body);
+  const hb = el('g', {}, head);
+  curls(hb, [[-26, -44, 22], [-34, -22, 17], [-18, -70, 20], [-4, -84, 20], [14, -84, 19], [30, -72, 17], [38, -52, 13]]);
+  el('ellipse', { cx: 4, cy: -38, rx: 36, ry: 40, fill: C.skin }, head);
+  el('ellipse', { cx: -14, cy: -34, rx: 8, ry: 11, fill: C.skinD }, head);
+  el('ellipse', { cx: -13, cy: -34, rx: 4, ry: 6, fill: '#b9714e' }, head);
+  curls(head, [[20, -76, 13], [34, -62, 12], [4, -80, 15], [-12, -72, 14]]);
+  el('circle', { cx: 27, cy: -24, r: 8, fill: '#ef8f78', 'fill-opacity': .45 }, head);
+  el('path', { d: 'M10,-60 Q22,-68 34,-60', stroke: '#7a3416', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, head);
+  const eye = el('g', { transform: 'translate(21 -44)' }, head);
+  el('ellipse', { rx: 8.5, ry: 9.5, fill: '#fff' }, eye);
+  const iris = el('g', {}, eye);
+  el('circle', { cx: 2, r: 5.4, fill: '#3a2414' }, iris); el('circle', { cx: 2.4, r: 2.8, fill: '#100803' }, iris); el('circle', { cx: 4, cy: -2.4, r: 1.7, fill: '#fff' }, iris);
+  el('path', { d: 'M-9,-3 Q0,-11 9,-3', stroke: '#5a2a14', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }, eye);
+  el('path', { d: 'M38,-42 Q47,-34 39,-27', stroke: C.skinD, 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round' }, head);
+  el('path', { d: 'M24,-17 Q32,-11 41,-18', stroke: '#9a4a3a', 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round' }, head);
+  // brazo delantero
+  const armF = armShape(body, false);
+  // honda (detrás y delante de la cabeza)
+  const slingBack = makeSling(body, false);
+  // la parte delantera se dibuja encima
+  const slingFront = makeSling(body, true);
+  return { root, body, staff, legB, legF, armB, armF, cape, head, eye, slingBack, slingFront };
+}
+const dav = buildDavid(groundG);
+
+/* ---------- Ovejas ---------- */
+function buildSheep(parent, s) {
+  const g = el('g', {}, parent);
+  el('ellipse', { cx: 4, cy: 4, rx: 54 * s, ry: 8 * s, fill: '#1d1208', 'fill-opacity': .3 }, g);
+  const sc = el('g', { transform: `scale(${s})` }, g);
+  const body = el('g', {}, sc);
+  const legs = [-30, -17, 15, 28].map((x, i) => {
+    const l = el('g', { transform: `translate(${x} -36)` }, body);
+    el('line', { x1: 0, y1: 0, x2: 0, y2: 34, stroke: i % 2 ? '#43322a' : '#2f221c', 'stroke-width': 7, 'stroke-linecap': 'round' }, l);
+    el('rect', { x: -5, y: 31, width: 10, height: 6, rx: 3, fill: '#1c120e' }, l);
+    return l;
+  });
+  const wool = el('g', {}, body);
+  [[-30, -58, 24], [-8, -70, 27], [16, -68, 27], [36, -56, 22], [-18, -44, 24], [8, -42, 26], [30, -42, 20]].forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: '#e3d6bc' }, wool));
+  [[-30, -61, 21], [-8, -73, 24], [16, -71, 24], [36, -59, 19], [-18, -48, 21], [8, -46, 23], [30, -46, 17]].forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: '#f6eedc' }, wool));
+  [[-8, -78, 10], [18, -76, 9], [-32, -66, 8]].forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: '#fff', 'fill-opacity': .8 }, wool));
+  const head = el('g', { transform: 'translate(48 -58)' }, body);
+  el('ellipse', { cx: 2, cy: 2, rx: 17, ry: 14, fill: '#3b2a24' }, head);
+  el('ellipse', { cx: -9, cy: -10, rx: 11, ry: 5, fill: '#2a1d18', transform: 'rotate(-30 -9 -10)' }, head);
+  el('circle', { cx: -2, cy: -10, r: 9, fill: '#f6eedc' }, head);
+  el('circle', { cx: 8, cy: -1, r: 3.4, fill: '#fff' }, head); el('circle', { cx: 9, cy: -1, r: 1.8, fill: '#111' }, head);
+  el('ellipse', { cx: 15, cy: 8, rx: 4, ry: 3, fill: '#d79a8b' }, head);
+  return { g, body, legs, head };
+}
+const sheepDef = [{ off: 210, dy: 20, s: .9, lag: .35 }, { off: 340, dy: -10, s: .78, lag: .6 }, { off: 470, dy: 28, s: .95, lag: .8 }, { off: 600, dy: 4, s: .8, lag: 1.05 }, { off: 120, dy: 56, s: 1.05, lag: .2 }];
+sheepDef.forEach((d, i) => Object.assign(d, buildSheep(groundG, d.s)));
+// orden por profundidad (más abajo = más cerca)
+sheepDef.slice().sort((a, b) => a.dy - b.dy).forEach(d => groundG.insertBefore(d.g, dav.root));
+
+// Cinco piedras flotantes
+const stonesG = el('g', {}, groundG);
+const stones = [0, 1, 2, 3, 4].map(i => {
+  const g = el('g', {}, stonesG);
+  el('circle', { r: 36, fill: 'url(#haloG)', opacity: .8 }, g);
+  el('ellipse', { rx: 17, ry: 13, fill: 'url(#stoneG)', transform: `rotate(${-20 + i * 11})` }, g);
+  el('ellipse', { cx: -5, cy: -4, rx: 6, ry: 3.4, fill: '#fff', 'fill-opacity': .55 }, g);
+  return g;
+});
+
+// Primer plano (parallax 1.4)
+const fgG = el('g', {}, world);
+{ const r = rng(99);
+  for (let i = 0; i < 90; i++) {
+    const x = r() * 3500, h = 50 + r() * 110, g = el('g', { transform: `translate(${x} 1090)` }, fgG);
+    for (let k = -1; k <= 1; k++) el('path', { d: `M${k * 8},0 Q${k * 12 + (r() - .5) * 30},${-h * .55} ${k * 20 + (r() - .5) * 50},${-h}`, stroke: ['#2c3516', '#3a4720', '#1f270f'][i % 3], 'stroke-width': 7 + r() * 5, fill: 'none', 'stroke-linecap': 'round' }, g);
+  }
+  [300, 1100, 2150, 2900].forEach((x, i) => el('ellipse', { cx: x, cy: 1085, rx: 90 + i * 14, ry: 42, fill: '#2a2018' }, fgG));
+  fgG.setAttribute('filter', 'url(#blur2)'); }
+
+// Polvo / partículas luminosas (espacio pantalla)
+const motes = el('g', { style: 'mix-blend-mode:screen' }, world);
+const moteList = [];
+{ const r = rng(123);
+  for (let i = 0; i < 46; i++) moteList.push({ c: el('circle', { r: 1.5 + r() * 3.2, fill: '#ffe9a6' }, motes), x: r() * 1920, y: r() * 1080, sp: 8 + r() * 18, ph: r() * 6.28 }); }
+
+/* ============================================================
+   Primer plano final: David mirando al cielo
+   ============================================================ */
+const close = $('closeup');
+el('rect', { width: 1920, height: 1080, fill: 'url(#closeBg)' }, close);
+const closeRays = el('g', { transform: 'translate(640 520)', style: 'mix-blend-mode:screen' }, close);
+for (let i = 0; i < 20; i++) {
+  const a = i / 20 * Math.PI * 2, w = .085;
+  el('path', { d: `M0,0 L${Math.cos(a - w) * 1900},${Math.sin(a - w) * 1900} L${Math.cos(a + w) * 1900},${Math.sin(a + w) * 1900} Z`, fill: '#fff2c0', 'fill-opacity': .16 }, closeRays);
+}
+el('circle', { cx: 640, cy: 470, r: 470, fill: 'url(#haloG)', opacity: .9 }, close);
+const cMotes = el('g', { style: 'mix-blend-mode:screen' }, close);
+const cMoteList = [];
+{ const r = rng(321);
+  for (let i = 0; i < 40; i++) cMoteList.push({ c: el('circle', { r: 2 + r() * 4, fill: '#fff6cf' }, cMotes), x: r() * 1920, y: r() * 1080, sp: 14 + r() * 30, ph: r() * 6.28 }); }
+
+const portrait = el('g', { transform: 'translate(640 1080)' }, close);
+const pBody = el('g', {}, portrait);
+// capa y túnica
+el('path', { d: 'M-380,0 C-380,-230 -300,-350 -150,-400 L150,-400 C300,-350 380,-230 380,0Z', fill: C.cape }, pBody);
+el('path', { d: 'M-340,0 C-336,-210 -270,-330 -110,-382 L110,-382 C270,-330 336,-210 340,0Z', fill: 'url(#tuniG)' }, pBody);
+el('path', { d: 'M90,-382 C250,-340 336,-210 340,0 H250 C250,-190 190,-320 90,-382Z', fill: '#000', 'fill-opacity': .14 }, pBody);
+el('path', { d: 'M-150,-392 L0,-300 L150,-392Z', fill: C.skinD }, pBody);
+// correa de la honda y zurrón
+el('path', { d: 'M-250,-300 L300,-60', stroke: '#5a3a22', 'stroke-width': 30, 'stroke-linecap': 'round' }, pBody);
+el('path', { d: 'M-250,-300 L300,-60', stroke: '#8a5c34', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-dasharray': '2 24' }, pBody);
+el('path', { d: 'M-70,-390 C-70,-440 70,-440 70,-390 L60,-340 H-60Z', fill: C.skinD }, pBody);   // cuello
+const pHead = el('g', {}, portrait);
+const hh = el('g', { transform: 'translate(0 -610)' }, pHead);
+// pelo trasero
+{ const hairBack = el('g', {}, hh);
+  const pts = []; for (let i = 0; i < 17; i++) { const a = Math.PI * (1.0 + i / 16 * 1.0); pts.push([Math.cos(a) * 190, Math.sin(a) * 215 + 20, 52 + (i % 3) * 8]); }
+  curls(hairBack, pts); curls(hairBack, [[-190, 70, 46], [190, 70, 46], [-170, 130, 38], [170, 130, 38]]); }
+el('ellipse', { cx: 0, cy: 0, rx: 172, ry: 196, fill: 'url(#faceG)' }, hh);
+[-1, 1].forEach(sd => { el('ellipse', { cx: sd * 168, cy: 22, rx: 26, ry: 42, fill: C.skin }, hh); el('ellipse', { cx: sd * 170, cy: 24, rx: 13, ry: 26, fill: '#c98660' }, hh); });
+el('path', { d: 'M-150,70 C-120,190 120,190 150,70 C120,150 -120,150 -150,70Z', fill: '#b9714e', 'fill-opacity': .22 }, hh);
+el('path', { d: 'M112,-120 C150,-40 150,60 120,130 C168,60 170,-60 112,-120Z', fill: '#b9714e', 'fill-opacity': .25 }, hh);
+// flequillo
+curls(hh, [[-110, -150, 42], [-60, -186, 44], [0, -198, 44], [60, -188, 43], [112, -150, 40], [150, -96, 34], [-150, -96, 34], [-24, -158, 30], [40, -160, 30]]);
+// mejillas y pecas
+el('circle', { cx: -105, cy: 62, r: 28, fill: '#ef8f78', 'fill-opacity': .4 }, hh); el('circle', { cx: 105, cy: 62, r: 28, fill: '#ef8f78', 'fill-opacity': .4 }, hh);
+{ const r = rng(8); for (let i = 0; i < 14; i++) el('circle', { cx: (i < 7 ? -1 : 1) * (60 + r() * 60), cy: 36 + r() * 36, r: 2.2 + r() * 1.6, fill: '#b9714e', 'fill-opacity': .6 }, hh); }
+// cejas (levantadas)
+el('path', { d: 'M-122,-62 Q-80,-96 -34,-74', stroke: '#7a3416', 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round' }, hh);
+el('path', { d: 'M34,-74 Q80,-96 122,-62', stroke: '#7a3416', 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round' }, hh);
+// ojos
+const pEyes = [-72, 72].map(x => {
+  const g = el('g', { transform: `translate(${x} -20)` }, hh);
+  el('ellipse', { rx: 40, ry: 44, fill: '#fff' }, g);
+  const ir = el('g', {}, g);
+  el('circle', { cx: 8, cy: -10, r: 25, fill: '#4a2c16' }, ir); el('circle', { cx: 8, cy: -10, r: 25, fill: 'none', stroke: '#8a5428', 'stroke-width': 5 }, ir);
+  el('circle', { cx: 8, cy: -10, r: 12, fill: '#0e0703' }, ir);
+  el('circle', { cx: 17, cy: -22, r: 7.5, fill: '#fff' }, ir); el('circle', { cx: 2, cy: -2, r: 3.4, fill: '#fff', 'fill-opacity': .7 }, ir);
+  const lid = el('ellipse', { rx: 41, ry: 46, fill: C.skin }, g);
+  el('path', { d: 'M-42,-6 Q0,-56 42,-6', stroke: '#5a2a14', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, g);
+  return { g, lid };
+});
+// nariz y boca
+el('path', { d: 'M4,-4 Q-16,60 10,74 Q26,78 30,66', stroke: C.skinD, 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, hh);
+el('path', { d: 'M-52,124 Q2,168 58,120', stroke: '#9a3f33', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }, hh);
+el('path', { d: 'M-40,128 Q4,160 46,126 Q4,142 -40,128Z', fill: '#fff', 'fill-opacity': .9 }, hh);
+// luz de contorno dorada
+
+// Textos finales
+function bigText(parent, lines, y0, fill, size) {
+  const g = el('g', { opacity: 0 }, parent);
+  lines.forEach((t, i) => el('text', { x: 1380, y: y0 + i * (size + 8), 'text-anchor': 'middle', 'font-family': 'Bitstream Charter, DejaVu Serif, serif', 'font-weight': 700, 'font-size': size, fill, stroke: '#4a1c0e', 'stroke-width': 14, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g).textContent = t);
+  return g;
+}
+const txt1 = bigText(close, ['La fe no', 'necesita', 'armadura'], 400, '#fff6dc', 108);
+const txt2 = bigText(close, ['Solo un corazón', 'que confía'], 480, '#ffe07a', 92);
+el('path', { d: 'M1160,250 H1600', stroke: '#fff6dc', 'stroke-width': 4, 'stroke-linecap': 'round' }, txt1);
+el('path', { d: 'M1160,300 H1600', stroke: '#ffe07a', 'stroke-width': 4, 'stroke-linecap': 'round' }, txt2);
+
+/* ============================================================
+   Animación: render(t) es puro y determinista
+   ============================================================ */
+function davidX(t) { const u = clamp(t / T.walkEnd); return 700 + 1000 * (1 - (1 - u) * (1 - u)); }
+function speed(t) { const u = clamp(t / T.walkEnd); return 2000 / T.walkEnd * (1 - u); }
+const subText = $('subText'), subBox = $('subBox'), subs = $('subs');
+let lastSub = -2;
+
+function setT(e, tr) { e.setAttribute('transform', tr); }
+
+function render(t) {
+  const cx = davidX(t) - 620;
+  const tension = sm(T.gol, T.darkEnd, t);
+  // cámara
+  const zoom = 1.07 + .06 * clamp(t / T.darkEnd);
+  const shake = t > T.gol && t < T.close ? (.4 + tension) * 7 : 0;
+  const sx = Math.sin(t * 53) * shake, sy = Math.cos(t * 41) * shake * .7;
+  setT(world, `translate(${960 + sx} ${640 + sy}) scale(${zoom}) translate(-960 -640)`);
+
+  // cielo, sol, nubes
+  setT(sunG, `translate(1450 ${330 + tension * 70})`);
+  setT(raysG, `rotate(${t * 2.4})`);
+  sunG.setAttribute('opacity', 1 - tension * .55);
+  starsG.setAttribute('opacity', tension * .9);
+  clouds.forEach(c => {
+    const x = ((c.base + t * c.v - cx * .08) % 3300 + 3300) % 3300 - 500;
+    setT(c.g, `translate(${x} ${c.y}) scale(${c.s})`);
+  });
+  birds.forEach((b, i) => {
+    const flee = clamp((t - T.gol) / 2.5);
+    const x = ((b.x + t * b.v - cx * .2) % 2600 + 2600) % 2600 - 300 + flee * flee * 900;
+    const y = b.y - flee * flee * 420 + Math.sin(t * 1.2 + b.ph) * 12;
+    const f = Math.sin(t * 9 + b.ph) * 11;
+    b.p.setAttribute('d', `M${x - 17 * b.sc},${y - f * .3 * b.sc} Q${x - 8 * b.sc},${y - 11 * b.sc - f * b.sc} ${x},${y} Q${x + 8 * b.sc},${y - 11 * b.sc - f * b.sc} ${x + 17 * b.sc},${y - f * .3 * b.sc}`);
+  });
+  LAYERS.forEach(l => setT(l.g, `translate(${-cx * l.par} 0)`));
+  trees.forEach(g => { if (g._c) setT(g._c, `rotate(${Math.sin(t * 1.3 + g._sw) * 1.4} 0 -90)`); });
+  setT(groundG, `translate(${-cx} 0)`);
+  setT(fgG, `translate(${-cx * 1.4} 0)`);
+  moteList.forEach(m => { const y = ((m.y - t * m.sp) % 1100 + 1100) % 1100; m.c.setAttribute('cx', m.x + Math.sin(t * .8 + m.ph) * 30); m.c.setAttribute('cy', y); m.c.setAttribute('opacity', (.25 + .45 * Math.abs(Math.sin(t * 1.4 + m.ph))) * (1 - tension * .6)); });
+
+  // ejército + Goliat
+  soldiers.setAttribute('opacity', smo(11.4, 12.9, t));
+  const rise = 1 - smo(T.gol, T.gol + 2.2, t);
+  const stomp = t > T.gol + 2.2 ? Math.abs(Math.sin((t - T.gol) * 2.4)) * -5 : 0;
+  setT(goliath.body, `translate(0 ${rise * 520 + stomp})`);
+
+  // David
+  const dx = davidX(t), v = speed(t), walk = clamp(v / 120), ph = (dx - 700) / 46;
+  setT(dav.root, `translate(${dx} ${gy(dx)})`);
+  const bob = -Math.abs(Math.sin(ph)) * 6 * walk, breathe = Math.sin(t * 2.2) * 1.6;
+  setT(dav.body, `translate(0 ${bob + breathe * .4})`);
+  const swing = Math.sin(ph);
+  setT(dav.legF, `translate(0 -135) rotate(${swing * 30 * walk})`);
+  setT(dav.legB, `translate(0 -135) rotate(${-swing * 30 * walk})`);
+  setT(dav.cape, `translate(-34 -296) rotate(${-4 - Math.abs(swing) * 6 * walk + Math.sin(t * 1.6) * 1.2})`);
+  setT(dav.staff, `translate(34 0) rotate(${swing * 3 * walk} 0 -190)`);
+  setT(dav.armB, `translate(4 -282) rotate(${(-18 + swing * 1.6 * walk).toFixed(2)})`);
+  // brazo delantero: balanceo → levanta la honda
+  const raise = sm(T.sling, T.sling + .9, t);
+  const armA = lerp(-swing * 32 * walk * 1 + 4, -124, raise);
+  setT(dav.armF, `translate(4 -282) rotate(${armA})`);
+  const lookUp = sm(T.gol - .4, T.gol + 1.5, t) * -5;
+  setT(dav.head, `translate(4 -310) rotate(${lookUp + Math.sin(t * 1.7) * .8 - walk * swing * 1.2})`);
+  // parpadeo
+  const bl = Math.abs(((t * .42) % 1) - .5) < .012 ? .1 : 1;
+  setT(dav.eye, `translate(21 -44) scale(1 ${bl})`);
+
+  // honda
+  const a = armA * Math.PI / 180;
+  const hand = { x: 4 - Math.sin(a) * 98, y: -282 + Math.cos(a) * 98 };
+  const spin = raise > .98;
+  const psi = (t - T.sling) * (spin ? 16 : 0) + 2.2;
+  const hs = (raise > .05) ? 1 : 0;
+  [dav.slingBack, dav.slingFront].forEach(S => S.g.style.display = hs ? 'inline' : 'none');
+  const ry = 34, rx = 96, cy0 = hand.y - 46;
+  const pos = p => ({ x: hand.x + Math.cos(p) * rx * Math.min(1, raise * 1.2), y: cy0 + Math.sin(p) * ry * Math.min(1, raise * 1.2) });
+  const P = pos(psi), front = Math.sin(psi) > 0;
+  [[dav.slingBack, !front], [dav.slingFront, front]].forEach(([S, show]) => {
+    S.rope.setAttribute('x1', hand.x); S.rope.setAttribute('y1', hand.y); S.rope.setAttribute('x2', P.x); S.rope.setAttribute('y2', P.y);
+    S.stone.setAttribute('cx', P.x); S.stone.setAttribute('cy', P.y); S.pouch.setAttribute('cx', P.x); S.pouch.setAttribute('cy', P.y);
+    S.rope.style.display = S.stone.style.display = S.pouch.style.display = show ? 'inline' : 'none';
+  });
+  dav.slingFront.trail.forEach((ln, i) => {
+    const p0 = pos(psi - i * .24), p1 = pos(psi - (i + 1) * .24);
+    ln.setAttribute('x1', p0.x); ln.setAttribute('y1', p0.y); ln.setAttribute('x2', p1.x); ln.setAttribute('y2', p1.y);
+    ln.setAttribute('stroke-width', 7 - i * .45); ln.setAttribute('stroke-opacity', spin ? .5 * (1 - i / 14) : 0);
+  });
+
+  // ovejas
+  sheepDef.forEach((s, i) => {
+    const tt = t - s.lag, sx2 = davidX(tt) - s.off, vv = speed(tt), w = clamp(vv / 120), p = (sx2 - 700) / 38 + i * 1.3;
+    const gx = sx2 + (i === 4 ? 40 : 0);
+    setT(s.g, `translate(${gx} ${gy(gx) + s.dy})`);
+    setT(s.body, `translate(0 ${-Math.abs(Math.sin(p)) * 5 * w})`);
+    s.legs.forEach((l, k) => setT(l, `translate(${[-30, -17, 15, 28][k]} -36) rotate(${Math.sin(p + (k % 2) * Math.PI) * 26 * w})`));
+    const graze = clamp((t - 8.6 - i * .5) / .8) * (.5 + .5 * Math.sin(t * 1.3 + i * 2)) * (1 - tension);
+    setT(s.head, `translate(48 -58) rotate(${graze * 36} 0 8)`);
+  });
+
+  // piedras flotantes
+  stones.forEach((g, i) => {
+    const ts = T.stones + i * .42, a1 = smo(ts, ts + .5, t), a2 = 1 - sm(T.gol - .1, T.gol + .5, t);
+    const px = dx + 190 + i * 74, py = gy(dx) - 440 - Math.sin(t * 2.2 + i) * 10 - i * 4;
+    g.setAttribute('opacity', a1 * a2);
+    setT(g, `translate(${px} ${py}) scale(${.4 + .6 * a1})`);
+  });
+
+  // ambiente: oscurecer al aparecer Goliat
+  $('dark').setAttribute('opacity', tension * .5);
+  $('redGlow').setAttribute('opacity', tension * .55);
+
+  // primer plano
+  const cOp = smo(T.close, T.close + .5, t);
+  close.setAttribute('opacity', cOp);
+  if (cOp > 0) {
+    const ct = t - T.close;
+    setT(closeRays, `translate(640 500) rotate(${ct * 5})`);
+    setT(portrait, `translate(640 ${1080 + (1 - smo(T.close, T.close + 1.4, t)) * 90}) scale(${1 + ct * .012})`);
+    setT(pHead, `translate(0 ${Math.sin(t * 1.7) * 3}) rotate(${-3 + Math.sin(t * .9) * 1.2} 0 -420)`);
+    const lift = sm(T.close + .4, T.close + 2.6, t);
+    pEyes.forEach(e => { const blk = Math.abs(((t * .38) % 1) - .5) < .014 ? 1 : 0; e.lid.setAttribute('ry', blk ? 46 : 0.01); e.g.children[1].setAttribute('transform', `translate(${lift * 4} ${lift * -4})`); });
+    cMoteList.forEach(m => { const y = ((m.y - ct * m.sp) % 1200 + 1200) % 1200 - 60; m.c.setAttribute('cx', m.x + Math.sin(ct + m.ph) * 40); m.c.setAttribute('cy', y); m.c.setAttribute('opacity', .2 + .6 * Math.abs(Math.sin(ct * 1.5 + m.ph))); });
+    const t1 = smo(17.35, 18.3, t) * (1 - sm(19.55, 19.75, t)), t2 = smo(19.8, 20.7, t);
+    txt1.setAttribute('opacity', t1); setT(txt1, `translate(${(1 - t1) * 60} 0)`);
+    txt2.setAttribute('opacity', t2); setT(txt2, `translate(${(1 - t2) * 60} 0)`);
+  }
+
+  // título inicial
+  const ti = smo(.15, .9, t) * (1 - sm(2.7, 3.3, t));
+  $('title').setAttribute('opacity', ti); setT($('title'), `translate(0 ${(1 - smo(.15, .9, t)) * -24})`);
+
+  // subtítulos
+  let cur = -1;
+  for (let i = 0; i < SUBS.length; i++) if (t >= SUBS[i][0] - .05 && t <= SUBS[i][1] + .25) cur = i;
+  if (cur !== lastSub) {
+    lastSub = cur;
+    if (cur >= 0) { subText.textContent = SUBS[cur][2]; const w = subText.getComputedTextLength(); subBox.setAttribute('x', 960 - w / 2 - 40); subBox.setAttribute('y', 944); subBox.setAttribute('width', w + 80); }
+  }
+  let sOp = 0;
+  if (cur >= 0) { const [s0, s1] = SUBS[cur]; sOp = smo(s0 - .05, s0 + .2, t) * (1 - sm(s1 + .05, s1 + .25, t)); }
+  subs.setAttribute('opacity', t >= T.close ? 0 : sOp);
+  subText.setAttribute('stroke', '#000'); subText.setAttribute('stroke-width', 0);
+
+  // fundido final
+  $('fade').setAttribute('opacity', sm(DUR - .9, DUR, t));
+}
+window.render = render;
+window.DUR = DUR;
+
+/* ============================================================
+   Reproducción en vivo (solo vista previa)
+   ============================================================ */
+if (!location.search.includes('render')) {
+  const aud = $('aud'), hint = $('hint');
+  let t0 = null;
+  function loop(now) {
+    if (t0 === null) t0 = now;
+    let t = aud && !aud.paused ? aud.currentTime : (now - t0) / 1000;
+    render(t % DUR);
+    requestAnimationFrame(loop);
+  }
+  hint.onclick = () => { aud.currentTime = 0; aud.play(); hint.style.display = 'none'; t0 = null; };
+  requestAnimationFrame(loop);
+} else { $('hint').style.display = 'none'; render(0); }
+</script>
+</body>
+</html>
