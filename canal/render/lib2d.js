@@ -36,7 +36,7 @@ export function iconHeart(x, y, s = 1) { c.save(); c.translate(x, y); c.scale(s,
 const SK = { tan: ['#e0a077', '#c98458'], light: ['#f3c9a5', '#dba37c'], dark: ['#a8714a', '#8a5a3a'] };
 export function drawChar(o, p) {
   const { capD = '#c9482a', skin = 'tan', shirt = '#2fb5a8', shirtD = '#23958a', pants = '#c9b184', pantsD = '#a8905f', shoes = '#7a4b2a', hair = '#2a1a14', style = 'short', cap = '#2fb5a8', coat = false } = o;
-  const { x = 360, y = 960, s = 1, flip = 1, bob = 0, lean = 0, tilt = 0, look = 0, mood = 'smile', blink = null, t = null, eyes = 'open', squash = 0, hipY = -150, armL = [0.08, 0.1], armR = [-0.08, -0.1], legL = [0.03, 0.03], legR = [-0.03, -0.03], armsOver = false, sweat = 0, brow = 0, shadow = 1 } = p;
+  const { x = 360, y = 960, s = 1, flip = 1, bob = 0, lean = 0, tilt = 0, look = 0, mood = 'smile', blink = null, t = null, eyes = 'open', squash = 0, hipY = -150, armL = [0.08, 0.1], armR = [-0.08, -0.1], legL = [0.03, 0.03], legR = [-0.03, -0.03], armsOver = false, noArms = false, sweat = 0, brow = 0, shadow = 1 } = p;
   const [sk, skD] = SK[skin];
   const idle = t !== null, ub = idle ? Math.sin(t * 2.4) * 1.8 : 0, sw = idle ? Math.sin(t * 1.7) * 0.035 : 0;
   const bl = blink !== null ? blink : idle ? blinkAt(t + x * 0.013) : 1, tl = tilt + (idle ? Math.sin(t * 1.25) * 0.025 : 0);
@@ -80,7 +80,7 @@ export function drawChar(o, p) {
       c.save(); c.translate(0, hipY); c.rotate(lean); c.translate(0, -hipY + ub); c.restore();
     }
   };
-  if (!armsOver) drawArms();
+  if (!armsOver && !noArms) drawArms();
   // cabeza
   c.save(); c.translate(0, hipY); c.rotate(lean); c.translate(0, -hipY + ub);
   c.translate(0, -348); c.rotate(tl);
@@ -104,7 +104,8 @@ export function drawChar(o, p) {
   // ojos
   for (const sd of [-1, 1]) {
     const ex = sd * 23 + lx, ey = 4;
-    if (eyes === 'happy') { c.beginPath(); c.arc(ex, ey + 8, 12, 1.12 * Math.PI, 1.88 * Math.PI); c.strokeStyle = '#3a2418'; c.lineWidth = 5; c.lineCap = 'round'; c.stroke(); }
+    if (eyes === 'closed') { c.beginPath(); c.arc(ex, ey - 4, 12, 0.15 * Math.PI, 0.85 * Math.PI); c.strokeStyle = '#3a2418'; c.lineWidth = 5; c.lineCap = 'round'; c.stroke(); }
+    else if (eyes === 'happy') { c.beginPath(); c.arc(ex, ey + 8, 12, 1.12 * Math.PI, 1.88 * Math.PI); c.strokeStyle = '#3a2418'; c.lineWidth = 5; c.lineCap = 'round'; c.stroke(); }
     else { const er = eyes === 'wide' ? 1.18 : 1; fillE(ex, ey, 14 * er, 16 * bl * er, '#ffffff'); c.save(); ell(ex, ey, 14 * er, 16 * bl * er); c.clip();
     const pr = eyes === 'wide' ? 0.75 : 1; circle(ex + look * 5, ey + 1, 9 * pr, '#3a2418'); circle(ex + look * 5, ey + 1, 5 * pr, '#120a06'); circle(ex + look * 5 + 3, ey - 3, 3.2, '#fff'); c.restore(); }
     // cejas
@@ -122,7 +123,7 @@ export function drawChar(o, p) {
   else if (mood === 'calm') { c.beginPath(); c.moveTo(mx - 10, my); c.quadraticCurveTo(mx, my + 5, mx + 10, my); c.strokeStyle = '#7a3328'; c.lineWidth = 4.5; c.stroke(); }
   if (sweat) { c.save(); c.translate(60, -24 + Math.sin(sweat * 6) * 3); c.beginPath(); c.moveTo(0, -14); c.quadraticCurveTo(12, 6, 0, 12); c.quadraticCurveTo(-12, 6, 0, -14); c.fillStyle = '#8fd3ff'; c.fill(); c.restore(); }
   c.restore();
-  if (armsOver) drawArms();
+  if (armsOver && !noArms) drawArms();
   c.restore();
 }
 
