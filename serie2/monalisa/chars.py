@@ -70,13 +70,14 @@ POSES = {   # (pierna trasera: muslo, rodilla) (pierna delantera) (brazo trasero
     'lean':   ((-3, 0), (6, 0), (20, 40), (60, 60)),
 }
 
-def man(cv, x, y, h, kind='peru', pose='stand', face=1, a=0.0, phase=0.0, walk=0.0, lite=1.0, prop=None, back_prop=None, look=0.0, bulge=0.0, cuff=False, hipdrop=None):
+def man(cv, x, y, h, kind='peru', pose='stand', face=1, a=0.0, phase=0.0, walk=0.0, lite=1.0, prop=None, back_prop=None, look=0.0, bulge=0.0, cuff=False, hipdrop=None, arms=None):
     """Figura de cuerpo entero. (x,y) = pies; h = estatura en px. Devuelve las articulaciones."""
     K = KINDS[kind]; u = h / 100.0; f = face
     L_ = lambda c: tuple(int(v * (.4 + .6 * lite)) for v in c)
     coat, legs = L_(K['coat']), L_(K['legs']); skin = L_(K.get('skin', SK))
     P = POSES[pose]
     lb, lf, ab, af = [list(q) for q in P]
+    if arms: ab, af = list(arms[0]), list(arms[1])
     if walk:
         s = math.sin(a * 5.2 * walk + phase); lb[0] = -s * 17; lf[0] = s * 17
         lb[1] = -max(0, s) * 30; lf[1] = -max(0, -s) * 30; ab[0] = s * 22 + 4; af[0] = -s * 22 + 4; ab[1] = af[1] = 14
