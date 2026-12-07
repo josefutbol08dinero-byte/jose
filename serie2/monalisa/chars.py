@@ -124,7 +124,7 @@ def man(cv, x, y, h, kind='peru', pose='stand', face=1, a=0.0, phase=0.0, walk=0
     kF, aF = draw_leg(hf, lf[0], lf[1], legs)
     Jt.update(kb=kB, kf=kF, ab=aB, af=aF, hip=hip)
     # torso / ropa
-    tw = 9.6 * u
+    tw = 9.6 * u * K.get('stout', 1.0)
     if K.get('smock'):
         hem_y = hip_y + 22 * u; fl = 13.5 * u + bulge * 3 * u
         pts = [(sb[0], sb[1] - 1 * u), (neck[0] - f * 2 * u, neck[1] + 1 * u), (neck[0] + f * 2 * u, neck[1] + 1 * u), (sf[0], sf[1] - 1 * u), (sf[0] + f * (1.5 + bulge * 4) * u, sh_y + 14 * u),
@@ -151,6 +151,10 @@ def man(cv, x, y, h, kind='peru', pose='stand', face=1, a=0.0, phase=0.0, walk=0
         if K.get('gold'):
             for i in range(4): bx_ = neck[0] + f * 2.6 * u; by_ = neck[1] + (6 + i * 6) * u; cv.ell(bx_ - .9 * u, by_ - .9 * u, bx_ + .9 * u, by_ + .9 * u, (226, 190, 96))
         if K.get('red'): cv.ln([(hip[0] - f * 1 * u, hip_y + 4 * u), (aF[0] - f * 1 * u, aF[1] - 4 * u)], (190, 30, 30), max(1, 1.1 * u))
+        if K.get('pin'):
+            x0_, x1_ = min(sb[0], sf[0]) + 1.5 * u, max(sb[0], sf[0]) - 1.5 * u; n_ = int((x1_ - x0_) / (2.2 * u))
+            for i in range(1, n_): xx = x0_ + i * (x1_ - x0_) / n_; cv.ln([(xx, sh_y + 2 * u), (xx + (xx - hip[0]) * .12, bot - 1 * u)], lit(coat, .35) + (120,), max(1, .35 * u))
+        if K.get('tie'): cv.poly([(neck[0] + f * .4 * u, neck[1] + 2.2 * u), (neck[0] + f * 2.2 * u, neck[1] + 2.2 * u), (neck[0] + f * 1.9 * u, neck[1] + 11 * u), (neck[0] + f * 1.2 * u, neck[1] + 12.5 * u), (neck[0] + f * .6 * u, neck[1] + 11 * u)], L_(K['tie']))
         if K.get('stripes'):
             for i in range(6): yy = sh_y + 4 * u + i * 6 * u; cv.ln([(hip[0] - tw, yy), (hip[0] + tw, yy)], drk(coat, .3) + (160,), max(1, 1.2 * u))
         if K.get('apron'): cv.poly([(hip[0] - f * 4 * u, hip_y - 10 * u), (hip[0] + f * 9 * u, hip_y - 10 * u), (hip[0] + f * 10 * u, hip_y + 16 * u), (hip[0] - f * 4 * u, hip_y + 16 * u)], L_(K['apron']))
@@ -208,6 +212,14 @@ def head3q(cv, hx, hy, r, K, f=1, a=0.0, lite=1.0, look=0.0):
     elif st == 'thin':
         cv.ln([(fx(.55), my - .02 * r), (fx(1.0), my - .06 * r)], drk(hair, .1), max(1, .12 * r))
     cv.ln([(fx(.7), my + .2 * r), (fx(.98), my + .16 * r)], (90, 40, 36), max(1, .07 * r))
+    if K.get('scar'):
+        for j in range(3): cv.ln([(fx(.25 + j * .1), hy + (.12 + j * .1) * r), (fx(.45 + j * .1), hy + (.5 + j * .1) * r)], drk(sk, .3), max(1, .07 * r))
+    if K.get('glasses'):
+        cv.ell(exx - .26 * r, ey - .22 * r, exx + .26 * r, ey + .2 * r, None, (30, 26, 24), max(1, .07 * r)); cv.ln([(exx - .26 * r, ey), (hx - f * .1 * r, ey - .05 * r)], (30, 26, 24), max(1, .06 * r))
+    if K.get('cigar'):
+        c0 = (fx(.92), my + .2 * r); c1 = (fx(1.55), my + .36 * r); cv.ln([c0, c1], (110, 66, 34), max(2, .17 * r)); cv.ln([c0, c1], (150, 96, 52, 160), max(1, .06 * r))
+        gdot(cv, c1[0], c1[1], .2 * r, (255, 120, 40), 200); cv.ell(c1[0] - .07 * r, c1[1] - .07 * r, c1[0] + .07 * r, c1[1] + .07 * r, (255, 180, 80))
+        for q in range(5): t_ = (a * .5 + q / 5) % 1; sx_ = c1[0] + f * math.sin(t_ * 6 + q) * .3 * r; sy_ = c1[1] - t_ * 2.2 * r; rr_ = (.1 + t_ * .35) * r; cv.ell(sx_ - rr_, sy_ - rr_, sx_ + rr_, sy_ + rr_, (200, 200, 205, int(70 * (1 - t_))))
     # pelo
     hat = K.get('hat')
     if K.get('bald'):
@@ -228,6 +240,12 @@ def head3q(cv, hx, hy, r, K, f=1, a=0.0, lite=1.0, look=0.0):
     elif hat == 'kepi':
         gpoly(cv, [(hx - f * .95 * r, hy - .5 * r), (hx + f * .95 * r, hy - .55 * r), (hx + f * .78 * r, hy - 1.42 * r), (hx - f * .8 * r, hy - 1.38 * r)], L_((40, 46, 80)), L_((16, 18, 30)), OUT, 1.2, horiz=True)
         cv.poly([(hx + f * .5 * r, hy - .5 * r), (hx + f * 1.55 * r, hy - .36 * r), (hx + f * .9 * r, hy - .62 * r)], (12, 12, 14)); cv.ln([(hx - f * .95 * r, hy - .62 * r), (hx + f * .95 * r, hy - .66 * r)], (226, 190, 96), max(1, .1 * r))
+    elif hat == 'fedora':
+        hc = L_(K.get('hatc', (70, 66, 64))); bd = L_(K.get('band', (24, 20, 20)))
+        cv.ell(hx - 1.6 * r + f * .15 * r, hy - .82 * r, hx + 1.6 * r + f * .15 * r, hy - .44 * r, drk(hc, .25), OUT, 1)
+        gpoly(cv, [(hx - .98 * r, hy - .64 * r), (hx + .98 * r, hy - .64 * r), (hx + .86 * r, hy - 1.32 * r), (hx + .32 * r, hy - 1.46 * r), (hx + f * .05 * r, hy - 1.3 * r), (hx - .32 * r, hy - 1.46 * r), (hx - .86 * r, hy - 1.32 * r)], lit(hc, .15), drk(hc, .35), OUT, 1.2, gloss=.15, horiz=True)
+        cv.poly([(hx - .98 * r, hy - .64 * r), (hx + .98 * r, hy - .64 * r), (hx + .94 * r, hy - .84 * r), (hx - .94 * r, hy - .84 * r)], bd)
+        cv.poly([(hx - 1.6 * r + f * .15 * r, hy - .63 * r), (hx + 1.6 * r + f * .15 * r, hy - .63 * r), (hx + .9 * r, hy - .5 * r), (hx - .9 * r, hy - .5 * r)], drk(hc, .1))
     elif hat == 'bicorne':
         gpoly(cv, [(hx - 1.8 * r, hy - .62 * r), (hx + 1.8 * r, hy - .62 * r), (hx + 1.1 * r, hy - 1.1 * r), (hx, hy - 1.55 * r), (hx - 1.1 * r, hy - 1.1 * r)], L_((30, 30, 36)), L_((6, 6, 8)), OUT, 1.3, gloss=.2)
         cv.ell(hx - .25 * r, hy - 1.2 * r, hx + .25 * r, hy - .8 * r, (40, 80, 160)); cv.ell(hx - .13 * r, hy - 1.08 * r, hx + .13 * r, hy - .92 * r, (200, 30, 30))
@@ -264,13 +282,19 @@ def bust(cv, x, y, s, kind='peru', profile=False, a=0.0, sepia=False, lite=1.0, 
         cv.poly([(x - .15 * r, y + 1.55 * r), (x + .15 * r, y + 1.55 * r), (x + .2 * r, y + 2.9 * r), (x - .2 * r, y + 2.9 * r)], L_((30, 26, 30)))
         cv.poly([(x - .8 * r, y + 1.45 * r), (x - .3 * r, y + 2.4 * r), (x - .5 * r, y + 3.8 * r), (x - 1.3 * r, y + 1.9 * r)], drk(coat, .3)); cv.poly([(x + .8 * r, y + 1.45 * r), (x + .3 * r, y + 2.4 * r), (x + .5 * r, y + 3.8 * r), (x + 1.3 * r, y + 1.9 * r)], drk(coat, .25))
         shade(cv, [(x - .5 * r, y + 1.0 * r), (x + .5 * r, y + 1.0 * r), (x + .4 * r, y + 1.4 * r), (x - .4 * r, y + 1.4 * r)], (40, 24, 16), 120, r * .08)
-    capsule(cv, (x, y + .7 * r), (x, y + 1.5 * r), .82 * r, .9 * r, drk(sk, .18), OUT, 1.5)
+    if K.get('pin'):
+        for i in range(-11, 12):
+            dx = i * .22 * r; ty = y + 1.45 * r + (abs(dx) / (2.45 * r)) ** 2 * .9 * r + .12 * r
+            if abs(dx) > .5 * r or i % 2: cv.ln([(x + dx, ty), (x + dx * 1.06, y + 3.8 * r)], lit(coat, .3) + (110,), max(1, .025 * r))
+    if K.get('tie'): gpoly(cv, [(x - .15 * r, y + 1.55 * r), (x + .15 * r, y + 1.55 * r), (x + .22 * r, y + 2.8 * r), (x, y + 3.0 * r), (x - .22 * r, y + 2.8 * r)], lit(L_(K['tie']), .2), drk(L_(K['tie']), .3), None, horiz=True)
+    capsule(cv, (x, y + .7 * r), (x, y + 1.5 * r), .82 * r * (1.2 if K.get('stout') else 1), .9 * r * (1.2 if K.get('stout') else 1), drk(sk, .18), OUT, 1.5)
     # orejas
     for sx in (-1, 1): cv.ell(x + sx * .98 * r - .2 * r, y - .12 * r, x + sx * .98 * r + .2 * r, y + .42 * r, drk(sk, .1 if sx < 0 else .25), OUT, 1.2)
     sil = []
     for i in range(32):
         t = i / 32 * TAU; px = math.cos(t) * r; py = math.sin(t) * r * 1.22
-        if py > 0: px *= 1 - .3 * (py / (1.22 * r)) ** 1.6
+        if py > 0: px *= 1 - (.18 if K.get('stout') else .3) * (py / (1.22 * r)) ** 1.6
+        if K.get('stout'): px *= 1.08
         sil.append((x + px, y + py - .05 * r))
     gpoly(cv, sil, lit(sk, .26), drk(sk, .34), OUT, 1.8, gloss=.06, gpos=.32, horiz=True)
     shade(cv, [(x + .35 * r, y - .9 * r), (x + .98 * r, y - .4 * r), (x + .85 * r, y + .7 * r), (x + .35 * r, y + 1.1 * r), (x + .62 * r, y + .2 * r)], drk(sk, .45), 110, r * .1)
@@ -308,6 +332,16 @@ def bust(cv, x, y, s, kind='peru', profile=False, a=0.0, sepia=False, lite=1.0, 
         gpoly(cv, [(x - .05 * r, my - .14 * r), (x - .3 * r, my - .16 * r), (x - .5 * r, my + .02 * r), (x - .62 * r, my + .1 * r), (x - .44 * r, my - .02 * r), (x - .2 * r, my - .03 * r), (x, my - .07 * r),
                    (x + .2 * r, my - .03 * r), (x + .44 * r, my - .02 * r), (x + .62 * r, my + .1 * r), (x + .5 * r, my + .02 * r), (x + .3 * r, my - .16 * r), (x + .05 * r, my - .14 * r)], lit(sc, .2), drk(sc, .3), OUT, 1, horiz=True)
     elif st == 'thin': cv.ln([(x - .3 * r, my - .07 * r), (x + .3 * r, my - .07 * r)], drk(hair, .1), max(1.5, .06 * r))
+    if K.get('scar'):
+        for j in range(3):
+            p0 = (x + (.56 + j * .09) * r, y + (.1 + j * .15) * r); p1 = (x + (.84 + j * .05) * r, y + (.42 + j * .16) * r)
+            cv.ln([p0, p1], (150, 82, 72), max(2, .06 * r)); cv.ln([(p0[0] - .02 * r, p0[1] + .025 * r), (p1[0] - .02 * r, p1[1] + .025 * r)], lit(sk, .35) + (180,), max(1, .025 * r))
+    if K.get('cigar'):
+        c0 = (x + .12 * r, my + .02 * r); c1 = (x + .95 * r, my + .22 * r)
+        capsule(cv, c0, c1, .085 * r, .1 * r, (112, 68, 36), OUT, 1.2); cv.ln([(c0[0], c0[1] - .03 * r), (c1[0], c1[1] - .04 * r)], (160, 110, 64, 150), max(1, .03 * r))
+        cv.ln([(x + .42 * r, my + .06 * r), (x + .42 * r, my + .16 * r)], (200, 170, 60), max(2, .07 * r))
+        gdot(cv, c1[0], c1[1], .25 * r, (255, 110, 30), 180); cv.ell(c1[0] - .08 * r, c1[1] - .09 * r, c1[0] + .08 * r, c1[1] + .09 * r, (255, 170, 70), (120, 40, 10), 1)
+        for q in range(7): t_ = (a * .35 + q / 7) % 1; sx_ = c1[0] + math.sin(t_ * 5 + q) * .35 * r + t_ * .3 * r; sy_ = c1[1] - t_ * 3.2 * r; rr_ = (.12 + t_ * .5) * r; cv.ell(sx_ - rr_, sy_ - rr_, sx_ + rr_, sy_ + rr_, (210, 210, 215, int(60 * (1 - t_))))
     # pelo
     if K.get('bald'):
         for sx in (-1, 1): gpoly(cv, [(x + sx * 1.02 * r, y + .3 * r), (x + sx * 1.04 * r, y - .4 * r), (x + sx * .85 * r, y - .75 * r), (x + sx * .8 * r, y - .2 * r)], lit(hair, .2), drk(hair, .3), None)
@@ -321,6 +355,14 @@ def bust(cv, x, y, s, kind='peru', profile=False, a=0.0, sepia=False, lite=1.0, 
     if hat == 'bowler':
         cv.ell(x - 1.55 * r, y - 1.02 * r, x + 1.55 * r, y - .7 * r, L_((26, 24, 24)), OUT, 1.5)
         gpoly(cv, [(x + math.cos(t) * 1.1 * r, y - .9 * r - abs(math.sin(t)) * 1.0 * r) for t in [i / 16 * math.pi for i in range(17)]], L_((70, 66, 64)), L_((16, 14, 14)), OUT, 1.5, horiz=True)
+    elif hat == 'fedora':
+        hc = L_(K.get('hatc', (70, 66, 64))); bd = L_(K.get('band', (24, 20, 20)))
+        shade(cv, [(x - 1.0 * r, y - 0.52 * r), (x + 1.0 * r, y - 0.52 * r), (x + .95 * r, y - -0.08 * r), (x - .95 * r, y - -0.08 * r)], (20, 12, 8), 120, r * .12)
+        cv.ell(x - 1.85 * r, y - 0.90 * r, x + 1.85 * r, y - 0.44 * r, drk(hc, .3), OUT, 1.5)
+        gpoly(cv, [(x - 1.08 * r, y - 0.68 * r), (x + 1.08 * r, y - 0.68 * r), (x + .98 * r, y - 1.54 * r), (x + .4 * r, y - 1.72 * r), (x, y - 1.54 * r), (x - .4 * r, y - 1.72 * r), (x - .98 * r, y - 1.54 * r)], lit(hc, .18), drk(hc, .4), OUT, 1.5, gloss=.18, horiz=True)
+        cv.ln([(x, y - 1.54 * r), (x, y - 1.02 * r)], drk(hc, .3), max(1, .04 * r))
+        cv.poly([(x - 1.08 * r, y - 0.68 * r), (x + 1.08 * r, y - 0.68 * r), (x + 1.04 * r, y - 0.94 * r), (x - 1.04 * r, y - 0.94 * r)], bd)
+        gpoly(cv, [(x - 1.85 * r, y - 0.68 * r)] + [(x + math.cos(t) * 1.85 * r, y - 0.67 * r + math.sin(t) * .25 * r) for t in [i / 16 * math.pi for i in range(17)]][::-1] + [(x + 1.85 * r, y - 0.68 * r)], lit(hc, .05), drk(hc, .35), OUT, 1.2, horiz=True)
     elif hat == 'kepi':
         gpoly(cv, [(x - 1.05 * r, y - .7 * r), (x + 1.05 * r, y - .7 * r), (x + .9 * r, y - 1.7 * r), (x - .9 * r, y - 1.7 * r)], L_((44, 50, 86)), L_((16, 18, 30)), OUT, 1.5, horiz=True)
         cv.poly([(x - 1.0 * r, y - .72 * r), (x + 1.0 * r, y - .72 * r), (x + .7 * r, y - .45 * r), (x - .7 * r, y - .45 * r)], (12, 12, 14)); cv.ln([(x - 1.0 * r, y - .84 * r), (x + 1.0 * r, y - .84 * r)], (226, 190, 96), max(1, .08 * r))
