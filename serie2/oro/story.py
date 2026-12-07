@@ -613,6 +613,28 @@ def e_final(cv, x, y, s, a, **k):
     ingot(cv, 350, 960, 360 + a * 8, -.2 + a * .04, .55, sweep=(a * .45) % 1.6 - .2)
     glints(cv, a, [(260, 860), (450, 880), (360, 820)], 15, 26)
 
+
+# --- 6b: el billete se cambia por oro ---
+@elem
+def e_swap(cv, x, y, s, a, **k):
+    gdot(cv, 360, 780, 420, (255, 200, 100), 90)
+    k_ = seg01(a, 0, .6); sh = math.sin(a * 3) * 6
+    # billete (izq)
+    ly = Image.new('RGBA', (int(260 * SS), int(130 * SS)), (220, 226, 200, 255)); d = ImageDraw.Draw(ly)
+    d.rectangle([6 * SS, 6 * SS, 254 * SS, 124 * SS], outline=(196, 150, 40), width=4 * SS)
+    d.text((130 * SS, 40 * SS), 'GOLD', font=fnt(FSERIF, 30 * SS), fill=(150, 100, 20), anchor='mm'); d.text((130 * SS, 84 * SS), 'CERTIFICATE', font=fnt(FSERIF, 24 * SS), fill=(150, 100, 20), anchor='mm')
+    ly = ly.rotate(8, expand=True, resample=Image.BICUBIC); cv.layer_paste(ly, 170 - (1 - k_) * 120, 760 + sh)
+    # lingote (der)
+    ingot(cv, 540 + (1 - k_) * 120, 790 - sh, 250, -.3, .55, sweep=(a * .5) % 1.6 - .2, stamp=None)
+    # flechas de intercambio
+    for j, (y0, dr) in enumerate(((690, 1), (850, -1))):
+        pts = [(300, y0), (420, y0)]; cv.ln(pts, (255, 220, 120), 8)
+        hx = 420 if dr > 0 else 300; cv.poly([(hx + dr * 26, y0), (hx, y0 - 18), (hx, y0 + 18)], (255, 220, 120))
+        for q in range(4):
+            t = (a * .9 + q / 4 + j * .5) % 1; px = 300 + t * 120 if dr > 0 else 420 - t * 120; cv.ell(px - 4, y0 - 4, px + 4, y0 + 4, (255, 246, 200, int(220 * (1 - abs(t - .5) * 1.4))))
+    glints(cv, a, [(480, 740), (600, 800), (540, 850)], 21, 16)
+    pill(cv, 360, 1150, 'CADA BILLETE = SU VALOR EN ORO', GD, 26)
+
 SEG = [
 # 0 gancho
 [Sh('velvet', [I('hook', 360, 640, 1.0, pop=0), I('chip', 360, 560, text='Au · NO SE OXIDA', col=GD, t='oxida')], ('bokeh', 'vig'), PUSH, punch=.08),
@@ -624,18 +646,20 @@ SEG = [
  Sh('cosmos', [I('meteor', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='LLUEVE ORO SOBRE LA TIERRA', col=GD, t=0.1)], ('vig',), PUSH, tr='whip', shake=.5, at='llegó')],
 # 2 rareza
 [Sh('cave', [I('ore', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='RARÍSIMO', col=GD, t=0.1)], ('dust', 'vig'), PUSH),
- Sh('city', [I('cube', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='TODO EL ORO DE LA HISTORIA', col=GD, t=0.1), I('counter', 360, 1180, .7, to=216000, dur=1.4, pre='≈ ', sub='TONELADAS', col=GD, t='veintidós')], ('vig',), PULL, tr='whip', at='cabría')],
+ Sh('cave', [I('ore', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='UNA TONELADA → UNOS POCOS GRAMOS', col=GD, t=0.1)], ('dust', 'vig'), PULL, tr='whip', at='gramos'),
+ Sh('city', [I('cube', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='TODO EL ORO DE LA HISTORIA', col=GD, t=0.1), I('counter', 360, 1180, .7, to=216000, dur=1.6, pre='≈ ', sub='TONELADAS', col=GD, t='cabría')], ('vig',), PULL, tr='whip', at='cabría')],
 # 3 no se estropea
 [Sh('studio', [I('metals', 360, 640, 1.0, pop=0, t_fe=1.36, t_ag=2.57), I('chip', 360, 470, text='NO SE ESTROPEA', col=GD, t=0.1)], ('vig',), FLAT),
  Sh('sand', [I('dig', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='≈ 2.000 AÑOS BAJO TIERRA', col=GD, t=0.2), I('stamp', 360, 1150, text='SIGUE BRILLANDO', size=40, col=GD, t='brillando')], ('vig',), PUSH, tr='whip', at='pero')],
 # 4 blando
 [Sh('wood', [I('wire', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='1 GRAMO DE ORO', col=GD, t=0.1)], ('vig',), FLAT),
- Sh('dark', [I('leaf', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='MÁS FINA QUE UN CABELLO', col=GD, t=1.1)], ('vig',), PUSH, tr='whip', at='aplastar')],
+ Sh('dark', [I('leaf', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='MÁS FINA QUE UN CABELLO', col=GD, t='cabello')], ('vig',), PUSH, tr='whip', at='aplastar')],
 # 5 historia
 [Sh('tomb', [I('tomb', 360, 640, 1.0, pop=0), I('chip', 360, 1150, text='«LA CARNE DE LOS DIOSES»', col=GD, t='carne')], ('dust', 'vig'), PUSH),
  Sh('dark', [I('mint', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='LAS PRIMERAS MONEDAS', col=GD, t=0.1)], ('vig',), PUSH, tr='whip', at='reyes')],
 # 6 patrón oro
-[Sh('vault', [I('note', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='PATRÓN ORO', col=GD, t=0.1)], ('vig',), PUSH)],
+[Sh('vault', [I('note', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='PATRÓN ORO', col=GD, t=0.1)], ('vig',), PUSH),
+ Sh('vault', [I('swap', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='CAMBIABLE POR LINGOTES', col=GD, t=0.1)], ('vig',), PUSH, tr='whip', at='cambiarse')],
 # 7 tecnología
 [Sh('tech', [I('phone', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='CONTACTOS DE ORO', col=GD, t=0.3)], ('vig',), PUSH),
  Sh('cosmos', [I('astro', 360, 640, 1.0, pop=0), I('chip', 360, 470, text='VISOR CON CAPA DE ORO', col=GD, t=0.1)], ('vig',), PUSH, tr='whip', at='casco')],

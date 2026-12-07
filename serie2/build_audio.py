@@ -1,7 +1,8 @@
 """Audio limpio: SOLO la voz original de Fish Audio, sin música, sin eco, sin efectos."""
 import json, subprocess
 T = json.load(open('audio/timing.json')); D = T['durs']
-PAD, VD = 0.5, 0.12
+import os
+PAD, VD = float(os.environ.get('VOICE_PAD', 0.5)), float(os.environ.get('VOICE_DELAY', 0.12))
 starts, acc = [], 0.0
 for d in D: starts.append(acc); acc += d + PAD
 total = acc + 0.4
