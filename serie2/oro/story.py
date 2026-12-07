@@ -9,6 +9,7 @@ import gold as G
 from gold import ingot, coin, cube, warp_to, pal, fbm, STOPS, SILVER, IRON
 from PIL import ImageFont
 RQ.SUB_Y, RQ.SUB_SIZE, RQ.SUB_ALPHA = 270, 34, 150
+RQ.FADE_IN = 0
 I = bm.I; Sh = bm.Sh; ease = bm.ease; mixc = bm.mixc; pill = bm.pill; noise2 = bm.noise2
 SS = R.S
 CY = (90, 220, 255); RD = (236, 60, 60); AM = (255, 196, 64); GR = (110, 230, 150); WHT = (255, 255, 255); GD = (255, 210, 90)
@@ -237,10 +238,10 @@ def e_hook(cv, x, y, s, a, **k):
     for i in range(int(kr * 14)):
         t = (a * .6 + i / 14) % 1; fx_ = 140 + (i * 37) % 120; cv.rr(fx_, 960 + t * 260, fx_ + 5, 965 + t * 260, 1, (140, 60, 20, int(220 * (1 - t))))
     # oro (der): cae y rebota
-    t = clamp01(a / .35); yy = -200 + (900 + 200) * t * t
+    t = clamp01(a / .35); yy = 420 + (900 - 420) * t * t
     if a > .35: yy = 900 - abs(math.sin((a - .35) * 14)) * 30 * math.exp(-(a - .35) * 7)
     P = ingot(cv, 480, yy, 300, -.35, .55, sweep=(a * .45) % 1.6 - .2)
-    if a < .6: gdot(cv, 480, 900, 260 * (1 - a / .6), (255, 240, 200), int(230 * (1 - a / .6)))
+    if .33 < a < .9: f_ = 1 - (a - .33) / .57; gdot(cv, 480, 880, 300 * (1.4 - f_ * .4), (255, 240, 200), int(240 * f_))
     glints(cv, a, [(400, 800), (560, 830), (520, 760)], 3, 18)
     txf(cv, 200, 1110, 'HIERRO', 30, (200, 200, 205)); txf(cv, 480, 1110, 'ORO', 34, GD)
     if a > .9: txf(cv, 200, 1150, f'{int(kr * 100)} % oxidado', 22, (230, 120, 60))

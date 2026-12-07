@@ -296,7 +296,7 @@ class Story:
                 img = Image.blend(prev, zi, clamp(e * 2.2)); fl = max(0.0, 1 - e * 2.5); img = Image.blend(img, Image.new('RGB', img.size, (255, 255, 255)), fl * 0.7); glitch = 0.6 if p < 0.4 else 0.0
             else:
                 z = 1.0 + (1 - e) * 0.25; w2, h2 = img.size; bw, bh = w2 / z, h2 / z; zi = img.resize((w2, h2), Image.BILINEAR, box=((w2 - bw) / 2, (h2 - bh) / 2, (w2 + bw) / 2, (h2 + bh) / 2)); img = Image.blend(prev, zi, e)
-        fade = clamp(t / 0.5)
+        fade = clamp(t / getattr(RQ, 'FADE_IN', 0.5)) if getattr(RQ, 'FADE_IN', 0.5) else 1.0
         im = RQ.post(img, 1.0, 0.5, n, fade, glitch); RQ.subs_final(im, t)
         return im.tobytes()
 
