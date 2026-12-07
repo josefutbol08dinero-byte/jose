@@ -150,7 +150,7 @@ def e_big(cv, x, y, s, a, text='', col=GOLD, size=90, sub=None, **k):
 
 @elem
 def e_counter(cv, x, y, s, a, to=100, frm=0, dur=3.0, fmt='{:,}', pre='', post='', col=GOLD, size=84, sub=None, **k):
-    v = lerp(frm, to, eo(clamp(a / dur))); txt = pre + fmt.format(int(v)).replace(',', '.') + post
+    v = to if a >= dur else lerp(frm, to, eo(clamp(a / dur))); txt = pre + fmt.format(int(round(v))).replace(',', '.') + post
     plate(cv, x - 255, y - 80, x + 255, y + 80, col); cv.tx(x, y - 44, sub or '', 22, (186, 200, 206)); cv.tx(x, y + 12, txt, int(size * 0.62 * s), col, sh=(0, 0, 0, 170))
 
 @elem

@@ -109,6 +109,11 @@ def fig(cv, x, y, h, kind='base', a=0.0, arms=((8, 0), (8, 0)), mouth='smile', l
     if K.get('apron'): ac = L_(K['apron']); gpoly(cv, [(x - 7 * u, top_c + 12 * u), (x + 7 * u, top_c + 12 * u), (x + 9 * u, hem + 6 * u), (x - 9 * u, hem + 6 * u)], lit(ac, .1), drk(ac, .2), OUT, 1.2)
     if K.get('number'):
         cv.rr(x + 2 * u, top_c + 8 * u, x + 10 * u, top_c + 12 * u, 1, (240, 240, 236), OUT, 1); cv.d.text(cv.P(x + 6 * u, top_c + 10 * u), K['number'], fill=(20, 20, 20), anchor='mm', font=_font(max(6, int(2.6 * u))))
+    if K.get('hood'):
+        hc_ = drk(tcol, .18); cv.poly([(x - 9 * u, top_c + .5 * u), (x - 6.5 * u, top_c - 2.5 * u), (x + 6.5 * u, top_c - 2.5 * u), (x + 9 * u, top_c + .5 * u), (x + 4.5 * u, top_c + 4.5 * u), (x - 4.5 * u, top_c + 4.5 * u)], hc_)
+        cv.ln([(x - 9 * u, top_c + .5 * u), (x - 4.5 * u, top_c + 4.5 * u), (x + 4.5 * u, top_c + 4.5 * u), (x + 9 * u, top_c + .5 * u)], OUT, 1.2)
+        for s_ in (-1, 1): cv.ln([(x + s_ * 2.4 * u, top_c + 4 * u), (x + s_ * 2.6 * u, top_c + 13 * u)], (236, 236, 236), max(1, .5 * u))
+        cv.poly([(x - 7 * u, hem - 12 * u), (x + 7 * u, hem - 12 * u), (x + 8 * u, hem - 4 * u), (x - 8 * u, hem - 4 * u)], drk(tcol, .1)); cv.ln([(x - 7 * u, hem - 12 * u), (x + 7 * u, hem - 12 * u)], drk(tcol, .35), 1.2)
     J.update(hip=(x, hip_y), chest=(x, top_c + 10 * u), neck=(x, sh_y - 3 * u))
     # ---- brazos delanteros ----
     for i in range(2):

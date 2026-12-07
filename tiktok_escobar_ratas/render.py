@@ -248,7 +248,7 @@ def counter(cv, v, y=1010, a=255):
 # ---------- escenas ----------
 def wtime(seg, word, default=0.0):
     for w in WORDS[seg]:
-        if w['w'].strip('.,:¿?¡!…').lower() == word: return w['t'] + VOICE_DELAY
+        if w['w'].strip('.,:;¿?¡!…«»"').lower() == word.strip('.,:;¿?¡!…«»"').lower(): return w['t'] + VOICE_DELAY
     return default
 
 def s1(cv, t, dur, loop_end=False):
