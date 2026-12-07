@@ -13,7 +13,7 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', (m) => console.log('[page]', m.text()));
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-  const V = process.env.V; await page.goto(`http://localhost:${port}/${process.env.ENGINE === '2d' ? 'index2d.html' : ''}?v=${V}`);
+  const V = process.env.V; await page.goto(`http://localhost:${port}/${({ '2d': 'index2d.html', h: 'index_h.html' })[process.env.ENGINE] ?? ''}?v=${V}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
   const mode = process.argv[2];
   if (mode === 'still') {
