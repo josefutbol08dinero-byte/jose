@@ -250,7 +250,7 @@ def camera(im, cam, p, lt, seed=0, shake=0.0, kick=0.0, punch=0.0):
     w, h = im2.size; bw, bh = w / z, h / z; ox = (w - bw) * cx + math.sin(lt * 1.7 + seed) * 5; oy = (h - bh) * cy + math.sin(lt * 1.3 + seed) * 5
     if amp: ox += amp * S * (math.sin(lt * 53 + seed) + 0.6 * math.sin(lt * 87)); oy += amp * S * (math.sin(lt * 61 + seed * 3) + 0.6 * math.sin(lt * 79))
     ox = clamp(ox, 0, w - bw); oy = clamp(oy, 0, h - bh)
-    return im2.resize((W * S, H * S), Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
+    return im2.resize((W * S, H * S), Image.BICUBIC if RQ.HQ else Image.BILINEAR, box=(ox, oy, ox + bw, oy + bh))
 
 class Story:
     def __init__(s, SEG):
@@ -316,7 +316,7 @@ def run(SEG, KEYS=()):
                 e = st[k + 1] if k + 1 < len(st) else ST.seg_dur(i); picks.append(int((START[i] + s0 + min((e - s0) * 0.6, e - s0 - 0.2)) * FPS))
         cols = 8; rows = (len(picks) + cols - 1) // cols; sheet = Image.new('RGB', (180 * cols, 320 * rows)); t0 = time.time()
         for j, n in enumerate(picks):
-            try: im = Image.frombytes('RGB', (W, H), ST.frame(n))
+            try: im = Image.frombytes('RGB', (RQ.OW, RQ.OH), ST.frame(n))
             except Exception as ex:
                 import traceback; print('ERR toma', j, ex); traceback.print_exc(limit=-3); continue
             sheet.paste(im.resize((180, 320)), ((j % cols) * 180, (j // cols) * 320))
@@ -330,17 +330,17 @@ def run(SEG, KEYS=()):
                 if bad > 3: break
         print('check listo, errores:', bad)
     elif mode == 'frame':
-        n = int(sys.argv[2]); Image.frombytes('RGB', (W, H), ST.frame(n)).save(f'preview/f{n}.png')
+        n = int(sys.argv[2]); Image.frombytes('RGB', (RQ.OW, RQ.OH), ST.frame(n)).save(f'preview/f{n}.png')
     else:
         from multiprocessing import Pool
         global _ST; _ST = ST
-        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', 'video_silent.mp4'], stdin=subprocess.PIPE)
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{RQ.OW}x{RQ.OH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15' if RQ.HQ else '19', '-pix_fmt', 'yuv420p', 'video_silent.mp4'], stdin=subprocess.PIPE)
         with Pool(4) as p:
             for k, b in enumerate(p.imap(_frame_mp, range(NFR), chunksize=4)):
                 ff.stdin.write(b)
                 if k % 300 == 0: print(k, '/', NFR, flush=True)
         ff.stdin.close(); ff.wait()
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'video_silent.mp4', '-i', 'audio_mix.m4a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', '-shortest', 'final.mp4'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'video_silent.mp4', '-i', 'audio_mix.m4a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19' if RQ.HQ else '23', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', '-shortest', 'final.mp4'], check=True)
         print('video listo')
 
 _ST = None

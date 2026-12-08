@@ -6,6 +6,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, S, FPS = 720, 1280, 2, 30
+HQ = os.environ.get('HQ') == '1'          # modo alta calidad: 60 fps y salida 1080x1920
+if HQ: FPS = 60
+OW, OH = (1080, 1920) if HQ else (W, H)
 T = json.load(open('audio/timing.json'))
 DURS, WORDS = T['durs'], T['words']
 import os as _os

@@ -4,6 +4,7 @@ Uso: python3 render_hq.py preview | python3 render_hq.py
 import sys, os, math, random, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from render import HQ, OW, OH
 from render import (W, H, S, FPS, START, DURS, WORDS, NFR, TOTAL, CHUNKS, KEY, norm, font, Cv, stamp, grad, clamp, lerp, eo, eio, back,
                     mix, shade, wtime, GOLD, RED, BILL, SKIN, HATC, JACK, scene_at)
 
@@ -485,20 +486,22 @@ _VIG = None; _NZ = None
 def post(im, zoom, cy, n, fade=1.0, glitch=0.0):
     global _VIG, _NZ
     w, h = im.size; bw, bh = w / zoom, h / zoom; x0 = (w - bw) / 2; y0 = clamp((h - bh) * cy, 0, h - bh)
-    out = im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + bw, y0 + bh))
+    out = im.resize((OW, OH), Image.LANCZOS, box=(x0, y0, x0 + bw, y0 + bh))
     a = np.asarray(out, np.float32) / 255.0
     lum = a.mean(2, keepdims=True)
-    small = Image.fromarray((np.clip((lum - 0.58) * 2.4, 0, 1) * a * 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BILINEAR)
-    a = a + np.asarray(small, np.float32) / 255.0 * 0.85
+    small = Image.fromarray((np.clip((lum - (0.68 if HQ else 0.58)) * 2.4, 0, 1) * a * 255).astype(np.uint8)).resize((OW // 4, OH // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((OW, OH), Image.BILINEAR)
+    a = a + np.asarray(small, np.float32) / 255.0 * (0.45 if HQ else 0.85)
     a = (a - 0.5) * 1.07 + 0.5; a = a * np.array([1.03, 1.0, 0.97], np.float32) + np.array([0.0, 0.006, 0.014], np.float32) * (1 - lum)
     if _VIG is None:
-        yy, xx = np.mgrid[0:H, 0:W]; d = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2); _VIG = (1 - np.clip((d - 0.6) / 0.9, 0, 1) ** 1.5 * 0.5)[..., None].astype(np.float32)
-        _NZ = [np.random.default_rng(i).normal(0, 0.014, (H, W, 1)).astype(np.float32) for i in range(6)]
+        yy, xx = np.mgrid[0:OH, 0:OW]; d = np.sqrt(((xx - OW / 2) / (OW / 2)) ** 2 + ((yy - OH / 2) / (OH / 2)) ** 2); _VIG = (1 - np.clip((d - 0.6) / 0.9, 0, 1) ** 1.5 * 0.5)[..., None].astype(np.float32)
+        _NZ = [np.random.default_rng(i).normal(0, 0.007 if HQ else 0.014, (OH, OW, 1)).astype(np.float32) for i in range(6)]
     a = a * _VIG + _NZ[n % 6]
     if glitch > 0:
-        a[:, :, 0] = np.roll(a[:, :, 0], 14, 1); a[:, :, 2] = np.roll(a[:, :, 2], -14, 1)
+        g = int(14 * OW / W); a[:, :, 0] = np.roll(a[:, :, 0], g, 1); a[:, :, 2] = np.roll(a[:, :, 2], -g, 1)
     a = a * fade
-    return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+    out = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+    if HQ: out = out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=2))   # más enfoque
+    return out
 
 _SUBFONT = {}
 def sfont(sz):
@@ -527,6 +530,7 @@ CHUNKS2 = build_chunks2()
 
 SUB_Y, SUB_SIZE, SUB_ALPHA = 150, 31, 92
 def subs_final(img, t):
+    if HQ: return subs_v2(img, t)
     """Subtítulos pequeños y elegantes, siempre dentro del área segura (máx. 520 px de ancho)."""
     c = None
     for ch in CHUNKS2:
@@ -553,6 +557,53 @@ def subs_final(img, t):
     lay = lay.resize((W, LH // S), Image.LANCZOS)
     if al < 1: lay.putalpha(lay.getchannel('A').point(lambda v: int(v * al)))
     img.paste(lay, (0, SUB_Y - (LH // S) // 2 + int((1 - al) * 6)), lay)
+
+_SF2 = {}
+def sfont2(sz, w='Bold'):
+    k = (int(sz), w)
+    if k not in _SF2:
+        try: _SF2[k] = ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{w}.otf', int(sz))
+        except Exception: _SF2[k] = font(int(sz))
+    return _SF2[k]
+def subs_v2(img, t):
+    """Subtítulos HQ: mismo tamaño visual, dibujados al doble de la resolución final, con contorno fino,
+    sombra suave, cápsula de cristal y resaltado tipo karaoke que se desliza de palabra en palabra."""
+    c = None
+    for ch in CHUNKS2:
+        if ch['t0'] - 0.05 <= t < ch['t1']: c = ch; break
+    if not c: return
+    O = OW / W; Q = 2                       # O: escala salida/720 ; Q: supersampling del texto
+    k = O * Q
+    al = eo(clamp((t - c['t0'] + 0.05) / 0.18))
+    f = sfont2(SUB_SIZE * k, 'Bold'); ws = [w for w, _ in c['words']]
+    tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
+    sp = tmp.textlength(' ', font=f) * 1.35; widths = [tmp.textlength(w, font=f) for w in ws]; tot = sum(widths) + sp * (len(ws) - 1)
+    maxw = 540 * k
+    if tot > maxw:
+        f = sfont2(SUB_SIZE * k * maxw / tot, 'Bold'); sp = tmp.textlength(' ', font=f) * 1.35; widths = [tmp.textlength(w, font=f) for w in ws]; tot = sum(widths) + sp * (len(ws) - 1)
+    LW, LH = int(OW * Q), int(130 * k); lay = Image.new('RGBA', (LW, LH), (0, 0, 0, 0)); cy = LH // 2
+    asc, desc = f.getmetrics(); th = asc + desc
+    px, py = 18 * k, 10 * k; x0 = (LW - tot) / 2
+    box = [x0 - px, cy - th / 2 - py, x0 + tot + px, cy + th / 2 + py]
+    # sin fondo: solo texto con sombra suave y contorno fino
+    xs = []; x = x0
+    for wd in widths: xs.append(x); x += wd + sp
+    cur = -1
+    for j, (w, tw) in enumerate(c['words']):
+        if t >= tw - 0.03: cur = j
+    sh = Image.new('RGBA', lay.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    for j, w in enumerate(ws): sd.text((xs[j], cy + 2.5 * k), w, font=f, fill=(0, 0, 0, 170), anchor='lm', stroke_width=int(2.5 * k), stroke_fill=(0, 0, 0, 170))
+    lay = Image.alpha_composite(lay, sh.filter(ImageFilter.GaussianBlur(4 * k))); d = ImageDraw.Draw(lay)
+    for j, ((w, tw), wd) in enumerate(zip(c['words'], widths)):
+        key = norm(w) in KEY or any(ch.isdigit() for ch in w)
+        spoken = clamp((t - tw + 0.03) / 0.08)
+        if j == cur: col = (255, 200, 70); a2 = 255
+        else: col = (255, 222, 130) if key else (255, 255, 255); a2 = int(150 + 105 * spoken)
+        d.text((xs[j], cy), w, font=f, fill=col + (a2,), anchor='lm', stroke_width=max(1, int(1.4 * k)), stroke_fill=(10, 10, 14, a2))
+    sc = 0.96 + 0.04 * al
+    out = lay.resize((int(LW / Q * sc), int(LH / Q * sc)), Image.LANCZOS)
+    if al < 1: out.putalpha(out.getchannel('A').point(lambda v: int(v * al)))
+    img.paste(out, (int((OW - out.width) / 2), int(SUB_Y * O - out.height / 2 + (1 - al) * 10 * O)), out)
 
 def frame(n):
     t = n / FPS; i = scene_at(t); end = START[i + 1] if i + 1 < len(START) else TOTAL
