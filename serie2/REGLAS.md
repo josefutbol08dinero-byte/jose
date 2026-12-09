@@ -18,3 +18,10 @@
 - Subtítulos HQ: mismo tamaño, SIN fondo/cápsula detrás (el usuario no quiere esa "manchita"); solo texto Inter Bold con contorno fino y sombra suave; la palabra que se dice va en amarillo.
 - Con HQ los fotogramas van a 60 fps (frame n = segundo × 60).
 - Evitar fondos muy claros/blancos: en HQ se queman. Nada debe tapar la cara de los personajes.
+
+## Rendimiento (desde el video de la humanidad, tras revisar las vistas)
+- Datos del perfil: lo que más funciona es "toda la humanidad + algo absurdo/asqueroso" (saliva 5.858, caca 1.431, coches 1.479). Los de 1:26-1:30 rinden peor.
+- Duración objetivo: ~60-65 s. Voz más rápida: `SPEED=1.12 python3 ../fish_voice_fast.py` (prosody de Fish).
+- La 1.ª frase es una afirmación impactante, no "¿Qué pasaría si...?". Gancho visual fuerte en el fotograma 0 con texto cinético (`kin`).
+- Un corte o cambio visual cada ~2 s; "giros" en el guion ("pero espera", "lo más inquietante") y final con dato que deje pensando.
+- Cámara: `dof=` en las tomas (fondo desenfocado = profundidad), kick/punch en los golpes, rótulos sincronizados con la palabra.

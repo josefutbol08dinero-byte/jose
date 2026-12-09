@@ -224,6 +224,9 @@ def draw_shot(cv, sh, seg, lt, sdur, base):
     pan = (lt / max(sdur, 1)) * 140 - 70
     bgname, bkw = (sh['bg'], {}) if isinstance(sh['bg'], str) else sh['bg']
     BG[bgname](cv, lt, pan, **bkw)
+    dof = sh.get('dof', 0)
+    if dof:   # profundidad de campo: el fondo se desenfoca y el sujeto queda nítido
+        cv.im = cv.im.filter(ImageFilter.GaussianBlur(dof * S)); cv.d = ImageDraw.Draw(cv.im, 'RGBA')
     for f in sh.get('fx', ()):
         if isinstance(f, str): FX[f](cv, lt)
         else: FX[f[0]](cv, lt, **f[1])
