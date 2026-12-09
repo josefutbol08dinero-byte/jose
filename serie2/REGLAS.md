@@ -52,3 +52,12 @@ Basado en los 4 vídeos de referencia del usuario (canal tipo "Empty"):
 - **Stickers** (píldoras de color giradas, y≈0,75) en la palabra clave con pop elástico. Flash blanco de 2 fotogramas en cada corte.
 - **Guion tipo historia:** frase 1 = gancho con hecho sorprendente + conflicto ("estuvo en venta y nadie lo quiso"), luego "por qué", giro, cifra fuerte y pregunta final para comentarios. ~45 s.
 - **Voz:** Fish Audio «Esqueleto voz» `a335d470fff248e8890dce6550a2874b`, `SPEED=1.1` (la más parecida a la de las referencias).
+
+## ESTILO APROBADO (dic 2026): caricatura 3D tipo película animada con IA + montaje propio — sustituye al de bloques
+- El usuario aprobó este estilo ("Epa sí ese estilo perfecto"). Los bloques de `blk3d.py` NO gustaron ("nada parecido").
+- Escenas: imágenes 9:16 generadas en Runway (nano-banana-2.1, 1K, ~4 créditos c/u; plan gratis = solo imágenes).
+  Prompt base: "Stylized 3D animated family movie still ... big expressive eyes, rounded soft features, soft global illumination, rich warm colors, cinematic lighting ... no logos".
+  Personaje recurrente: generarlo primero y pasar su taskId como `referenceImages` (tag) en las demás escenas para que sea igual.
+- Una imagen por toma (~20 por video), guardadas como `ai/sNN.png`; `ai/focus.json` = centro de las caras.
+- Montaje: `python3 comp_ai.py` → 2–3 "planos" por imagen (general con empuje, medio con paneo, primer plano), cámara en mano suave,
+  flash en cada corte, cabecera roja/negra arriba, subtítulos a media pantalla, stickers. 1080x1920 30 fps. Tarda ~3 min.

@@ -80,7 +80,7 @@ def subs(img, t):
             if k <= cur_i:
                 isc = k == cur_i; col = (255, 255, 255) if isc else (175, 175, 180)
                 sc = 1.0
-                if isc: sc = 1 + .12 * max(0, 1 - (t - tw) / .12)
+                if isc: sc = 1 + .05 * max(0, 1 - (t - tw) / .12)
                 ff = font(int(84 * sc)) if sc > 1.001 else f
                 d.text((x + f.getlength(w) / 2, y0 + li * 100), w, font=ff, fill=col, anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0))
             x += f.getlength(w) + sp; k += 1
