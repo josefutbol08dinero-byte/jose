@@ -281,6 +281,136 @@ def beach():
     d.polygon([(960, 2060), (1300, 2010), (1330, 2060), (990, 2110)], fill=(255, 255, 255)); d.polygon([(1240, 2020), (1340, 1900), (1360, 1920), (1300, 2040)], fill=(250, 250, 250))
     return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), front
 
+def campus():
+    """Sede tecnológica: edificio de cristal, césped, árboles y plaza (día)."""
+    back = day_sky((70, 150, 230), (150, 205, 245), (225, 238, 246), .5, 14, sun=(260, 480)); d = ImageDraw.Draw(back, 'RGBA')
+    d.polygon([(0, 1250), (400, 1180), (900, 1230), (1440, 1170), (1440, 1300), (0, 1300)], fill=(120, 170, 130))
+    mid = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(mid, 'RGBA')
+    g = vgrad(1240, 760, [(0, (170, 210, 235)), (1, (90, 140, 180))]); mid.paste(to_im(g), (100, 760)); d = ImageDraw.Draw(mid, 'RGBA')
+    for x in range(100, 1341, 124): d.rectangle([x, 760, x + 8, 1520], fill=(235, 240, 245))
+    for y in range(760, 1521, 152): d.rectangle([100, y, 1340, y + 10], fill=(235, 240, 245))
+    for x in range(124, 1330, 124):
+        for y in range(780, 1500, 152):
+            if (x * 7 + y) % 5 < 2: d.rectangle([x, y + 60, x + 100, y + 140], fill=(255, 230, 170, 120))
+    d.polygon([(100, 760), (700, 760), (100, 1200)], fill=(255, 255, 255, 50))
+    d.rectangle([80, 720, 1360, 770], fill=(245, 245, 248)); d.rectangle([560, 1360, 880, 1520], fill=(60, 80, 100))
+    d.rounded_rectangle([420, 600, 1020, 716], radius=58, fill=(255, 255, 255)); d.ellipse([460, 624, 528, 692], outline=(110, 110, 120), width=10)
+    d.line([(518, 682), (546, 710)], fill=(110, 110, 120), width=12)
+    for x, c in ((600, (66, 133, 244)), (680, (234, 67, 53)), (760, (251, 188, 5)), (840, (52, 168, 83))): d.ellipse([x, 640, x + 36, 676], fill=c)
+    for x in (60, 1380): d.rectangle([x - 14, 1400, x + 14, 1620], fill=(110, 80, 56)); d.ellipse([x - 150, 1140, x + 150, 1460], fill=(60, 140, 70)); d.ellipse([x - 100, 1100, x + 110, 1340], fill=(80, 160, 80))
+    front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(front, 'RGBA')
+    d.rectangle([0, 1520, WS, 1660], fill=(110, 170, 80))
+    pl = vgrad(WS, HS - 1640, [(0, (214, 208, 200)), (1, (176, 170, 160))]); front.paste(to_im(pl), (0, 1640)); d = ImageDraw.Draw(front, 'RGBA')
+    floor_persp(d, 1640, HS, None, (190, 182, 172), rows=(1760, 1960, 2240), lw=3)
+    for x in (180, 1260):
+        d.rectangle([x - 60, 1980, x + 60, 2020], fill=(140, 100, 70)); d.ellipse([x - 90, 1840, x + 90, 2000], fill=(70, 150, 80))
+    return back, mid, front
+
+def living():
+    """Salón de casa acogedor: ventana con ciudad al atardecer, sofá, lámpara, estantería y alfombra."""
+    wall = vgrad(WS, HS, [(0, (232, 214, 190)), (.65, (214, 192, 166)), (1, (214, 192, 166))]); back = to_im(wall); d = ImageDraw.Draw(back, 'RGBA')
+    win = vgrad(560, 640, [(0, (120, 90, 150)), (.5, (250, 150, 110)), (1, (255, 200, 140))]); back.paste(to_im(win), (800, 420)); d = ImageDraw.Draw(back, 'RGBA')
+    r = random.Random(5); x = 800
+    while x < 1360: w = r.uniform(50, 110); h = r.uniform(120, 360); d.rectangle([x, 1060 - h, x + w, 1060], fill=(90, 70, 100)); x += w + 6
+    d.rectangle([790, 410, 1370, 430], fill=(250, 246, 240)); d.rectangle([790, 1050, 1370, 1080], fill=(250, 246, 240))
+    d.rectangle([1070, 420, 1090, 1060], fill=(250, 246, 240)); d.rectangle([800, 730, 1360, 744], fill=(250, 246, 240))
+    d.rectangle([740, 380, 800, 1200], fill=(180, 70, 60)); d.rectangle([1360, 380, 1420, 1200], fill=(180, 70, 60))
+    d.rectangle([80, 420, 520, 1300], fill=(140, 96, 64))
+    for y in (560, 760, 960, 1160): d.rectangle([80, y, 520, y + 18], fill=(110, 74, 48))
+    for j, y in enumerate((560, 760, 960, 1160)):
+        x = 100
+        while x < 480:
+            w = r.uniform(24, 46); h = r.uniform(110, 170); d.rectangle([x, y - h, x + w, y], fill=r.choice([(200, 60, 60), (60, 120, 180), (230, 190, 80), (80, 150, 90), (240, 240, 230)])); x += w + 4
+    flo = vgrad(WS, HS - 1600, [(0, (160, 110, 72)), (1, (120, 80, 52))]); back.paste(to_im(flo), (0, 1600)); d = ImageDraw.Draw(back, 'RGBA')
+    for i in range(-10, 20): d.line([(720 + i * 70, 1600), (720 + i * 260, HS)], fill=(130, 88, 58), width=4)
+    d.rectangle([0, 1580, WS, 1610], fill=(240, 230, 214))
+    d.ellipse([200, 1900, 1240, 2300], fill=(200, 90, 70)); d.ellipse([280, 1940, 1160, 2260], fill=(220, 130, 100))
+    mid = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(mid, 'RGBA')
+    d.rounded_rectangle([560, 1300, 1440, 1520], radius=50, fill=(70, 110, 150)); d.rounded_rectangle([520, 1420, 1440, 1700], radius=50, fill=(80, 124, 166))
+    d.rounded_rectangle([700, 1360, 860, 1480], radius=30, fill=(240, 200, 90)); d.rounded_rectangle([1180, 1360, 1340, 1480], radius=30, fill=(230, 230, 236))
+    d.rectangle([560, 1690, 600, 1760], fill=(60, 40, 30)); d.rectangle([1380, 1690, 1420, 1760], fill=(60, 40, 30))
+    d.line([(640, 600), (640, 1600)], fill=(50, 50, 54), width=10); d.polygon([(560, 600), (720, 600), (690, 480), (590, 480)], fill=(250, 230, 180))
+    d.ellipse([600, 1580, 680, 1620], fill=(50, 50, 54))
+    return back, mid, Image.new('RGBA', (WS, HS), (0, 0, 0, 0))
+
+def shop():
+    """Tienda de zapatillas deportivas: estanterías iluminadas con zapatillas, mostrador y suelo claro."""
+    wall = vgrad(WS, HS, [(0, (240, 240, 244)), (1, (220, 222, 228))]); back = to_im(wall); d = ImageDraw.Draw(back, 'RGBA')
+    d.rectangle([0, 160, WS, 300], fill=(255, 120, 60)); 
+    r = random.Random(8)
+    for col in range(3):
+        x0 = 60 + col * 460; d.rectangle([x0, 380, x0 + 400, 1500], fill=(200, 200, 208))
+        for row in range(5):
+            y = 520 + row * 210; d.rectangle([x0, y, x0 + 400, y + 14], fill=(255, 255, 255)); d.rectangle([x0, y + 14, x0 + 400, y + 22], fill=(170, 170, 180))
+            for k in range(3):
+                sx = x0 + 30 + k * 125; c = r.choice([(240, 70, 60), (60, 140, 240), (250, 250, 250), (40, 40, 44), (250, 200, 40), (90, 200, 120)])
+                d.polygon([(sx, y), (sx + 100, y), (sx + 100, y - 40), (sx + 60, y - 50), (sx + 30, y - 90), (sx, y - 90)], fill=c)
+                d.rectangle([sx, y - 12, sx + 100, y], fill=(250, 250, 250)); d.line([(sx + 30, y - 80), (sx + 50, y - 50)], fill=(255, 255, 255), width=4)
+    fl = vgrad(WS, HS - 1500, [(0, (210, 200, 190)), (1, (180, 170, 160))]); back.paste(to_im(fl), (0, 1500)); d = ImageDraw.Draw(back, 'RGBA')
+    floor_persp(d, 1500, HS, None, (196, 186, 176), rows=(1620, 1800, 2060, 2400), lw=3)
+    d.rectangle([0, 1490, WS, 1510], fill=(160, 160, 170))
+    front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(front, 'RGBA')
+    d.rectangle([1060, 1700, 1440, 2000], fill=(60, 60, 70)); d.rectangle([1040, 1680, 1440, 1720], fill=(255, 120, 60))
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), front
+
+def auction():
+    """Sala de subastas: cortinas rojas, atril, pantalla de pujas y suelo de moqueta."""
+    wall = vgrad(WS, HS, [(0, (90, 30, 40)), (.6, (130, 46, 56)), (1, (130, 46, 56))]); back = to_im(wall); d = ImageDraw.Draw(back, 'RGBA')
+    for x in range(0, WS, 60): d.rectangle([x, 0, x + 26, 1500], fill=(110, 36, 46))
+    d.rectangle([0, 0, WS, 120], fill=(200, 160, 80)); d.rectangle([0, 120, WS, 140], fill=(150, 110, 50))
+    d.rectangle([380, 600, 1060, 1000], fill=(30, 30, 36)); d.rectangle([396, 616, 1044, 984], fill=(14, 16, 24))
+    d.rectangle([0, 1300, WS, 1500], fill=(180, 140, 90)); d.rectangle([0, 1290, WS, 1310], fill=(220, 180, 110))
+    d.polygon([(560, 1080), (880, 1080), (840, 1320), (600, 1320)], fill=(120, 80, 50)); d.rectangle([540, 1060, 900, 1090], fill=(150, 104, 66))
+    d.ellipse([690, 1020, 760, 1060], fill=(200, 160, 80))
+    fl = vgrad(WS, HS - 1500, [(0, (150, 50, 50)), (1, (110, 36, 40))]); back.paste(to_im(fl), (0, 1500)); d = ImageDraw.Draw(back, 'RGBA')
+    for i in range(10): y = 1500 + (i / 9) ** 1.6 * 1060; d.line([(0, y), (WS, y)], fill=(130, 42, 46), width=3)
+    for x in (100, 1340):
+        for j in range(4): d.ellipse([x - 120 + j * 10, 200 + j * 300, x + 120 - j * 10, 520 + j * 300], fill=(150, 40, 50, 90))
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), Image.new('RGBA', (WS, HS), (0, 0, 0, 0))
+
+def office():
+    """Despacho elegante (abogados / sala de juntas): librería, ventana, escritorio de madera."""
+    wall = vgrad(WS, HS, [(0, (70, 92, 84)), (1, (96, 120, 108))]); back = to_im(wall); d = ImageDraw.Draw(back, 'RGBA')
+    for x in range(0, WS, 180): d.rectangle([x, 900, x + 170, 1520], outline=(80, 104, 94), width=8)
+    d.rectangle([0, 880, WS, 900], fill=(140, 110, 70))
+    win = vgrad(500, 600, [(0, (120, 180, 230)), (1, (220, 236, 246))]); back.paste(to_im(win), (870, 220)); d = ImageDraw.Draw(back, 'RGBA')
+    r = random.Random(6); x = 870
+    while x < 1370: w = r.uniform(50, 110); h = r.uniform(150, 420); d.rectangle([x, 820 - h, x + w, 820], fill=(140, 170, 200)); x += w + 8
+    d.rectangle([860, 210, 1380, 230], fill=(140, 110, 70)); d.rectangle([860, 810, 1380, 830], fill=(140, 110, 70)); d.rectangle([1110, 220, 1130, 820], fill=(140, 110, 70))
+    d.rectangle([60, 180, 620, 870], fill=(100, 66, 40))
+    for y in (320, 480, 640, 800): d.rectangle([60, y, 620, y + 16], fill=(80, 52, 32))
+    for y in (320, 480, 640, 800):
+        x = 80
+        while x < 600:
+            w = r.uniform(22, 40); h = r.uniform(90, 130); d.rectangle([x, y - h, x + w, y], fill=r.choice([(120, 30, 30), (30, 60, 100), (40, 80, 50), (140, 110, 60), (60, 40, 30)])); x += w + 3
+    d.ellipse([700, 300, 820, 420], fill=(200, 170, 90)); d.ellipse([716, 316, 804, 404], fill=(240, 236, 220))
+    fl = vgrad(WS, HS - 1520, [(0, (120, 76, 50)), (1, (90, 56, 36))]); back.paste(to_im(fl), (0, 1520)); d = ImageDraw.Draw(back, 'RGBA')
+    for i in range(-10, 20): d.line([(720 + i * 70, 1520), (720 + i * 260, HS)], fill=(100, 64, 42), width=4)
+    d.rectangle([0, 1500, WS, 1530], fill=(70, 50, 36))
+    mid = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(mid, 'RGBA')
+    d.rectangle([880, 1300, 1440, 1360], fill=(110, 70, 44)); d.rectangle([900, 1360, 1440, 1640], fill=(90, 56, 34))
+    d.rectangle([1000, 1220, 1140, 1300], fill=(30, 30, 34)); d.rectangle([1060, 1300, 1080, 1310], fill=(30, 30, 34))
+    d.rectangle([1200, 1270, 1300, 1300], fill=(240, 236, 226)); d.ellipse([1320, 1250, 1370, 1300], fill=(200, 160, 80))
+    return back, mid, Image.new('RGBA', (WS, HS), (0, 0, 0, 0))
+
+def datacenter():
+    """Centro de datos: pasillo de racks con luces, suelo técnico claro y focos (luz blanca, no azul marino)."""
+    wall = vgrad(WS, HS, [(0, (200, 206, 214)), (1, (170, 176, 186))]); back = to_im(wall); d = ImageDraw.Draw(back, 'RGBA')
+    for y in (120, 300): d.rectangle([0, y, WS, y + 24], fill=(255, 255, 250))
+    r = random.Random(3)
+    for side in (0, 1):
+        for j in range(4):
+            sc = 1 - j * .18; w = 300 * sc; h = 1300 * sc
+            x0 = (40 + j * 150) if side == 0 else (WS - 40 - j * 150 - w); y1 = 1560 - j * 90; y0 = y1 - h
+            d.rectangle([x0, y0, x0 + w, y1], fill=(46, 48, 56)); d.rectangle([x0 + 10 * sc, y0 + 10 * sc, x0 + w - 10 * sc, y1 - 10 * sc], fill=(30, 32, 38))
+            for k in range(int(h / (34 * sc))):
+                yy = y0 + 20 * sc + k * 34 * sc; d.rectangle([x0 + 20 * sc, yy, x0 + w - 20 * sc, yy + 22 * sc], fill=(54, 56, 66))
+                for m in range(3):
+                    if r.random() < .6: d.ellipse([x0 + w - 60 * sc + m * 12 * sc, yy + 7 * sc, x0 + w - 52 * sc + m * 12 * sc, yy + 15 * sc], fill=r.choice([(80, 255, 120), (80, 200, 255), (255, 200, 60)]))
+    fl = vgrad(WS, HS - 1500, [(0, (220, 224, 230)), (1, (180, 186, 196))]); back.paste(to_im(fl), (0, 1500)); d = ImageDraw.Draw(back, 'RGBA')
+    floor_persp(d, 1500, HS, None, (190, 196, 206), rows=(1600, 1740, 1960, 2300), lw=4)
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), Image.new('RGBA', (WS, HS), (0, 0, 0, 0))
+
 def scene_layers(name, **k):
     return {'city': city_sunset, 'night': lambda: city_sunset(1, True), 'mansion': mansion, 'airport': airport, 'port': port,
-            'garage': garage, 'penthouse': penthouse, 'bank': bank, 'sky': skyline_day, 'beach': beach}[name](**k)
+            'garage': garage, 'penthouse': penthouse, 'bank': bank, 'sky': skyline_day, 'beach': beach, 'campus': campus, 'living': living, 'shop': shop, 'auction': auction, 'office': office, 'datacenter': datacenter}[name](**k)
