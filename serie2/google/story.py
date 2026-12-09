@@ -126,7 +126,7 @@ def e_phone(cv, x, y, s, a, mode='search', typ=1.2, tap=None, hl=None, **k):
         p = c01((a - tap) / .5); tx, ty = x0 + 200, y0 + 150
         cv.ell(tx - 16 - p * 50, ty - 16 - p * 50, tx + 16 + p * 50, ty + 16 + p * 50, None, (60, 120, 240, int(255 * (1 - p))), 5)
         cv.poly([(tx, ty), (tx + 10, ty + 34), (tx + 18, ty + 24), (tx + 30, ty + 40), (tx + 36, ty + 34), (tx + 24, ty + 20), (tx + 36, ty + 14)], (30, 30, 34))
-        q = c01((a - tap) / 1.0); ptext(cv, x + 190, y0 + 150 - q * 120, '+2 $', 40, GRN, int(255 * c01(2 - q * 2)) if q > .5 else 255)
+        q = c01((a - tap) / .4); chip(cv, x, y0 + h - 50, '+2 $ PARA GOOGLE', GRN, q, 24)
 
 # ---- empresas que pagan
 @elem
@@ -233,7 +233,7 @@ SEG = [
     [Sh('office', [I('prices', cues=(.3, .3, 2.3, 3.3), pop=0), I('guy', 190, 900, .48, pose='head', mood='scared'), I('guy', 540, 900, .48, pose='hips', mood='happy', var='banker'),
                    I('kinbig', 360, 1170, txt='+50 $ POR UN CLIC', sz=60, col=RD, t='cincuenta')], (), PUSH, kick=2)],
     [Sh('datacenter', [I('data', cues=(2.3, 3.3, 4.6), pop=0), I('guy', 360, 900, .5, pose='down', mood='scared'), I('pill', 360, 1180, txt='LO QUE SABE DE TI', col=GD, t='sabe')], (), PULL)],
-    [Sh('sky', [I('searches', t='cinco', pop=0), I('tower', 360, 1000, t='salen', pop=0), I('guy', 190, 905, .26, pose='head', mood='scared'),
+    [Sh('sky', [I('searches', t='cinco', pop=0), I('tower', 360, 1000, t='salen', pop=0, z=-1), I('guy', 190, 905, .26, pose='head', mood='scared'),
                 I('title', 360, 1080, t1='CASI 200.000', t2='MILLONES $ AL AÑO', t='doscientos', sz1=52, sz2=58)], (), (1.06, 1.14, .5, .5, .6, .4))],
     [Sh('campus', [I('guy', 150, 890, .46, pose='point', mood='happy', var='rep'), I('guy', 590, 890, .46, pose='hips', mood='happy', var='gray'), I('deal', 380, 640, t='Apple'),
                    I('title', 360, 1080, t1='GOOGLE PAGA A APPLE', t2='20.000 M$ AL AÑO', t='veinte')], (), PUSH)],
