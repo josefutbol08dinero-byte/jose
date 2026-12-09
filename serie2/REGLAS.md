@@ -30,6 +30,8 @@
 - Subtítulos `subs_cf.py` (por defecto en kit.py, `SUB_STYLE=cf`): arriba (17 % de la altura), sin fondo, Poppins,
   palabras que aparecen al decirse, palabra actual en negrita blanca, anteriores en gris claro, números y palabras clave en negrita.
   Fuentes en `serie2/fonts/` (Poppins, licencia OFL).
-- Imágenes realistas: generadas con Runway (nano-banana-2.1, 9:16, 2K, ~6 créditos cada una) y animadas en Python
-  (cámara, paralaje, profundidad, partículas). Personaje frontal y con la cara visible en el prompt.
-- Voz: la de la referencia no está en Fish Audio; se sigue usando "Esqueleto voz". La más parecida por análisis es "tiktok español" (6d8c38d2…).
+- Visuales: el usuario eligió NO usar IA de imágenes (Runway). Todo con código: motor `r3d.py` (ilustración 3D:
+  piezas infladas, luz principal cálida, contorno azul, brillo, oclusión y sombreado pintado). Fondo azul marino con bokeh,
+  brillos rojos de dolor (`lightdot`), etiquetas tipo cristal (`chip`). Sprites cacheados en `<video>/cache/`.
+- Voz (desde vídeo insomnio): "NANDEZ ESPAÑOL" 6af8a8e604ba467b9af5c23f83b9cbdc, `SPEED=1.05 python3 ../fish_voice_fast.py`
+  (es la más parecida a la referencia; la voz exacta del creador de referencia no está en Fish Audio).
