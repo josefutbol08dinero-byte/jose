@@ -137,7 +137,8 @@ CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cache')
 def disk(name, fn):
     """Sprite cacheado en disco (lo comparten los procesos del render)."""
     os.makedirs(CACHE, exist_ok=True); p = os.path.join(CACHE, name + '.png')
-    if not os.path.exists(p): fn().save(p)
+    if not os.path.exists(p):
+        tmp = f'{p}.{os.getpid()}.tmp.png'; fn().save(tmp); os.replace(tmp, p)
     return Image.open(p).convert('RGBA')
 
 def ball(r, col, spec=.8):
