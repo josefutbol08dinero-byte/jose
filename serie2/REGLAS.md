@@ -25,3 +25,11 @@
 - La 1.ª frase es una afirmación impactante, no "¿Qué pasaría si...?". Gancho visual fuerte en el fotograma 0 con texto cinético (`kin`).
 - Un corte o cambio visual cada ~2 s; "giros" en el guion ("pero espera", "lo más inquietante") y final con dato que deje pensando.
 - Cámara: `dof=` en las tomas (fondo desenfocado = profundidad), kick/punch en los golpes, rótulos sincronizados con la palabra.
+
+## Estilo desde dic 2026 (vídeo de referencia del usuario)
+- Subtítulos `subs_cf.py` (por defecto en kit.py, `SUB_STYLE=cf`): arriba (17 % de la altura), sin fondo, Poppins,
+  palabras que aparecen al decirse, palabra actual en negrita blanca, anteriores en gris claro, números y palabras clave en negrita.
+  Fuentes en `serie2/fonts/` (Poppins, licencia OFL).
+- Imágenes realistas: generadas con Runway (nano-banana-2.1, 9:16, 2K, ~6 créditos cada una) y animadas en Python
+  (cámara, paralaje, profundidad, partículas). Personaje frontal y con la cara visible en el prompt.
+- Voz: la de la referencia no está en Fish Audio; se sigue usando "Esqueleto voz". La más parecida por análisis es "tiktok español" (6d8c38d2…).

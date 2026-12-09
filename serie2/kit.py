@@ -8,6 +8,8 @@ from render_hq import *
 import render_cat
 from render_cat import paper_sprite, paste_rot, chip, partial, ridge, pine, man2, blueprint_bg
 import render as R
+import subs_cf
+SUB_STYLE = os.environ.get('SUB_STYLE', 'cf')   # 'cf' = estilo karaoke arriba (desde dic 2026); 'old' = cápsula anterior
 
 _of = R.font
 R.font = lambda sz, *a, **k: _of(max(int(sz), 2), *a, **k)
@@ -300,7 +302,7 @@ class Story:
             else:
                 z = 1.0 + (1 - e) * 0.25; w2, h2 = img.size; bw, bh = w2 / z, h2 / z; zi = img.resize((w2, h2), Image.BILINEAR, box=((w2 - bw) / 2, (h2 - bh) / 2, (w2 + bw) / 2, (h2 + bh) / 2)); img = Image.blend(prev, zi, e)
         fade = clamp(t / getattr(RQ, 'FADE_IN', 0.5)) if getattr(RQ, 'FADE_IN', 0.5) else 1.0
-        im = RQ.post(img, 1.0, 0.5, n, fade, glitch); RQ.subs_final(im, t)
+        im = RQ.post(img, 1.0, 0.5, n, fade, glitch); (subs_cf.draw if SUB_STYLE == 'cf' else RQ.subs_final)(im, t)
         return im.tobytes()
 
 def run(SEG, KEYS=()):
