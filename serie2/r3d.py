@@ -49,7 +49,7 @@ class Scene:
         win = (m > 0.5) & (tot > s.Z) if True else None
         edge = (m > 0.02) & (m <= 0.5) & (s.al < 0.5)          # borde antialias sobre vacío
         sel = win | edge
-        a = albedo if albedo is not None else np.broadcast_to(np.array(col, np.float32), (s.h, s.w, 3))
+        a = np.broadcast_to(np.asarray(albedo if albedo is not None else col, np.float32), (s.h, s.w, 3))
         s.A[sel] = a[sel]; s.Z[sel] = tot[sel]; s.spec[sel] = spec; s.sss[sel] = sss; s.rw[sel] = rim
         s.al = np.maximum(s.al, m)
         return h

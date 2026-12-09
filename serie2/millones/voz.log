@@ -1,0 +1,18 @@
+0 200
+1 200
+2 200
+3 200
+4 200
+5 200
+6 200
+7 200
+8 200
+9 200
+10 200
+[5.19, 4.84, 4.57, 4.22, 3.6, 5.01, 4.84, 6.69, 5.37, 6.38, 3.02] 53.7
+[5.15, 4.76, 4.53, 4.18, 3.56, 4.94, 4.8, 6.63, 5.29, 6.29, 2.99] 53.13
+audio limpio ok 53.5
+size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    [silencedetect @ 0x55e56e6cc740] silence_start: 10.8782
+[silencedetect @ 0x55e56e6cc740] silence_end: 11.2249 | silence_duration: 0.346712
+[silencedetect @ 0x55e56e6cc740] silence_start: 30.0076
+[silencedetect @ 0x55e56e6cc740] silence_end: 30.3014 | silence_duration: 0.293832
