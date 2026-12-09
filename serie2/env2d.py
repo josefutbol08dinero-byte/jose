@@ -69,13 +69,23 @@ def grade(im, warm=(1.06, 1.0, .92), contrast=1.05):
     return to_im(a)
 
 # ======================= escenarios =======================
-def city_sunset(seed=1):
+def city_sunset(seed=1, night=False):
     """Calle de ciudad al atardecer: cielo naranja-rosa, rascacielos, acera y calzada."""
-    sky = vgrad(WS, HS, [(0, (54, 40, 92)), (.25, (170, 80, 110)), (.42, (255, 150, 90)), (.55, (255, 196, 120)), (1, (255, 196, 120))])
-    sky += glow_layer((WS, HS), 980, 1220, 700, (255, 200, 120), .9)
+    if night:
+        sky = vgrad(WS, HS, [(0, (30, 20, 56)), (.3, (80, 40, 96)), (.5, (190, 80, 110)), (.6, (240, 130, 110)), (1, (240, 130, 110))])
+        sky += glow_layer((WS, HS), 720, 1500, 900, (255, 120, 90), .5)
+    else:
+        sky = vgrad(WS, HS, [(0, (54, 40, 92)), (.25, (170, 80, 110)), (.42, (255, 150, 90)), (.55, (255, 196, 120)), (1, (255, 196, 120))])
+        sky += glow_layer((WS, HS), 980, 1220, 700, (255, 200, 120), .9)
     back = to_im(sky); d = ImageDraw.Draw(back, 'RGBA')
-    clouds(d, WS, HS, seed, (255, 190, 170, 70), 8, 260, 900)
-    d.ellipse([900, 1140, 1060, 1300], fill=(255, 236, 190))
+    if night:
+        r0 = random.Random(9)
+        for i in range(120):
+            x, y, s_ = r0.uniform(0, WS), r0.uniform(0, 1000), r0.uniform(1.5, 4); d.ellipse([x - s_, y - s_, x + s_, y + s_], fill=(255, 240, 255, r0.randint(90, 230)))
+        d.ellipse([1040, 220, 1180, 360], fill=(255, 244, 230)); d.ellipse([1080, 230, 1200, 350], fill=(90, 50, 100))
+    else:
+        clouds(d, WS, HS, seed, (255, 190, 170, 70), 8, 260, 900)
+        d.ellipse([900, 1140, 1060, 1300], fill=(255, 236, 190))
     r = random.Random(seed)
     x = -40
     while x < WS:   # skyline lejano con bruma
@@ -84,7 +94,7 @@ def city_sunset(seed=1):
     back = back.filter(ImageFilter.GaussianBlur(2))
     mid = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(mid)
     specs = [(-60, 520, 300, (88, 70, 96)), (300, 760, 220, (110, 84, 104)), (980, 600, 420, (96, 74, 100)), (1240, 900, 260, (80, 64, 90))]
-    for i, (bx, by, bw, col) in enumerate(specs): building(d, bx, by, bx + bw, 1700, col, seed=i + seed, lit=.35)
+    for i, (bx, by, bw, col) in enumerate(specs): building(d, bx, by, bx + bw, 1700, col, seed=i + seed, lit=.6 if night else .35)
     # pantalla gigante en el edificio central derecho
     front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(front)
     d.rectangle([0, 1700, WS, 1820], fill=(150, 140, 150))              # acera lejana
@@ -100,5 +110,177 @@ def city_sunset(seed=1):
     for x in (140, 1300): lamp(d, x, 2100, 640)
     return back, mid, front
 
+
+
+def floor_persp(d, y0, y1, col_a, col_b, vx=720, n=14, rows=(), lw=4):
+    for i in range(-n, n + 1): d.line([(vx + i * 110, y0), (vx + i * 330, y1)], fill=col_b, width=lw)
+    for y in rows: d.line([(0, y), (WS, y)], fill=col_b, width=lw)
+
+def sea(d, y0, y1, top, bot, seed=3, hl=(255, 255, 255)):
+    r = random.Random(seed); h = y1 - y0
+    for i in range(int(h)):
+        k = i / max(h - 1, 1); d.line([(0, y0 + i), (WS, y0 + i)], fill=tuple(int(top[j] + (bot[j] - top[j]) * k) for j in range(3)))
+    for i in range(160):
+        y = y0 + (r.random() ** 1.6) * h; w = 20 + (y - y0) / h * 120; x = r.uniform(-50, WS)
+        d.line([(x, y), (x + w, y)], fill=hl + (int(60 + 80 * (y - y0) / h),), width=max(2, int(2 + (y - y0) / h * 5)))
+
+def day_sky(top=(70, 150, 230), mid=(150, 205, 245), hor=(225, 238, 246), y_hor=.5, seed=4, sun=None):
+    sky = vgrad(WS, HS, [(0, top), (y_hor * .6, mid), (y_hor, hor), (1, hor)])
+    if sun: sky += glow_layer((WS, HS), sun[0], sun[1], 500, (255, 240, 200), .6)
+    im = to_im(sky); d = ImageDraw.Draw(im, 'RGBA'); clouds(d, WS, HS, seed, (255, 255, 255, 120), 6, 220, int(HS * y_hor * .8))
+    if sun: d.ellipse([sun[0] - 70, sun[1] - 70, sun[0] + 70, sun[1] + 70], fill=(255, 250, 225))
+    return im.filter(ImageFilter.GaussianBlur(1.5))
+
+def mansion():
+    """Mansión moderna frente al mar con piscina (día)."""
+    back = day_sky(y_hor=.47, sun=(1150, 520)); d = ImageDraw.Draw(back, 'RGBA')
+    d.polygon([(0, 1170), (260, 1080), (520, 1150), (760, 1110), (900, 1200), (0, 1210)], fill=(90, 140, 130))       # isla lejana
+    sea(d, 1200, 1560, (40, 130, 190), (60, 170, 200), 3)
+    mid = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(mid)
+    for x, h, sd in ((60, 760, 1), (1330, 700, 2)): palm(d, x, 1620, h, sd)
+    d.rectangle([140, 1560, 1300, 1640], fill=(200, 196, 190))                                          # zócalo
+    d.rectangle([180, 1260, 1260, 1580], fill=(244, 242, 236))                                          # planta baja
+    for i in range(6):                                                                                  # ventanales con luz
+        x = 220 + i * 172; d.rectangle([x, 1300, x + 150, 1560], fill=(130, 175, 205)); d.rectangle([x, 1440, x + 150, 1560], fill=(255, 214, 150))
+        d.polygon([(x, 1300), (x + 60, 1300), (x, 1380)], fill=(200, 226, 240)); d.rectangle([x + 72, 1300, x + 78, 1560], fill=(220, 220, 220))
+    d.rectangle([320, 960, 1200, 1260], fill=(250, 250, 248)); d.rectangle([320, 960, 520, 1260], fill=(176, 124, 84))   # planta alta y madera
+    for i in range(4):
+        x = 560 + i * 155; d.rectangle([x, 1000, x + 135, 1240], fill=(120, 170, 205)); d.rectangle([x, 1150, x + 135, 1240], fill=(255, 210, 150))
+        d.polygon([(x, 1000), (x + 50, 1000), (x, 1070)], fill=(205, 230, 242))
+    d.rectangle([260, 930, 1260, 972], fill=(255, 255, 255)); d.rectangle([260, 972, 1260, 990], fill=(190, 190, 196))   # losa volada
+    d.rectangle([150, 1240, 1290, 1270], fill=(255, 255, 255)); d.rectangle([150, 1270, 1290, 1284], fill=(196, 196, 200))
+    d.rectangle([180, 1270, 1260, 1300], fill=(150, 150, 156, 120))
+    for x in (390, 1060): d.rectangle([x, 1600, x + 120, 1660], fill=(70, 130, 70)); d.ellipse([x - 30, 1500, x + 150, 1640], fill=(80, 150, 80))
+    front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(front)
+    deck = vgrad(WS, HS - 1640, [(0, (226, 214, 196)), (1, (196, 180, 160))]); front.paste(to_im(deck), (0, 1640)); d = ImageDraw.Draw(front, 'RGBA')
+    floor_persp(d, 1640, HS, None, (180, 164, 146), rows=(1760, 1930, 2160, 2460), lw=3)
+    pool = [(620, 1700), (1440, 1700), (1440, 2300), (420, 2300)]
+    d.polygon([(p[0] - 24 if i in (0, 3) else p[0], p[1] + (-20 if i < 2 else 24)) for i, p in enumerate(pool)], fill=(250, 250, 248))
+    pm = Image.new('L', (WS, HS), 0); ImageDraw.Draw(pm).polygon(pool, fill=255)
+    wat = vgrad(WS, HS, [(0, (60, 200, 220)), (.66, (60, 200, 220)), (.9, (30, 150, 200)), (1, (30, 150, 200))])
+    wat_im = to_im(wat); dw = ImageDraw.Draw(wat_im, 'RGBA'); r = random.Random(5)
+    for i in range(140):
+        x, y = r.uniform(400, WS), r.uniform(1700, 2300); dw.arc([x, y, x + r.uniform(40, 120), y + 24], 200, 340, fill=(220, 255, 255, 150), width=4)
+    front.paste(wat_im, (0, 0), pm)
+    return back, mid, front
+
+def airport():
+    back = day_sky((90, 150, 220), (170, 200, 235), (250, 220, 190), .55, 6, sun=(300, 900)); d = ImageDraw.Draw(back, 'RGBA')
+    d.rectangle([0, 1330, WS, 1420], fill=(176, 184, 196))
+    for x in range(0, WS, 120): d.rectangle([x + 10, 1345, x + 100, 1395], fill=(110, 150, 190))                       # terminal
+    d.rectangle([0, 1320, WS, 1334], fill=(220, 224, 230))
+    d.rectangle([1150, 960, 1200, 1330], fill=(200, 204, 212)); d.polygon([(1100, 960), (1250, 960), (1230, 880), (1120, 880)], fill=(70, 110, 150))
+    d.rectangle([1100, 950, 1250, 966], fill=(230, 230, 236))
+    d.rectangle([0, 1420, WS, 1480], fill=(120, 160, 90))
+    front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); tm = vgrad(WS, HS - 1480, [(0, (150, 150, 158)), (1, (96, 96, 104))]); front.paste(to_im(tm), (0, 1480))
+    d = ImageDraw.Draw(front, 'RGBA')
+    for i in range(14): y = 1480 + (i / 13) ** 1.8 * 1080; d.line([(0, y), (WS, y)], fill=(120, 120, 128, 80), width=3)
+    d.polygon([(700, 1480), (740, 1480), (1000, HS), (880, HS)], fill=(250, 210, 60))                                    # línea de rodaje
+    for i in range(6): y = 1520 + i * 180; d.polygon([(80 - i * 30, y), (120 - i * 30, y), (60 - i * 40, y + 90), (10 - i * 40, y + 90)], fill=(240, 240, 240, 180))
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), front
+
+def port():
+    back = day_sky((60, 140, 220), (140, 200, 240), (230, 240, 246), .44, 8, sun=(1180, 420)); d = ImageDraw.Draw(back, 'RGBA')
+    d.polygon([(0, 1130), (200, 980), (420, 1060), (640, 940), (900, 1080), (1160, 990), (1440, 1100), (1440, 1140), (0, 1140)], fill=(110, 150, 150))
+    d.polygon([(0, 1140), (300, 1080), (700, 1130), (1100, 1070), (1440, 1130), (1440, 1150), (0, 1150)], fill=(80, 130, 120))
+    for i in range(14): x = 60 + i * 100; d.rectangle([x, 1110, x + 60, 1146], fill=(240, 236, 226)); d.rectangle([x, 1110, x + 60, 1122], fill=(200, 110, 80))
+    sea(d, 1146, 2000, (30, 120, 170), (20, 150, 170), 7)
+    front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(front, 'RGBA')
+    d.rectangle([0, 1960, WS, HS], fill=(170, 120, 80))
+    for i in range(30):
+        y = 1960 + (i / 29) ** 1.5 * 600; d.line([(0, y), (WS, y)], fill=(130, 88, 58), width=3 + i // 6)
+    d.rectangle([0, 1940, WS, 1976], fill=(120, 84, 56))
+    for x in (100, 1340): d.rectangle([x - 22, 1880, x + 22, 1990], fill=(90, 64, 44)); d.ellipse([x - 26, 1866, x + 26, 1896], fill=(110, 80, 56))
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), front
+
+def garage():
+    """Concesionario/garaje de lujo: paredes grafito, tiras LED y suelo pulido."""
+    wall = vgrad(WS, HS, [(0, (54, 54, 64)), (.55, (84, 84, 96)), (1, (84, 84, 96))]); back = to_im(wall); d = ImageDraw.Draw(back, 'RGBA')
+    for y in (260, 520): d.rectangle([0, y, WS, y + 16], fill=(250, 246, 230))
+    back = Image.fromarray(np.clip(np.asarray(back, np.float32) + glow_layer((WS, HS), 720, 268, 900, (255, 240, 210), .25) + glow_layer((WS, HS), 720, 528, 900, (255, 240, 210), .2), 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(back, 'RGBA')
+    for x in (0, 470, 950, 1420): d.rectangle([x - 20, 560, x + 20, 1500], fill=(110, 110, 120)); d.rectangle([x + 12, 560, x + 20, 1500], fill=(80, 80, 90))
+    d.rectangle([470, 680, 970, 830], fill=(26, 26, 32))
+    fl = vgrad(WS, HS - 1500, [(0, (110, 110, 120)), (1, (46, 46, 54))]); back.paste(to_im(fl), (0, 1500)); d = ImageDraw.Draw(back, 'RGBA')
+    floor_persp(d, 1500, HS, None, (90, 90, 100), rows=(1600, 1760, 2000, 2340), lw=3)
+    d.rectangle([0, 1490, WS, 1506], fill=(140, 140, 150))
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), Image.new('RGBA', (WS, HS), (0, 0, 0, 0))
+
+def penthouse():
+    """Ático de noche: ventanal enorme a la ciudad, suelo de madera, sofá y lámpara."""
+    back = city_sunset(3, night=True)
+    b = back[0].copy(); b.alpha_composite(back[1]) if b.mode == 'RGBA' else b.paste(back[1], (0, 0), back[1])
+    b = b.convert('RGB').resize((WS, HS)).filter(ImageFilter.GaussianBlur(2))
+    mid = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(mid, 'RGBA')
+    d.rectangle([0, 170, WS, 1600], fill=(120, 140, 200, 26))
+    d.rectangle([0, 0, WS, 150], fill=(60, 50, 56)); d.rectangle([0, 150, WS, 170], fill=(40, 34, 38))
+    for x in (0, 360, 720, 1080, 1440): d.rectangle([x - 14, 150, x + 14, 1620], fill=(40, 34, 38))
+    d.rectangle([0, 900, WS, 914], fill=(40, 34, 38)); d.rectangle([0, 1600, WS, 1640], fill=(50, 42, 46))
+    flo = vgrad(WS, HS - 1640, [(0, (150, 100, 70)), (1, (100, 64, 44))]); mid.paste(to_im(flo), (0, 1640)); d = ImageDraw.Draw(mid, 'RGBA')
+    for i in range(-10, 20): d.line([(720 + i * 70, 1640), (720 + i * 260, HS)], fill=(120, 80, 56), width=4)
+    d.rounded_rectangle([-60, 1720, 380, 1900], radius=40, fill=(200, 196, 190)); d.rounded_rectangle([-60, 1620, 340, 1760], radius=40, fill=(220, 216, 210))
+    d.rounded_rectangle([60, 1660, 200, 1760], radius=24, fill=(220, 170, 90)); d.rectangle([-60, 1890, 380, 1910], fill=(60, 50, 50))
+    d.rectangle([1200, 1700, 1300, 1900], fill=(230, 226, 220)); d.ellipse([1130, 1380, 1380, 1740], fill=(60, 130, 70)); d.ellipse([1180, 1300, 1340, 1560], fill=(80, 150, 80))
+    d.line([(980, 170), (980, 560)], fill=(30, 30, 30), width=4); d.polygon([(920, 560), (1040, 560), (1010, 500), (950, 500)], fill=(230, 190, 120))
+    out = Image.fromarray(np.clip(np.asarray(b, np.float32) * 0.85, 0, 255).astype(np.uint8))
+    return out, mid, Image.new('RGBA', (WS, HS), (0, 0, 0, 0))
+
+def bank():
+    """Interior de banco clásico: mármol, columnas, mostrador y rótulo dorado."""
+    wall = vgrad(WS, HS, [(0, (196, 176, 150)), (.6, (226, 210, 186)), (1, (226, 210, 186))]); back = to_im(wall); d = ImageDraw.Draw(back, 'RGBA')
+    r = random.Random(2)
+    for i in range(50): x, y = r.uniform(0, WS), r.uniform(0, 1500); d.line([(x, y), (x + r.uniform(-200, 200), y + r.uniform(40, 200))], fill=(180, 160, 140, 90), width=3)
+    d.rectangle([0, 120, WS, 200], fill=(160, 130, 100)); d.rectangle([0, 200, WS, 220], fill=(120, 96, 76))
+    for x in (90, 520, 920, 1350):
+        d.rectangle([x - 60, 220, x + 60, 1500], fill=(240, 230, 214))
+        for j in range(5): d.line([(x - 40 + j * 20, 240), (x - 40 + j * 20, 1480)], fill=(210, 196, 176), width=5)
+        d.rectangle([x - 80, 220, x + 80, 260], fill=(250, 244, 230)); d.rectangle([x - 80, 1460, x + 80, 1500], fill=(250, 244, 230))
+    d.rounded_rectangle([600, 600, 840, 830], radius=120, fill=(60, 50, 44)); d.ellipse([616, 616, 824, 824], fill=(250, 248, 240))
+    d.line([(720, 720), (720, 650)], fill=(30, 30, 30), width=8); d.line([(720, 720), (780, 740)], fill=(30, 30, 30), width=6)
+    d.rectangle([0, 1180, WS, 1500], fill=(120, 76, 50)); d.rectangle([0, 1170, WS, 1200], fill=(160, 110, 74))         # mostrador
+    for x in range(0, WS, 240): d.rectangle([x + 20, 1240, x + 220, 1460], outline=(96, 60, 40), width=6)
+    d.rectangle([0, 820, WS, 1170], fill=(200, 230, 240, 70)); d.rectangle([0, 812, WS, 826], fill=(200, 170, 90))
+    for x in range(0, WS, 240): d.rectangle([x, 812, x + 10, 1170], fill=(200, 170, 90))
+    fl = Image.new('RGB', (WS, HS - 1500), (230, 224, 214)); df = ImageDraw.Draw(fl)
+    for i in range(16):
+        for j in range(9):
+            y0 = (j / 9) ** 1.4 * (HS - 1500); y1 = ((j + 1) / 9) ** 1.4 * (HS - 1500)
+            if (i + j) % 2: df.polygon([(720 + (i - 8) * 110 * (1 + y0 / 400), y0), (720 + (i - 7) * 110 * (1 + y0 / 400), y0), (720 + (i - 7) * 110 * (1 + y1 / 400), y1), (720 + (i - 8) * 110 * (1 + y1 / 400), y1)], fill=(60, 60, 66))
+    back.paste(fl, (0, 1500))
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), Image.new('RGBA', (WS, HS), (0, 0, 0, 0))
+
+def skyline_day():
+    """Ciudad de día con rascacielos de cristal y plaza (para la torre de billetes)."""
+    back = day_sky((60, 140, 230), (140, 195, 240), (220, 234, 244), .6, 11); d = ImageDraw.Draw(back, 'RGBA')
+    r = random.Random(4); x = -30
+    while x < WS:
+        w = r.uniform(90, 170); h = r.uniform(300, 700); d.rectangle([x, 1560 - h, x + w, 1600], fill=(150, 175, 200)); x += w + 10
+    mid = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(mid)
+    for i, (bx, by, bw) in enumerate([(-40, 700, 260), (230, 1000, 200), (1000, 760, 240), (1230, 1040, 240)]):
+        g = vgrad(bw, 1800 - by, [(0, (90, 150, 200)), (1, (50, 90, 140))]); mid.paste(to_im(g), (int(bx), by)); d = ImageDraw.Draw(mid, 'RGBA')
+        for yy in range(by + 20, 1800, 46): d.line([(bx, yy), (bx + bw, yy)], fill=(30, 60, 100), width=4)
+        for xx in range(int(bx) + 20, int(bx + bw), 40): d.line([(xx, by), (xx, 1800)], fill=(60, 100, 150), width=3)
+        d.polygon([(bx, by), (bx + bw * .5, by), (bx, by + 300)], fill=(200, 230, 250, 90))
+    front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); pl = vgrad(WS, HS - 1800, [(0, (200, 196, 190)), (1, (160, 156, 150))]); front.paste(to_im(pl), (0, 1800))
+    d = ImageDraw.Draw(front, 'RGBA'); floor_persp(d, 1800, HS, None, (176, 170, 164), rows=(1900, 2060, 2300), lw=3)
+    for x in (150, 1290): lamp(d, x, 1900, 560)
+    return back, mid, front
+
+def beach():
+    back = day_sky((40, 140, 230), (120, 200, 245), (230, 244, 246), .5, 12, sun=(1100, 600)); d = ImageDraw.Draw(back, 'RGBA')
+    sea(d, 1280, 1700, (20, 130, 190), (40, 190, 200), 9)
+    front = Image.new('RGBA', (WS, HS), (0, 0, 0, 0)); d = ImageDraw.Draw(front, 'RGBA')
+    d.polygon([(0, 1700), (WS, 1660), (WS, 1740), (0, 1780)], fill=(250, 250, 245, 200))
+    sand = vgrad(WS, HS - 1720, [(0, (250, 226, 180)), (1, (226, 196, 150))]); m = Image.new('L', (WS, HS), 0); ImageDraw.Draw(m).polygon([(0, 1760), (WS, 1720), (WS, HS), (0, HS)], fill=255)
+    sl = Image.new('RGB', (WS, HS)); sl.paste(to_im(sand), (0, 1720)); front.paste(sl, (0, 0), m); d = ImageDraw.Draw(front, 'RGBA')
+    r = random.Random(3)
+    for i in range(300): x, y = r.uniform(0, WS), r.uniform(1760, HS); d.ellipse([x, y, x + 5, y + 4], fill=(200, 170, 120, 120))
+    for x, h, sd in ((80, 1100, 3), (1360, 980, 4)): palm(d, x, 2000, h, sd)
+    d.line([(1150, 1560), (1060, 2060)], fill=(240, 240, 240), width=14)
+    d.chord([860, 1420, 1440, 1700], 180, 360, fill=(240, 80, 70)); d.chord([1010, 1420, 1290, 1700], 180, 360, fill=(255, 250, 240))
+    d.polygon([(960, 2060), (1300, 2010), (1330, 2060), (990, 2110)], fill=(255, 255, 255)); d.polygon([(1240, 2020), (1340, 1900), (1360, 1920), (1300, 2040)], fill=(250, 250, 250))
+    return back, Image.new('RGBA', (WS, HS), (0, 0, 0, 0)), front
+
 def scene_layers(name, **k):
-    return {'city': city_sunset}[name](**k)
+    return {'city': city_sunset, 'night': lambda: city_sunset(1, True), 'mansion': mansion, 'airport': airport, 'port': port,
+            'garage': garage, 'penthouse': penthouse, 'bank': bank, 'sky': skyline_day, 'beach': beach}[name](**k)
