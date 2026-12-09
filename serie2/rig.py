@@ -1,102 +1,134 @@
-"""Rig 2D articulado: personaje de perfil con articulaciones (cadera, rodillas, hombros, codos), poses animadas y utilería."""
-from kit import *
-import kit
-from detail import limb, head, SKIN
+"""Personaje articulado (dic 2026): cuerpo + brazos de 2 segmentos que giran en hombro y codo + cabeza con
+boca sincronizada con la voz, cejas/ánimo y parpadeo. Todo se ensambla por fotograma sobre el lienzo.
+Coordenadas de sprite: 800x1740 (cuerpo), hombros en (400±150, 490), cuello/cabeza pegada en y=-35 a escala .54."""
+import math, os, json, functools, subprocess
+import numpy as np
+from PIL import Image
+import r3d, r3dchar as C
+from r3d import Scene, mask
 
-def body(cv, x, y, s, P, face=1, shirt=(70, 90, 120), pants=(50, 56, 70), skin=0, hair=(40, 30, 24), mood='n', helmet=None, lamp=False, cap=None,
-         prop=None, a=0.0, tie=None, beam=12, vest=None, shoes=(26, 24, 28)):
-    g = math.radians; sk = SKIN[skin % 4] if isinstance(skin, int) else skin
-    def dv(deg): r = g(deg); return (math.sin(r) * face, math.cos(r))
-    TH, SH_, TO, UA, FA = 72 * s, 68 * s, 100 * s, 58 * s, 54 * s
-    hip = (x + P.get('hx', 0) * s * face, y - (TH + SH_) + P.get('hy', 0) * s)
-    lr = g(P.get('lean', 0)); tv = (math.sin(lr) * face, -math.cos(lr)); nv = (-tv[1], tv[0])
-    top = (hip[0] + tv[0] * TO, hip[1] + tv[1] * TO); sh = (top[0] - tv[0] * 14 * s, top[1] - tv[1] * 14 * s)
-    def leg(t, k):
-        K = (hip[0] + dv(t)[0] * TH, hip[1] + dv(t)[1] * TH); F = (K[0] + dv(t - k)[0] * SH_, K[1] + dv(t - k)[1] * SH_); return K, F
-    def arm(u, e):
-        E = (sh[0] + dv(u)[0] * UA, sh[1] + dv(u)[1] * UA); Hh = (E[0] + dv(u + e)[0] * FA, E[1] + dv(u + e)[1] * FA); return E, Hh
-    def dleg(t, k, col):
-        K, F = leg(t, k); limb(cv, hip, K, 31 * s, col); limb(cv, K, F, 27 * s, shade(col, .94))
-        cv.ell(F[0] - 16 * s + face * 9 * s, F[1] - 9 * s, F[0] + 16 * s + face * 9 * s + face * 6 * s, F[1] + 9 * s, shoes, OUT, 2.2)
-    def darm(u, e, col):
-        E, Hh = arm(u, e); limb(cv, sh, E, 25 * s, col); limb(cv, E, Hh, 22 * s, shade(col, .95)); cv.ell(Hh[0] - 11 * s, Hh[1] - 11 * s, Hh[0] + 11 * s, Hh[1] + 11 * s, sk, OUT, 2); return Hh
-    if prop == 'bag':
-        bx, by = sh[0] - face * 34 * s, sh[1] - 6 * s
-        cv.ell(bx - 40 * s, by - 46 * s, bx + 40 * s, by + 50 * s, (168, 140, 96), OUT, 2.5); cv.ell(bx - 30 * s, by - 34 * s, bx - 6 * s, by + 30 * s, (255, 255, 255, 40))
-        cv.rr(bx - 12 * s, by - 58 * s, bx + 12 * s, by - 42 * s, 4, (120, 96, 60), OUT, 2); cv.tx(bx, by + 6 * s, 'R$', int(24 * s), (70, 50, 30))
-    dleg(P.get('rt', 0), P.get('rk', 0), shade(pants, .74)); darm(P.get('ra', 0), P.get('re', 0), shade(shirt, .74))
-    tor = [(hip[0] + nv[0] * 34 * s, hip[1] + nv[1] * 34 * s), (top[0] + nv[0] * 41 * s, top[1] + nv[1] * 41 * s), (top[0] - nv[0] * 41 * s, top[1] - nv[1] * 41 * s), (hip[0] - nv[0] * 34 * s, hip[1] - nv[1] * 34 * s)]
-    cv.poly(tor, shirt); cv.ell(top[0] - 41 * s, top[1] - 22 * s, top[0] + 41 * s, top[1] + 22 * s, shirt); cv.ln(tor + [tor[0]], OUT, 3)
-    cv.poly([tor[0], tor[1], ((tor[1][0] + tor[2][0]) / 2, (tor[1][1] + tor[2][1]) / 2), ((tor[0][0] + tor[3][0]) / 2, (tor[0][1] + tor[3][1]) / 2)], (0, 0, 0, 34))
-    if vest: cv.poly([((tor[0][0] * 2 + tor[3][0]) / 3, (tor[0][1] * 2 + tor[3][1]) / 3), ((tor[1][0] * 2 + tor[2][0]) / 3, (tor[1][1] * 2 + tor[2][1]) / 3), ((tor[2][0] * 2 + tor[1][0]) / 3, (tor[2][1] * 2 + tor[1][1]) / 3), ((tor[3][0] * 2 + tor[0][0]) / 3, (tor[3][1] * 2 + tor[0][1]) / 3)], vest)
-    bp = (hip[0] + tv[0] * 12 * s, hip[1] + tv[1] * 12 * s); cv.ln([(bp[0] + nv[0] * 35 * s, bp[1] + nv[1] * 35 * s), (bp[0] - nv[0] * 35 * s, bp[1] - nv[1] * 35 * s)], (30, 26, 28), 9 * s)
-    if tie: cv.ln([(top[0] - tv[0] * 4 * s, top[1] - tv[1] * 4 * s), (hip[0] + tv[0] * 34 * s, hip[1] + tv[1] * 34 * s)], tie, 9 * s)
-    dleg(P.get('lt', 0), P.get('lk', 0), pants)
-    hc = (top[0] + tv[0] * 44 * s, top[1] + tv[1] * 44 * s); hs = s * .95; r = 34 * hs
-    head(cv, hc[0], hc[1], hs, sk, hair, face * .85, mood, cap=cap, badge=cap is not None, look=face * .8, blink=1.0 if (a * 1.3) % 3.2 < .12 else 0.0)
-    if helmet:
-        dome = [(hc[0] + math.cos(t) * r * 1.07, hc[1] - .1 * r + math.sin(t) * r * 1.12) for t in [math.pi + i * math.pi / 16 for i in range(17)]]
-        cv.poly(dome, helmet); cv.ln(dome, OUT, 2.5); cv.rr(hc[0] - r * 1.18, hc[1] - .2 * r, hc[0] + r * 1.18, hc[1] - .02 * r, 4, shade(helmet, .8), OUT, 2)
-        if lamp:
-            lx, ly = hc[0] + face * r * .55, hc[1] - r * .78; ang = g(beam)
-            d1 = (face * math.cos(ang - .2), math.sin(ang - .2)); d2 = (face * math.cos(ang + .2), math.sin(ang + .2)); L = 560 * s
-            cv.poly([(lx, ly), (lx + d1[0] * L, ly + d1[1] * L), (lx + d2[0] * L, ly + d2[1] * L)], (255, 244, 200, 36))
-            cv.poly([(lx, ly), (lx + d1[0] * L * .5, ly + d1[1] * L * .5 + 10 * s), (lx + d2[0] * L * .5, ly + d2[1] * L * .5 - 10 * s)], (255, 244, 200, 30))
-            spr(cv, glow(46 * s, (255, 244, 200), 230, 1.7), lx - 46 * s, ly - 46 * s); cv.ell(lx - 8 * s, ly - 8 * s, lx + 8 * s, ly + 8 * s, (255, 252, 230), OUT, 1.5)
-    Hn = darm(P.get('la', 0), P.get('le', 0), shirt)
-    if prop in ('pick', 'shovel', 'drill', 'light', 'case'):
-        d = dv(P.get('la', 0) + P.get('le', 0)); n2 = (-d[1], d[0])
-        if prop == 'pick':
-            e0 = (Hn[0] - d[0] * 30 * s, Hn[1] - d[1] * 30 * s); e1 = (Hn[0] + d[0] * 96 * s, Hn[1] + d[1] * 96 * s); cv.ln([e0, e1], (120, 84, 50), 9 * s)
-            cv.poly([(e1[0] + n2[0] * 46 * s, e1[1] + n2[1] * 46 * s), (e1[0] + d[0] * 10 * s, e1[1] + d[1] * 10 * s), (e1[0] - n2[0] * 46 * s - d[0] * 14 * s, e1[1] - n2[1] * 46 * s - d[1] * 14 * s), (e1[0] - d[0] * 8 * s, e1[1] - d[1] * 8 * s)], (150, 156, 170))
-        elif prop == 'shovel':
-            e0 = (Hn[0] - d[0] * 40 * s, Hn[1] - d[1] * 40 * s); e1 = (Hn[0] + d[0] * 92 * s, Hn[1] + d[1] * 92 * s); cv.ln([e0, e1], (120, 84, 50), 8 * s)
-            b = [(e1[0] + n2[0] * 18 * s, e1[1] + n2[1] * 18 * s), (e1[0] + n2[0] * 18 * s + d[0] * 44 * s, e1[1] + n2[1] * 18 * s + d[1] * 44 * s), (e1[0] + d[0] * 56 * s, e1[1] + d[1] * 56 * s), (e1[0] - n2[0] * 18 * s + d[0] * 44 * s, e1[1] - n2[1] * 18 * s + d[1] * 44 * s), (e1[0] - n2[0] * 18 * s, e1[1] - n2[1] * 18 * s)]
-            cv.poly(b, (150, 156, 170)); cv.ln(b + [b[0]], OUT, 2)
-        elif prop == 'drill':
-            cv.rr(Hn[0] - 24 * s, Hn[1] - 20 * s, Hn[0] + 24 * s, Hn[1] + 20 * s, 8, (236, 180, 40), OUT, 2.5); e1 = (Hn[0] + d[0] * 70 * s, Hn[1] + d[1] * 70 * s); cv.ln([Hn, e1], (200, 206, 220), 7 * s)
-        elif prop == 'light':
-            cv.rr(Hn[0] - 8 * s, Hn[1] - 8 * s, Hn[0] + 8 * s, Hn[1] + 8 * s, 3, (40, 40, 46), None); L = 420 * s
-            cv.poly([Hn, (Hn[0] + (d[0] + n2[0] * .3) * L, Hn[1] + (d[1] + n2[1] * .3) * L), (Hn[0] + (d[0] - n2[0] * .3) * L, Hn[1] + (d[1] - n2[1] * .3) * L)], (255, 244, 200, 40))
-        elif prop == 'case':
-            cv.rr(Hn[0] - 26 * s, Hn[1] + 4 * s, Hn[0] + 26 * s, Hn[1] + 44 * s, 5, (90, 60, 40), OUT, 2.5)
-    return {'hip': hip, 'top': top, 'head': hc, 'hand': Hn}
+JACKET = C.JACKET
+LU, LF = 255, 225                     # largo brazo y antebrazo (px de sprite)
+SHX, SHY = 150, 490                   # hombro respecto al centro x (400) y y absoluta
+VAR = {None: {}, 'banker': dict(jacket=(46, 64, 96), tie=(200, 40, 50), hair_c=(150, 150, 156), skin_c=(222, 170, 136)),
+       'rep': dict(jacket=(230, 230, 234), tie=(66, 133, 244), hair_c=(40, 30, 26), skin_c=(200, 140, 100)),
+       'gray': dict(jacket=(120, 124, 132), tie=(40, 40, 44), hair_c=(200, 190, 170), skin_c=(240, 196, 166)),
+       'green': dict(jacket=(40, 90, 60), tie=(240, 220, 120), hair_c=(30, 24, 20), skin_c=(170, 110, 80)),
+       'red': dict(jacket=(140, 40, 46), tie=(250, 250, 250), hair_c=(110, 60, 30), skin_c=(236, 186, 150))}
 
-def _c(x): return max(0.0, x)
-def P_stand(a): b = math.sin(a * 2) * 1.5; return dict(lean=2, hy=b, lt=5, rt=-5, lk=4, rk=4, la=10, le=12, ra=-8, re=12)
-def P_walk(a, f=1.6, amp=28):
-    ph = a * f * 2 * math.pi; sw = math.sin(ph)
-    return dict(lean=5, hy=-abs(math.cos(ph)) * 5, lt=amp * sw, rt=-amp * sw, lk=10 + 40 * _c(math.sin(ph - 1.7)), rk=10 + 40 * _c(math.sin(ph + 1.45)), la=-amp * .9 * sw, ra=amp * .9 * sw, le=18, re=18)
-def P_run(a): d = P_walk(a, 2.5, 50); d.update(lean=17, hy=d['hy'] * 1.8, lk=d['lk'] * 1.7, rk=d['rk'] * 1.7, le=85, re=85); return d
-def P_dig(a):
-    c = (a * .95) % 1.0; u = eio(c / .5) if c < .5 else (1 - eio((c - .5) / .12) if c < .62 else 0.0)
-    return dict(lean=38 - 30 * u, hy=10, lt=24, rt=-14, lk=30, rk=20, la=55 + 115 * u, le=30 - 25 * u, ra=45 + 115 * u, re=35 - 25 * u)
-def P_shovel(a):
-    c = (a * .8) % 1.0; u = math.sin(c * math.pi)
-    return dict(lean=40 - 28 * u, hy=12, lt=26, rt=-12, lk=34, rk=18, la=70 + 50 * u, le=20, ra=60 + 50 * u, re=30)
-def P_crawl(a):
-    sw = math.sin(a * 5)
-    return dict(lean=80, hy=68, lt=8 + 14 * sw, rt=8 - 14 * sw, lk=98, rk=98, la=12 - 26 * sw, ra=12 + 26 * sw, le=0, re=0)
-def P_drillup(a):
-    j = math.sin(a * 46) * 3
-    return dict(lean=-6, hy=6, lt=14, rt=-12, lk=14, rk=10, la=162 + j, le=12, ra=156 - j, re=18)
-def P_carry(a): d = P_walk(a, 1.3, 22); d.update(la=165, le=150, lean=9); return d
-def P_pass(a):
-    u = (math.sin(a * 3.2) + 1) / 2
-    return dict(lean=4, hy=4, lt=8, rt=-8, lk=10, rk=8, la=90 + 75 * u, le=20, ra=80 + 75 * u, re=28)
-def P_shock(a):
-    k = min(1, a / .35); j = math.sin(a * 30) * 2 * (1 - min(1, a / 1.2))
-    return dict(lean=-8 * k, hy=0, lt=6, rt=-8, lk=4, rk=4, la=10 + 140 * k + j, le=10 + 60 * k, ra=10 + 130 * k - j, re=10 + 70 * k)
-def P_cheer(a): w = math.sin(a * 7) * 18; return dict(lean=-4, hy=-abs(math.sin(a * 3.5)) * 10, lt=8, rt=-8, lk=6, rk=6, la=165 + w, le=10, ra=160 - w, re=12)
-def P_hands(a): b = math.sin(a * 2) * 1.5; return dict(lean=4, hy=b, lt=5, rt=-5, lk=4, rk=4, la=60, le=60, ra=55, re=65)
-POSES = dict(stand=P_stand, walk=P_walk, run=P_run, dig=P_dig, shovel=P_shovel, crawl=P_crawl, drillup=P_drillup, carry=P_carry, pass_=P_pass, shock=P_shock, cheer=P_cheer, hands=P_hands)
+CACHE = '/home/user/jose/serie2/rigcache'
+def disk(name, fn):
+    os.makedirs(CACHE, exist_ok=True); p = os.path.join(CACHE, name + '.png')
+    if not os.path.exists(p):
+        tmp = f'{p}.{os.getpid()}.tmp.png'; fn().save(tmp); os.replace(tmp, p)
+    return Image.open(p).convert('RGBA')
 
-ROBBER = dict(shirt=(60, 70, 86), pants=(44, 48, 58), helmet=(240, 190, 40), lamp=True)
-OFFICE = dict(shirt=(236, 238, 244), pants=(40, 46, 62), tie=(170, 40, 50))
-COP = dict(shirt=(40, 60, 110), pants=(30, 40, 70), cap=(28, 36, 70))
+def _seg(length, width, col, hand=None, skin=C.SKIN):
+    """Segmento colgando desde el centro de la imagen (pivote en el centro)."""
+    W, H = int(width + 80), int(2 * (length + 60)); s = Scene(W, H); cx, cy = W / 2, H / 2
+    m = mask(W, H, lambda d, k: d.rounded_rectangle([(cx - width / 2) * k, (cy - width / 2) * k, (cx + width / 2) * k, (cy + length + width / 3) * k], radius=width / 2 * k, fill=255))
+    s.add(m, None, z=0, R=width * .5, spec=.12, albedo=np.broadcast_to(np.array(col, np.float32), (H, W, 3)).copy())
+    if hand:
+        s.add(mask(W, H, lambda d, k: C.E(d, k, cx - 42, cy + length - 30, cx + 42, cy + length + 62)), None, z=60, R=40, spec=.15, sss=1,
+              albedo=np.broadcast_to(np.array(skin, np.float32), (H, W, 3)).copy())
+        s.add(mask(W, H, lambda d, k: d.rounded_rectangle([(cx - width / 2 - 2) * k, (cy + length - 52) * k, (cx + width / 2 + 2) * k, (cy + length - 22) * k], radius=10 * k, fill=255)), (236, 236, 240), z=40, R=14, spec=.1)
+    return s.render()
 
-@elem
-def e_guy(cv, x, y, s, a, pose='stand', face=1, phase=0.0, look=None, **k):
-    kw = dict(ROBBER if look == 'robber' else OFFICE if look == 'office' else COP if look == 'cop' else {}); kw.update(k)
-    cv.ell(x - 60 * s, y - 9 * s, x + 60 * s, y + 9 * s, (0, 0, 0, 110))
-    return body(cv, x, y, s, POSES[pose](a + phase), face=face, a=a, **kw)
+def parts(var=None):
+    v = VAR[var]; jk = v.get('jacket', JACKET); sk = v.get('skin_c') or C.SKIN; key = var or 'main'
+    body = disk(f'{key}_body', lambda: C.person('down', 'happy', 0.0, body_only=True, **v))
+    up = disk(f'{key}_upper', lambda: _seg(LU, 80, tuple(int(c * .97) for c in jk)))
+    fo = disk(f'{key}_fore', lambda: _seg(LF, 74, tuple(int(c * .93) for c in jk), hand=True, skin=sk))
+    return body, up, fo
+def head(var=None, mood='happy', lid=0.0, mouth=0.0, look=0):
+    v = VAR[var]; m = round(mouth * 2) / 2; key = var or 'main'
+    return disk(f'{key}_head_{mood}_{lid}_{m}_{look}', lambda: _hd(v, mood, lid, m, look))
+def _hd(v, mood, lid, m, look):
+    hd = C.head(lid, look, mood, 0.0, False, False, v.get('skin_c'), v.get('hair_c'), mouth=m if m > 0 else None)
+    return hd.resize((int(hd.width * .54), int(hd.height * .54)), Image.LANCZOS)
+
+# ---------------- poses (ángulos absolutos desde "colgando", positivo = hacia fuera) ----------------
+def _ang(dx, dy): return math.degrees(math.atan2(dx, dy))
+def _from(pts, side):
+    (sx, sy), (ex, ey), (hx, hy) = pts; sg = 1 if side > 0 else -1
+    return (_ang((ex - sx) * sg, ey - sy), _ang((hx - ex) * sg, hy - ey))
+POSE = {}
+for name, (L, R_) in C.ARMS.items(): POSE[name] = (_from(L, -1), _from(R_, 1))
+POSE.update({
+    'present': ((8, 3), (62, 95)), 'shrug': ((52, 115), (52, 115)), 'wave1': ((8, 3), (130, 160)), 'wave2': ((8, 3), (120, 200)),
+    'count': ((8, 3), (40, 150)), 'think': ((8, 3), (30, -140)), 'cheer': ((150, 170), (150, 170)), 'fist': ((8, 3), (120, 175)),
+    'both': ((60, 95), (60, 95)), 'phone': ((12, -70), (8, 3)), 'facepalm': ((8, 3), (40, -150)),
+})
+
+def lerp(a, b, k): return a + (b - a) * k
+def eback(k):
+    k = max(0.0, min(1.0, k)); c = 1.4; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2
+
+def pose_at(keys, t):
+    """keys: [(t, pose), ...] -> ángulos interpolados con rebote."""
+    if not keys: return POSE['down']
+    keys = sorted(keys, key=lambda k: k[0])
+    if t <= keys[0][0]: return POSE[keys[0][1]]
+    for (t0, p0), (t1, p1) in zip(keys, keys[1:]):
+        if t < t1:
+            k = eback((t - t0) / max(min(t1 - t0, .35), .05)) if t - t0 < .35 else 1.0
+            pa = POSE[p0] if t < t0 else POSE[p0]
+            prv = POSE[p0]; return prv
+    return POSE[keys[-1][1]]
+
+def pose_blend(keys, t, dur=.32):
+    """Transición suave con sobreimpulso entre poses clave."""
+    keys = sorted(keys, key=lambda k: k[0]); cur = POSE[keys[0][1]]; prev = cur; tk = -9
+    for tt, p in keys:
+        if tt <= t: prev, cur, tk = cur, POSE[p], tt
+    k = eback((t - tk) / dur) if t - tk < dur else 1.0
+    return tuple(tuple(lerp(prev[i][j], cur[i][j], k) for j in range(2)) for i in range(2))
+
+# ---------------- voz -> boca ----------------
+_ENV = {}
+def voice_env(path, fps=60):
+    if path in _ENV: return _ENV[path]
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '12000', '-f', 's16le', '-'], capture_output=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; hop = 12000 // fps
+    n = len(a) // hop; e = np.sqrt((a[:n * hop].reshape(n, hop) ** 2).mean(1))
+    e = e / (np.percentile(e, 95) + 1e-6); _ENV[path] = np.clip(e, 0, 1.2); return _ENV[path]
+def mouth_at(env, t, fps=60):
+    i = int(t * fps)
+    if i < 0 or i >= len(env): return 0.0
+    v = env[i]
+    return 0.0 if v < .18 else (.5 if v < .55 else 1.0)
+
+# ---------------- ensamblado ----------------
+def draw(put, x, y, s, t, var=None, keys=(), mood='happy', talk=0.0, lid=0.0, look=0, tilt=0.0, hop=0.0, lean=0.0, idle=True, gest=False):
+    """Dibuja el personaje centrado en (x,y) [unidades], escala s. put(img, x, y, sc, rot)."""
+    body, up, fo = parts(var)
+    ph = (x * .013) % 6.28
+    br = math.sin(t * 2.2 + ph) * 3 if idle else 0             # respiración
+    bob = -abs(math.sin(t * 7)) * 10 * hop                      # saltitos de entusiasmo
+    yb = y + (br + bob) * s
+    ang = pose_blend(list(keys) or [(0, 'down')], t)
+    if gest and talk > 0:                                       # gesticula al hablar
+        g = math.sin(t * 5.3 + ph) * 10; g2 = math.sin(t * 3.7 + ph * 2) * 14
+        ang = ((ang[0][0], ang[0][1]), (ang[1][0] + g, ang[1][1] + g2))
+    wob = (math.sin(t * 1.9 + ph) * 3 if idle else 0)
+    U = s / 2                                                   # px de sprite -> unidades
+    put(body, x + lean * 6, yb, s, lean * -2)
+    # cabeza
+    hx, hy = x + lean * 14 * s, yb - 870 * U + (-35 + 324) * U
+    nod = math.sin(t * 9) * 2.2 * talk
+    hd = head(var, mood, lid, talk and mouth_now(t), look)
+    put(hd, hx, hy + nod * s, s, tilt + wob * .6 + lean * -4)
+    # brazos
+    for side, (a, b) in ((-1, ang[0]), (1, ang[1])):
+        sx, sy = x + side * SHX * U + lean * 8 * s, yb - 870 * U + SHY * U
+        a = a + math.sin(t * 2.0 + side + ph) * 2.5 if idle else a
+        ex = sx + side * math.sin(math.radians(a)) * LU * U; ey = sy + math.cos(math.radians(a)) * LU * U
+        put(up, sx, sy, s, side * a)
+        put(fo, ex, ey, s, side * b)
+
+_MOUTH = {'env': None}
+def set_voice(path): _MOUTH['env'] = voice_env(path)
+_T = {'now': 0.0}
+def mouth_now(_t):
+    e = _MOUTH['env']
+    return mouth_at(e, _T['now']) if e is not None else 0.0

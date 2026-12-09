@@ -21,7 +21,7 @@ def head_outline(cx, cy, rx, ry, n=90):
     return pts
 
 @functools.lru_cache(maxsize=64)
-def head(lid=0.0, look=0, mood='tired', red=1.0, helmet=False, bust=True, skin_c=None, hair_c=None, shirt_c=None):
+def head(lid=0.0, look=0, mood='tired', red=1.0, helmet=False, bust=True, skin_c=None, hair_c=None, shirt_c=None, mouth=None):
     """Busto frontal estilo ilustración 3D. lid: 0 abierto ... 1 cerrado. look: -1/0/1. mood: tired/scared/sleep/calm."""
     W, H = 900, 1200; s = Scene(W, H); cx, cy = 450, 470
     SKIN_ = skin_c or SKIN; HAIR_ = hair_c or HAIR; SHIRT_ = shirt_c or SHIRT
@@ -63,7 +63,14 @@ def head(lid=0.0, look=0, mood='tired', red=1.0, helmet=False, bust=True, skin_c
     if mood in ('tired', 'scared'):
         s.paint(mask(W, H, lambda d, k: [E(d, k, cx - 160, 488, cx - 40, 540), E(d, k, cx + 40, 488, cx + 160, 540)]), (118, 66, 96), .5, 10)
     # boca
-    if mood == 'scared':
+    if mouth is not None and mouth > 0:
+        mh = 18 + 70 * mouth; mw = 58 + (14 if mood == 'happy' else 0)
+        mo = mask(W, H, lambda d, k: d.rounded_rectangle([(cx - mw) * k, (668 - mh * .35) * k, (cx + mw) * k, (668 + mh * .65) * k], radius=min(mw, mh / 2 + 6) * k, fill=255))
+        s.paint(mo, (62, 20, 28), 1); s.bump(mo, -10, 6)
+        s.paint(mask(W, H, lambda d, k: d.rectangle([(cx - mw + 12) * k, (668 - mh * .35) * k, (cx + mw - 12) * k, (668 - mh * .35 + 12 + 6 * mouth) * k], fill=255)) * mo, (250, 248, 244), 1, .6)
+        s.paint(mask(W, H, lambda d, k: E(d, k, cx - 34, 668 + mh * .65 - 26 * mouth - 8, cx + 34, 668 + mh * .65 + 10)) * mo, (200, 90, 100), .85, 3)
+        s.paint(mask(W, H, lambda d, k: d.rounded_rectangle([(cx - mw - 4) * k, (668 - mh * .35 - 4) * k, (cx + mw + 4) * k, (668 + mh * .65 + 4) * k], radius=min(mw, mh / 2 + 6) * k, outline=255, width=int(7 * k))), (186, 96, 94), .8, 1.5)
+    elif mood == 'scared':
         mo = mask(W, H, lambda d, k: E(d, k, cx - 34, 656, cx + 34, 720)); s.paint(mo, (60, 22, 28), 1); s.bump(mo, -10, 6)
         s.paint(mask(W, H, lambda d, k: d.ellipse([(cx - 40) * k, 650 * k, (cx + 40) * k, 726 * k], outline=255, width=int(10 * k))), (190, 100, 100), .8, 2)
     elif mood == 'happy':
@@ -153,7 +160,7 @@ ARMS = {
     'stop':  (((-150, 370), (-182, 620), (-192, 840)), ((150, 370), (290, 330), (320, 160))),
 }
 @functools.lru_cache(maxsize=32)
-def person(pose='down', mood='happy', lid=0.0, jacket=JACKET, tie=(220, 170, 60), skin_c=None, hair_c=None, look=0):
+def person(pose='down', mood='happy', lid=0.0, jacket=JACKET, tie=(220, 170, 60), skin_c=None, hair_c=None, look=0, body_only=False):
     """Personaje de cuerpo entero, de frente (800x1800)."""
     W, H = 800, 1620; s = Scene(W, H); cx = 400
     skin = skin_c or SKIN
@@ -171,7 +178,7 @@ def person(pose='down', mood='happy', lid=0.0, jacket=JACKET, tie=(220, 170, 60)
     for y in (720, 800): s.paint(mask(W, H, lambda d, k, y=y: E(d, k, cx - 10, y - 10, cx + 10, y + 10)), (30, 30, 34), 1, 1)
     s.mul(mask(W, H, lambda d, k: d.line([(cx - 140) * k, 900 * k, (cx + 140) * k, 900 * k], fill=255, width=int(30 * k))) * torso, .5, 8)
     L, Rr = ARMS[pose]
-    for arm in (L, Rr):
+    for arm in (() if body_only else (L, Rr)):
         pts = [(cx + x, y) for x, y in arm]
         am = mask(W, H, lambda d, k, pts=pts: d.line([(x * k, y * k) for x, y in pts], fill=255, width=int(78 * k), joint='curve'))
         am = np.maximum(am, mask(W, H, lambda d, k, pts=pts: E(d, k, pts[0][0] - 39, pts[0][1] - 39, pts[0][0] + 39, pts[0][1] + 39)))
@@ -179,6 +186,8 @@ def person(pose='down', mood='happy', lid=0.0, jacket=JACKET, tie=(220, 170, 60)
         hx, hy = pts[-1]
         s.add(mask(W, H, lambda d, k: E(d, k, hx - 42, hy - 46, hx + 42, hy + 46)), None, z=110, R=40, spec=.15, sss=1, albedo=np.broadcast_to(np.array(skin, np.float32), (H, W, 3)))
     im = s.render()
+    if body_only:
+        big = Image.new('RGBA', (W, H + 120), (0, 0, 0, 0)); big.paste(im, (0, 120)); return big
     hd = head(lid, look, mood, 0.0, False, False, skin_c, hair_c)
     hd = hd.resize((int(hd.width * .54), int(hd.height * .54)), Image.LANCZOS)
     big = Image.new('RGBA', (W, H + 120), (0, 0, 0, 0)); big.paste(im, (0, 120)); im = big

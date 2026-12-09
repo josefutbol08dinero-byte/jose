@@ -39,3 +39,16 @@
   (`r3dchar.person`), objetos 3D (`props3d.py`: jet, yate, helicóptero, coches) y textos con `fxkit`.
 - Voz (desde vídeo insomnio): "NANDEZ ESPAÑOL" 6af8a8e604ba467b9af5c23f83b9cbdc, `SPEED=1.05 python3 ../fish_voice_fast.py`
   (es la más parecida a la referencia; la voz exacta del creador de referencia no está en Fish Audio).
+
+## ESTILO NUEVO 3D BLOQUES (desde "Google en venta", dic 2026) — sustituye a todo lo anterior
+Basado en los 4 vídeos de referencia del usuario (canal tipo "Empty"):
+- **Motor:** `blk3d.py` (Blender bpy + Cycles CPU, 540x960, 12 muestras, denoise) → `comp.py` escala a 1080x1920 a 30 fps.
+  Una toma = un proceso (`python3 shots.py N`), fotogramas en `frames/sNN/` (ignorados en git). ~5 s/fotograma.
+- **Personajes:** bloques tipo juguete (`B.person`), de frente o en 3/4 suave, con cejas/boca (`B.mood`), poses (`B.pose`), `idle`, `hop`, `walk`.
+- **Escenarios:** escenario rojo con telón + focos y haces de luz (`stage`), habitaciones, ciudad, globo low-poly. Utilería 3D (monedas, billetes, sacos, móviles con pantalla PIL).
+- **Cámara SIEMPRE en movimiento** (`B.cam_path` en cada toma) y cambio de toma cada 1,3–2,5 s; en tomas >2,6 s, punch-in a mitad (comp.py).
+- **Cabecera arriba** (cuadro rojo/negro alterno, Poppins 800 blanco en mayúsculas) que resume cada frase.
+- **Subtítulos a media pantalla (y≈0,59):** trozos de 2–4 palabras, palabra actual blanca grande con contorno negro, dichas en gris; no se muestran las futuras.
+- **Stickers** (píldoras de color giradas, y≈0,75) en la palabra clave con pop elástico. Flash blanco de 2 fotogramas en cada corte.
+- **Guion tipo historia:** frase 1 = gancho con hecho sorprendente + conflicto ("estuvo en venta y nadie lo quiso"), luego "por qué", giro, cifra fuerte y pregunta final para comentarios. ~45 s.
+- **Voz:** Fish Audio «Esqueleto voz» `a335d470fff248e8890dce6550a2874b`, `SPEED=1.1` (la más parecida a la de las referencias).

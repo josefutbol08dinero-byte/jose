@@ -3,3 +3,5 @@ serie2/*/render.log
 serie2/*/preview.log
 __pycache__/
 serie2/*/check.log
+serie2/*/frames/
+serie2/rigcache/
