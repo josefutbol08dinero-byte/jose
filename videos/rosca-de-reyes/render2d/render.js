@@ -5,7 +5,7 @@ const root=__dirname, types={'.js':'text/javascript','.html':'text/html','.json'
 const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});r.end(d);});}).listen(0);
 (async()=>{
   const port=srv.address().port;
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+  const b=await chromium.launch({args:(process.env.GLARGS||'').split(' ').filter(Boolean)});
   const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   p.on('console',m=>{if(m.type()==='error')console.error('PAGE',m.text())}); p.on('pageerror',e=>console.error('PAGEERR',e.message));
   await p.goto(`http://localhost:${port}/index.html`);
@@ -18,11 +18,11 @@ const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.
     await b.close();srv.close();return;
   }
   const total=await p.evaluate('window.TOTAL'); const t0=+(args[0]||0), t1=+(args[1]||total), fps=+(args[2]||30), out=args[3]||'video.mp4';
-  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(fps),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});
+  const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',String(fps),'-c:v','png','-i','-','-c:v','libx264','-preset','slow','-crf','15','-tune','animation','-profile:v','high','-r',String(fps),'-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});
   const n=Math.round((t1-t0)*fps); const st=Date.now();
   for(let i=0;i<n;i++){
     const t=t0+i/fps; await p.evaluate(t=>window.renderFrame(t),t);
-    const buf=await p.screenshot({type:'jpeg',quality:93});
+    const buf=await p.screenshot({type:'png'});
     if(!ff.stdin.write(buf)) await new Promise(r=>ff.stdin.once('drain',r));
     if(i%150===0) console.log(`frame ${i}/${n} t=${t.toFixed(2)} ${((Date.now()-st)/1000).toFixed(0)}s`);
   }

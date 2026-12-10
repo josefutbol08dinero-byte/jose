@@ -44,7 +44,8 @@ export function stringLights(y, x0 = -40, x1 = W + 40, n = 14, sag = 50, t = 0) 
 export function diningBG(t, night = true) {
   const [g1, d1] = lin([[0, '#EF7E98'], [1, '#D65A7C']]);
   const [g2, d2] = lin([[0, '#14204A'], [1, '#3A2A6A']]);
-  let s = `<defs>${d1}${d2}</defs><rect width="${W}" height="${H}" fill="url(#${g1})"/>`;
+  let s = `<defs>${d1}${d2}<filter id="plaster" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .1  0 0 0 0 .15  0 0 0 .9 -.25"/></filter></defs><rect width="${W}" height="${H}" fill="url(#${g1})"/><rect width="${W}" height="1180" filter="url(#plaster)" opacity=".35"/>`;
+  s += `<rect y="1120" width="${W}" height="60" fill="#000" opacity=".08"/>`;
   s += `<rect y="1180" width="${W}" height="740" fill="#F2A35C"/><rect y="1180" width="${W}" height="18" fill="#C9743A"/>`;
   for (let i = 0; i < 12; i++) s += `<rect x="${i * 96 + 6}" y="1210" width="84" height="84" rx="6" fill="${i % 2 ? '#2F8FE0' : '#F4EAD8'}" opacity=".5"/><circle cx="${i * 96 + 48}" cy="1252" r="20" fill="${i % 2 ? '#F4EAD8' : '#2F8FE0'}" opacity=".5"/>`;
   // ventana
@@ -61,7 +62,9 @@ export function tableFront(y = 1360, cloth = '#E84A5F') {
   let s = `<rect x="-20" y="${y}" width="${W + 40}" height="${H - y}" fill="${cloth}"/>`;
   const cols = ['#F2C230', '#2FA3E0', '#5BBF55', '#ffffff', '#7B4FC4', '#F28A2E'];
   for (let i = 0; i < 12; i++) s += `<rect x="${-20 + i * 96}" y="${y}" width="22" height="${H - y}" fill="${cols[i % cols.length]}" opacity=".85"/>`;
-  s += `<rect x="-20" y="${y}" width="${W + 40}" height="26" fill="${shade(cloth, 0.15)}"/><rect x="-20" y="${y + 26}" width="${W + 40}" height="40" fill="rgba(0,0,0,.12)"/>`;
+  for (let k = 0; k < 40; k++) s += `<rect x="-20" y="${y + 40 + k * 14}" width="${W + 40}" height="2" fill="#000" opacity=".05"/>`;
+  s += `<rect x="-20" y="${y}" width="${W + 40}" height="26" fill="${shade(cloth, 0.15)}"/><rect x="-20" y="${y + 26}" width="${W + 40}" height="60" fill="rgba(0,0,0,.14)"/>`;
+  for (let i = 0; i < 46; i++) s += `<path d="M${-10 + i * 24},${y + 4} l6,14 l6,-14" fill="none" stroke="#fff" stroke-width="2.5" opacity=".55"/>`;
   return s;
 }
 
@@ -76,15 +79,18 @@ export function rosca(cx, cy, s = 1, opts = {}) {
   o += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${gb})"/>`;
   o += `<ellipse cx="${cx}" cy="${cy + 4 * s}" rx="${irx}" ry="${iry}" fill="${opts.hole || '#C93A52'}"/>`;
   o += `<path d="M${cx - irx},${cy + 4 * s} A${irx},${iry} 0 0 1 ${cx + irx},${cy + 4 * s}" fill="none" stroke="#7A4418" stroke-width="${16 * s}" opacity=".55"/>`;
-  // costra brillante
-  o += `<ellipse cx="${cx - rx * 0.35}" cy="${cy - ry * 0.55}" rx="${rx * 0.25}" ry="${ry * 0.12}" fill="#F2C27A" opacity=".45"/>`;
+  // costra horneada: zonas tostadas y brillo de huevo
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, rr = (rx + irx) / 2 + Math.sin(i * 3.1) * 30 * s, x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * (ry + iry) / 2; o += `<ellipse cx="${x}" cy="${y}" rx="${34 * s}" ry="${14 * s}" fill="#8A4A18" opacity=".18" transform="rotate(${a * 57} ${x} ${y})"/>`; }
+  o += `<path d="M${cx - rx * 0.92},${cy - ry * 0.1} A${rx * 0.92},${ry * 0.9} 0 0 1 ${cx + rx * 0.3},${cy - ry * 0.86}" fill="none" stroke="#FFE0A8" stroke-width="${10 * s}" opacity=".35" stroke-linecap="round"/>`;
+  o += `<ellipse cx="${cx - rx * 0.4}" cy="${cy - ry * 0.55}" rx="${rx * 0.2}" ry="${ry * 0.09}" fill="#fff" opacity=".28"/>`;
+  o += `<path d="M${cx - rx},${cy + 6 * s} A${rx},${ry} 0 0 0 ${cx + rx},${cy + 6 * s}" fill="none" stroke="#6E3A12" stroke-width="${6 * s}" opacity=".35"/>`;
   // tiras de azúcar y frutas
   const N = 10, cols = ['#E0283C', '#4FB848', '#F2C230', '#A0302A', '#E0283C'];
   for (let i = 0; i < N; i++) {
     const a = (i / N) * Math.PI * 2 + 0.15, rr = (rx + irx) / 2, rry = (ry + iry) / 2;
     const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rry;
     const tang = Math.atan2(Math.cos(a) * rry, -Math.sin(a) * rr) * 180 / Math.PI;
-    o += `<g transform="translate(${x},${y}) rotate(${tang + 90}) scale(1,${0.55 + 0.45 * Math.abs(Math.cos(a))})"><rect x="${-62 * s}" y="${-15 * s}" width="${124 * s}" height="${30 * s}" rx="${14 * s}" fill="#F6E7C8"/><rect x="${-62 * s}" y="${4 * s}" width="${124 * s}" height="${11 * s}" rx="${6 * s}" fill="#E4CFA0"/></g>`;
+    o += `<g transform="translate(${x},${y}) rotate(${tang + 90}) scale(1,${0.55 + 0.45 * Math.abs(Math.cos(a))})"><rect x="${-62 * s}" y="${-15 * s}" width="${124 * s}" height="${30 * s}" rx="${14 * s}" fill="#F6E7C8"/><rect x="${-62 * s}" y="${4 * s}" width="${124 * s}" height="${11 * s}" rx="${6 * s}" fill="#E0C894"/><path d="M${-40 * s},${-6 * s} l${10 * s},${8 * s} M${-6 * s},${-10 * s} l${6 * s},${10 * s} M${28 * s},${-8 * s} l${8 * s},${9 * s}" stroke="#C9A878" stroke-width="${2 * s}" stroke-linecap="round"/><rect x="${-50 * s}" y="${-12 * s}" width="${60 * s}" height="${5 * s}" rx="${2 * s}" fill="#fff" opacity=".7"/></g>`;
     const a2 = a + Math.PI / N, x2 = cx + Math.cos(a2) * rr, y2 = cy + Math.sin(a2) * rry, c = cols[i % cols.length];
     const glow = opts.glow || 0;
     if (glow) o += `<circle cx="${x2}" cy="${y2}" r="${40 * s * glow}" fill="${c}" opacity=".35"/>`;

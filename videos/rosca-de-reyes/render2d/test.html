@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><body style="margin:0;background:#334"><svg id="s" width="2000" height="1100" viewBox="0 0 2000 1100"></svg>
 <script type="module">
-import {person,place} from './chars.js';
+import {person,place,takeDefs} from './chars.js';
 const C=[
  [{skin:'#C98E62',hair:'#1f140e',hairStyle:'short',top:'#D8343A',outfit:'shirt',mustache:'#2a1810'},{mouth:'smile'}],
  [{skin:'#D9A178',hair:'#3a2014',hairStyle:'long',top:'#8A4FC4',outfit:'blouse',lashes:true,earrings:true,lip:'#B8474F'},{mouth:'open'}],
@@ -9,5 +9,5 @@ const C=[
  [{skin:'#D9A178',hair:'#2a1a12',hairStyle:'short',top:'#5A2A7A',outfit:'robe',cape:'#C0182A',hat:'darkcrown',beard:'#2a1a12',mustache:'#2a1a12'},{mouth:'frown',brow:'angry'}],
 ];
 let s='';C.forEach(([o,st],i)=>s+=place(person(o,st),200+i*400,560,1.25));
-document.getElementById('s').innerHTML=s;window.ok=1;
+document.getElementById('s').innerHTML='<defs>'+takeDefs()+'</defs>'+s;window.ok=1;
 </script></body></html>

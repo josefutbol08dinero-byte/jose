@@ -1,4 +1,4 @@
-import { person, place, shade, headwear } from './chars.js';
+import { person, place, shade, headwear, setNow, takeDefs, addDef } from './chars.js';
 import * as P from './props.js';
 const { W, H } = P;
 
@@ -39,7 +39,7 @@ const CAST = {
   soldado: { skin: '#D9A178', hair: '#2a1a12', hairStyle: 'short', top: '#9C2A2E', outfit: 'armor', hat: 'helmet' },
 };
 const HOLD = { armL: [-20, 110], armR: [20, -110] };       // sostiene algo al frente (manos en ±45,170)
-const RAISE = { armR: [158, 22] };                          // mano derecha arriba (167,-200)
+const RAISE = { armR: [150, 40] };                          // mano derecha arriba (167,-200)
 const CHEER = (t, s) => ({ armL: [-150 + Math.sin(t * 9 + s) * 10, -20], armR: [150 + Math.sin(t * 9 + s + 1) * 10, 20] });
 
 // ---------- fondos ----------
@@ -189,11 +189,12 @@ function xrayGeneric(x, y, w, h, k, t, inner) {
 // ---------- PLANOS ----------
 // cam: [cx, cy, zoom, rot] desde -> hasta (coordenadas de la escena 1080x1920)
 const shots = [];
-const S = (t0, draw, c0 = [540, 960, 1], c1 = c0) => shots.push({ t0, draw, c0, c1 });
+const S = (t0, draw, c0 = [540, 960, 1], c1 = c0, look = 'warm') => shots.push({ t0, draw, c0, c1, look });
+const dof = (bg, k = 2.4) => { addDef('dof' + k, `<filter id="dof${k}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${k}"/></filter>`); return `<g filter="url(#dof${k})">${bg}</g>`; };
 
 // 1) Familia a la mesa + rayos X al bebé
 S(0, (t) => {
-  let s = P.diningBG(t);
+  let s = dof(P.diningBG(t));
   s += place(person(CAST.abuela, { blink: blink(t, 1), headTilt: sway(t, 1, 3) }), 175, 1150, 1.05);
   s += place(person(CAST.kid, { blink: blink(t, 2), headTilt: sway(t, 2, 4), lookX: 4, lookY: 4 }), 905, 1170, 0.95);
   s += place(person(CAST.dad, { blink: blink(t, 0), headTilt: sway(t, 0, 2), lookY: 5 }), 390, 1120, 1.15);
@@ -208,8 +209,8 @@ S(0, (t) => {
 
 // 2) Papá encuentra el muñeco + tamales
 S(w(1, 'y') - 0.05, (t, lt) => {
-  let s = P.diningBG(t);
-  const hold = P.baby(167, -250, 1.3, Math.sin(t * 3) * 8);
+  let s = dof(P.diningBG(t), 4);
+  const hold = P.baby(167, -240, 1.3, Math.sin(t * 3) * 8);
   s += place(person(CAST.dad, { blink: blink(t), mouth: 'open', brow: 'up', headTilt: -4, lookX: 6, lookY: -5, ...RAISE, armL: [-8, 10], hold }), 470, 1250, 2.05);
   const tk = w(1, 'tamales');
   for (let i = 0; i < 7; i++) { const p = clamp((t - tk - i * 0.06) / 0.3); if (p <= 0) continue; const yy = 1700 - (i % 3) * 70 - Math.floor(i / 3) * 70; s += P.tamal(260 + (i % 3) * 200 + Math.floor(i / 3) * 60, yy - (1 - eout(p)) * 900, 1.5, -8 + i * 5); }
@@ -219,7 +220,7 @@ S(w(1, 'y') - 0.05, (t, lt) => {
 
 // 3) ¿Por qué está ahí?
 S(ls(2) - 0.1, (t) => {
-  let s = P.diningBG(t) + P.tableFront(1100);
+  let s = dof(P.diningBG(t), 5) + P.tableFront(1100);
   s += P.rosca(540, 1380, 1.6);
   const q = w(2, 'nadie');
   [[200, 900, -14], [880, 860, 12], [300, 1150, 8], [800, 1180, -10]].forEach(([x, y, r], i) => s += P.qmark(x, y + Math.sin(t * 5 + i) * 12, pop(t, q + i * 0.1, 0.3), r + Math.sin(t * 3 + i) * 6));
@@ -229,14 +230,14 @@ S(ls(2) - 0.1, (t) => {
 
 // 4) Reyes Magos: no empezó con ellos
 S(ls(3) - 0.1, (t) => {
-  let s = skyGrad('#0E1240', '#2E2A6A', '#6A3A7A') + stars(60, 3, t, 900) + star(540, 300, 1.1, t) + dunes(1350, '#C9944A', '#B8823E');
+  let s = dof(skyGrad('#0E1240', '#2E2A6A', '#6A3A7A') + stars(60, 3, t, 900) + star(540, 300, 1.1, t) + dunes(1350, '#C9944A', '#B8823E'), 2);
   s += place(person(CAST.gaspar, { blink: blink(t, 1), headTilt: sway(t, 1, 2), lookX: -5 }), 220, 1300, 1.15);
   s += place(person(CAST.baltasar, { blink: blink(t, 2), headTilt: sway(t, 2, 2), lookX: 5 }), 860, 1300, 1.15);
   s += place(person(CAST.melchor, { blink: blink(t, 0), headTilt: sway(t, 0, 2) }), 540, 1380, 1.3);
   const xk = pop(t, w(3, 'no'), 0.3);
   if (xk > 0) s += `<g transform="translate(540,980) scale(${xk}) rotate(-6)" opacity=".92"><path d="M-330,-330 L330,330 M330,-330 L-330,330" stroke="#E0322F" stroke-width="70" stroke-linecap="round"/></g>`;
   return s;
-}, [540, 1000, 1.0], [540, 1020, 1.06]);
+}, [540, 1000, 1.0], [540, 1020, 1.06], 'night');
 
 // 5) Mapa del viaje: tu mesa <- Roma, haba, rey asesino
 S(ls(4) - 0.1, (t) => {
@@ -263,7 +264,7 @@ S(ls(5) - 0.15, (t) => shots[4].draw(t), [540, 1000, 1.0], [260, 1180, 3.2]);
 
 // 6) Roma: Saturnales, mundo al revés
 const romeScene = (t, opts = {}) => {
-  let s = romeBG(t);
+  let s = dof(romeBG(t), 3);
   s += place(person(CAST.dama, { blink: blink(t, 2), headTilt: sway(t, 2, 3), mouth: opts.cheer ? 'open' : 'smile', ...(opts.cheer ? CHEER(t, 1) : {}) }), 820, 1330, 1.05);
   s += place(person(CAST.amo, { blink: blink(t, 0), headTilt: sway(t, 0, 3), ...(opts.cheer ? CHEER(t, 2) : {}), mouth: opts.cheer ? 'open' : 'smile' }), 250, 1320, 1.1);
   s += place(person(CAST.esclavo, { blink: blink(t, 1), headTilt: sway(t, 1, 3), ...(opts.slave || {}) }), 540, 1360, 1.2);
@@ -286,7 +287,7 @@ S(w(7, 'dentro') - 0.05, (t) => {
 S(ls(8) - 0.1, (t) => {
   const cT = w(8, 'coronado');
   const k = eout(clamp((t - cT + 0.2) / 0.5));
-  let s = romeBG(t);
+  let s = dof(romeBG(t), 4);
   for (let i = 0; i < 5; i++) s += place(person(i % 2 ? CAST.dama : CAST.amo, { ...(t > cT ? CHEER(t, i) : {}), mouth: t > cT ? 'open' : 'smile', blink: blink(t, i) }), 60 + i * 240, 1250, 0.7);
   s += `<rect x="-200" y="1150" width="${W + 400}" height="900" fill="#000" opacity=".25"/>`;
   s += place(person({ ...CAST.esclavo, hat: k >= 1 ? 'goldlaurel' : undefined }, { blink: blink(t), mouth: t > cT + 0.3 ? 'open' : 'smile', brow: t > cT ? 'up' : undefined, ...(t > cT + 0.4 ? CHEER(t, 0) : {}), lookY: t < cT ? -6 : 0 }), 540, 1420, 1.9);
@@ -298,7 +299,7 @@ S(ls(8) - 0.1, (t) => {
 
 // 9) Se volvió cristiana: Día de Reyes
 S(ls(9) - 0.15, (t) => {
-  let s = churchBG(t);
+  let s = dof(churchBG(t), 1.6);
   const lt = t - ls(9);
   [['gaspar', 230], ['melchor', 540], ['baltasar', 850]].forEach(([k, x], i) => s += place(person(CAST[k], { blink: blink(t, i), headTilt: sway(t, i, 2), lookY: -4 }), x, 1650 - Math.abs(Math.sin(lt * 5 + i)) * 10, 0.95));
   return s;
@@ -317,7 +318,7 @@ S(ls(10) - 0.1, (t) => {
   }
   s += chip('FRANCIA', 540, 470, '#2B4BA0', pop(t, tFr, 0.3)) + chip('ESPAÑA', 540, 1040, '#C8102E', pop(t, tEs, 0.3));
   return s;
-}, [540, 960, 1.0], [540, 960, 1.04]);
+}, [540, 960, 1.0], [540, 960, 1.04], 'day');
 function chip(txt, x, y, c, k) { if (k <= 0) return ''; return `<g transform="translate(${x},${y}) scale(${k})"><rect x="${-txt.length * 19 - 30}" y="-44" width="${txt.length * 38 + 60}" height="88" rx="44" fill="${c}"/><text y="18" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="52" fill="#fff" letter-spacing="3">${txt}</text></g>`; }
 
 // 11) Nueva España: galeón
@@ -338,28 +339,28 @@ S(w(11, 'y') - 0.05, (t) => {
 
 // 12) ¿Y por qué escondido?
 S(ls(12) - 0.1, (t) => {
-  let s = P.diningBG(t) + P.tableFront(1100) + P.rosca(540, 1380, 1.6);
+  let s = dof(P.diningBG(t), 5) + P.tableFront(1100) + P.rosca(540, 1380, 1.6);
   [[220, 920, -12], [860, 900, 10], [540, 800, 0]].forEach(([x, y, r], i) => s += P.qmark(x, y + Math.sin(t * 5 + i) * 12, pop(t, ls(12) + i * 0.1, 0.3), r));
   return s;
 }, [540, 1250, 1.05], [540, 1250, 1.15]);
 
 // 13) José y María esconden a Jesús
 S(ls(13) - 0.1, (t) => {
-  let s = nightBG(t);
+  let s = dof(nightBG(t), 2.5);
   s += place(person(CAST.jose, { blink: blink(t, 1), headTilt: 6 + sway(t, 1, 2), lookX: 6, lookY: 3, brow: 'up', mouth: 'neutral', armL: [-30, 70] }), 330, 1420, 1.2);
   const bb = P.baby(0, 120, 1.1, -70, '#F4E0C8');
   s += place(person(CAST.maria, { blink: blink(t, 2), headTilt: -6 + sway(t, 2, 2), lookX: -3, lookY: 8, mouth: 'neutral', ...HOLD, hold: `<path d="M-90,80 C-60,200 60,200 90,80 Z" fill="#DDE8F8"/>` + bb }), 740, 1420, 1.25);
   return s;
-}, [540, 1100, 1.0], [560, 1150, 1.08]);
+}, [540, 1100, 1.0], [560, 1150, 1.08], 'night');
 // 13b) Herodes
 S(w(13, 'del') - 0.05, (t) => {
-  let s = palaceBG(t);
+  let s = dof(palaceBG(t), 3);
   s += place(person(CAST.herodes, { blink: blink(t), brow: 'angry', mouth: t > w(13, 'herodes') + 0.3 ? 'open' : 'frown', headTilt: sway(t, 0, 2), armR: t > w(13, 'herodes') ? [150, 40] : [-12, 8], armL: [-20, -20] }), 540, 1480, 1.6);
   return s;
-}, [540, 1000, 1.0], [540, 900, 1.15]);
+}, [540, 1000, 1.0], [540, 900, 1.15], 'fire');
 // 13c) soldados buscan en Belén
 S(w(13, 'mandó') - 0.05, (t) => {
-  let s = nightBG(t);
+  let s = dof(nightBG(t), 2.5);
   const lt = t - w(13, 'mandó');
   for (let i = 0; i < 3; i++) {
     const x = 220 + i * 320 + lt * 40, y = 1500 + Math.abs(Math.sin(lt * 6 + i)) * 14;
@@ -367,11 +368,11 @@ S(w(13, 'mandó') - 0.05, (t) => {
     s += place(person(CAST.soldado, { blink: blink(t, i), brow: 'angry', mouth: 'frown', lookX: -4, armR: [10, -30] }), x, y, i === 1 ? 1.15 : 1.0);
   }
   return s;
-}, [540, 1150, 1.0], [600, 1180, 1.06]);
+}, [540, 1150, 1.0], [600, 1180, 1.06], 'night');
 
 // 14) Redonda como una corona
 S(ls(14) - 0.15, (t) => {
-  let s = P.diningBG(t) + P.tableFront(1000);
+  let s = dof(P.diningBG(t), 5) + P.tableFront(1000);
   s += P.rosca(540, 1350, 1.55);
   const ck = pop(t, w(14, 'corona') - 0.1, 0.5);
   if (ck > 0) s += `<g opacity=".95">${P.crownIcon(540, 1150 - 40 * ck, 3.0 * ck, '#F4C430', '#2FA3E0')}</g>` + P.burst(540, 1120, clamp((t - w(14, 'corona')) / 0.8), '#FFE27A', 1.6);
@@ -380,7 +381,7 @@ S(ls(14) - 0.15, (t) => {
 // 15) Frutas = joyas
 S(ls(15) - 0.1, (t) => {
   const gl = clamp((t - w(15, 'joyas') + 0.3) / 0.3) * (0.7 + 0.3 * Math.sin(t * 10));
-  let s = P.diningBG(t) + P.tableFront(900);
+  let s = dof(P.diningBG(t), 6) + P.tableFront(900);
   s += P.rosca(540, 1300, 2.2, { glow: gl });
   for (let i = 0; i < 12; i++) { const r = P.rng(i + 7); s += P.sparkle(120 + r() * 840, 1000 + r() * 600, (16 + r() * 22) * gl, gl, '#ffffff'); }
   return s;
@@ -388,7 +389,7 @@ S(ls(15) - 0.1, (t) => {
 
 // 16) Acitrón / biznaga
 S(ls(16) - 0.15, (t) => {
-  let s = desertBG(t) + biznaga(540, 1480, 1.25, t);
+  let s = dof(desertBG(t), 1.8) + biznaga(540, 1480, 1.25, t);
   const ak = pop(t, w(16, 'acitrón'), 0.4) * (t > w(16, 'así') ? 1 - clamp((t - w(16, 'así')) / 0.3) : 1);
   if (ak > 0) s += `<g transform="translate(240,1660) scale(${ak})">${[[0, 0], [90, 0], [45, -70], [-60, 20]].map(([x, y]) => `<rect x="${x - 40}" y="${y - 36}" width="80" height="72" rx="10" fill="#E8D88A"/><rect x="${x - 40}" y="${y - 36}" width="80" height="18" rx="8" fill="#F6EAB0"/>`).join('')}</g>`;
   const pk = pop(t, w(16, 'protegido'), 0.4) * (t > w(16, 'así') ? 1 - clamp((t - w(16, 'así')) / 0.3) : 1);
@@ -397,23 +398,23 @@ S(ls(16) - 0.15, (t) => {
   if (ek > 0) s += `<g transform="translate(250,1640) scale(${ek})"><rect x="-120" y="-70" width="240" height="140" rx="14" fill="#9C2A2A"/><rect x="-120" y="-70" width="240" height="30" rx="12" fill="#B84040"/><rect x="-90" y="-50" width="60" height="10" fill="#fff" opacity=".3"/></g>`;
   if (hk > 0) s += `<g transform="translate(840,1640) scale(${hk})"><path d="M0,-110 C60,-60 90,20 60,70 C30,110 -30,110 -60,70 C-90,20 -60,-60 0,-110 Z" fill="#6E3B5E"/><path d="M0,-110 q10,-30 30,-36" stroke="#4E8A3A" stroke-width="10" fill="none"/><ellipse cx="-26" cy="-20" rx="14" ry="26" fill="#fff" opacity=".2"/></g>`;
   return s;
-}, [540, 1150, 1.0], [540, 1200, 1.08]);
+}, [540, 1150, 1.0], [540, 1200, 1.08], 'day');
 shots[shots.length - 1].mid = { t: w(16, 'pero'), c: [540, 1050, 0.95] };
 
 // 17) El muñeco que nadie debía encontrar (rayos X)
 S(ls(17) - 0.15, (t) => {
-  let s = P.diningBG(t) + P.tableFront(1000) + P.rosca(540, 1350, 1.55);
+  let s = dof(P.diningBG(t), 5) + P.tableFront(1000) + P.rosca(540, 1350, 1.55);
   s += xrayRosca(540, 1350, 1.55, clamp((t - ls(17) - 0.1) / 0.3), t);
   return s;
 }, [540, 1300, 1.0], [700, 1420, 1.25]);
 
 // 18) Candelaria: te tocan los tamales
 S(ls(18) - 0.15, (t) => {
-  let s = P.diningBG(t);
+  let s = dof(P.diningBG(t), 4);
   const ck = pop(t, w(18, '2') - 0.05, 0.4);
   if (ck > 0) s += `<g transform="translate(830,640) rotate(${6 + Math.sin(t * 2) * 3}) scale(${ck})"><rect x="-150" y="-170" width="300" height="340" rx="16" fill="#fff"/><rect x="-150" y="-170" width="300" height="90" rx="16" fill="#D7263D"/><text y="-108" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="54" fill="#fff">FEBRERO</text><text y="130" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="220" fill="#2a1a22">2</text>${[-100, 0, 100].map(x => `<circle cx="${x}" cy="-170" r="12" fill="#888"/>`).join('')}</g>`;
   const surprised = t > w(18, 'te');
-  s += place(person(CAST.dad, { blink: blink(t), mouth: surprised ? 'open' : 'smile', brow: surprised ? 'up' : undefined, lookX: 6, lookY: -4, ...RAISE, hold: P.baby(167, -250, 1.3, Math.sin(t * 3) * 8) }), 400, 1300, 1.9);
+  s += place(person(CAST.dad, { blink: blink(t), mouth: surprised ? 'open' : 'smile', brow: surprised ? 'up' : undefined, lookX: 6, lookY: -4, ...RAISE, hold: P.baby(167, -240, 1.3, Math.sin(t * 3) * 8) }), 400, 1300, 1.9);
   const tk = w(18, 'tamales');
   for (let i = 0; i < 9; i++) { const p = clamp((t - tk - i * 0.05) / 0.3); if (p <= 0) continue; s += P.tamal(180 + (i % 3) * 220 + Math.floor(i / 3) * 70, 1780 - Math.floor(i / 3) * 80 - (1 - eout(p)) * 1000, 1.6, -6 + i * 4); }
   return s;
@@ -421,7 +422,7 @@ S(ls(18) - 0.15, (t) => {
 
 // 19) Cierre: familia celebra, +2000 años
 S(ls(19) - 0.15, (t) => {
-  let s = P.diningBG(t);
+  let s = dof(P.diningBG(t));
   const ch = t > w(19, 'acuérdate');
   s += place(person(CAST.abuela, { blink: blink(t, 1), ...(ch ? CHEER(t, 1) : {}), mouth: ch ? 'open' : 'smile' }), 175, 1150, 1.05);
   s += place(person(CAST.kid, { blink: blink(t, 2), ...(ch ? CHEER(t, 2) : {}), mouth: ch ? 'open' : 'smile' }), 905, 1170, 0.95);
@@ -436,7 +437,7 @@ S(ls(19) - 0.15, (t) => {
 
 // 20) ¿Cuántas veces te ha salido?
 S(ls(20) - 0.1, (t) => {
-  let s = P.diningBG(t) + P.tableFront(1000) + P.rosca(540, 1420, 1.55);
+  let s = dof(P.diningBG(t), 5) + P.tableFront(1000) + P.rosca(540, 1420, 1.55);
   const bk = pop(t, ls(20), 0.45);
   s += P.baby(540, 1150 - 60 * bk, 3.2 * bk, Math.sin(t * 3) * 10);
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + t; s += P.sparkle(540 + Math.cos(a) * 260, 1120 + Math.sin(a) * 260, 18 + 8 * Math.sin(t * 6 + i), bk, '#FFE27A'); }
@@ -474,6 +475,13 @@ const pages = [];
 { let cur = null; words.forEach((wd) => { if (!cur || cur.line !== wd.line || cur.w.length >= 6) { cur = { line: wd.line, w: [] }; pages.push(cur); } cur.w.push(wd); if (/[.,:?!]$/.test(wd.w) && cur.w.length >= 3) cur = null; });
   pages.forEach((p, i) => { p.s = p.w[0].s; const nx = pages[i + 1]; p.e = nx && nx.s - p.w[p.w.length - 1].e < 0.6 ? nx.s : p.w[p.w.length - 1].e + 0.35; }); }
 
+const LOOKDEFS = `<radialGradient id="vig" cx=".5" cy=".48" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#12060f" stop-opacity=".55"/></radialGradient><radialGradient id="lw" cx=".25" cy=".15" r=".9"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient><radialGradient id="lc" cx=".7" cy=".12" r=".9"><stop offset="0" stop-color="#9FB8FF" stop-opacity=".45"/><stop offset="1" stop-color="#2A2A6A" stop-opacity=".25"/></radialGradient><radialGradient id="lf" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#FFB060" stop-opacity=".45"/><stop offset="1" stop-color="#5A0A20" stop-opacity=".35"/></radialGradient>`;
+const LOOK = {
+  warm: `<rect width="1080" height="1920" fill="url(#lw)" style="mix-blend-mode:soft-light"/><rect width="1080" height="1920" fill="url(#vig)"/>`,
+  day: `<rect width="1080" height="1920" fill="url(#lw)" style="mix-blend-mode:soft-light" opacity=".7"/><rect width="1080" height="1920" fill="url(#vig)" opacity=".6"/>`,
+  night: `<rect width="1080" height="1920" fill="url(#lc)" style="mix-blend-mode:soft-light"/><rect width="1080" height="1920" fill="url(#vig)"/>`,
+  fire: `<rect width="1080" height="1920" fill="url(#lf)" style="mix-blend-mode:soft-light"/><rect width="1080" height="1920" fill="url(#vig)"/>`,
+};
 const svg = document.getElementById('scene'), sub = document.getElementById('sub'), head = document.getElementById('head'), flash = document.getElementById('flash');
 let lastPage = null;
 window.renderFrame = (t) => {
@@ -486,7 +494,9 @@ window.renderFrame = (t) => {
   const rot = sh.rot ? sh.rot(t) : 0;
   const zc = Math.max(1, z), hw = 540 / zc, hh = 960 / zc;
   const ccx = Math.min(W - hw, Math.max(hw, cx)), ccy = Math.min(H - hh, Math.max(hh, cy));
-  svg.innerHTML = `<g transform="translate(540,960) rotate(${rot}) scale(${zc}) translate(${-ccx},${-ccy})">${sh.draw(t, t - sh.t0)}</g>`;
+  setNow(t);
+  const body = sh.draw(t, t - sh.t0);
+  svg.innerHTML = `<defs>${takeDefs()}${LOOKDEFS}</defs><g transform="translate(540,960) rotate(${rot}) scale(${zc}) translate(${-ccx},${-ccy})">${body}</g>${LOOK[sh.look] || ''}`;
   // destello blanco en cortes principales
   const fl = Math.max(0, 1 - Math.abs(t - (ls(5) + 0.5)) / 0.15);
   flash.style.opacity = fl.toFixed(3);
