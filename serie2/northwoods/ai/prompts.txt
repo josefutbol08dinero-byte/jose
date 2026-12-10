@@ -2,10 +2,10 @@ s00|secret 1962 meeting of stern American generals around a table in the Pentago
 s01|old stern American general signing a document stamped TOP SECRET with a fountain pen, close up, dark office
 s02|old yellowed typewritten government document stamped TOP SECRET lying on a wooden desk under a spotlight
 s03|young person at night reading declassified secret documents on a laptop, shocked face lit by the screen
-s04|aerial view of the Pentagon building in 1962, cloudy dramatic sky
+s04|the Pentagon building seen from above, a big five-sided grey military headquarters, single building, daytime
 s05|vintage map of Florida and Cuba with a short red arrow between them and the sea, top view
 s06|bearded revolutionary leader in green military uniform and cap with a cigar giving a fiery speech to a huge crowd with flags
-s07|American soldiers with helmets waiting on a beach next to landing boats, tense, sunset
+s07|group of cartoon American soldiers in green helmets standing on a sandy beach next to military landing boats, full scene
 s08|worried 1960s American family watching black and white television news in their living room
 s09|three scheming generals with sly evil grins leaning over a secret plan on a table
 s10|film set with a director clapperboard staging a fake explosion with actors, behind the scenes
@@ -13,13 +13,13 @@ s11|navy warship exploding at night in a tropical bay, huge orange fireball
 s12|military funeral with empty coffins covered by American flags, soldiers saluting, grey sky
 s13|1960s Miami street with palm trees and vintage cars, smoke rising from a building, people running
 s14|Washington Capitol building at night with smoke and police lights, dramatic
-s15|1960s passenger airplane flying over the blue Caribbean sea, view from the side
+s15|a 1960s white propeller passenger airliner flying in the blue sky over the Caribbean sea, no people
 s16|empty airplane cockpit with no pilot and a radio antenna and blinking remote control box, eerie
 s17|portrait of a stern old four star American general with grey crew cut, medals, serious face
 s18|general handing a red folder to a young president in a suit in the Oval Office
 s19|young president in a suit shaking his head and pushing away a document, angry, Oval Office
 s20|sad old general carrying a suitcase walking toward an airplane, rainy airport
 s21|dusty secret archive room full of stacked boxes stamped CLASSIFIED, single light bulb
-s22|1997 newspaper on a table with a huge headline about a secret military plan revealed
+s22|old newspaper lying on a wooden table, big bold headline and photos of generals, coffee cup, close up, no characters
 s23|young woman shocked reading news on her smartphone, hand over mouth
 s24|mysterious man in a dark suit in shadow pointing at the viewer, dramatic rim light
