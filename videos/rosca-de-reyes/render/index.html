@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Oswald;font-weight:700;src:url(node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c,#ov{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sub{position:absolute;left:90px;right:90px;top:300px;text-align:center;font:600 66px/1.18 Poppins;color:#fff;
+ text-shadow:0 3px 10px rgba(0,0,0,.45),0 0 2px rgba(0,0,0,.35);letter-spacing:-0.5px}
+#sub span{display:inline-block;margin:0 6px}
+.pill{position:absolute;padding:14px 34px 16px;border-radius:22px;color:#fff;font:700 54px/1 Oswald;letter-spacing:1px;
+ white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.25);transform-origin:center}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><canvas id="ov" width="1080" height="1920"></canvas>
+<div id="sub"></div><div id="pills"></div>
+<script type="module">
+await Promise.all([document.fonts.load('600 66px Poppins'),document.fonts.load('800 120px Poppins'),document.fonts.load('700 54px Oswald')]);
+try{ await import('./scene.js'); }catch(e){ window.err=String(e.stack||e); }
+</script></body></html>
