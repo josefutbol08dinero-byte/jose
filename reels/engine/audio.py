@@ -111,7 +111,7 @@ def main():
             mix += impact(d, ft + 0.25, 0.7)               # thunder body
             s0 = int((ft + 0.2) * SR); L = min(n - s0, int(3 * SR))
             if L > 0:
-                rumble = noise_layer(L / SR, rng, 0.01)[:L] * np.exp(-np.arange(L) / SR * 1.3) * 0.5
+                rumble = noise_layer((L + 2) / SR, rng, 0.01)[:L] * np.exp(-np.arange(L) / SR * 1.3) * 0.5
                 mix[s0:s0 + L] += rumble
     elif a.scene == "apocalipsis":
         mix += noise_layer(d, rng, 0.01) * 0.18 * (0.6 + 0.4 * np.sin(t * 0.7))   # low wind
