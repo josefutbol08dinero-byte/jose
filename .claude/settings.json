@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Porter_Metrics__execute_action",
+      "mcp__Porter_Metrics__read_action",
+      "Bash(curl -s --max-time 60 -o * https://mcp.portermetrics.com/creative/asset/*)"
+    ]
+  }
+}
