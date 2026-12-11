@@ -150,10 +150,12 @@ if __name__ == '__main__':
                            '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow',
                            '-crf', '16', '-pix_fmt', 'yuv420p', '-r', str(FPS), OUT], stdin=subprocess.PIPE)
     with Pool(4) as pool:
-        for k, buf in enumerate(pool.imap(render, range(N), chunksize=8)):
-            ff.stdin.write(buf)
-            if k % 300 == 0:
-                print(f'frame {k}/{N}', flush=True)
+        # por bloques para que la cola de cuadros no llene la memoria
+        for s0 in range(0, N, 64):
+            for buf in pool.map(render, range(s0, min(N, s0 + 64)), chunksize=4):
+                ff.stdin.write(buf)
+            if s0 % 640 == 0:
+                print(f'frame {s0}/{N}', flush=True)
     ff.stdin.close()
     ff.wait()
     print('listo', OUT)
