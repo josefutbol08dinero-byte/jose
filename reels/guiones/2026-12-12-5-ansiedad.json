@@ -1,0 +1,37 @@
+{
+  "scene": "noche",
+  "seed": 9.4,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "¿No puedes *dormir* pensando en todo? Mira esto."
+    },
+    {
+      "style": "body",
+      "text": "Esa preocupación que te quita el sueño, Dios ya la conoce."
+    },
+    {
+      "style": "body",
+      "text": "No tienes que cargarla sola ni solo. *Entrégasela.*"
+    },
+    {
+      "style": "verse",
+      "text": "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios",
+      "ref": "FILIPENSES 4:6",
+      "say": "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios. Filipenses, capítulo cuatro."
+    },
+    {
+      "style": "cta",
+      "text": "Escríbele a Dios tu *preocupación* aquí abajo."
+    }
+  ],
+  "caption": "Si la ansiedad no te deja dormir, este mensaje es para ti 🌙🙏 Escribe aquí abajo lo que te preocupa y oremos juntos ❤️",
+  "hashtags": [
+    "Ansiedad",
+    "Dios",
+    "Oración",
+    "Fe",
+    "Jesús",
+    "Filipenses4"
+  ]
+}

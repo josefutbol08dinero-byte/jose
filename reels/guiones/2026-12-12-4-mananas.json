@@ -1,0 +1,37 @@
+{
+  "scene": "amanecer",
+  "seed": 2.9,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Si ayer fallaste, escucha esto *antes de rendirte*."
+    },
+    {
+      "style": "body",
+      "text": "Dios no te ama con lo que sobró de ayer."
+    },
+    {
+      "style": "body",
+      "text": "Cada amanecer trae misericordia *nueva* para ti."
+    },
+    {
+      "style": "verse",
+      "text": "Nuevas son cada mañana; grande es tu fidelidad",
+      "ref": "LAMENTACIONES 3:23",
+      "say": "Nuevas son cada mañana; grande es tu fidelidad. Lamentaciones, capítulo tres."
+    },
+    {
+      "style": "cta",
+      "text": "Escribe *AMÉN* si hoy empiezas de nuevo."
+    }
+  ],
+  "caption": "Si ayer fallaste, hoy Dios te da misericordia nueva 🌅❤️ Escribe AMÉN si hoy empiezas de nuevo 🙏",
+  "hashtags": [
+    "Dios",
+    "Jesús",
+    "Fe",
+    "Esperanza",
+    "PalabraDeDios",
+    "Lamentaciones"
+  ]
+}

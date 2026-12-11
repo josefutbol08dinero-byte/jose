@@ -1,0 +1,37 @@
+{
+  "scene": "tormenta",
+  "seed": 5.1,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Caminó sobre el *agua*… hasta que miró el viento."
+    },
+    {
+      "style": "body",
+      "text": "Pedro bajó de la barca y anduvo hacia Jesús en plena tormenta."
+    },
+    {
+      "style": "body",
+      "text": "Tuvo miedo, empezó a hundirse y gritó: *¡Señor, sálvame!*"
+    },
+    {
+      "style": "verse",
+      "text": "Al momento Jesús, extendiendo la mano, asió de él",
+      "ref": "MATEO 14:31",
+      "say": "Al momento Jesús, extendiendo la mano, asió de él. Mateo, capítulo catorce."
+    },
+    {
+      "style": "cta",
+      "text": "No mires la tormenta. *Mira a Jesús.*"
+    }
+  ],
+  "caption": "Pedro caminó sobre el agua hasta que miró el viento 🌊 Pero Jesús lo sostuvo al momento 🙏 ¿Qué te está haciendo dudar hoy? Escríbelo 👇",
+  "hashtags": [
+    "Jesús",
+    "Biblia",
+    "HistoriasBíblicas",
+    "Fe",
+    "Dios",
+    "Mateo14"
+  ]
+}

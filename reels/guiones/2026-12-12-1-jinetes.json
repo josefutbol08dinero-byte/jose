@@ -1,0 +1,37 @@
+{
+  "scene": "apocalipsis",
+  "seed": 8.3,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Cuatro *jinetes* vienen. El último se llama Muerte."
+    },
+    {
+      "style": "body",
+      "text": "Un caballo blanco, uno rojo, uno negro… y uno amarillo."
+    },
+    {
+      "style": "body",
+      "text": "Juan los vio salir cuando el Cordero abrió los sellos."
+    },
+    {
+      "style": "verse",
+      "text": "El que lo montaba tenía por nombre Muerte, y el Hades le seguía",
+      "ref": "APOCALIPSIS 6:8",
+      "say": "Miré, y he aquí un caballo amarillo, y el que lo montaba tenía por nombre Muerte, y el Hades le seguía. Apocalipsis, capítulo seis."
+    },
+    {
+      "style": "cta",
+      "text": "¿Ya cabalgan los *jinetes*? Comenta."
+    }
+  ],
+  "caption": "Los cuatro jinetes del Apocalipsis: blanco, rojo, negro y amarillo 😳🐎 ¿Crees que ya están cabalgando? Te leo en los comentarios 💬",
+  "hashtags": [
+    "Apocalipsis",
+    "CuatroJinetes",
+    "Biblia",
+    "Profecías",
+    "FinDelMundo",
+    "Jesús"
+  ]
+}

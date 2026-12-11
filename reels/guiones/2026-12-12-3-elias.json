@@ -1,0 +1,37 @@
+{
+  "scene": "noche",
+  "seed": 6.6,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Dios no estaba en el *fuego*. Estaba en esto."
+    },
+    {
+      "style": "body",
+      "text": "Elías huyó al monte. Pasó un viento, un terremoto y un fuego."
+    },
+    {
+      "style": "body",
+      "text": "Pero Dios no estaba en ninguno de ellos."
+    },
+    {
+      "style": "verse",
+      "text": "Y tras el fuego un silbo apacible y delicado",
+      "ref": "1 REYES 19:12",
+      "say": "Y tras el fuego un silbo apacible y delicado. Primera de Reyes, capítulo diecinueve."
+    },
+    {
+      "style": "cta",
+      "text": "Haz silencio hoy. *Dios te está hablando.*"
+    }
+  ],
+  "caption": "Elías buscó a Dios en el viento, el terremoto y el fuego… pero Dios le habló en un susurro 🌙🙏 ¿Has sentido su voz en el silencio? Cuéntame 💬",
+  "hashtags": [
+    "Elías",
+    "Biblia",
+    "HistoriasBíblicas",
+    "Dios",
+    "Fe",
+    "Oración"
+  ]
+}
