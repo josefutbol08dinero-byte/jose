@@ -29,14 +29,12 @@
   .gold { color: #ffd37a; text-shadow: 0 0 28px rgba(255,190,80,0.75), 0 6px 26px rgba(0,0,0,0.9); }
   #ref { position: absolute; left: 0; right: 0; font-family: 'Cinzel'; font-weight: 700; font-size: 40px; letter-spacing: 6px;
     color: rgba(255,230,180,0.85); text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
-  #bar { position: absolute; left: 0; top: 0; height: 8px; background: linear-gradient(90deg, #ffcf70, #fff3d1); box-shadow: 0 0 18px rgba(255,200,100,0.8); }
 </style>
 </head>
 <body>
 <canvas id="gl" width="1080" height="1920"></canvas>
 <div id="shade"></div>
 <div id="textLayer"></div>
-<div id="bar"></div>
 
 <script id="fs" type="x-shader/x-fragment">
 precision highp float;
@@ -324,7 +322,6 @@ window.renderAt = function(t){
       w.style.filter = `blur(${(blur + out * 10).toFixed(1)}px)`;
     });
   }
-  document.getElementById('bar').style.width = (Math.min(t / SPEC.duration, 1) * 1080).toFixed(1) + 'px';
 };
 </script>
 </body>
