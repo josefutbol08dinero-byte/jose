@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fábrica de Shorts</title>
+<meta name="claude:search" content="Fábrica de videos verticales para YouTube Shorts: eliges un nicho y una voz, Claude escribe los guiones, tú los apruebas y la página anima cada video con subtítulos y lo exporta. Panel blanco y negro con acentos rojos y una vista previa de teléfono animada. También llamado generador de Shorts, editor de videos con IA o creador de contenido vertical.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=Bebas+Neue&family=Cinzel:wght@700&family=EB+Garamond:wght@600&family=Oswald:wght@500;700&family=Sora:wght@600;800&family=Space+Grotesk:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--panel:light-dark(#f5f5f5,#181818);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.02em}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);font-weight:800;cursor:pointer;border-radius:0}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.niche:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{font-size:16px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:90px}
+label{font-weight:700;display:block;margin:0 0 6px}
+header{border-top:10px solid var(--ink);border-bottom:2px solid var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.top{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:end;justify-content:space-between;padding:22px 18px 16px}
+.top p{margin:6px 0 0;color:var(--grey);max-width:60ch}
+nav{display:flex;flex-wrap:wrap;gap:0}
+nav a{display:flex;gap:8px;align-items:center;padding:10px 16px;min-height:44px;text-decoration:none;color:var(--ink);font-weight:800;border:2px solid var(--ink);margin:-1px}
+nav a b{font-size:22px;color:var(--red)}
+nav a.on{background:var(--ink);color:var(--bg)}
+nav a .n{background:var(--red);color:#fff;border-radius:20px;padding:0 8px;font-size:13px}
+main{padding:28px 0 60px}
+.view{display:none}.view.on{display:block}
+.crear{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}
+.phone{position:sticky;top:16px;background:#0e0e0e;padding:12px;border-radius:34px}
+.phone canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:24px;background:#222}
+.phone p{color:#bbb;font-size:13px;margin:10px 6px 2px;text-align:center}
+.step{border-top:2px solid var(--ink);padding:18px 0 26px}
+.step h2 span{color:var(--red);margin-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.niche{border:2px solid var(--line);background:var(--bg);padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;height:auto;font-weight:400}
+.niche canvas{width:100%;aspect-ratio:9/16;display:block}
+.niche b{font-size:15px;line-height:1.2}
+.niche small{color:var(--grey);font-size:13px;line-height:1.3}
+.niche.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.voice{border:2px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px}
+.voice.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.voice div{display:flex;gap:8px}
+.voice button{flex:1;padding:0 8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row>*{flex:1 1 180px}
+.note{color:var(--grey);font-size:14px;margin:8px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.cards{display:grid;gap:18px}
+.card{border:2px solid var(--ink);padding:16px}
+.card.descartado{opacity:.5}
+.card header{border:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink)}
+.tag.aprobado{background:var(--ink);color:var(--bg)}
+.scenes{display:grid;gap:8px;margin:10px 0}
+.scene{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.scene i{font-style:normal;font-weight:900;color:var(--red);font-size:20px;text-align:right;padding-top:8px}
+.scene textarea{min-height:60px}
+.scene small{color:var(--grey);font-size:13px;display:block;margin-top:2px}
+.vid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}
+.vid canvas{width:100%;aspect-ratio:9/16;background:#111;display:block}
+.vid video{width:100%;max-width:240px;margin-top:8px;display:block}.vid video[hidden]{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.status{font-weight:700;margin-top:10px;min-height:24px}
+.prog{height:8px;background:var(--line);margin-top:8px}.prog div{height:100%;width:0;background:var(--red)}
+.empty{border:2px dashed var(--line);padding:30px;text-align:center;color:var(--grey)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:700;max-width:92vw;z-index:9;display:none}
+.toast.on{display:block}
+.live{font-family:ui-monospace,monospace;font-size:13px;color:var(--grey);white-space:pre-wrap;max-height:120px;overflow:auto;margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:30px}
+.how div{padding:16px 16px 16px 0}
+.how b{display:block;font-size:42px;color:var(--red);line-height:1}
+@media(max-width:860px){.crear{grid-template-columns:minmax(0,1fr)}.phone{position:static;max-width:300px;margin:0 auto;order:-1}.vid{grid-template-columns:minmax(0,1fr)}.vid canvas{max-width:260px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div><h1>Fábrica de Shorts</h1><p>Elige el nicho y la voz. Claude escribe los guiones, tú los apruebas y aquí se arma cada video vertical con animación y subtítulos.</p></div>
+  <nav>
+   <a href="#crear" data-v="crear"><b>1</b>Crear</a>
+   <a href="#guiones" data-v="guiones"><b>2</b>Aprobar guiones <span class="n" id="nG" hidden></span></a>
+   <a href="#videos" data-v="videos"><b>3</b>Videos <span class="n" id="nV" hidden></span></a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="view" id="v-crear">
+  <div class="crear">
+   <div>
+    <div class="step"><h2><span>1</span>Nicho y estilo</h2><div class="grid" id="niches"></div></div>
+    <div class="step"><h2><span>2</span>Voz</h2>
+     <div class="voices" id="voices"></div>
+     <div class="row" style="margin-top:12px"><div><label for="rate">Velocidad de la voz: <span id="rateV">1.0</span></label><input id="rate" type="range" min="0.8" max="1.3" step="0.05" value="1" style="padding:0;border:0"></div></div>
+     <p class="note">La voz de Claude se oye en la vista previa. Para que la voz quede dentro del archivo final, en el paso 3 subes el audio (por ejemplo, generado en fish.audio con el guion que copias aquí).</p>
+    </div>
+    <div class="step"><h2><span>3</span>Temas</h2>
+     <label for="topics">Un tema por línea (hasta 10). Si lo dejas vacío, Claude elige los temas.</label>
+     <textarea id="topics" rows="6" placeholder="Ejemplo: El número que Dios repite"></textarea>
+     <div class="row" style="margin-top:12px">
+      <div><label for="count">Cuántos videos si Claude elige</label><select id="count"></select></div>
+      <div><button id="suggest" style="width:100%">Sugerir 10 temas</button></div>
+     </div>
+     <div class="bar"><button class="main" id="gen">Escribir guiones con Claude</button><span id="genMsg" class="note" style="margin:0"></span></div>
+     <div class="live" id="live"></div>
+    </div>
+   </div>
+   <div class="phone"><canvas id="demo" width="540" height="960"></canvas><p id="demoCap"></p></div>
+  </div>
+  <div class="how">
+   <div><b>1</b>Elige nicho, voz y temas. Claude escribe un guion por tema.</div>
+   <div><b>2</b>Lee cada guion: apruébalo, edítalo, pide cambios o descártalo.</div>
+   <div><b>3</b>Mira el video con voz, sube el audio final y exporta el archivo vertical 1080×1920.</div>
+  </div>
+ </section>
+
+ <section class="view" id="v-guiones">
+  <div class="bar"><h2 style="margin:0;flex:1">Guiones por aprobar</h2><button id="approveAll">Aprobar todos</button></div>
+  <div class="cards" id="scripts"></div>
+ </section>
+
+ <section class="view" id="v-videos">
+  <div class="bar"><h2 style="margin:0;flex:1">Videos aprobados</h2><button id="exportAll" class="main">Exportar todos</button></div>
+  <p class="note" style="margin-bottom:16px">Exportar graba el video en tiempo real (unos 40 segundos cada uno): deja esta pestaña abierta y visible mientras se graba.</p>
+  <div class="cards" id="videos"></div>
+ </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const W=1080,H=1920;
+const ST={
+ explicador:{name:'Curiosidades',desc:'Preguntas que todos se hacen, respondidas en 45 s.',bg:'#102a43',ink:'#ffffff',accent:'#ffd23f',on:'#102a43',line:'rgba(255,255,255,.07)',df:'Archivo',dw:900,bf:'Archivo',bw:600,upper:false,pattern:'grid',
+  guide:'Tono curioso y claro. Abre con una pregunta intrigante. Explica con analogías simples y un dato sorprendente por escena.',
+  demo:[{text:'¿Por qué el cielo es azul y no violeta?',block:{type:'hook',title:'¿Por qué el cielo es azul?',body:'Y no violeta'}},{text:'La luz del sol choca con el aire y el azul rebota mucho más',block:{type:'fact',title:'Dato',body:'El azul rebota más en el aire'}},{text:'Síguenos para más curiosidades',block:{type:'cta',title:'¿Sabías esto?',body:'Síguenos'}}]},
+ finanzas:{name:'Finanzas personales',desc:'Dinero práctico con cifras y ejemplos reales.',bg:'#0b1f17',ink:'#eafff4',accent:'#2ee89a',on:'#0b1f17',line:'rgba(46,232,154,.10)',glow:'rgba(46,232,154,.22)',df:'Space Grotesk',dw:700,bf:'Space Grotesk',bw:500,upper:false,pattern:'glow',
+  guide:'Dinero personal práctico: cifras concretas, ejemplos con montos, ahorro y deudas. Nada de promesas de riqueza rápida ni consejos de inversión específicos.',
+  demo:[{text:'Si ahorras cien al mes durante diez años, esto es lo que pasa',block:{type:'hook',title:'100 al mes por 10 años'}},{text:'Con interés compuesto podrías tener más de dieciséis mil',block:{type:'counter',value:'16.400',body:'con 7% anual'}},{text:'Guarda este video y empieza hoy',block:{type:'cta',title:'Empieza hoy',body:'Guarda este video'}}]},
+ mentalidad:{name:'Mentalidad y disciplina',desc:'Frases potentes, ritmo de discurso.',bg:'#111111',ink:'#f5f5f5',accent:'#ff4d2e',on:'#111111',line:'rgba(255,255,255,.05)',df:'Bebas Neue',dw:400,bf:'Archivo',bw:600,upper:true,pattern:'rays',
+  guide:'Frases cortas y potentes en segunda persona, ritmo de discurso motivacional, ejemplos de disciplina diaria, cierre con un reto concreto.',
+  demo:[{text:'Nadie va a venir a salvarte',block:{type:'hook',title:'Nadie va a venir a salvarte'}},{text:'La disciplina es hacerlo aunque no tengas ganas',block:{type:'quote',body:'Hazlo aunque no tengas ganas',title:'Disciplina'}},{text:'Empieza hoy, no mañana',block:{type:'cta',title:'Empieza hoy',body:'Sígueme'}}]},
+ ranking:{name:'Top 5 y rankings',desc:'Cuenta regresiva del 5 al 1.',bg:'#ffd400',ink:'#111111',accent:'#e10600',on:'#ffffff',line:'rgba(0,0,0,.06)',df:'Anton',dw:400,bf:'Archivo',bw:800,upper:true,pattern:'stripes',
+  guide:'Top 5 en cuenta regresiva del 5 al 1: una escena por puesto, el número 1 es el más impactante. Usa counter para el número del puesto.',
+  demo:[{text:'Los cinco animales más rápidos del planeta',block:{type:'hook',title:'Top 5 animales más rápidos'}},{text:'Número uno, el halcón peregrino, a más de trescientos kilómetros por hora',block:{type:'counter',value:'#1',body:'Halcón peregrino'}},{text:'¿Cuál te sorprendió más?',block:{type:'cta',title:'¿Cuál te sorprendió?',body:'Comenta'}}]},
+ misterio:{name:'Misterio y casos reales',desc:'Suspenso, casos sin resolver.',bg:'#07090f',ink:'#e8e6df',accent:'#c8102e',on:'#ffffff',line:'rgba(255,255,255,.6)',df:'Special Elite',dw:400,bf:'Special Elite',bw:400,upper:false,pattern:'stars',
+  guide:'Narración de suspenso sobre casos reales sin resolver o fenómenos inexplicables documentados. Frases cortas, tensión creciente, cierre con pregunta abierta. No inventes hechos.',
+  demo:[{text:'En 1947 algo cayó en el desierto de Nuevo México',block:{type:'hook',title:'Roswell, 1947'}},{text:'El ejército dijo primero que era un disco volador',block:{type:'fact',title:'8 de julio',body:'El comunicado decía disco volador'}},{text:'¿Qué crees que cayó?',block:{type:'cta',title:'¿Qué cayó realmente?',body:'Comenta'}}]},
+ tecnologia:{name:'Tecnología e IA',desc:'Novedades y trucos útiles explicados fácil.',bg:'#0a0f24',ink:'#ffffff',accent:'#4cc9ff',on:'#0a0f24',line:'rgba(76,201,255,.08)',df:'Sora',dw:800,bf:'Sora',bw:600,upper:false,pattern:'particles',
+  guide:'Tecnología e inteligencia artificial explicada para personas no técnicas: novedades, trucos útiles del celular y la computadora, tono entusiasta.',
+  demo:[{text:'Tres trucos del celular que nadie te enseñó',block:{type:'hook',title:'3 trucos del celular'}},{text:'Copia texto de una foto, escanea documentos y traduce con la cámara',block:{type:'list',title:'Trucos',items:['Copiar texto de fotos','Escanear documentos','Traducir con la cámara']}},{text:'Sígueme para más trucos',block:{type:'cta',title:'Más trucos',body:'Sígueme'}}]},
+ historia:{name:'Historia y geopolítica',desc:'Fechas, mapas y consecuencias.',bg:'#efe4cf',ink:'#2a1d12',accent:'#a4161a',on:'#efe4cf',line:'rgba(42,29,18,.08)',df:'Oswald',dw:700,bf:'Oswald',bw:500,upper:true,pattern:'paper',
+  guide:'Historia y geopolítica con fechas y lugares precisos: causa, conflicto y consecuencia. Datos verificables, tono de documental.',
+  demo:[{text:'Por qué Rusia vendió Alaska por tan poco',block:{type:'hook',title:'¿Por qué Rusia vendió Alaska?'}},{text:'En 1867 Estados Unidos pagó siete millones doscientos mil dólares',block:{type:'counter',value:'7,2 millones',body:'dólares en 1867'}},{text:'Sígueme para más historia',block:{type:'cta',title:'Más historia',body:'Sígueme'}}]},
+ biblia:{name:'Historias bíblicas y fe',desc:'Versículos, personajes y mensajes de esperanza.',bg:'#1c1206',ink:'#fff6e0',accent:'#f2c14e',on:'#1c1206',line:'rgba(242,193,78,.08)',df:'Cinzel',dw:700,bf:'EB Garamond',bw:600,upper:false,pattern:'rays',
+  guide:'Historias, personajes y versículos de la Biblia (Reina-Valera 1960) con mensaje de esperanza. Cita libro, capítulo y versículo exactos y no inventes citas. Tono cálido y reverente. Cierre con una reflexión o bendición y una invitación a seguir el canal.',
+  demo:[{text:'Hay un número que Dios repite en toda la Biblia',block:{type:'hook',title:'El número que Dios repite'}},{text:'Cuarenta días de lluvia, cuarenta años en el desierto, cuarenta días de ayuno',block:{type:'counter',value:'40',body:'días, años, pruebas'}},{text:'Tu prueba también tiene final',block:{type:'quote',body:'Tu prueba también tiene final',title:'Mateo 4:2'}}]}
+};
+const VOICES=[['rounded','Cálida','Narración cercana'],['buttery','Suave','Historias y fe'],['glassy','Clara','Datos y explicaciones'],['airy','Ligera','Ritmo ágil']];
+const TYPES={hook:'Gancho',fact:'Dato',list:'Lista',counter:'Cifra',quote:'Cita',versus:'Comparación',cta:'Cierre'};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const rng=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const words=t=>String(t||'').split(/\s+/).filter(Boolean);
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
+
+/* ---------- estado ---------- */
+const S={niche:'explicador',voice:'rounded',rate:1,scripts:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('fabrica-shorts-v1')||'{}'))}catch(e){}
+if(!ST[S.niche])S.niche='explicador';
+function save(){try{localStorage.setItem('fabrica-shorts-v1',JSON.stringify(S))}catch(e){}counts()}
+const audios={};
+
+/* ---------- dibujo ---------- */
+const fnt=(st,k,s)=>(k==='d'?st.dw:st.bw)+' '+Math.round(s)+'px "'+(k==='d'?st.df:st.bf)+'", Archivo, sans-serif';
+const up=(st,s)=>st.upper?String(s).toUpperCase():String(s);
+function wrap(c,text,maxW){const L=[];let cur='';for(const w of words(text)){const t=cur?cur+' '+w:w;if(!cur||c.measureText(t).width<=maxW)cur=t;else{L.push(cur);cur=w}}if(cur)L.push(cur);return L}
+function fit(c,text,st,k,maxW,maxH,max,min,lh){for(let s=max;s>=min;s-=4){c.font=fnt(st,k,s);const L=wrap(c,text,maxW);if(L.length*s*lh<=maxH&&L.every(l=>c.measureText(l).width<=maxW))return{s,L,h:L.length*s*lh}}c.font=fnt(st,k,min);const L=wrap(c,text,maxW);return{s:min,L,h:L.length*min*lh}}
+function lines(c,f,x,y,lh){f.L.forEach((l,i)=>c.fillText(l,x,y+i*f.s*lh))}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+
+function drawBg(c,st,t){
+ c.fillStyle=st.bg;c.fillRect(0,0,W,H);c.save();const p=st.pattern;
+ if(p==='grid'){c.strokeStyle=st.line;c.lineWidth=3;const o=(t*30)%90;c.beginPath();for(let x=o-90;x<W+90;x+=90){c.moveTo(x,0);c.lineTo(x,H)}for(let y=o-90;y<H+90;y+=90){c.moveTo(0,y);c.lineTo(W,y)}c.stroke()}
+ if(p==='glow'){const g=c.createRadialGradient(W/2+Math.sin(t*.6)*300,760+Math.cos(t*.5)*220,0,W/2,760,1000);g.addColorStop(0,st.glow);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);c.strokeStyle=st.line;c.lineWidth=2;c.beginPath();for(let y=0;y<H;y+=120){c.moveTo(0,y);c.lineTo(W,y)}c.stroke()}
+ if(p==='rays'){c.translate(W/2,-260);c.rotate(t*.04);c.fillStyle=st.biblia?'rgba(242,193,78,.07)':st.line;for(let i=0;i<20;i++){c.rotate(Math.PI/10);c.beginPath();c.moveTo(0,0);c.lineTo(-90,2800);c.lineTo(90,2800);c.fill()}}
+ if(p==='stripes'){c.fillStyle=st.line;const o=(t*60)%160;for(let x=-H+o;x<W+H;x+=160){c.beginPath();c.moveTo(x,0);c.lineTo(x+70,0);c.lineTo(x+70-H,H);c.lineTo(x-H,H);c.fill()}}
+ if(p==='stars'){for(let i=0;i<140;i++){c.globalAlpha=.12+.5*(.5+.5*Math.sin(t*1.7+i*3.1))*rng(i+40);c.fillStyle='#fff';c.beginPath();c.arc(rng(i)*W,rng(i+500)*H,1.5+rng(i+9)*3,0,7);c.fill()}c.globalAlpha=1;const g=c.createRadialGradient(W/2+Math.sin(t*.3)*260,1300,0,W/2,1300,900);g.addColorStop(0,'rgba(200,16,46,.16)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+ if(p==='particles'){c.fillStyle=st.accent;for(let i=0;i<70;i++){let y=(rng(i+99)*H-t*(30+rng(i+7)*80))%H;if(y<0)y+=H;c.globalAlpha=.15+.5*rng(i+3);c.beginPath();c.arc(rng(i)*W,y,2+rng(i+5)*6,0,7);c.fill()}c.globalAlpha=1;c.strokeStyle=st.line;c.lineWidth=2;c.beginPath();for(let x=0;x<W;x+=120){c.moveTo(x,0);c.lineTo(x,H)}c.stroke()}
+ if(p==='paper'){c.strokeStyle=st.line;c.lineWidth=2;for(let i=0;i<9;i++){c.beginPath();c.arc(W/2,980,180+i*130+Math.sin(t*.4)*10,0,7);c.stroke()}c.fillStyle='rgba(42,29,18,.05)';for(let i=0;i<260;i++)c.fillRect(rng(i)*W,rng(i+300)*H,2+rng(i+1)*30,2)}
+ c.restore();
+ const v=c.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,p==='paper'||p==='stripes'?'rgba(0,0,0,.12)':'rgba(0,0,0,.45)');c.fillStyle=v;c.fillRect(0,0,W,H);
+}
+
+const X0=90,Y0=250,BW=900,BH=980;
+function countUp(v,p){const m=String(v).match(/\d[\d.,]*/);if(!m)return v;const raw=m[0];const dec=/,\d{1,2}$/.test(raw)?raw.split(',')[1].length:0;const n=parseFloat(raw.replace(/\./g,'').replace(',','.'));if(!isFinite(n))return v;const cur=n*p;const s=dec?cur.toFixed(dec).replace('.',','):Math.round(cur).toLocaleString('es-ES').replace(/ /g,'.');return String(v).replace(raw,p>=1?raw:s)}
+function drawBlock(c,st,b,lt){
+ b=b||{};const e=ease(lt/.45);c.save();c.globalAlpha=e;c.translate(0,(1-e)*80);c.textBaseline='top';c.textAlign='center';
+ const T=b.type,cx=W/2;
+ if(T==='list'){let y=Y0;if(b.title){const f=fit(c,up(st,b.title),st,'d',BW,240,110,52,1.05);c.fillStyle=st.accent;lines(c,f,cx,y,1.05);y+=f.h+50}
+  const it=(b.items||[]).slice(0,5),rh=Math.min(190,(Y0+BH-y)/Math.max(1,it.length));
+  it.forEach((t,i)=>{const ie=ease((lt-.3-i*.35)/.4);if(ie<=0)return;c.save();c.globalAlpha=e*ie;c.translate((1-ie)*-90,0);const cy=y+i*rh;c.fillStyle=st.accent;c.beginPath();c.arc(X0+48,cy+rh/2-8,44,0,7);c.fill();c.fillStyle=st.on;c.font=fnt(st,'d',52);c.textAlign='center';c.textBaseline='middle';c.fillText(String(i+1),X0+48,cy+rh/2-6);c.textBaseline='top';c.textAlign='left';c.fillStyle=st.ink;const f=fit(c,up(st,t),st,'b',BW-140,rh-24,72,34,1.08);lines(c,f,X0+130,cy+rh/2-8-f.h/2,1.08);c.restore()})}
+ else if(T==='counter'){const p=ease((lt-.1)/1.2);const val=countUp(up(st,b.value||''),p);const f=fit(c,val,st,'d',BW,520,340,90,1);c.fillStyle=st.accent;const y=Y0+120;lines(c,f,cx,y,1);if(b.body){c.fillStyle=st.ink;const g=fit(c,up(st,b.body),st,'b',BW,300,84,40,1.12);lines(c,g,cx,y+f.h+50,1.12)}}
+ else if(T==='quote'){c.fillStyle=st.accent;c.font=fnt(st,'d',300);c.fillText('“',cx,Y0-40);c.fillStyle=st.ink;const f=fit(c,b.body||'',st,'d',BW-40,560,110,48,1.15);const y=Y0+230;lines(c,f,cx,y,1.15);if(b.title){c.fillStyle=st.accent;c.font=fnt(st,'b',54);c.fillText('— '+b.title,cx,y+f.h+50)}}
+ else if(T==='versus'){let y=Y0;if(b.title){const f=fit(c,up(st,b.title),st,'d',BW,220,100,48,1.05);c.fillStyle=st.ink;lines(c,f,cx,y,1.05);y+=f.h+60}const bw=410,bh=Math.min(560,Y0+BH-y);[[b.left,X0,-1],[b.right,X0+BW-bw,1]].forEach(([t,x,d],i)=>{const ie=ease((lt-.2-i*.25)/.4);c.save();c.globalAlpha=e*ie;c.translate(d*(1-ie)*120,0);c.fillStyle=i?st.accent:'rgba(255,255,255,.12)';if(i===0){c.strokeStyle=st.ink;c.lineWidth=6;rr(c,x,y,bw,bh,28);c.stroke()}else{rr(c,x,y,bw,bh,28);c.fill()}c.fillStyle=i?st.on:st.ink;const f=fit(c,up(st,t||''),st,'d',bw-60,bh-60,96,40,1.08);lines(c,f,x+bw/2,y+bh/2-f.h/2,1.08);c.restore()});c.fillStyle=st.ink;c.beginPath();c.arc(cx,y+bh/2,70,0,7);c.fill();c.fillStyle=st.bg;c.font=fnt(st,'d',64);c.textBaseline='middle';c.fillText('VS',cx,y+bh/2+2)}
+ else if(T==='fact'){let y=Y0+80;if(b.title){c.font=fnt(st,'b',50);const w=c.measureText(up(st,b.title)).width+70;c.fillStyle=st.accent;rr(c,cx-w/2,y,w,90,45);c.fill();c.fillStyle=st.on;c.fillText(up(st,b.title),cx,y+18);y+=150}c.fillStyle=st.ink;const f=fit(c,up(st,b.body||''),st,'d',BW,700,150,56,1.08);lines(c,f,cx,y,1.08)}
+ else if(T==='cta'){const f=fit(c,up(st,b.title||''),st,'d',BW,520,170,64,1.05);const y=Y0+120;c.fillStyle=st.ink;lines(c,f,cx,y,1.05);if(b.body){const s=1+.05*Math.sin(lt*5);c.font=fnt(st,'b',60);const w=c.measureText(up(st,b.body)).width+120;c.save();c.translate(cx,y+f.h+140);c.scale(s,s);c.fillStyle=st.accent;rr(c,-w/2,-60,w,120,60);c.fill();c.fillStyle=st.on;c.textBaseline='middle';c.fillText(up(st,b.body),0,2);c.restore()}}
+ else {const f=fit(c,up(st,b.title||b.body||''),st,'d',BW,640,190,64,1.04);const y=Y0+Math.max(40,(BH-f.h)/2-120);c.fillStyle=st.ink;lines(c,f,cx,y,1.04);c.fillStyle=st.accent;const lw=ease((lt-.25)/.6)*360;c.fillRect(cx-lw/2,y+f.h+30,lw,16);if(b.title&&b.body){const g=fit(c,up(st,b.body),st,'b',BW,200,80,40,1.1);lines(c,g,cx,y+f.h+80,1.1)}}
+ c.restore();
+}
+function drawCaps(c,st,text,lt,dur){
+ const ws=words(text);if(!ws.length)return;const wt=ws.map(w=>w.length+2),tot=wt.reduce((a,b)=>a+b,0);
+ const fr=clamp(lt/(dur*.95));let acc=0,idx=ws.length-1;for(let i=0;i<ws.length;i++){acc+=wt[i];if(acc/tot>=fr){idx=i;break}}
+ const g=Math.floor(idx/3),grp=ws.slice(g*3,g*3+3);let gs=0;for(let i=0;i<g*3;i++)gs+=wt[i];const gt=gs/tot*dur*.95;
+ const sc=1+.14*(1-ease((lt-gt)/.15));let size=96;c.font=fnt(st,'d',size);const sp=24;const m=()=>grp.reduce((a,w)=>a+c.measureText(up(st,w)).width,0)+sp*(grp.length-1);while(m()>W-120&&size>44){size-=4;c.font=fnt(st,'d',size)}
+ const tw=m();c.save();c.translate(W/2,1450);c.scale(sc,sc);c.textBaseline='middle';c.textAlign='left';c.lineJoin='round';let x=-tw/2;
+ grp.forEach((w,j)=>{const u=up(st,w);c.lineWidth=16;c.strokeStyle='rgba(0,0,0,.9)';c.strokeText(u,x,0);c.fillStyle=g*3+j===idx?st.accent==='#111111'?'#ffd400':st.accent:'#ffffff';if(st.pattern==='stripes'&&g*3+j===idx)c.fillStyle='#ffd400';c.fillText(u,x,0);x+=c.measureText(u).width+sp});c.restore();
+}
+function timeline(sc,total){const ws=sc.scenes.map(s=>Math.max(2,words(s.text).length));let d;if(total){const sum=ws.reduce((a,b)=>a+b,0);d=ws.map(w=>total*w/sum)}else d=ws.map(w=>w/2.6+.5);let t=0;const tl=d.map(x=>{const o={start:t,dur:x};t+=x;return o});return{tl,total:t}}
+function frame(c,sc,T,t,i){const st=ST[sc.niche]||ST.explicador;if(i==null){i=T.tl.findIndex(x=>t<x.start+x.dur);if(i<0)i=T.tl.length-1}const x=T.tl[i],lt=Math.max(0,t-x.start),s=sc.scenes[i];drawBg(c,st,t);drawBlock(c,st,s.block||{type:'hook',title:s.text},lt);drawCaps(c,st,s.text,lt,x.dur);c.fillStyle=st.accent;c.fillRect(0,0,W*clamp(t/T.total),12)}
+function ctxFor(cv){const c=cv.getContext('2d');const k=cv.width/W;c.setTransform(k,0,0,k,0,0);return c}
+
+/* ---------- Claude ---------- */
+let sampleP=null;const getSample=()=>sampleP||(sampleP=window.claude?claude.use('sample'):Promise.resolve(null));
+function parseJSON(t){t=String(t).replace(/```(json)?/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))}
+async function ask(prompt,onText){const s=await getSample();if(!s)throw{message:'Esta vista no permite pedirle a Claude. Abre la página en claude.ai con tu cuenta.'};const r=await s(prompt,{modelTier:'default',onText});return parseJSON(r.text)}
+const errMsg=e=>e&&e.code==='rate_limited'?'Claude está ocupado: espera un minuto y vuelve a intentar.':e&&e.code==='not_granted'?'No diste permiso para usar Claude en esta página.':(e&&e.message)||'Algo falló. Intenta otra vez.';
+const RULES=`Reglas:
+- 6 a 8 escenas por guion, entre 35 y 50 segundos en total. Escena 1 = gancho que obliga a seguir viendo (máximo 12 palabras). Última escena = cierre que invita a seguir el canal.
+- "text" es lo que dice la voz: 8 a 22 palabras, frases naturales para leer en voz alta, sin emojis, sin símbolos, números escritos como se leen si son cortos.
+- "block" es lo que se ve en pantalla, con textos muy cortos que apoyan la frase. Tipos: hook {title, body opcional}, fact {title: etiqueta de 1 a 3 palabras, body: máximo 12 palabras}, list {title, items: 3 a 5 elementos de 1 a 4 palabras}, counter {value: cifra corta como "40", "73%" o "1.200 millones", body: qué mide}, quote {body: cita, title: autor o referencia}, versus {title, left, right}, cta {title, body}.
+- Varía los tipos. Solo datos verdaderos; si no estás seguro de una cifra o cita, no la uses.
+- title: título de YouTube con gancho (máximo 70 caracteres). description: 2 frases. hashtags: 5, sin espacios, empezando por #, incluye #shorts.`;
+const SHAPE='{"title":"","description":"","hashtags":["#shorts"],"scenes":[{"text":"","block":{"type":"hook","title":""}}]}';
+function clean(x,niche){const sc=(x.scenes||[]).filter(s=>s&&s.text).map(s=>({text:String(s.text),block:Object.assign({type:'hook'},s.block||{})}));return{id:Math.random().toString(36).slice(2,9),niche,voice:S.voice,rate:S.rate,status:'pendiente',title:String(x.title||'Sin título'),description:String(x.description||''),hashtags:(x.hashtags||[]).map(String),scenes:sc}}
+
+async function generate(){
+ const st=ST[S.niche],topics=$('#topics').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,10);
+ const n=topics.length||+$('#count').value;const btn=$('#gen');btn.disabled=true;let done=0;const made=[];
+ try{for(let k=0;k<n;k+=3){
+  const part=topics.slice(k,k+3),m=topics.length?part.length:Math.min(3,n-k);
+  $('#genMsg').textContent=`Escribiendo guiones ${k+1} a ${k+m} de ${n}…`;
+  const p=`Eres guionista experto de YouTube Shorts en español latino (video vertical).
+Nicho: ${st.name}. Guía de estilo: ${st.guide}
+${part.length?'Escribe un guion por cada tema:\n'+part.map((t,i)=>`${i+1}. ${t}`).join('\n'):`Elige ${m} temas distintos, concretos y con potencial viral para este nicho y escribe un guion por cada uno.${made.length?' No repitas estos: '+made.join('; '):''}`}
+${RULES}
+Responde SOLO con JSON válido, sin texto extra: {"scripts":[${SHAPE}]}`;
+  const r=await ask(p,({text})=>{$('#live').textContent=text.slice(-400)});
+  for(const x of r.scripts||[]){const s=clean(x,S.niche);if(s.scenes.length){S.scripts.unshift(s);made.push(s.title);done++}}
+  save();renderScripts();}
+  $('#live').textContent='';$('#genMsg').textContent=`Listo: ${done} guiones.`;toast(`${done} guiones listos para aprobar`);location.hash='guiones';
+ }catch(e){$('#genMsg').textContent=errMsg(e);if(done)renderScripts()}finally{btn.disabled=false}
+}
+async function suggest(){const b=$('#suggest');b.disabled=true;b.textContent='Pensando…';try{const r=await ask(`Dame 10 temas concretos y con potencial viral para YouTube Shorts en español del nicho "${ST[S.niche].name}" (${ST[S.niche].guide}). Cada tema en máximo 9 palabras. Responde SOLO JSON: {"topics":[""]}`);$('#topics').value=(r.topics||[]).join('\n')}catch(e){toast(errMsg(e))}finally{b.disabled=false;b.textContent='Sugerir 10 temas'}}
+async function rewrite(id,comment,btn){const s=S.scripts.find(x=>x.id===id);if(!s)return;btn.disabled=true;btn.textContent='Reescribiendo…';try{const st=ST[s.niche];const r=await ask(`Eres guionista de YouTube Shorts en español latino. Nicho: ${st.name}. Guía: ${st.guide}
+Reescribe este guion aplicando este pedido: "${comment||'hazlo más impactante'}".
+Guion actual: ${JSON.stringify({title:s.title,description:s.description,hashtags:s.hashtags,scenes:s.scenes})}
+${RULES}
+Responde SOLO con JSON válido con esta forma: ${SHAPE}`);const n=clean(r,s.niche);Object.assign(s,{title:n.title,description:n.description,hashtags:n.hashtags,scenes:n.scenes,status:'pendiente'});save();renderScripts();toast('Guion reescrito')}catch(e){toast(errMsg(e));btn.disabled=false;btn.textContent='Reescribir'}}
+
+/* ---------- voz ---------- */
+let ttsP=null;const getTts=()=>ttsP||(ttsP=window.claude?claude.use('tts'):Promise.resolve(null));
+const TH={line:null,pos:null};let ttsBound=false;
+async function tts(){const t=await getTts();if(t&&!ttsBound){ttsBound=true;try{t.onLine(e=>TH.line&&TH.line(e));t.onPosition(e=>TH.pos&&TH.pos(e))}catch(e){}}return t}
+async function sayDemo(v,btn){const t=await tts();if(!t){toast('La voz de Claude no está disponible en esta vista.');return}btn.textContent='Sonando…';try{await t.speak('Hola. Esta es la voz para tus videos de '+ST[S.niche].name.toLowerCase()+'. '+ST[S.niche].demo[0].text,{voice:v,rate:S.rate,language:'es'})}catch(e){if(e&&e.code!=='viewer_stopped'&&e.code!=='interrupted')toast(errMsg(e))}finally{btn.textContent='Escuchar'}}
+
+/* ---------- reproductor ---------- */
+let P=null;function stopP(){if(P){P.stop();P=null}}
+async function playVoice(cv,s,btn){
+ if(P&&P.id===s.id){stopP();return}stopP();const c=ctxFor(cv),T=timeline(s);let idx=0,at=performance.now(),pos=null,raf,live=true;
+ const t=await tts();btn.textContent='Detener';
+ const loop=()=>{if(!live)return;const x=T.tl[idx];const el=pos!=null?pos/1000:(performance.now()-at)/1000;frame(c,s,T,x.start+Math.min(el,x.dur-.02),idx);raf=requestAnimationFrame(loop)};
+ const end=()=>{live=false;cancelAnimationFrame(raf);btn.textContent='Ver con voz';TH.line=TH.pos=null;frame(c,s,T,.8,0)};
+ P={id:s.id,stop:()=>{end();t&&t.stop&&t.stop()}};
+ if(!t){toast('Sin voz en esta vista: se muestra en silencio.');const t0=performance.now();P.stop=end;const sl=()=>{if(!live)return;const el=(performance.now()-t0)/1000;if(el>=T.total)return end();frame(c,s,T,el);raf=requestAnimationFrame(sl)};sl();return}
+ TH.line=({id})=>{idx=clamp(+id||0,0,T.tl.length-1);at=performance.now();pos=null};TH.pos=({ms})=>{pos=ms};loop();
+ try{await t.speak(s.scenes.map((x,i)=>({text:x.text,voice:s.voice,id:String(i),language:'es',rate:s.rate||1})))}catch(e){if(e&&e.code&&!/stop|interrupt/.test(e.code))toast(errMsg(e))}
+ if(P&&P.id===s.id){end();P=null}
+}
+
+/* ---------- exportar ---------- */
+function mime(){const l=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];return window.MediaRecorder?l.find(m=>MediaRecorder.isTypeSupported(m)):null}
+const slug=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'short';
+async function exportVideo(s,ui){
+ stopP();const mt=mime();if(!mt||!HTMLCanvasElement.prototype.captureStream){ui.status.textContent='Este navegador no puede grabar video. Usa Chrome o Edge en computadora.';return false}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ let audio=null,ac=null,T;const f=audios[s.id];
+ if(f){audio=new Audio(URL.createObjectURL(f));await new Promise((ok,ko)=>{audio.onloadedmetadata=ok;audio.onerror=()=>ko(new Error('No se pudo leer el audio'))});T=timeline(s,audio.duration)}else T=timeline(s);
+ const stream=cv.captureStream(30);
+ if(audio){ac=new AudioContext();const src=ac.createMediaElementSource(audio),dst=ac.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}
+ const rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:8e6});const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ const stopped=new Promise(ok=>rec.onstop=ok);frame(c,s,T,0);rec.start(500);
+ const t0=performance.now();if(audio){await ac.resume();await audio.play()}
+ await new Promise(ok=>{const tick=()=>{const t=audio?audio.currentTime:(performance.now()-t0)/1000;if(t>=T.total-.02||(audio&&audio.ended))return ok();frame(c,s,T,t);ui.bar.style.width=(t/T.total*100)+'%';ui.status.textContent=`Grabando… ${Math.round(t)} de ${Math.round(T.total)} s`;requestAnimationFrame(tick)};tick()});
+ frame(c,s,T,T.total-.01);await new Promise(r=>setTimeout(r,300));rec.stop();await stopped;stream.getTracks().forEach(t=>t.stop());ac&&ac.close();
+ const ext=mt.startsWith('video/mp4')?'mp4':'webm',blob=new Blob(chunks,{type:mt.split(';')[0]});
+ ui.bar.style.width='100%';ui.video.src=URL.createObjectURL(blob);ui.video.hidden=false;
+ const name=slug(s.title)+'.'+ext;s.exported=true;save();
+ try{const dl=await (window.claude?claude.use('downloads'):null);if(!dl){ui.status.textContent='Video listo abajo. Esta vista no permite descargar archivos: ábrela en claude.ai con tu cuenta.';return true}
+  await dl.save({filename:name,data:blob});ui.status.textContent='Guardado: '+name+(f?'':' (sin voz: sube el audio para incluirla)')}catch(e){ui.status.textContent='No se guardó el archivo ('+((e&&e.code)||'cancelado')+'). El video está abajo.'}
+ return true;
+}
+
+/* ---------- vistas ---------- */
+function counts(){const g=S.scripts.filter(s=>s.status==='pendiente').length,v=S.scripts.filter(s=>s.status==='aprobado').length;$('#nG').hidden=!g;$('#nG').textContent=g;$('#nV').hidden=!v;$('#nV').textContent=v}
+function renderNiches(){$('#niches').innerHTML=Object.entries(ST).map(([k,st])=>`<button class="niche${k===S.niche?' on':''}" data-k="${k}" aria-pressed="${k===S.niche}"><canvas width="216" height="384"></canvas><b>${esc(st.name)}</b><small>${esc(st.desc)}</small></button>`).join('');
+ document.querySelectorAll('.niche').forEach(b=>{const k=b.dataset.k,sc={niche:k,scenes:ST[k].demo};const T=timeline(sc);frame(ctxFor(b.querySelector('canvas')),sc,T,T.tl[0].start+1.1,0)})}
+function renderVoices(){$('#voices').innerHTML=VOICES.map(([v,n,d])=>`<div class="voice${v===S.voice?' on':''}"><b>${n}</b><small class="note" style="margin:0">${d}</small><div><button data-say="${v}">Escuchar</button><button data-pick="${v}" class="${v===S.voice?'main':''}">${v===S.voice?'Elegida':'Elegir'}</button></div></div>`).join('')}
+let demoRaf;function runDemo(){cancelAnimationFrame(demoRaf);const sc={niche:S.niche,scenes:ST[S.niche].demo},T=timeline(sc),c=ctxFor($('#demo')),t0=performance.now();$('#demoCap').textContent='Vista previa: '+ST[S.niche].name;const f=()=>{frame(c,sc,T,((performance.now()-t0)/1000)%T.total);demoRaf=requestAnimationFrame(f)};f()}
+
+function renderScripts(){
+ const L=S.scripts.filter(s=>s.status!=='aprobado');counts();
+ $('#scripts').innerHTML=L.length?L.map(s=>`<article class="card ${s.status}" data-id="${s.id}"><header><div><span class="tag">${esc(ST[s.niche]?.name)}</span> <span class="tag ${s.status}">${s.status}</span></div><div class="acts" style="margin:0"><button class="main" data-a="approve">Aprobar</button><button data-a="discard">${s.status==='descartado'?'Recuperar':'Descartar'}</button><button data-a="del">Borrar</button></div></header>
+ <label>Título</label><input data-f="title" value="${esc(s.title)}">
+ <div class="scenes">${s.scenes.map((x,i)=>`<div class="scene"><i>${i+1}</i><div><textarea data-sc="${i}" rows="2">${esc(x.text)}</textarea><small>En pantalla (${TYPES[x.block.type]||x.block.type}): ${esc([x.block.title,x.block.value,x.block.body,x.block.left,x.block.right,(x.block.items||[]).join(', ')].filter(Boolean).join(' · '))}</small></div></div>`).join('')}</div>
+ <label>Descripción y hashtags</label><textarea data-f="description" rows="2">${esc(s.description)}</textarea><small class="note">${esc(s.hashtags.join(' '))}</small>
+ <div class="row" style="margin-top:12px"><div style="flex:3 1 240px"><input data-f="comment" placeholder="Pide un cambio: más corto, otro gancho, más datos…" aria-label="Cambio para Claude"></div><button data-a="rewrite" style="flex:0 1 160px">Reescribir</button></div></article>`).join(''):`<div class="empty">No hay guiones por aprobar. Créalos en el paso 1.</div>`;
+}
+function renderVideos(){
+ stopP();const L=S.scripts.filter(s=>s.status==='aprobado');counts();
+ $('#videos').innerHTML=L.length?L.map(s=>`<article class="card" data-id="${s.id}"><div class="vid"><div><canvas width="480" height="854"></canvas><video controls hidden playsinline></video></div><div>
+ <span class="tag">${esc(ST[s.niche]?.name)}</span> <span class="tag">voz ${esc((VOICES.find(v=>v[0]===s.voice)||[])[1]||'')}</span>
+ <h3 style="margin:10px 0 4px">${esc(s.title)}</h3><p class="note" style="margin:0">${s.scenes.length} escenas · unos ${Math.round(timeline(s).total)} segundos</p>
+ <div class="acts"><button class="main" data-a="play">Ver con voz</button><button data-a="copyN">Copiar narración</button><button data-a="copyY">Copiar texto para YouTube</button></div>
+ <div class="acts"><label class="note" style="margin:0;align-self:center">Audio final (Fish Audio u otro):</label><input type="file" accept="audio/*" data-a="audio" style="flex:1 1 200px;padding:6px"></div>
+ <p class="note" data-r="aud">${audios[s.id]?'Audio: '+esc(audios[s.id].name):'Sin audio subido: el archivo saldrá sin voz.'}</p>
+ <div class="acts"><button data-a="export">Exportar video</button><button data-a="back">Volver a guiones</button></div>
+ <div class="status" data-r="st"></div><div class="prog"><div data-r="bar"></div></div></div></div></article>`).join(''):`<div class="empty">Aún no hay videos aprobados. Aprueba guiones en el paso 2.</div>`;
+ document.querySelectorAll('#videos .card').forEach(el=>{const s=S.scripts.find(x=>x.id===el.dataset.id);frame(ctxFor(el.querySelector('canvas')),s,timeline(s),.9,0)})
+}
+function show(){const v=['crear','guiones','videos'].includes(location.hash.slice(1))?location.hash.slice(1):'crear';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='crear')runDemo();else cancelAnimationFrame(demoRaf);if(v==='guiones'){stopP();renderScripts()}if(v==='videos')renderVideos()}
+
+/* ---------- eventos ---------- */
+$('#niches').addEventListener('click',e=>{const b=e.target.closest('.niche');if(!b)return;S.niche=b.dataset.k;save();renderNiches();runDemo()});
+$('#voices').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.say)sayDemo(b.dataset.say,b);if(b.dataset.pick){S.voice=b.dataset.pick;save();renderVoices()}});
+$('#rate').value=S.rate;$('#rateV').textContent=(+S.rate).toFixed(2);$('#rate').addEventListener('input',e=>{S.rate=+e.target.value;$('#rateV').textContent=S.rate.toFixed(2);save()});
+$('#count').innerHTML=Array.from({length:10},(_,i)=>`<option${i===4?' selected':''}>${i+1}</option>`).join('');
+$('#gen').addEventListener('click',generate);$('#suggest').addEventListener('click',suggest);
+$('#approveAll').addEventListener('click',()=>{let n=0;S.scripts.forEach(s=>{if(s.status==='pendiente'){s.status='aprobado';n++}});save();renderScripts();toast(n+' guiones aprobados')});
+const find=el=>S.scripts.find(x=>x.id===el.closest('.card').dataset.id);
+$('#scripts').addEventListener('input',e=>{const s=find(e.target);if(e.target.dataset.sc!=null)s.scenes[+e.target.dataset.sc].text=e.target.value;else if(e.target.dataset.f==='title'||e.target.dataset.f==='description')s[e.target.dataset.f]=e.target.value;save()});
+$('#scripts').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const s=find(b),a=b.dataset.a;
+ if(a==='approve'){s.status='aprobado';save();renderScripts();toast('Aprobado: pasa a Videos')}
+ if(a==='discard'){s.status=s.status==='descartado'?'pendiente':'descartado';save();renderScripts()}
+ if(a==='del'){S.scripts=S.scripts.filter(x=>x!==s);save();renderScripts()}
+ if(a==='rewrite')rewrite(s.id,b.closest('.card').querySelector('[data-f=comment]').value,b)});
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){toast('No se pudo copiar')}}
+$('#videos').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const card=b.closest('.card'),s=find(b),a=b.dataset.a;
+ if(a==='play')playVoice(card.querySelector('canvas'),s,b);
+ if(a==='copyN')copy(s.scenes.map(x=>x.text).join('\n\n'));
+ if(a==='copyY')copy(s.title+'\n\n'+s.description+'\n\n'+s.hashtags.join(' '));
+ if(a==='back'){s.status='pendiente';save();renderVideos()}
+ if(a==='export'){b.disabled=true;try{await exportVideo(s,ui(card))}catch(err){ui(card).status.textContent='Error al grabar: '+(err.message||err)}b.disabled=false}});
+const ui=card=>({status:card.querySelector('[data-r=st]'),bar:card.querySelector('[data-r=bar]'),video:card.querySelector('video')});
+$('#videos').addEventListener('change',e=>{if(e.target.dataset.a!=='audio')return;const s=find(e.target),f=e.target.files[0];if(!f)return;audios[s.id]=f;e.target.closest('.card').querySelector('[data-r=aud]').textContent='Audio: '+f.name+' (el video durará lo mismo que el audio)'});
+$('#exportAll').addEventListener('click',async e=>{const b=e.target;b.disabled=true;for(const card of document.querySelectorAll('#videos .card')){card.scrollIntoView({block:'center'});const s=find(card);try{await exportVideo(s,ui(card))}catch(err){ui(card).status.textContent='Error: '+(err.message||err)}}b.disabled=false});
+window.addEventListener('hashchange',show);
+
+renderNiches();renderVoices();counts();show();
+const fams=Object.values(ST).flatMap(st=>[fnt(st,'d',60),fnt(st,'b',60)]);
+Promise.all(fams.map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{renderNiches();if(location.hash==='#videos')renderVideos()});
+}
+</script>
+</body>
+</html>
