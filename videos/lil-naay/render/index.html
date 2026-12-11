@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#scene{position:absolute;left:0;top:0}
+#title{position:absolute;left:30px;right:30px;top:110px;text-align:center;font:900 118px/0.98 M;letter-spacing:-4px;text-transform:uppercase}
+#title .l{display:block;white-space:nowrap}
+#title .w{background:linear-gradient(#FFFFFF 0%,#F2F2F2 45%,#BDBDBD 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 0 #000) drop-shadow(3px 3px 0 #111) drop-shadow(-3px -3px 0 #111) drop-shadow(3px -3px 0 #111) drop-shadow(-3px 3px 0 #111) drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+#title .y{color:#F6E03A;filter:drop-shadow(3px 3px 0 #111) drop-shadow(-3px -3px 0 #111) drop-shadow(3px -3px 0 #111) drop-shadow(-3px 3px 0 #111) drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+#title .sm{font-size:.62em;letter-spacing:-2.5px}
+#title .big{font-size:2.2em;letter-spacing:-8px;line-height:.95}
+#tag{position:absolute;left:50%;transform:translateX(-50%);font:800 30px M;color:#fff;padding:4px 22px;border:3px solid #fff;border-radius:30px;background:rgba(0,0,0,.55);white-space:nowrap;letter-spacing:-.5px}
+#word{position:absolute;left:0;right:0;top:1400px;text-align:center;font:800 86px M;color:#fff;letter-spacing:-2px;
+ text-shadow:0 0 3px #000,0 4px 0 #111,4px 0 0 #111,-4px 0 0 #111,0 -4px 0 #111,0 8px 18px rgba(0,0,0,.7)}
+</style></head><body>
+<svg id="scene" width="1080" height="1920" viewBox="0 0 1080 1920"><defs id="defs"></defs><g id="root"></g></svg>
+<div id="title"></div><div id="tag"></div><div id="word"></div>
+<script type="module">
+await Promise.all([document.fonts.load('900 92px M'),document.fonts.load('800 86px M')]);
+try{ await import('./scenes.js'); }catch(e){ window.err=String(e.stack||e); }
+</script></body></html>
