@@ -12,7 +12,7 @@ const fs = require('fs'); const path = require('path');
   await p.goto('file://' + path.resolve(__dirname, 'scene.html'));
   await p.evaluate(() => document.fonts.ready);
   const d = await p.evaluate(s => window.setup(JSON.parse(s)), fs.readFileSync(spec, 'utf8'));
-  console.log('duration', d.toFixed(1));
+  console.log('duration', d.duration.toFixed(1));
   for (const t of times) { const t0 = Date.now(); await p.evaluate(t => window.renderAt(t), Number(t));
     await p.screenshot({ path: `${outDir}/t${t}.jpg`, type: 'jpeg', quality: 85 }); console.log(t, Date.now() - t0, 'ms'); }
   await b.close();

@@ -66,13 +66,13 @@ async function main() {
   const tmpVideo = outPath.replace(/\.mp4$/, '.video.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     // full-res film grain + light sharpening on top of the upscaled shader
-    '-vf', 'noise=alls=4:allf=t,unsharp=5:5:0.3',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', tmpVideo], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-vf', 'noise=alls=3:allf=t',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', tmpVideo], { stdio: ['pipe', 'inherit', 'inherit'] });
 
   const t0 = Date.now();
   for (let f = 0; f < total; f++) {
     await page.evaluate(t => window.renderAt(t), f / fps);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
+    const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (f % fps === 0) process.stdout.write(`\r  frame ${f}/${total}  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
   }
