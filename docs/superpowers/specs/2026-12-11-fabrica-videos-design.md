@@ -135,9 +135,37 @@ música. (Recomendar al dueño la Biblioteca de audio de YouTube.)
 - Detalles de animación de cada bloque y el set de fuentes incluido.
 - Manejo de errores y reintentos por paso; límites de tasa de las APIs.
 
+### 7.7 Catálogo de estilos por nicho (pedido del dueño)
+
+El dueño no quiere buscar referencias: quiere que el sistema traiga **estilos ya analizados de los
+nichos que más funcionan** y él elige. El panel incluye una sección **Catálogo** con plantillas
+de estilo prediseñadas (además de poder subir una referencia propia).
+
+Investigación (Nexlev, 2026-12-11; ~80 canales faceless en crecimiento, ES y EN, outlier ≥ 1–1.5).
+Estilos de v1, todos realizables 100% con código Remotion:
+
+| # | Estilo | Nichos | Ejemplos con outlier alto | Bloques clave |
+|---|---|---|---|---|
+| 1 | Explicador animado | ciencia, historia, curiosidades | Server History (37.7), Camba Explora (23.9), Pecas Explica (9.2) | íconos, mapas, línea de tiempo |
+| 2 | Finanzas y datos | finanzas personales, jubilación, inversión | Rentenklar (9.7), Sesgos Financieros (3.8), Ollie Finance (3.3) | gráficos, contadores, comparaciones |
+| 3 | Mentalidad oscura | psicología, estoicismo, superación | Duerme con Estoicismo (5.5), Quiet Dude Explains | tipografía cinética, citas |
+| 4 | Top / Ranking / Quiz | listas, rankings, quizzes | DetectiQuiz (4.1), Luna y los Países | cuenta regresiva, tarjetas numeradas |
+| 5 | Misterios y leyendas | paranormal, leyendas, casos sin resolver | HiddenGuy Explainer (18.5), Arándano 13 (8.2) | texturas, texto tipo expediente |
+| 6 | Tecnología e IA | IA, apps, futuro | Hola Futuro (74.4), Mati Tech (7.2) | interfaces, código, estética futurista |
+| 7 | Geopolítica explicada | noticias, países, conflictos | Vive Uruguay Hoy (8.5), Así Se Siente México (9.2) | mapas, banderas, líneas de tiempo |
+
+Fuera de v1 (necesita imágenes generadas por IA, no solo código): **historias narradas / drama**
+(p. ej. Corazones del Viejo Oeste, outlier 80; muy fuerte en español). Candidato para v2 con un
+generador de imágenes.
+
+Cada estilo del catálogo trae: paleta, fuentes, ritmo, mezcla de bloques, estructura de guion
+(gancho → desarrollo → cierre), tono de voz sugerido y una vista previa animada. El panel puede
+"Actualizar tendencias" en v2 (requiere API de un servicio de datos de YouTube); en v1 el catálogo
+lo mantengo yo.
+
 ## 8b. Pendiente de respuesta del dueño
 
-- Tipo de canales/videos de referencia (define la biblioteca de bloques).
+- ~~Tipo de canales/videos de referencia~~ → resuelto: catálogo de estilos por nicho (7.7).
 - Mezcla diaria de videos largos vs Shorts, y PC disponible.
 - Persona individual o empresa de más de 3 empleados (licencia de Remotion).
 
