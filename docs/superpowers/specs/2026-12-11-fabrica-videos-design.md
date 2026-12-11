@@ -1,7 +1,7 @@
 # Fábrica de Videos IA — Diseño
 
 Fecha: 2026-12-11
-Estado: borrador para aprobación
+Estado: aprobado por el dueño ("créela") — versión 1 construida
 
 ## 1. Intención (el porqué)
 
@@ -163,7 +163,16 @@ Cada estilo del catálogo trae: paleta, fuentes, ritmo, mezcla de bloques, estru
 "Actualizar tendencias" en v2 (requiere API de un servicio de datos de YouTube); en v1 el catálogo
 lo mantengo yo.
 
-## 8b. Pendiente de respuesta del dueño
+## 8a. Decisiones finales del dueño
+
+- **Solo formato vertical (Shorts 9:16, 30–55 s).** Se elimina el formato horizontal y la miniatura.
+- Uso personal (Remotion gratis para individuos y equipos de hasta 3 personas).
+- Fish Audio: la cuenta actual no tiene crédito de API → por defecto el modelo gratuito `s2.1-pro-free`;
+  la transcripción (ASR) requiere crédito, así que los subtítulos se sincronizan repartiendo el tiempo
+  de cada escena según la longitud de cada palabra (escenas cortas → desfase mínimo).
+- Fuentes incluidas en el proyecto (@fontsource) para que el render no dependa de internet.
+
+## 8b. Pendiente de respuesta del dueño (histórico)
 
 - ~~Tipo de canales/videos de referencia~~ → resuelto: catálogo de estilos por nicho (7.7).
 - Mezcla diaria de videos largos vs Shorts, y PC disponible.

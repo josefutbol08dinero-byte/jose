@@ -1,0 +1,51 @@
+{
+  "name": "fabrica-videos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fábrica de videos verticales (Shorts) con IA: nichos, guiones con Claude, voz con Fish Audio y video con Remotion.",
+  "scripts": {
+    "build": "vite build",
+    "start": "tsx server/index.ts",
+    "dev": "concurrently \"tsx watch server/index.ts\" \"vite\"",
+    "studio": "remotion studio src/remotion/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/player": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@remotion/transitions": "^4.0.549",
+    "express": "^4.22.3",
+    "multer": "^1.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/multer": "^1.4.13",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

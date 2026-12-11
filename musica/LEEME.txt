@@ -1,0 +1,8 @@
+Pon aquí tu música de fondo (mp3, wav, m4a).
+
+- Archivos sueltos en esta carpeta: se usan para cualquier nicho.
+- Subcarpetas con el nombre del nicho para música específica:
+  explicador, finanzas, mentalidad, ranking, misterio, tecnologia, geopolitica
+
+Usa solo música sin derechos de autor (por ejemplo, la Biblioteca de audio de YouTube),
+para que tus videos no reciban reclamos.
