@@ -1,0 +1,37 @@
+{
+  "scene": "amanecer",
+  "seed": 1.3,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Si hoy te sientes *solo*… no pases este video"
+    },
+    {
+      "style": "body",
+      "text": "Hay batallas que nadie ve. Lágrimas que nadie conoce."
+    },
+    {
+      "style": "body",
+      "text": "Pero *Dios* sí las vio. Cada una."
+    },
+    {
+      "style": "verse",
+      "text": "No temas, porque yo estoy contigo",
+      "ref": "ISAÍAS 41:10",
+      "say": "No temas, porque yo estoy contigo. Isaías, capítulo cuarenta y uno."
+    },
+    {
+      "style": "cta",
+      "text": "Escribe *AMÉN* si lo recibes"
+    }
+  ],
+  "caption": "Si hoy te sientes solo, este mensaje es para ti. Dios vio cada lágrima. 🙏❤️",
+  "hashtags": [
+    "Dios",
+    "Jesús",
+    "Fe",
+    "Oración",
+    "PalabraDeDios",
+    "Esperanza"
+  ]
+}

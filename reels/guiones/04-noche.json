@@ -1,0 +1,37 @@
+{
+  "scene": "noche",
+  "seed": 4.4,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Dios sabe tu *nombre*. Y también cuenta las estrellas."
+    },
+    {
+      "style": "body",
+      "text": "Hay más de cien mil millones en nuestra galaxia."
+    },
+    {
+      "style": "body",
+      "text": "Y aun así, Él se detiene a escuchar tu oración de esta noche."
+    },
+    {
+      "style": "verse",
+      "text": "Él cuenta el número de las estrellas; a todas ellas llama por sus nombres",
+      "ref": "SALMO 147:4",
+      "say": "Él cuenta el número de las estrellas; a todas ellas llama por sus nombres. Salmo ciento cuarenta y siete."
+    },
+    {
+      "style": "cta",
+      "text": "Comparte esto con alguien que se siente *invisible*"
+    }
+  ],
+  "caption": "El mismo Dios que cuenta las estrellas conoce tu nombre ✨🙏 Compártelo con alguien que hoy se siente invisible.",
+  "hashtags": [
+    "Dios",
+    "Fe",
+    "Salmos",
+    "Jesús",
+    "PalabraDeDios",
+    "Esperanza"
+  ]
+}

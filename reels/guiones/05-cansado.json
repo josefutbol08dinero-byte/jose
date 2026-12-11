@@ -1,0 +1,37 @@
+{
+  "scene": "amanecer",
+  "seed": 5.9,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Si estás *cansado* de luchar, escucha esto"
+    },
+    {
+      "style": "body",
+      "text": "No tienes que cargarlo todo solo."
+    },
+    {
+      "style": "body",
+      "text": "Lo que hoy te pesa, mañana será tu *testimonio*."
+    },
+    {
+      "style": "verse",
+      "text": "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar",
+      "ref": "MATEO 11:28",
+      "say": "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar. Mateo, capítulo once."
+    },
+    {
+      "style": "cta",
+      "text": "Escribe *AMÉN* y entrégaselo hoy"
+    }
+  ],
+  "caption": "Si estás cansado de luchar, este mensaje es para ti. No tienes que cargarlo solo 🙏❤️ Escribe AMÉN.",
+  "hashtags": [
+    "Jesús",
+    "Dios",
+    "Fe",
+    "Oración",
+    "Mateo11",
+    "Esperanza"
+  ]
+}

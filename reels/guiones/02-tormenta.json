@@ -1,0 +1,37 @@
+{
+  "scene": "tormenta",
+  "seed": 2.1,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "Jesús estaba *DORMIDO* en medio de la tormenta"
+    },
+    {
+      "style": "body",
+      "text": "Pescadores expertos temblaban de miedo. El barco se llenaba de agua."
+    },
+    {
+      "style": "body",
+      "text": "Lo despertaron gritando: ¿no te importa que muramos?"
+    },
+    {
+      "style": "verse",
+      "text": "¡Calla, enmudece! Y se hizo grande bonanza",
+      "ref": "MARCOS 4:39",
+      "say": "¡Calla, enmudece! Y se hizo grande bonanza. Marcos, capítulo cuatro."
+    },
+    {
+      "style": "cta",
+      "text": "¿Qué *tormenta* necesitas que calme hoy?"
+    }
+  ],
+  "caption": "Jesús dormía en medio de la tormenta… hasta que se levantó y todo se calmó 🌊⚡ ¿Qué tormenta necesitas que calme hoy? Escríbela 👇",
+  "hashtags": [
+    "Jesús",
+    "Biblia",
+    "HistoriasBíblicas",
+    "Fe",
+    "Dios",
+    "Marcos4"
+  ]
+}

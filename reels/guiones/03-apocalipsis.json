@@ -1,0 +1,37 @@
+{
+  "scene": "apocalipsis",
+  "seed": 3.7,
+  "beats": [
+    {
+      "style": "hook",
+      "text": "El *sol* se pondrá negro. Y está escrito."
+    },
+    {
+      "style": "body",
+      "text": "Al abrirse el sexto sello, la tierra temblará y la luna se volverá como sangre."
+    },
+    {
+      "style": "body",
+      "text": "Las estrellas caerán como higos que sacude el viento."
+    },
+    {
+      "style": "verse",
+      "text": "El sol se puso negro como tela de cilicio",
+      "ref": "APOCALIPSIS 6:12",
+      "say": "El sol se puso negro como tela de cilicio. Apocalipsis, capítulo seis."
+    },
+    {
+      "style": "cta",
+      "text": "¿Crees que estamos en los *últimos tiempos*?"
+    }
+  ],
+  "caption": "El sexto sello del Apocalipsis: el sol negro, la luna como sangre y las estrellas cayendo 😳 ¿Crees que estamos viviendo los últimos tiempos? Te leo 💬",
+  "hashtags": [
+    "Apocalipsis",
+    "FinDelMundo",
+    "Biblia",
+    "Profecías",
+    "Jesús",
+    "HistoriasBíblicas"
+  ]
+}

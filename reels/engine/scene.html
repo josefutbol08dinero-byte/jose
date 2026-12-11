@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cinzel'; font-weight: 700; src: url('../node_modules/@fontsource/cinzel/files/cinzel-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant'; font-weight: 600; font-style: italic; src: url('../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 800; src: url('../node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 600; src: url('../node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2') format('woff2'); }
+
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.28) 20%, rgba(0,0,0,0.18) 42%, rgba(0,0,0,0) 58%); }
+  #textLayer { position: absolute; left: 90px; right: 90px; top: 0; bottom: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .beat { position: absolute; left: 0; right: 0; top: 430px; min-height: 520px; display: flex; flex-wrap: wrap; justify-content: center;
+    align-content: center; gap: 0 0.28em; }
+  .w { display: inline-block; will-change: transform, opacity, filter; }
+  .hook { font-family: 'Montserrat'; font-weight: 800; font-size: 92px; line-height: 1.12; color: #fff;
+    text-transform: uppercase; letter-spacing: 1px;
+    text-shadow: 0 6px 30px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9); }
+  .body { font-family: 'Cormorant'; font-style: italic; font-weight: 600; font-size: 96px; line-height: 1.12; color: #fbf6ea;
+    text-shadow: 0 4px 26px rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.8); }
+  .verse { font-family: 'Cinzel'; font-weight: 700; font-size: 70px; line-height: 1.25; color: #f4e2b0; letter-spacing: 2px;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.9); }
+  .cta { font-family: 'Montserrat'; font-weight: 800; font-size: 84px; line-height: 1.15; color: #fff; text-transform: uppercase;
+    text-shadow: 0 6px 30px rgba(0,0,0,0.85); }
+  .gold { color: #ffd37a; text-shadow: 0 0 28px rgba(255,190,80,0.75), 0 6px 26px rgba(0,0,0,0.9); }
+  #ref { position: absolute; left: 0; right: 0; font-family: 'Cinzel'; font-weight: 700; font-size: 40px; letter-spacing: 6px;
+    color: rgba(255,230,180,0.85); text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+  #bar { position: absolute; left: 0; top: 0; height: 8px; background: linear-gradient(90deg, #ffcf70, #fff3d1); box-shadow: 0 0 18px rgba(255,200,100,0.8); }
+</style>
+</head>
+<body>
+<canvas id="gl" width="540" height="960"></canvas>
+<div id="shade"></div>
+<div id="textLayer"></div>
+<div id="bar"></div>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uDur;
+uniform int uScene;
+uniform float uSeed;
+
+float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32+uSeed); return fract(p.x*p.y); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }
+float fbm(vec2 p){ float v=0.0, a=0.5; mat2 m=mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<6;i++){ v+=a*noise(p); p=m*p; a*=0.5; } return v; }
+float fbm3(vec2 p){ float v=0.0, a=0.5; mat2 m=mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<3;i++){ v+=a*noise(p); p=m*p; a*=0.5; } return v; }
+
+// lightning flash schedule (mirrored in audio.py)
+float flash(float t){
+  float f = 0.0;
+  for(int k=0;k<12;k++){
+    float fk = float(k);
+    float tk = 1.4 + fk*3.3 + 0.7*sin(fk*12.9);
+    float d = t - tk;
+    if(d>0.0 && d<0.6){ f = max(f, exp(-d*9.0) + 0.6*exp(-abs(d-0.18)*30.0)); }
+  }
+  return f;
+}
+
+float cloudDensity(vec2 p, float t, float cover){
+  float d = fbm(p + vec2(t*0.015, 0.0));
+  d += 0.5*fbm(p*2.1 - vec2(t*0.03, t*0.005));
+  return smoothstep(cover, cover+0.55, d*0.75);
+}
+
+float hills(float x, float base, float amp, float sc){ return base + amp*(fbm3(vec2(x*sc, 3.7))-0.5); }
+
+float crossShape(vec2 p, vec2 c, float s){
+  vec2 q = (p - c)/s;
+  float v = step(abs(q.x), 0.045) * step(0.0, q.y) * step(q.y, 1.0);
+  float h = step(abs(q.x), 0.28) * step(abs(q.y-0.72), 0.045);
+  return max(v, h);
+}
+
+vec3 dust(vec2 uv, float t, vec3 col){
+  vec3 acc = vec3(0.0);
+  for(int l=0;l<3;l++){
+    float fl = float(l);
+    float sc = 9.0 + fl*7.0;
+    vec2 p = uv*sc + vec2(t*0.08*(fl+1.0), -t*0.22*(1.0+fl*0.5));
+    vec2 id = floor(p); vec2 f = fract(p)-0.5;
+    float h = hash(id+fl*17.0);
+    if(h>0.8){
+      vec2 o = vec2(hash(id+3.1)-0.5, hash(id+7.7)-0.5)*0.6;
+      float d = length(f-o);
+      float tw = 0.6+0.4*sin(t*3.0+h*40.0);
+      acc += col * smoothstep(0.08, 0.0, d) * tw * (0.5+fl*0.25);
+    }
+  }
+  return acc;
+}
+
+void main(){
+  float t = uTime;
+  vec2 frag = gl_FragCoord.xy;
+  vec2 uv = (frag - 0.5*uRes)/uRes.y;          // y in [-0.5,0.5], x in [-0.28,0.28]
+  float prog = clamp(t/uDur, 0.0, 1.0);
+  float zoom = 1.0 - 0.10*prog;                 // slow cinematic push-in
+  uv *= zoom;
+  uv.y += 0.015*sin(t*0.3);
+  vec3 col;
+
+  if(uScene==0){ // ---------- AMANECER CON CRUZ ----------
+    vec2 sun = vec2(0.0, -0.14 + 0.035*prog);
+    float h = uv.y;
+    col = mix(vec3(1.0,0.55,0.25), vec3(0.10,0.16,0.38), smoothstep(-0.15, 0.5, h));
+    col = mix(col, vec3(1.0,0.82,0.55), exp(-max(h+0.1,0.0)*6.0)*0.6);
+    float sd = length(uv - sun);
+    col += vec3(1.0,0.85,0.6)*exp(-sd*7.0)*0.9 + vec3(1.0,0.95,0.85)*smoothstep(0.045,0.03,sd);
+    // clouds with silver lining
+    vec2 cp = uv*vec2(2.2,4.0) + vec2(0.0,1.3);
+    float cd = pow(cloudDensity(cp, t, 0.40), 0.8) * smoothstep(-0.16, 0.05, uv.y);
+    float cdl = cloudDensity(cp + normalize(sun-uv)*0.06, t, 0.40);
+    float lit = clamp(cd - cdl + 0.35, 0.0, 1.0);
+    vec3 ccol = mix(vec3(0.25,0.18,0.28), vec3(1.0,0.72,0.45), lit) + vec3(1.0,0.9,0.7)*exp(-sd*5.0)*lit;
+    col = mix(col, ccol, cd*0.92);
+    // god rays: march toward sun accumulating unoccluded light
+    vec2 dir = (sun - uv)/24.0; vec2 p = uv; float ill = 0.0; float decay = 1.0;
+    for(int i=0;i<24;i++){ p += dir; float occ = cloudDensity(p*vec2(2.2,4.0)+vec2(0.0,1.3), t, 0.40)*smoothstep(-0.16,0.05,p.y);
+      float hl = hills(p.x, -0.27, 0.10, 2.2); if(p.y<hl) occ = 1.0;
+      ill += (1.0-occ)*decay; decay *= 0.94; }
+    col += vec3(1.0,0.78,0.5)*ill*0.035*smoothstep(0.9,0.0,sd);
+    // far and near hills
+    float hf = hills(uv.x+0.3, -0.21, 0.07, 4.0);
+    col = mix(col, mix(vec3(0.35,0.22,0.3), col, 0.45), smoothstep(0.003,-0.003, uv.y-hf));
+    float hn = hills(uv.x, -0.27, 0.10, 2.2);
+    float hillMask = smoothstep(0.002,-0.002, uv.y-hn);
+    col = mix(col, vec3(0.04,0.03,0.05), hillMask);
+    float cx = 0.0; float cyTop = hills(cx, -0.27, 0.10, 2.2);
+    float cr = crossShape(uv, vec2(cx, cyTop-0.005), 0.21);
+    col = mix(col, vec3(0.02,0.015,0.02), cr);
+    col += vec3(1.0,0.75,0.45)*exp(-length(uv-vec2(cx,cyTop+0.15))*8.0)*0.3*(1.0-cr); // rim glow
+    col += dust(uv, t, vec3(1.0,0.85,0.6))*0.7;
+  }
+  else if(uScene==1){ // ---------- TORMENTA EN EL MAR ----------
+    float fl = flash(t);
+    float horizon = -0.06;
+    vec2 cp = uv*vec2(1.6,3.0) + vec2(0.0, t*0.02);
+    float c1 = fbm(cp + vec2(t*0.06,0.0));
+    float c2 = fbm(cp*2.3 - vec2(t*0.1, 0.0));
+    float storm = c1*0.7 + c2*0.4;
+    col = mix(vec3(0.015,0.02,0.03), vec3(0.30,0.34,0.40), smoothstep(0.35,0.95,storm));
+    col += vec3(0.08,0.09,0.11)*smoothstep(0.3,-0.1,uv.y);
+    col += vec3(0.6,0.7,1.0)*fl*(0.4+storm)*0.9;
+    // lightning bolt
+    if(fl>0.05){
+      float bx = 0.08 + 0.12*sin(floor(t/3.3)*7.0);
+      float yy = uv.y;
+      float path = bx + 0.05*(fbm3(vec2(yy*8.0, floor(t/3.3)))-0.5)*2.0;
+      float bolt = smoothstep(0.006, 0.0, abs(uv.x-path)) * step(horizon, yy) * step(yy, 0.5);
+      col += vec3(0.85,0.9,1.0)*bolt*fl*2.0 + vec3(0.5,0.6,1.0)*exp(-abs(uv.x-path)*40.0)*fl*0.4*step(horizon,yy);
+    }
+    if(uv.y < horizon){
+      float d = horizon - uv.y;
+      float z = 0.02/(d+0.002);
+      vec2 wp = vec2(uv.x*z*1.4, z + t*0.9);
+      float w = fbm(wp*1.2) + 0.4*fbm(wp*3.0 + t*0.4);
+      vec3 sea = mix(vec3(0.01,0.025,0.035), vec3(0.08,0.12,0.15), w);
+      float crest = smoothstep(0.78, 0.95, w);
+      sea += vec3(0.6,0.65,0.7)*crest*0.35;
+      sea += vec3(0.6,0.7,1.0)*fl*0.25*w;
+      col = mix(sea, col*0.6, exp(-d*25.0)*0.6);
+      // small boat silhouette rocking
+      vec2 bp = uv - vec2(-0.05, horizon-0.03 + 0.008*sin(t*1.7));
+      bp *= 1.25; float ang = 0.12*sin(t*1.3); bp = mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*bp;
+      float hull = step(abs(bp.x), 0.075 - max(-bp.y,0.0)*1.6) * step(-0.022, bp.y) * step(bp.y, 0.0);
+      float mast = step(abs(bp.x+0.005), 0.003)*step(0.0,bp.y)*step(bp.y,0.1);
+      float sail = step(0.0,bp.y)*step(bp.y,0.09)*step(0.0,bp.x)*step(bp.x, 0.055*(1.0-bp.y/0.09));
+      col = mix(col, vec3(0.01), max(hull, max(mast, sail*0.9)));
+    }
+    // rain
+    for(int l=0;l<2;l++){
+      float fl = float(l);
+      vec2 rp = vec2((uv.x + uv.y*0.18)*(160.0+fl*90.0), uv.y*(5.0+fl*2.0) + t*(9.0+fl*4.0));
+      vec2 rid = floor(rp);
+      float r = step(0.975, hash(rid+fl*13.0)) * smoothstep(0.18, 0.0, abs(fract(rp.x)-0.5)) * smoothstep(0.0,0.3,fract(rp.y))*smoothstep(1.0,0.6,fract(rp.y));
+      col += vec3(0.55,0.6,0.68)*r*(0.22-fl*0.08);
+    }
+  }
+  else if(uScene==2){ // ---------- NOCHE ESTRELLADA / ETERNIDAD ----------
+    vec2 p = uv; float a = t*0.01; p = mat2(cos(a),-sin(a),sin(a),cos(a))*p;
+    col = mix(vec3(0.005,0.01,0.03), vec3(0.03,0.04,0.10), smoothstep(-0.5,0.5,uv.y));
+    float band = exp(-pow((p.y - p.x*0.8)*3.2, 2.0));
+    float neb = fbm(p*4.0 + vec2(t*0.01));
+    col += band*(vec3(0.35,0.22,0.55)*neb + vec3(0.15,0.25,0.45)*fbm(p*7.0))*0.9;
+    for(int l=0;l<3;l++){
+      float fl = float(l); vec2 sp = p*(80.0+fl*90.0); vec2 id = floor(sp); vec2 f = fract(sp)-0.5;
+      float h = hash(id+fl*31.0);
+      if(h>0.93){ float tw = 0.5+0.5*sin(t*(2.0+h*5.0)+h*80.0); col += vec3(0.9,0.92,1.0)*smoothstep(0.12,0.0,length(f))*tw*(1.0-fl*0.25); }
+    }
+    // descending beam of light
+    float beam = exp(-pow(uv.x*7.0, 2.0)) * smoothstep(-0.5, 0.5, uv.y);
+    col += vec3(1.0,0.9,0.7)*beam*(0.25+0.1*sin(t*0.8))*(0.6+0.4*fbm(vec2(uv.y*3.0-t*0.2, 0.0)));
+    float hn = hills(uv.x, -0.30, 0.08, 2.0);
+    col = mix(col, vec3(0.0), smoothstep(0.002,-0.002, uv.y-hn));
+    // lone figure on hill looking up
+    vec2 fp = uv - vec2(0.0, hills(0.0,-0.30,0.08,2.0));
+    float body = step(length(fp*vec2(3.2,1.0) - vec2(0.0,0.022)), 0.022);
+    float head = step(length(fp - vec2(0.0,0.05)), 0.0075);
+    col = mix(col, vec3(0.0), max(body, head));
+    col += dust(uv, t, vec3(1.0,0.92,0.75))*beam*2.0;
+  }
+  else { // ---------- APOCALIPSIS ----------
+    float h = uv.y;
+    col = mix(vec3(0.55,0.10,0.03), vec3(0.06,0.01,0.01), smoothstep(-0.2,0.45,h));
+    vec2 sun = vec2(0.0, -0.04);
+    float sd = length(uv - sun);
+    float corona = exp(-max(sd-0.07,0.0)*14.0) * (0.7+0.3*fbm(vec2(atan(uv.y-sun.y, uv.x-sun.x)*4.0, t*0.3)));
+    col += vec3(1.0,0.45,0.15)*corona*1.2;
+    col = mix(col, vec3(0.0), smoothstep(0.072,0.068,sd));
+    vec2 cp = uv*vec2(2.0,3.5) + vec2(0.0, 0.8);
+    float cd = cloudDensity(cp, t*2.5, 0.38) * smoothstep(-0.1, 0.1, uv.y);
+    col = mix(col, mix(vec3(0.04,0.0,0.0), vec3(0.6,0.2,0.05), clamp(1.0-sd*2.5,0.0,1.0)), cd*0.85);
+    float hn = hills(uv.x, -0.20, 0.10, 3.0);
+    float ground = smoothstep(0.002,-0.002, uv.y-hn);
+    float crack = abs(fbm(uv*vec2(9.0,18.0) + vec2(0.0, t*0.05)) - 0.5);
+    float lava = smoothstep(0.035, 0.0, crack) * ground * smoothstep(-0.5, -0.18, uv.y) * (0.7+0.3*sin(t*2.0+uv.x*20.0));
+    col = mix(col, vec3(0.03,0.0,0.0), ground);
+    col += vec3(1.0,0.35,0.05)*lava*0.8;
+    // rising embers
+    for(int l=0;l<3;l++){
+      float fl = float(l); vec2 ep = uv*(10.0+fl*8.0) + vec2(sin(t*0.5+fl)*0.5, -t*(0.8+fl*0.4));
+      vec2 id = floor(ep); vec2 f = fract(ep)-0.5; float hh = hash(id+fl*9.0);
+      if(hh>0.86){ vec2 o=vec2(hash(id+2.0)-0.5, hash(id+5.0)-0.5)*0.6; float d=length(f-o);
+        col += vec3(1.0,0.5,0.1)*smoothstep(0.09,0.0,d)*(0.6+0.4*sin(t*6.0+hh*50.0)); }
+    }
+  }
+
+  // film look: soft contrast curve + warm toning + vignette
+  col = col/(1.0+col*0.15);
+  col = pow(col, vec3(0.95));
+  vec2 vu = gl_FragCoord.xy/uRes - 0.5;
+  col *= 1.0 - dot(vu*vec2(0.9,0.7), vu*vec2(0.9,0.7))*1.1;
+  // fade in from black / out at end
+  col *= smoothstep(0.0, 0.6, t) * smoothstep(uDur, uDur-0.5, t);
+  gl_FragColor = vec4(clamp(col,0.0,1.0), 1.0);
+}
+</script>
+
+<script>
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
+const vsSrc = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.0,1.0); }';
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, vsSrc));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent));
+gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n);
+gl.uniform2f(U('uRes'), canvas.width, canvas.height);
+
+const SCENES = { amanecer: 0, tormenta: 1, noche: 2, apocalipsis: 3 };
+let SPEC = null, TIMELINE = [], STARTS = [];
+
+// Build DOM for each beat; words marked *así* render in gold.
+window.setup = function(spec){
+  SPEC = spec;
+  gl.uniform1i(U('uScene'), SCENES[spec.scene] ?? 0);
+  gl.uniform1f(U('uSeed'), spec.seed ?? 1.0);
+  const layer = document.getElementById('textLayer');
+  let t = 0.5;
+  spec.beats.forEach((b, i) => {
+    const el = document.createElement('div');
+    el.className = 'beat ' + (b.style || 'body');
+    const words = b.text.split(/\s+/).filter(Boolean).map(w => {
+      const span = document.createElement('span');
+      let gold = false;
+      if (/^\*.*\*[.,!?…:;]*$/.test(w) || /^\*/.test(w) || /\*[.,!?…:;]*$/.test(w)) gold = true;
+      span.textContent = w.replace(/\*/g, '');
+      span.className = 'w' + (gold ? ' gold' : '');
+      el.appendChild(span); return span;
+    });
+    if (b.style === 'verse' && b.ref) {
+      const r = document.createElement('div'); r.id = 'ref'; r.textContent = b.ref;
+      r.style.position = 'static'; r.style.width = '100%'; r.style.marginTop = '36px'; r.className = 'w';
+      el.appendChild(r); words.push(r);
+    }
+    layer.appendChild(el);
+    let perWord = b.style === 'hook' ? 0.09 : 0.14;
+    let reveal = words.length * perWord;
+    let hold = b.hold ?? Math.max(1.6, words.length * 0.32);
+    if (b.audioDur) {                       // sync words to the narrator's pace
+      perWord = Math.min(perWord, (b.audioDur * 0.85) / words.length);
+      reveal = words.length * perWord;
+      hold = Math.max(b.audioDur - reveal, 0) + 0.45;
+    }
+    TIMELINE.push({ el, words, start: t, reveal, perWord, end: t + reveal + hold, style: b.style || 'body' });
+    STARTS.push(t);
+    t += reveal + hold + 0.35;
+  });
+  SPEC.duration = t + 0.6;
+  gl.uniform1f(U('uDur'), SPEC.duration);
+  return { duration: SPEC.duration, starts: STARTS };
+};
+
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x,0),1), 3);
+
+window.renderAt = function(t){
+  gl.uniform1f(U('uTime'), t);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  for (const b of TIMELINE) {
+    const vis = t >= b.start - 0.05 && t <= b.end + 0.45;
+    b.el.style.display = vis ? 'flex' : 'none';
+    if (!vis) continue;
+    const out = ease((t - b.end) / 0.4);
+    b.words.forEach((w, i) => {
+      const p = ease((t - b.start - i * b.perWord) / 0.45);
+      let ty = (1 - p) * 40, sc = 1, blur = (1 - p) * 14;
+      if (b.style === 'hook') { sc = 1 + (1 - p) * 0.35; ty = 0; }
+      const drift = (t - b.start) * 4; // slow upward drift for life
+      w.style.opacity = (p * (1 - out)).toFixed(3);
+      w.style.transform = `translateY(${(ty - drift - out * 30).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      w.style.filter = `blur(${(blur + out * 10).toFixed(1)}px)`;
+    });
+  }
+  document.getElementById('bar').style.width = (Math.min(t / SPEC.duration, 1) * 1080).toFixed(1) + 'px';
+};
+</script>
+</body>
+</html>
