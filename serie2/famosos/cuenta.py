@@ -15,10 +15,10 @@ def fondo():                                  # fondo negro con cuadrícula verd
     a = np.clip(np.array(im, np.int16) + np.array(g, np.int16) * .55 + np.array(g.filter(ImageFilter.GaussianBlur(6)), np.int16) * .9, 0, 255).astype(np.uint8)
     return Image.fromarray(a)
 CX0, CY0, CW, CH = 100, 60, 880, 1560
-BUB = (255, 1196, 1130, 1360)
+BUB = (255, 1140, 1130, 1304)
 FA = os.path.join(SER, 'fonts/anton.ttf')
 STK = sorted(glob.glob(os.path.join(HERE, 'stick_frames/*.png'))); STK_FPS = 24
-STK_SC = .56; STK_POS = (-70, 990)
+STK_SC = .56; STK_POS = (-70, 934)
 
 class Cuenta:
     def __init__(s, D):
