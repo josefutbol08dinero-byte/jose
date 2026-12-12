@@ -23,3 +23,14 @@ serie2/noticias/*/audio_mix.m4a
 serie2/noticias/*/narracion.json
 serie2/noticias/*/*_hoja.jpg
 serie2/noticias/retry.sh
+serie2/famosos/cache/
+serie2/famosos/*/*.mp4
+serie2/famosos/*/frames/
+serie2/famosos/*/fish/
+serie2/famosos/*/audio/
+serie2/famosos/*/*.log
+serie2/famosos/*/audio_mix.m4a
+serie2/famosos/*/narracion.json
+serie2/famosos/*/prev_*.jpg
+serie2/famosos/*/*_hoja.jpg
+serie2/famosos/__pycache__/
