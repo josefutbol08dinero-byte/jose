@@ -1,0 +1,141 @@
+{
+ "narracion": [
+  "España acaba de frenar el alivio de sanciones de Europa a Delcy Rodríguez, la presidenta de Venezuela.",
+  "Delcy Rodríguez llegó a la presidencia en enero, después de que Estados Unidos capturara a Nicolás Maduro. Antes fue su vicepresidenta, y Europa la sancionó en 2018.",
+  "La Unión Europea iba a votar este lunes si le levantaba las sanciones.",
+  "Pero este viernes, el gobierno en funciones de Pedro Sánchez pidió aplazar esa votación.",
+  "Propuso esperar a que España tenga un nuevo gobierno.",
+  "El cambio llegó tras la presión del Partido Popular. Su líder, Alberto Núñez Feijóo, exigía mantener las sanciones hasta que liberen a los presos políticos.",
+  "El gobierno español dice que no puede apoyar el levantamiento mientras siga la represión, y mientras haya más de trescientos presos políticos en Venezuela.",
+  "En Bruselas, varias delegaciones criticaron el cambio de postura de España.",
+  "Recuerdan que Madrid llegó a amenazar con bloquear la renovación de las sanciones a todo el régimen.",
+  "Las sanciones afectan a sesenta y nueve dirigentes venezolanos, y vencen el diez de enero.",
+  "Así que queda muy poco tiempo para decidir. Por ahora, todo indica que el lunes no habrá votación.",
+  "Tú crees que Europa debe levantarle las sanciones a Delcy Rodríguez? Te leo en los comentarios."
+ ],
+ "titulo": "ESPAÑA FRENA EL FIN DE LAS SANCIONES A [DELCY RODRÍGUEZ]",
+ "etiqueta": "VENEZUELA",
+ "centro": [
+  {
+   "seg": 0,
+   "file": "File:2026-10-27 Delcy Rodríguez en Carabobo.webm",
+   "ss": 15
+  },
+  {
+   "seg": 1,
+   "file": "File:Juramentación de Delcy Rodríguez.webm",
+   "ss": 30
+  },
+  {
+   "seg": 1,
+   "word": "Europa",
+   "file": "File:Delcy Rodríguez 2014a.jpg"
+  },
+  {
+   "seg": 2,
+   "file": "File:Europa building February 2016.jpg"
+  },
+  {
+   "seg": 3,
+   "file": "File:Pedro Sánchez 2023 (cropped).jpg"
+  },
+  {
+   "seg": 4,
+   "file": "File:Tercer Gobierno de Pedro Sánchez (2023-11).jpg"
+  },
+  {
+   "seg": 5,
+   "file": "File:Alberto Núñez Feijóo June 2023 (1).jpg"
+  },
+  {
+   "seg": 6,
+   "file": "File:Juramentación de Delcy Rodríguez.webm",
+   "ss": 90
+  },
+  {
+   "seg": 7,
+   "file": "File:Bruxelles - Europa building (23533328676).jpg"
+  },
+  {
+   "seg": 8,
+   "file": "File:Europa Building in Brussels.jpg"
+  },
+  {
+   "seg": 9,
+   "file": "File:Delcy Rodríguez 2014.jpg"
+  },
+  {
+   "seg": 10,
+   "file": "File:Europa Building in Brussels.jpg"
+  },
+  {
+   "seg": 11,
+   "file": "File:2026-10-27 Delcy Rodríguez en Carabobo.webm",
+   "ss": 15
+  }
+ ],
+ "abajo": [
+  {
+   "seg": 0,
+   "files": [
+    "File:Delcy Rodriguez June 2016 (27571633682) (cropped).jpg",
+    "File:Pedro Sánchez 2023 (cropped).jpg"
+   ],
+   "labels": [
+    "DELCY RODRÍGUEZ",
+    "PEDRO SÁNCHEZ"
+   ]
+  },
+  {
+   "seg": 5,
+   "files": [
+    "File:Alberto Núñez Feijóo June 2023 (1).jpg",
+    "File:Delcy Rodríguez 2015.jpg"
+   ],
+   "labels": [
+    "FEIJÓO",
+    "DELCY"
+   ]
+  },
+  {
+   "seg": 8,
+   "files": [
+    "File:Europa Building (EU Brussels) 12.jpg",
+    "File:Delcy Rodríguez 2015.jpg"
+   ],
+   "labels": [
+    "UNIÓN EUROPEA",
+    "DELCY"
+   ]
+  }
+ ],
+ "stickers": [
+  {
+   "seg": 2,
+   "word": "lunes",
+   "text": "VOTACIÓN EL LUNES"
+  },
+  {
+   "seg": 3,
+   "word": "aplazar",
+   "text": "APLAZADO"
+  },
+  {
+   "seg": 6,
+   "word": "trescientos",
+   "text": "+300 PRESOS POLÍTICOS"
+  },
+  {
+   "seg": 9,
+   "word": "sesenta",
+   "text": "69 SANCIONADOS"
+  },
+  {
+   "seg": 11,
+   "word": "comentarios",
+   "text": "COMENTA"
+  }
+ ],
+ "caption": "España pide a la UE aplazar la votación para levantar las sanciones a Delcy Rodríguez 🇪🇸🇻🇪 ¿Debe Europa quitarle las sanciones? 👇",
+ "hashtags": "#noticias #venezuela #delcyrodriguez #españa #unioneuropea #ultimahora #fyp #parati"
+}

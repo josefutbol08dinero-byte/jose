@@ -1,0 +1,155 @@
+{
+ "narracion": [
+  "Estados Unidos acaba de golpear al Cártel Jalisco Nueva Generación, pero esta vez no con armas, sino donde más le duele: el dinero.",
+  "El Departamento del Tesoro sancionó a veinticuatro personas y diez empresas por presuntos vínculos con el cártel.",
+  "Entre los señalados hay funcionarios y exfuncionarios de Jalisco y Nayarit, incluidos exjefes de policía.",
+  "Uno de ellos es Martín Larios García, exalcalde de Tecalitlán.",
+  "Washington lo acusa de coordinar el traslado de droga desde 2020, y de sobornar agentes para usar patrullas oficiales.",
+  "La operación apunta a la red de Audias Flores Silva, alias El Jardinero, uno de los jefes del cártel.",
+  "También fueron sancionadas inmobiliarias y empresas de tiempo compartido en Puerto Vallarta y Bahía de Banderas.",
+  "Según Estados Unidos, se usaban para lavar dinero y estafar a ciudadanos estadounidenses.",
+  "Con estas sanciones, sus bienes en Estados Unidos quedan bloqueados, y nadie allí puede hacer negocios con ellos.",
+  "En México, la Unidad de Inteligencia Financiera bloqueó sus cuentas y los denunció ante la Fiscalía.",
+  "El secretario del Tesoro, Scott Bessent, prometió seguir cortándoles el acceso al sistema financiero.",
+  "Tú crees que así se puede debilitar a un cártel? Te leo en los comentarios."
+ ],
+ "titulo": "EE. UU. CONGELA EL DINERO DEL [CJNG]",
+ "etiqueta": "MÉXICO",
+ "centro": [
+  {
+   "seg": 0,
+   "file": "File:El Mencho.jpg"
+  },
+  {
+   "seg": 0,
+   "word": "dinero",
+   "file": "File:Tim Scott and Scott Bessent.jpg"
+  },
+  {
+   "seg": 1,
+   "file": "File:Tim Scott and Scott Bessent.jpg"
+  },
+  {
+   "seg": 2,
+   "file": "File:Catedral metropolitana de Guadalajara 01.jpg"
+  },
+  {
+   "seg": 3,
+   "file": "File:Tecalitlán (20240913).jpg"
+  },
+  {
+   "seg": 4,
+   "file": "File:Tecalitlán (20240914).jpg"
+  },
+  {
+   "seg": 5,
+   "file": "File:El Mencho San Francisco Mugshots.jpg"
+  },
+  {
+   "seg": 6,
+   "file": "File:Puerto Vallarta city tour, Mexico.webm",
+   "ss": 40
+  },
+  {
+   "seg": 7,
+   "file": "File:Puerto Vallarta city tour, Mexico.webm",
+   "ss": 140
+  },
+  {
+   "seg": 8,
+   "file": "File:Tim Scott and Scott Bessent.jpg"
+  },
+  {
+   "seg": 9,
+   "file": "File:Catedral metropolitana de Guadalajara 11.jpg"
+  },
+  {
+   "seg": 10,
+   "file": "File:Tim Scott and Scott Bessent.jpg"
+  },
+  {
+   "seg": 11,
+   "file": "File:El Mencho.jpg"
+  }
+ ],
+ "abajo": [
+  {
+   "seg": 0,
+   "files": [
+    "File:El Mencho San Francisco Mugshots.jpg",
+    "File:Tim Scott and Scott Bessent.jpg"
+   ],
+   "labels": [
+    "CJNG",
+    "SCOTT BESSENT"
+   ]
+  },
+  {
+   "seg": 3,
+   "files": [
+    "File:Tecalitlán (20240914).jpg",
+    "File:Catedral metropolitana de Guadalajara 10.jpg"
+   ],
+   "labels": [
+    "TECALITLÁN",
+    "JALISCO"
+   ]
+  },
+  {
+   "seg": 6,
+   "files": [
+    "File:Vallarta Dancers, Malecón, Puerto Vallarta, 2014.jpg",
+    "File:Bandstand at Lázaro Cárdenas Park, Puerto Vallarta, 2025.jpg"
+   ],
+   "labels": [
+    "PUERTO VALLARTA",
+    "LAVADO"
+   ]
+  },
+  {
+   "seg": 9,
+   "files": [
+    "File:Tim Scott and Scott Bessent.jpg",
+    "File:El Mencho San Francisco Mugshots.jpg"
+   ],
+   "labels": [
+    "TESORO EE. UU.",
+    "CJNG"
+   ]
+  }
+ ],
+ "stickers": [
+  {
+   "seg": 1,
+   "word": "veinticuatro",
+   "text": "24 PERSONAS + 10 EMPRESAS"
+  },
+  {
+   "seg": 3,
+   "word": "Tecalitlán",
+   "text": "EXALCALDE"
+  },
+  {
+   "seg": 5,
+   "word": "Jardinero",
+   "text": "EL JARDINERO"
+  },
+  {
+   "seg": 7,
+   "word": "lavar",
+   "text": "LAVADO DE DINERO"
+  },
+  {
+   "seg": 8,
+   "word": "bloqueados",
+   "text": "BIENES BLOQUEADOS"
+  },
+  {
+   "seg": 11,
+   "word": "comentarios",
+   "text": "COMENTA"
+  }
+ ],
+ "caption": "EE. UU. sanciona a 24 personas y 10 empresas ligadas al CJNG 🇲🇽💵 Entre ellos, un exalcalde y exjefes policiales de Jalisco y Nayarit. ¿Así se debilita a un cártel? 👇",
+ "hashtags": "#noticias #mexico #cjng #jalisco #narco #ultimahora #fyp #parati"
+}

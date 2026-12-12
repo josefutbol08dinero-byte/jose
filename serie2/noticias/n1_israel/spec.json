@@ -1,0 +1,154 @@
+{
+ "titulo": "[NETANYAHU] PIERDE EL PODER EN ISRAEL",
+ "etiqueta": "ISRAEL",
+ "narracion": [
+  "Benjamín Netanyahu, el primer ministro que más tiempo ha gobernado Israel, acaba de perder el poder.",
+  "Este jueves diez de diciembre, el Parlamento israelí, la Knéset, votó la confianza a un nuevo gobierno.",
+  "El nuevo primer ministro es Gadi Eisenkot, exjefe del Ejército de Israel.",
+  "Eisenkot dirigió las Fuerzas Armadas entre 2015 y 2019, y después entró en la política para enfrentarse a Netanyahu.",
+  "La votación terminó cincuenta y ocho votos a favor y cincuenta en contra.",
+  "Ganó sin mayoría absoluta, porque para tenerla se necesitan sesenta y un escaños.",
+  "Lo logró gracias al apoyo del partido árabe Raam, y a la abstención de los once diputados de la Lista Conjunta.",
+  "Eisenkot y su gabinete juraron el cargo justo después de la votación.",
+  "Según la prensa israelí, Yair Lapid será el nuevo canciller.",
+  "Netanyahu reaccionó furioso: dijo que este gobierno se basa en mentiras y que depende de la minoría árabe.",
+  "Netanyahu gobernó Israel de 2009 a 2021, y volvió al poder a finales de 2022.",
+  "Ahora pasa a la oposición, y muchos se preguntan si este es el final de su carrera política.",
+  "Tú crees que Netanyahu volverá? Te leo en los comentarios."
+ ],
+ "centro": [
+  {
+   "seg": 0,
+   "file": "File:President Trump Holds a Press Conference with Prime Minister Netanyahu of Israel 2025-02-04 23-21.webm",
+   "ss": 2500
+  },
+  {
+   "seg": 1,
+   "file": "File:Knesset front side - 2022.jpg"
+  },
+  {
+   "seg": 1,
+   "word": "votó",
+   "file": "File:Knesset Hall.JPG"
+  },
+  {
+   "seg": 2,
+   "file": "File:Gadi Eizenkot.webm",
+   "ss": 50
+  },
+  {
+   "seg": 4,
+   "file": "File:Knesset Israeli Parliament Building (41404889170).jpg"
+  },
+  {
+   "seg": 6,
+   "file": "File:Knesset Hall.JPG"
+  },
+  {
+   "seg": 7,
+   "file": "File:Gadi Eisenkot (R H 3639).jpg"
+  },
+  {
+   "seg": 8,
+   "file": "File:Yair Lapid - portrait.jpg"
+  },
+  {
+   "seg": 9,
+   "file": "File:Israeli PM Netanyahu visits USS Ross in Ashdod to celebrate Navy’s birthday.webm",
+   "ss": 8
+  },
+  {
+   "seg": 10,
+   "file": "File:Benjamin Netanyahu, February 2023.jpg"
+  },
+  {
+   "seg": 11,
+   "file": "File:President Trump Holds a Press Conference with Prime Minister Netanyahu of Israel 2025-02-04 23-21.webm",
+   "ss": 2515
+  },
+  {
+   "seg": 12,
+   "file": "File:Gadi Eizenkot.webm",
+   "ss": 88
+  },
+  {
+   "seg": 3,
+   "file": "File:Gadi Eisenkot 1.jpg"
+  }
+ ],
+ "abajo": [
+  {
+   "seg": 0,
+   "files": [
+    "File:Benjamin Netanyahu, February 2023 (cropped).jpg",
+    "File:Gadi Eisenkot (R H 3639).jpg"
+   ],
+   "labels": [
+    "NETANYAHU",
+    "EISENKOT"
+   ]
+  },
+  {
+   "seg": 4,
+   "files": [
+    "File:Knesset Israeli Parliament Building (41404889170).jpg",
+    "File:Gadi Eisenkot 1.jpg"
+   ],
+   "labels": [
+    "KNÉSET",
+    "EISENKOT"
+   ]
+  },
+  {
+   "seg": 8,
+   "files": [
+    "File:Yair Lapid 2021 (cropped).jpg",
+    "File:Gadi Eizenkot, November 2020 (GPOMN1 9040) (cropped).jpg"
+   ],
+   "labels": [
+    "LAPID",
+    "EISENKOT"
+   ]
+  },
+  {
+   "seg": 9,
+   "files": [
+    "File:Benjamin Netanyahu 2019 (cropped).jpg",
+    "File:Gadi Eisenkot 1.jpg"
+   ],
+   "labels": [
+    "NETANYAHU",
+    "EISENKOT"
+   ]
+  }
+ ],
+ "stickers": [
+  {
+   "seg": 4,
+   "word": "cincuenta",
+   "text": "58 A 50"
+  },
+  {
+   "seg": 5,
+   "word": "sesenta",
+   "text": "SIN MAYORÍA"
+  },
+  {
+   "seg": 7,
+   "word": "juraron",
+   "text": "JURÓ EL CARGO"
+  },
+  {
+   "seg": 10,
+   "word": "2009",
+   "text": "2009 – 2021"
+  },
+  {
+   "seg": 12,
+   "word": "comentarios",
+   "text": "COMENTA"
+  }
+ ],
+ "caption": "Netanyahu pierde el poder en Israel 🇮🇱 Gadi Eisenkot es el nuevo primer ministro tras ganar 58 a 50 en la Knéset. ¿Volverá Netanyahu? 👇",
+ "hashtags": "#noticias #israel #netanyahu #eisenkot #ultimahora #politica #mundo #fyp #parati"
+}

@@ -1,0 +1,160 @@
+{
+ "narracion": [
+  "Intentaron matar al presidente de Colombia con un dron cargado de explosivos.",
+  "Ocurrió este miércoles en Pasto, en el sur del país, cuando el presidente Abelardo de la Espriella iba a aterrizar en su helicóptero.",
+  "El dron no alcanzó la aeronave: cayó a pocas cuadras del helipuerto y explotó.",
+  "La explosión mató a una mujer y dejó a un hombre en estado crítico. Algunos medios hablan incluso de dos muertos.",
+  "El presidente salió ileso, y culpó a las disidencias de las FARC.",
+  "De la Espriella llegó a la presidencia en agosto con un discurso de mano dura contra los grupos armados.",
+  "Lo llamó un ataque narcoterrorista.",
+  "Después del atentado, ordenó militarizar Pasto con trescientos policías militares.",
+  "Ese mismo día hubo otros ataques con drones en zonas de frontera, y en total murieron cinco personas.",
+  "Según la prensa, en Colombia ya hay en promedio un ataque con dron cada día.",
+  "La Procuraduría condenó el ataque, y desde Estados Unidos, el secretario de Estado Marco Rubio también lo rechazó.",
+  "Los drones con explosivos se han convertido en una de las armas favoritas de los grupos armados.",
+  "Tú crees que el gobierno puede frenar esta guerra de drones? Te leo en los comentarios."
+ ],
+ "titulo": "ATENTADO CON [DRON] CONTRA EL PRESIDENTE DE COLOMBIA",
+ "etiqueta": "COLOMBIA",
+ "centro": [
+  {
+   "seg": 0,
+   "file": "File:UA grenade quadcopter 01.jpg"
+  },
+  {
+   "seg": 1,
+   "file": "File:Pasto - Nariño 21 de junio de 2026.jpg"
+  },
+  {
+   "seg": 1,
+   "word": "Abelardo",
+   "file": "File:Abelardo de la Espriella Candidato presidencial Colombia.jpg"
+  },
+  {
+   "seg": 2,
+   "file": "File:S6Lr1aLc70JpYZ8k.webm",
+   "ss": 1
+  },
+  {
+   "seg": 3,
+   "file": "File:San Juan de Pasto de noche.jpg"
+  },
+  {
+   "seg": 4,
+   "file": "File:Abelardo de la Espriella Defensores de la Patria.jpg"
+  },
+  {
+   "seg": 5,
+   "file": "File:Reunión bilateral con el señor Abelardo de la Espriella, Presidente Electo de la República de Colombia, Cali 07 Agosto 2026.jpg"
+  },
+  {
+   "seg": 6,
+   "file": "File:Cúpula Militar Colombia.jpg"
+  },
+  {
+   "seg": 7,
+   "file": "File:Gaula Policía de Colombia.jpg"
+  },
+  {
+   "seg": 8,
+   "file": "File:FPV drones support of the Dnepr Grouping of Forces (1).png"
+  },
+  {
+   "seg": 9,
+   "file": "File:UA grenade quadcopter 01.jpg"
+  },
+  {
+   "seg": 10,
+   "file": "File:Official portrait of the United States Secretary of State Marco Rubio, January 2025 (cropped).jpg"
+  },
+  {
+   "seg": 11,
+   "file": "File:S6Lr1aLc70JpYZ8k.webm",
+   "ss": 8
+  },
+  {
+   "seg": 12,
+   "file": "File:Abelardo de la Espriella Candidato presidencial Colombia.jpg"
+  }
+ ],
+ "abajo": [
+  {
+   "seg": 0,
+   "files": [
+    "File:Abelardo de la Espriella Candidato presidencial Colombia.jpg",
+    "File:San Juan de Pasto de noche.jpg"
+   ],
+   "labels": [
+    "DE LA ESPRIELLA",
+    "PASTO"
+   ]
+  },
+  {
+   "seg": 4,
+   "files": [
+    "File:Abelardo de la Espriella Defensores de la Patria.jpg",
+    "File:Cúpula Militar Colombia.jpg"
+   ],
+   "labels": [
+    "PRESIDENTE",
+    "FUERZA PÚBLICA"
+   ]
+  },
+  {
+   "seg": 7,
+   "files": [
+    "File:Gaula Policía de Colombia.jpg",
+    "File:Pasto - Nariño 21 de junio de 2026.jpg"
+   ],
+   "labels": [
+    "300 POLICÍAS",
+    "PASTO"
+   ]
+  },
+  {
+   "seg": 10,
+   "files": [
+    "File:Official portrait of the United States Secretary of State Marco Rubio, January 2025 (cropped).jpg",
+    "File:Abelardo de la Espriella Candidato presidencial Colombia.jpg"
+   ],
+   "labels": [
+    "MARCO RUBIO",
+    "DE LA ESPRIELLA"
+   ]
+  }
+ ],
+ "stickers": [
+  {
+   "seg": 0,
+   "word": "dron",
+   "text": "DRON EXPLOSIVO"
+  },
+  {
+   "seg": 3,
+   "word": "mujer",
+   "text": "1 MUERTA"
+  },
+  {
+   "seg": 4,
+   "word": "FARC",
+   "text": "DISIDENCIAS FARC"
+  },
+  {
+   "seg": 7,
+   "word": "trescientos",
+   "text": "300 POLICÍAS MILITARES"
+  },
+  {
+   "seg": 8,
+   "word": "cinco",
+   "text": "5 MUERTOS"
+  },
+  {
+   "seg": 12,
+   "word": "comentarios",
+   "text": "COMENTA"
+  }
+ ],
+ "caption": "Atentado con dron contra el helicóptero del presidente de Colombia en Pasto 🇨🇴 Una mujer murió y el presidente salió ileso. ¿Se puede frenar la guerra de drones? 👇",
+ "hashtags": "#noticias #colombia #pasto #delaespriella #dron #ultimahora #fyp #parati"
+}
