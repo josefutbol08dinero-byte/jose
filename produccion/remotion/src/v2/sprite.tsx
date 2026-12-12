@@ -40,6 +40,10 @@ export function keyDir(c: Cam) {
 	return back.multiplyScalar(0.55).add(side.multiplyScalar(0.95)).add(new THREE.Vector3(0, 1.3, 0)).normalize();
 }
 
+// un solo redibujado de la escena cuando TODAS las texturas del cuadro están listas
+const batches = new Map<unknown, {pending: number; waiters: (() => void)[]}>();
+const batchOf = (k: unknown) => { let b = batches.get(k); if (!b) { b = {pending: 0, waiters: []}; batches.set(k, b); } return b; };
+
 const Sprite: React.FC<{a: Actor; f: number; light: string; c: Cam}> = ({a, f, light, c}) => {
 	const {advance} = useThree();
 	const h = (a.height ?? 1.75) * (a.scaleMul ?? 1);
@@ -70,16 +74,28 @@ const Sprite: React.FC<{a: Actor; f: number; light: string; c: Cam}> = ({a, f, l
 
 	useLayoutEffect(() => {
 		const hd = delayRender('sprite ' + a.id);
+		const B = batchOf(advance);
+		B.pending++;
 		const img = new Image();
 		let done = false;
-		const fin = () => { if (!done) { done = true; continueRender(hd); } };
+		const fin = () => {
+			if (done) return;
+			done = true;
+			B.pending--;
+			B.waiters.push(() => continueRender(hd));
+			if (B.pending <= 0) {
+				B.pending = 0;
+				advance(performance.now());
+				const w = B.waiters.splice(0);
+				w.forEach((x) => x());
+			}
+		};
 		img.onload = () => {
 			if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; tex.dispose(); }
 			const g = canvas.getContext('2d')!;
 			g.clearRect(0, 0, pw, ph);
 			g.drawImage(img, 0, 0, pw, ph);
 			tex.needsUpdate = true;
-			advance(performance.now());
 			fin();
 		};
 		img.onerror = (e) => { console.error('sprite error', a.id, e); fin(); };
