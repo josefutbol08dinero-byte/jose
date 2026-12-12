@@ -35,7 +35,7 @@
 
 **Ojo:** los Shorts más recientes que aparecen están entre 0,4M y 1,8M, muy por debajo de los picos de 10–36M. Puede ser que aún no hayan madurado o que el formato se esté enfriando. Hay que vigilarlo.
 
-## Fórmula del guion (Short de 36M, 66 s, ~170 palabras ≈ 155 palabras/min)
+## Fórmula del guion (Short de 36M, 66 s; ritmo del canal ≈ 210–230 palabras/min)
 1. **Gancho (0–4 s):** una acción rara + una advertencia. *"Puso una bola de bronce en la boca de un dragón y le dijo al emperador: si alguna vez se cae, corre."*
 2. **Burla (4–7 s):** todos se ríen. El espectador queda del lado del "loco".
 3. **Contexto visual (7–16 s):** describe el objeto (8 dragones, ranas, el jarrón).
@@ -46,7 +46,8 @@
 
 Es una estructura de cuento ("el genio incomprendido") aplicada a un dato real: aquí, el sismógrafo de Zhang Heng.
 
-## Animación y calidad visual: no verificado
+## Animación y calidad visual
+Ver `guia-estilo-animacion.md` (análisis de fotogramas de los 10 Shorts recientes).
 Las herramientas para ver el video (fotogramas y análisis visual) no están en el plan gratuito de Nexlev, y las miniaturas de YouTube están bloqueadas en este entorno. **No hay datos para calificar la animación.** Formas de completarlo:
 - Mandar 3–4 capturas de pantalla de un Short (inicio, mitad, final).
 - Subir el plan de Nexlev para habilitar `extract_video_frames…` / `watch_youtube_video_and_ask`.
