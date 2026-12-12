@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Composition, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/montserrat/900.css';
-import timing from '../timing2.json';
+import timing from '../timing.json';
 import {SHOTS, END} from './shots2';
 
 // Subtítulos estilo referencia: una palabra, minúsculas tal cual se dice, con puntuación
@@ -36,7 +36,7 @@ const Short02: React.FC = () => (
 			return <Sequence key={i} from={s.from} durationInFrames={dur} name={`Plano ${i + 1}`}><C dur={dur} t0={s.from} /></Sequence>;
 		})}
 		<Captions2 />
-		<Audio src={staticFile('voz2.wav')} />
+		<Audio src={staticFile('voz.wav')} />
 		<Audio src={staticFile('mix_fx2.wav')} />
 	</AbsoluteFill>
 );

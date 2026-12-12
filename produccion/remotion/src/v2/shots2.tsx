@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
-import timing from '../timing2.json';
+import timing from '../timing.json';
 import {Shot} from './Shot';
 import {Actor, Proj, V3, Svg, Finish} from './engine';
 import {Lab, Aula, Stage, Glass3D, Confetti3D, deskRow, Mood} from './sets';
@@ -10,8 +10,10 @@ import {Stomach} from '../Stomach';
 import {Bacterium} from '../lib';
 
 const SC = timing.scenes;
-export const cue = (i: number, k: number) => Math.round(SC[i - 1].words[k].s * 30);
-export const LS = (i: number) => Math.round(SC[i - 1].start * 30);
+// guion original de 12 frases (sin alargar): los índices del código siguen la numeración de 15 frases
+const MAP: Record<number, number> = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9, 11: 10, 12: 11, 14: 12};
+export const cue = (i: number, k: number) => Math.round(SC[MAP[i] - 1].words[k].s * 30);
+export const LS = (i: number) => Math.round(SC[MAP[i] - 1].start * 30);
 export const END = Math.ceil((timing.total + 0.35) * 30);
 type SP = {dur: number; t0: number};
 
@@ -251,7 +253,7 @@ const Drink: React.FC<SP> = ({dur, t0}) => {
 	const gulp = cue(6, 28) - t0;
 	return (
 		<Shot dur={dur} light="lit-morning" shake={(f) => (f >= gulp && f < gulp + 12 ? 4 : 0)}
-			cam={[{f: 0, pos: [0.4, 0.95, 0.05], tgt: [0, 1.6, -1.3], fov: 46}, {f: gulp, pos: [0.15, 1.15, -0.3], tgt: [0, 1.62, -1.3], fov: 44}, {f: gulp + 4, pos: [0.08, 1.35, -0.55], tgt: [0, 1.6, -1.3], fov: 40}, {f: dur, pos: [0.05, 1.38, -0.6], tgt: [0, 1.6, -1.3], fov: 40}]}
+			cam={[{f: 0, pos: [0.45, 0.9, 0.6], tgt: [0, 1.45, -1.3], fov: 48}, {f: gulp, pos: [0.2, 1.05, 0.25], tgt: [0, 1.5, -1.3], fov: 46}, {f: gulp + 4, pos: [0.1, 1.25, 0.05], tgt: [0, 1.45, -1.3], fov: 42}, {f: dur, pos: [0.08, 1.28, 0.0], tgt: [0, 1.45, -1.3], fov: 42}]}
 			set={(f) => <Lab f={f} mood="morning" />}
 			actors={(f) => [{id: 'd', at: [0, 0, -1.3], ...DOC, expr: f >= gulp ? 'shock' : 'determined', headTilt: f >= gulp ? 0 : ease(f, 6, 14, 0, -9), squash: f >= gulp ? Math.max(0, 1 - (f - gulp) / 8) * 0.8 : 0,
 				headTint: f >= gulp ? `rgb(${Math.round(lerp(220, 255, ease(f, gulp, gulp + 14)))},255,${Math.round(lerp(200, 255, ease(f, gulp, gulp + 14)))})` : undefined,
@@ -412,7 +414,7 @@ const Pylori: React.FC<SP & {part: 1 | 2}> = ({dur, t0, part}) => {
 const Cure: React.FC<SP> = ({dur, t0}) => {
 	const pill = cue(12, 2) - t0, heal = cue(12, 3) - t0 + 3;
 	return (
-		<Shot dur={dur} light="lit-lab" cam={[{f: 0, pos: [0.5, 1.4, 1.1], tgt: [0, 1.2, -1.3], fov: 44}, {f: dur, pos: [0.15, 1.25, 0.55], tgt: [0, 1.3, -1.3], fov: 46}]}
+		<Shot dur={dur} light="lit-lab" cam={[{f: 0, pos: [0.5, 1.4, 1.8], tgt: [0, 1.1, -1.3], fov: 46}, {f: dur, pos: [0.15, 1.3, 1.3], tgt: [0, 1.15, -1.3], fov: 48}]}
 			set={(f) => <Lab f={f} mood={f >= heal ? 'hero' : 'sick'} />}
 			actors={(f) => {
 				const healed = f >= heal;
@@ -464,7 +466,7 @@ const NobelWide: React.FC<SP> = ({dur, t0}) => (
 const NobelClose: React.FC<SP> = ({dur, t0}) => {
 	const prize = cue(14, 13) - t0;
 	return (
-		<Shot dur={dur} light="lit-stage" cam={[{f: 0, pos: [0, 1.45, 2.6], tgt: [0, 1.35, 0.2], fov: 42}, {f: dur, pos: [0, 1.4, 1.9], tgt: [0, 1.4, 0.2], fov: 46}]}
+		<Shot dur={dur} light="lit-stage" cam={[{f: 0, pos: [0, 1.4, 3.3], tgt: [0, 1.25, 0.2], fov: 44}, {f: dur, pos: [0, 1.38, 2.7], tgt: [0, 1.3, 0.2], fov: 46}]}
 			set={(f) => <><Stage f={f} spots={f > prize ? 1.6 : 1} /><Confetti3D f={f} start={prize} n={300} /></>}
 			actors={(f) => [{id: 'd', at: [0, 0, 0.2], ...DOC, outfit: 'tux', base: '#1e1e26', shirt: '#fff', tie: undefined, medal: f >= prize - 2, expr: f >= prize ? 'happy' : 'smug',
 				armL: f >= prize ? UP : [14, 8], armR: poseAt(f, [[0, [20, 10]], [prize - 4, [20, 10]], [prize + 2, UP], [dur, UP]]), jump: f >= prize ? Math.abs(Math.sin((f - prize) * 0.25)) * 40 : 0,
@@ -488,12 +490,9 @@ export const SHOTS: ShotDef[] = [
 	{from: LS(5) - 2, C: Stamps}, {from: k(5, 8), C: Lonely},
 	{from: LS(6) - 2, C: Sneak}, {from: k(6, 13), C: Sample}, {from: k(6, 20), C: G('pour')}, {from: k(6, 25), C: Drink},
 	{from: LS(7) - 2, C: Shrug}, {from: k(7, 3), C: Sick},
-	{from: LS(8) - 2, C: Vomit}, {from: k(8, 3), C: Chase},
 	{from: LS(9) - 2, C: Endo}, {from: k(9, 5), C: StomachShot},
 	{from: LS(10) - 2, C: Right},
 	{from: LS(11) - 2, C: PY(1)}, {from: k(11, 7), C: PY(2)},
 	{from: LS(12) - 2, C: Cure}, {from: k(12, 4), C: CR('cheer')},
-	{from: LS(13) - 2, C: Shame}, {from: k(13, 7), C: Rewrite},
 	{from: LS(14) - 2, C: NobelWide}, {from: k(14, 11), C: NobelClose},
-	{from: LS(15) - 2, C: G('outro')},
 ];
