@@ -15,3 +15,11 @@ serie2/noticias/*/frames/
 serie2/noticias/*/fish/
 serie2/noticias/*/audio/
 serie2/noticias/*/prev_*.jpg
+serie2/noticias/*.log
+serie2/noticias/busq*.json
+serie2/noticias/*/*.log
+serie2/noticias/*/log.txt
+serie2/noticias/*/audio_mix.m4a
+serie2/noticias/*/narracion.json
+serie2/noticias/*/*_hoja.jpg
+serie2/noticias/retry.sh
