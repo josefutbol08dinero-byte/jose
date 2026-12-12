@@ -48,9 +48,6 @@ Es una estructura de cuento ("el genio incomprendido") aplicada a un dato real: 
 
 ## Animación y calidad visual
 Ver `guia-estilo-animacion.md` (análisis de fotogramas de los 10 Shorts recientes).
-Las herramientas para ver el video (fotogramas y análisis visual) no están en el plan gratuito de Nexlev, y las miniaturas de YouTube están bloqueadas en este entorno. **No hay datos para calificar la animación.** Formas de completarlo:
-- Mandar 3–4 capturas de pantalla de un Short (inicio, mitad, final).
-- Subir el plan de Nexlev para habilitar `extract_video_frames…` / `watch_youtube_video_and_ask`.
 
 ## Qué puede copiar "Sabas esto" (el patrón, no el contenido)
 - El formato de mini-historia de curiosidad, que encaja con tu Short del ascensor (el único que despegó).
