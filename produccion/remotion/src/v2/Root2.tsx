@@ -21,7 +21,7 @@ const Captions2: React.FC = () => {
 	return (
 		<AbsoluteFill style={{pointerEvents: 'none'}}>
 			<div style={{position: 'absolute', top: 1300, width: 1080, textAlign: 'center', transform: `scale(${sc})`}}>
-				<span style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 92, color: '#fff', WebkitTextStroke: '17px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 rgba(0,0,0,0.5)'}}>{word}</span>
+				<span style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 76, color: '#fff', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 rgba(0,0,0,0.5)'}}>{word}</span>
 			</div>
 		</AbsoluteFill>
 	);
@@ -37,7 +37,7 @@ const Short02: React.FC = () => (
 		})}
 		<Captions2 />
 		<Audio src={staticFile('voz.wav')} />
-		<Audio src={staticFile('mix_fx2.wav')} />
+		<Audio src={staticFile('mix_fx3.wav')} />
 	</AbsoluteFill>
 );
 

@@ -287,6 +287,7 @@ export const Lab: React.FC<{f: number; mood?: Mood}> = ({f, mood = 'day'}) => {
 				</group>
 			))}
 			<Dust f={f} box={[-3.5, 0.5, -5.5, 3, 3, -0.5]} />
+			<LabLife f={f} />
 			{/* mostrador del fondo */}
 			<group position={[0, 0, -5.6]}>
 				<mesh position={[0, 0.45, 0]} castShadow receiveShadow><boxGeometry args={[8.6, 0.9, 0.7]} /><meshStandardMaterial map={drawers} roughness={0.7} /></mesh>
@@ -337,6 +338,84 @@ export const Lab: React.FC<{f: number; mood?: Mood}> = ({f, mood = 'day'}) => {
 					<mesh position={[0, 0.31, 0]} castShadow><cylinderGeometry args={[0.025, 0.025, 0.62, 8]} /><meshStandardMaterial color="#888" metalness={0.6} roughness={0.3} /></mesh>
 				</group>
 			))}
+		</group>
+	);
+};
+
+
+// ---------- vida del laboratorio: cosas que se mueven todo el tiempo ----------
+const graphTex = () => canvasTex('graph', 512, 256, (g, w, h) => {
+	g.fillStyle = '#06210f'; g.fillRect(0, 0, w, h);
+	g.strokeStyle = 'rgba(80,255,140,0.18)'; g.lineWidth = 1;
+	for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+	for (let y = 0; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+	g.strokeStyle = '#5dff8f'; g.lineWidth = 5; g.beginPath();
+	for (let x = 0; x <= w; x += 4) { const t = x / w * Math.PI * 4; const y = h / 2 + Math.sin(t) * 40 + (Math.abs(((x + 60) % 256) - 128) < 6 ? -70 : 0); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+	g.stroke();
+}, [1, 1]);
+const Bubbles: React.FC<{f: number; p: [number, number, number]; c: string; n?: number; hgt?: number; r?: number}> = ({f, p, c, n = 7, hgt = 0.16, r = 0.035}) => (
+	<group position={p}>{Array.from({length: n}).map((_, i) => {
+		const t = ((f * 0.022 + i / n) % 1);
+		return <mesh key={i} position={[Math.sin(i * 2.3 + f * 0.1) * r, 0.02 + t * hgt, Math.cos(i * 1.7) * r]} scale={0.5 + 0.5 * Math.sin(t * Math.PI)}><sphereGeometry args={[0.008 + (i % 3) * 0.003, 8, 6]} /><meshStandardMaterial color="#fff" emissive={c} emissiveIntensity={0.6} transparent opacity={0.8} /></mesh>;
+	})}</group>
+);
+const Steam3D: React.FC<{f: number; p: [number, number, number]}> = ({f, p}) => (
+	<group position={p}>{Array.from({length: 6}).map((_, i) => {
+		const t = ((f * 0.012 + i / 6) % 1);
+		return <mesh key={i} position={[Math.sin(t * 6 + i) * 0.03, t * 0.5, 0]} scale={0.04 + t * 0.09}><sphereGeometry args={[1, 10, 8]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.22 * (1 - t)} depthWrite={false} /></mesh>;
+	})}</group>
+);
+export const LabLife: React.FC<{f: number}> = ({f}) => {
+	const gt = graphTex();
+	gt.wrapS = THREE.RepeatWrapping;
+	gt.offset.x = f * 0.006;
+	return (
+		<group>
+			{/* burbujas en los frascos del fondo */}
+			<Bubbles f={f} p={[-0.9, 0.96, -5.45]} c="#57e03a" />
+			<Bubbles f={f + 11} p={[1.3, 0.96, -5.42]} c="#e0573a" hgt={0.12} />
+			<Bubbles f={f + 23} p={[-3.4, 0.96, -5.5]} c="#3aa0e0" n={5} />
+			<Bubbles f={f + 5} p={[2.7, 0.96, -3.2]} c="#3aa0e0" />
+			<Steam3D f={f} p={[-3.4, 1.25, -5.5]} />
+			<Steam3D f={f + 40} p={[2.95, 1.25, -2.2]} />
+			{/* mechero encendido */}
+			<group position={[-2.0, 0.96, -5.45]}>
+				<mesh position={[0, 0.06, 0]}><cylinderGeometry args={[0.025, 0.04, 0.12, 12]} /><meshStandardMaterial color="#555" metalness={0.6} roughness={0.3} /></mesh>
+				<mesh position={[0, 0.17 + Math.sin(f * 0.9) * 0.006, 0]} scale={[1, 1 + Math.sin(f * 1.3) * 0.15, 1]}><coneGeometry args={[0.022, 0.11, 10]} /><meshBasicMaterial color="#5aa8ff" transparent opacity={0.85} /></mesh>
+				<pointLight position={[0, 0.22, 0.05]} intensity={0.8 + Math.sin(f * 1.7) * 0.2} distance={1.2} color="#7fb8ff" />
+			</group>
+			{/* monitor con gráfica en movimiento */}
+			<group position={[0.8, 0.96, -5.5]}>
+				<mesh position={[0, 0.05, 0]}><boxGeometry args={[0.18, 0.1, 0.12]} /><meshStandardMaterial color="#2a2a2a" /></mesh>
+				<mesh position={[0, 0.3, 0]} castShadow><boxGeometry args={[0.62, 0.42, 0.05]} /><meshStandardMaterial color="#d9d4c5" roughness={0.6} /></mesh>
+				<mesh position={[0, 0.3, 0.027]}><planeGeometry args={[0.54, 0.34]} /><meshBasicMaterial map={gt} toneMapped={false} /></mesh>
+			</group>
+			{/* máquina con luces que parpadean */}
+			<group position={[3.2, 0.96, -5.4]}>
+				<mesh position={[0, 0.17, 0]} castShadow><boxGeometry args={[0.5, 0.34, 0.4]} /><meshStandardMaterial color="#e8e6e0" roughness={0.4} /></mesh>
+				{[0, 1, 2, 3].map((i) => <mesh key={i} position={[-0.16 + i * 0.1, 0.25, 0.201]}><circleGeometry args={[0.018, 12]} /><meshBasicMaterial color={(Math.floor(f / (6 + i * 3)) + i) % 2 ? ['#ff3b3b', '#3bff6b', '#ffd23b', '#3bb8ff'][i] : '#333'} toneMapped={false} /></mesh>)}
+				<mesh position={[0, 0.12, 0.201]}><planeGeometry args={[0.3, 0.08]} /><meshBasicMaterial color="#163b1f" /></mesh>
+			</group>
+			{/* ventilador de techo girando */}
+			<group position={[0, 3.3, -2.6]}>
+				<mesh position={[0, 0.15, 0]}><cylinderGeometry args={[0.015, 0.015, 0.3, 6]} /><meshStandardMaterial color="#333" /></mesh>
+				<mesh><cylinderGeometry args={[0.1, 0.12, 0.1, 16]} /><meshStandardMaterial color="#444" metalness={0.5} roughness={0.4} /></mesh>
+				<group rotation={[0, f * 0.35, 0]}>{[0, 1, 2, 3].map((i) => <mesh key={i} rotation={[0, (i * Math.PI) / 2, 0.08]} position={[Math.cos((i * Math.PI) / 2) * 0.45, -0.02, -Math.sin((i * Math.PI) / 2) * 0.45]} castShadow><boxGeometry args={[0.75, 0.015, 0.16]} /><meshStandardMaterial color="#8a5a36" /></mesh>)}</group>
+			</group>
+			{/* planta en la esquina */}
+			<group position={[-3.9, 0, -5.2]}>
+				<mesh position={[0, 0.22, 0]} castShadow><cylinderGeometry args={[0.2, 0.15, 0.44, 16]} /><meshStandardMaterial color="#c4643a" roughness={0.8} /></mesh>
+				{Array.from({length: 9}).map((_, i) => <mesh key={i} position={[Math.cos(i * 2.4) * 0.16, 0.6 + (i % 3) * 0.18, Math.sin(i * 2.4) * 0.16]} rotation={[Math.sin(f * 0.05 + i) * 0.05, i, 0.5]} castShadow><sphereGeometry args={[0.16, 10, 8]} /><meshStandardMaterial color={i % 2 ? '#3f9b45' : '#2f7d36'} roughness={0.7} /></mesh>)}
+			</group>
+			{/* extintor y lavabo */}
+			<group position={[4.4, 0, -5.3]}>
+				<mesh position={[0, 0.3, 0]} castShadow><cylinderGeometry args={[0.09, 0.09, 0.5, 16]} /><meshStandardMaterial color="#d62828" roughness={0.35} /></mesh>
+				<mesh position={[0, 0.6, 0]}><cylinderGeometry args={[0.03, 0.05, 0.1, 8]} /><meshStandardMaterial color="#222" /></mesh>
+			</group>
+			{/* reloj con manecillas que se mueven */}
+			<group position={[4.54, 2.75, -0.6]} rotation={[0, -Math.PI / 2, 0]}>
+				<mesh position={[0, 0, 0.02]} rotation={[0, 0, -f * 0.1]}><boxGeometry args={[0.008, 0.22, 0.004]} /><meshBasicMaterial color="#d62828" /></mesh>
+			</group>
 		</group>
 	);
 };

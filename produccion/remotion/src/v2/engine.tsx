@@ -63,7 +63,7 @@ const CamSync: React.FC<{c: Cam}> = ({c}) => {
 };
 
 export const Canvas3D: React.FC<{c: Cam; children: React.ReactNode; transparent?: boolean; style?: React.CSSProperties; shadows?: boolean}> = ({c, children, transparent, style, shadows = true}) => (
-	<ThreeCanvas width={W} height={H} style={{position: 'absolute', inset: 0, ...style}} shadows={shadows} gl={{antialias: true, alpha: !!transparent, preserveDrawingBuffer: true}} camera={{fov: c.fov, near: 0.02, far: 300}}>
+	<ThreeCanvas width={W} height={H} style={{position: 'absolute', inset: 0, filter: transparent ? undefined : 'saturate(1.22) contrast(1.05)', ...style}} shadows={shadows} gl={{antialias: true, alpha: !!transparent, preserveDrawingBuffer: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.05}} camera={{fov: c.fov, near: 0.02, far: 300}}>
 		<CamSync c={c} />
 		{children}
 	</ThreeCanvas>
@@ -150,6 +150,7 @@ export function canvasTex(key: string, w: number, h: number, draw: (g: CanvasRen
 	return t;
 }
 export function grime(g: CanvasRenderingContext2D, w: number, h: number, seed: number, amount = 0.08, n = 900, maxS = 40) {
+	amount *= 0.45;
 	const r = rng(seed);
 	for (let i = 0; i < n; i++) {
 		g.fillStyle = r() > 0.5 ? `rgba(0,0,0,${amount * r()})` : `rgba(255,255,255,${amount * 0.6 * r()})`;
@@ -168,7 +169,7 @@ export const Finish: React.FC<{vignette?: number; warm?: number}> = ({vignette =
 		<>
 			{warm !== 0 && <AbsoluteFill style={{background: warm > 0 ? `rgba(255,170,80,${warm})` : `rgba(80,140,255,${-warm})`, mixBlendMode: 'soft-light', pointerEvents: 'none'}} />}
 			<AbsoluteFill style={{background: `radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,0,0,${vignette}) 100%)`, pointerEvents: 'none'}} />
-			<AbsoluteFill style={{opacity: 0.06, mixBlendMode: 'overlay', pointerEvents: 'none'}}>
+			<AbsoluteFill style={{opacity: 0.025, mixBlendMode: 'overlay', pointerEvents: 'none'}}>
 				<svg width={W} height={H}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 10} /></filter><rect width={W} height={H} filter="url(#gr)" /></svg>
 			</AbsoluteFill>
 		</>

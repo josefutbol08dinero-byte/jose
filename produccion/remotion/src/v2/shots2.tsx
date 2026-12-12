@@ -49,7 +49,7 @@ const GlassMacro: React.FC<SP & {mode: 'intro' | 'pour' | 'outro'}> = ({dur, t0,
 	const fill = (f: number) => (mode === 'pour' ? ease(f, 3, dur - 3, 0.04, 0.82) : 0.8);
 	const glow = (f: number) => (mode === 'intro' ? 1 + 0.6 * pop(f, cue(1, 6) - t0) : mode === 'outro' ? 1 + ease(f, dur - 18, dur, 0, 1.5) : 1);
 	return (
-		<Shot dur={dur} cam={cam} light="lit-lab" hand={0.25}
+		<Shot dur={dur} cam={cam} light="lit-lab" hand={0.25} keyLight={0}
 			set={(f) => <Lab f={f} mood="day" />} bgStyle={() => ({filter: 'blur(9px) brightness(0.68) saturate(1.2)'})}
 			fg3d={(f) => <><GlassLights /><mesh position={[x, 0.93, z]} receiveShadow><boxGeometry args={[1.4, 0.06, 0.8]} /><meshStandardMaterial color="#2a2d31" roughness={0.3} /></mesh><Glass3D f={f} p={GP} fill={fill(f)} glow={glow(f)} swirl={mode === 'pour' ? 3 : 1} /></>}
 			over={(f, P) => {
