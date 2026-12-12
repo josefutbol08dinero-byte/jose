@@ -37,3 +37,6 @@ serie2/famosos/__pycache__/
 serie2/famosos/r*/fuente.mp4
 serie2/famosos/r*/*.mp4
 serie2/famosos/r0_prueba/
+serie2/famosos/r*/info.json
+serie2/famosos/r*/err*.txt
+serie2/famosos/r*/prev_*.jpg
