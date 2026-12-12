@@ -1,7 +1,8 @@
 """Estilo de la cuenta frutivida23 con el stickman: fondo negro con cuadrícula verde azulada, tarjeta vertical grande
 con el vídeo de la historia (con su audio), stickman abajo a la izquierda y globo blanco con subtítulos palabra a palabra.
 Uso: python3 cuenta.py <carpeta> [preview t ...|render]
-<carpeta>/fuente.mp4 · <carpeta>/subs.json = [{"w","t0","t1"}, ...] · cfg.json opcional {"ss":0,"dur":null}"""
+<carpeta>/fuente.mp4 · <carpeta>/subs.json = [{"w","t0","t1"}, ...] · cfg.json opcional {"ss":0,"dur":null,"tapa":[[y0,y1],...]|false}
+Los subtítulos quemados del vídeo original se detectan solos y se tapan con una franja del fondo de cuadrícula."""
 import os, sys, json, glob, subprocess
 W, H, FPS = 1080, 1920, 30
 from PIL import Image, ImageDraw, ImageFont
@@ -20,6 +21,20 @@ FA = os.path.join(SER, 'fonts/anton.ttf')
 STK = sorted(glob.glob(os.path.join(HERE, 'stick_frames/*.png'))); STK_FPS = 24
 STK_SC = .56; STK_POS = (-70, 934)
 
+def detectar_subs(src, n=48):
+    """Filas de la tarjeta donde hay texto quemado persistente (subtítulos/títulos del original). Devuelve [(y0,y1),...]."""
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout)
+    vf = f'fps={n / dur:.4f},scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH},format=gray'
+    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-vf', vf, '-f', 'rawvideo', '-'], capture_output=True).stdout
+    F = np.frombuffer(b, np.uint8)[:len(b) // (CW * CH) * CW * CH].reshape(-1, CH, CW).astype(np.int16)
+    sc = ((np.abs(np.diff(F[:, :, 88:-88], axis=2)) > 90) & (F[:, :, 89:-88] > 200)).mean(axis=2)
+    k = np.convolve(np.median(sc, axis=0), np.ones(9) / 9, 'same'); thr = max(np.median(k) * 4, .004)
+    rows = np.where(k > thr)[0]; seg = []
+    for r in rows:
+        if seg and r - seg[-1][1] <= 24: seg[-1][1] = r
+        else: seg.append([r, r])
+    return [(int(max(0, a - 18)), int(min(CH, b + 18))) for a, b in seg if b - a >= 12]
+
 class Cuenta:
     def __init__(s, D):
         s.D = D; cfg = json.load(open(os.path.join(D, 'cfg.json'))) if os.path.exists(os.path.join(D, 'cfg.json')) else {}
@@ -28,6 +43,9 @@ class Cuenta:
         s.ss = cfg.get('ss', 0); s.dur = cfg.get('dur') or float(pr['format']['duration']) - s.ss; s.NF = int(s.dur * FPS)
         s.subs = json.load(open(os.path.join(D, 'subs.json'))) if os.path.exists(os.path.join(D, 'subs.json')) else []
         s.bg = fondo().convert('RGBA'); s._stk = {}; s.chunks()
+        t = cfg.get('tapa'); s.tapa = [] if t is False else (t if t else detectar_subs(s.src))
+        print('tapa subtítulos originales en filas de tarjeta:', s.tapa, flush=True)
+        s.tiras = [(CY0 + a, s.bg.crop((CX0, CY0 + a, CX0 + CW, CY0 + b))) for a, b in s.tapa]
     def stick(s, t):
         i = int(t * STK_FPS) % len(STK)
         if i not in s._stk:
@@ -60,6 +78,7 @@ class Cuenta:
         im.alpha_composite(lay, (int((x0 + 1080) / 2 - 450) + 40, int((y0 + y1) / 2 - 100)))
     def frame(s, n, fr):
         t = n / FPS; im = s.bg.copy(); im.paste(fr, (CX0, CY0))
+        for y, tira in s.tiras: im.paste(tira, (CX0, y))
         im.alpha_composite(s.stick(t), STK_POS); s.bubble(im, t)
         return im.convert('RGB')
     def frames_src(s):
