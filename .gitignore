@@ -34,3 +34,6 @@ serie2/famosos/*/narracion.json
 serie2/famosos/*/prev_*.jpg
 serie2/famosos/*/*_hoja.jpg
 serie2/famosos/__pycache__/
+serie2/famosos/r*/fuente.mp4
+serie2/famosos/r*/*.mp4
+serie2/famosos/r0_prueba/
