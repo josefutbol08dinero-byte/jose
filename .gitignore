@@ -40,3 +40,5 @@ serie2/famosos/r0_prueba/
 serie2/famosos/r*/info.json
 serie2/famosos/r*/err*.txt
 serie2/famosos/r*/prev_*.jpg
+serie2/famosos/r*/*.mp3
+serie2/famosos/r*/*.png
