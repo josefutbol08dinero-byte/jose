@@ -12,7 +12,7 @@ export type Outfit = 'labcoat' | 'suit' | 'dress' | 'tux';
 export type CharProps = {
 	x: number; y: number; s?: number; flip?: boolean; frame: number;
 	outfit?: Outfit; base?: string; coat?: string; shirt?: string; tie?: string; shoes?: string;
-	hair?: Hair; hairColor?: string; mustache?: boolean; glasses?: boolean; bowtie?: boolean; headMirror?: boolean; medal?: boolean;
+	hair?: Hair; hairColor?: string; mustache?: boolean; glasses?: boolean; bowtie?: boolean; headMirror?: boolean; medal?: boolean; cap?: string; vest?: boolean;
 	headTint?: string; expr?: Expr; talk?: boolean; look?: number;
 	armL?: Arm; armR?: Arm; walk?: number; run?: boolean;
 	bob?: number; bobSpeed?: number; tilt?: number; headTilt?: number; squash?: number;
@@ -194,6 +194,14 @@ export const Character: React.FC<CharProps> = (p) => {
 					<path d={body} fill="none" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
 					{p.tie && <path d="M -9 -440 L 9 -440 L 14 -350 L 0 -330 L -14 -350 Z" fill={p.tie} stroke={INK} strokeWidth={5} />}
 					{(p.bowtie || outfit === 'tux') && <path d="M -32 -456 L -4 -444 L -4 -432 L -32 -420 Z M 32 -456 L 4 -444 L 4 -432 L 32 -420 Z" fill={outfit === 'tux' ? '#111' : '#c0392b'} stroke={INK} strokeWidth={4} />}
+					{p.vest && <g opacity={0.95}>
+						<path d="M -96 -440 L -60 -446 L -40 -300 L -40 -170 L -112 -170 Q -122 -300 -96 -440 Z" fill="#cdf23a" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+						<path d="M 96 -440 L 60 -446 L 40 -300 L 40 -170 L 112 -170 Q 122 -300 96 -440 Z" fill="#cdf23a" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+						<rect x={-114} y={-262} width={74} height={18} fill="#e9eef0" stroke="#8a9aa0" strokeWidth={3} />
+						<rect x={40} y={-262} width={74} height={18} fill="#e9eef0" stroke="#8a9aa0" strokeWidth={3} />
+						<rect x={-112} y={-214} width={72} height={18} fill="#e9eef0" stroke="#8a9aa0" strokeWidth={3} />
+						<rect x={40} y={-214} width={72} height={18} fill="#e9eef0" stroke="#8a9aa0" strokeWidth={3} />
+					</g>}
 					{p.medal && <g><path d="M -28 -464 L 0 -380 L 28 -464" stroke="#c0392b" strokeWidth={15} fill="none" /><circle cx={0} cy={-362} r={34} fill="#f6c343" stroke="#9a6c0a" strokeWidth={6} /><circle cx={0} cy={-362} r={20} fill="none" stroke="#9a6c0a" strokeWidth={3} /><path d="M -14 -376 Q 0 -386 12 -374" stroke="#fff6c8" strokeWidth={5} fill="none" strokeLinecap="round" /></g>}
 					{/* cabeza */}
 					<g transform={`rotate(${p.headTilt ?? 0} 0 -460)`}>
@@ -201,6 +209,13 @@ export const Character: React.FC<CharProps> = (p) => {
 						<circle cx={0} cy={HEAD_Y} r={R} fill={`url(#hs${uid})`} />
 						<circle cx={0} cy={HEAD_Y} r={R} fill="none" stroke={INK} strokeWidth={9} />
 						<HairShape hair={p.hair ?? 'messy'} color={p.hairColor ?? '#5a3825'} />
+						{p.cap && <g>
+							<path d={`M -124 ${HEAD_Y - 52} Q -128 ${HEAD_Y - 150} 0 ${HEAD_Y - 158} Q 128 ${HEAD_Y - 150} 124 ${HEAD_Y - 52} Z`} fill={p.cap} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+							<path d={`M -132 ${HEAD_Y - 58} Q 0 ${HEAD_Y - 34} 132 ${HEAD_Y - 58} L 128 ${HEAD_Y - 78} Q 0 ${HEAD_Y - 58} -128 ${HEAD_Y - 78} Z`} fill="#1a1a1a" stroke={INK} strokeWidth={6} />
+							<path d={`M -126 ${HEAD_Y - 50} Q 0 ${HEAD_Y - 2} 126 ${HEAD_Y - 50} Q 60 ${HEAD_Y - 40} 0 ${HEAD_Y - 38} Q -60 ${HEAD_Y - 40} -126 ${HEAD_Y - 50} Z`} fill="#111" stroke={INK} strokeWidth={6} />
+							<circle cx={0} cy={HEAD_Y - 108} r={20} fill="#f6c343" stroke="#9a6c0a" strokeWidth={5} />
+							<path d={`M -70 ${HEAD_Y - 138} Q -10 ${HEAD_Y - 152} 50 ${HEAD_Y - 142}`} stroke="rgba(255,255,255,0.3)" strokeWidth={8} fill="none" strokeLinecap="round" />
+						</g>}
 						{p.headMirror && <g><line x1={-90} y1={HEAD_Y - 70} x2={90} y2={HEAD_Y - 70} stroke={INK} strokeWidth={8} /><circle cx={0} cy={HEAD_Y - 92} r={34} fill="#dfe7ee" stroke={INK} strokeWidth={6} /><circle cx={0} cy={HEAD_Y - 92} r={9} fill={INK} /><path d={`M -18 ${HEAD_Y - 104} q 8 -8 18 -6`} stroke="#fff" strokeWidth={5} fill="none" /></g>}
 						<Face expr={p.expr ?? 'neutral'} f={f} talk={p.talk} look={p.look ?? 0} seed={seed} glasses={p.glasses} />
 						{p.mustache && <path d={`M 0 ${HEAD_Y + 42} Q -30 ${HEAD_Y + 28} -64 ${HEAD_Y + 48} Q -78 ${HEAD_Y + 52} -72 ${HEAD_Y + 36} Q -42 ${HEAD_Y + 62} 0 ${HEAD_Y + 52} Q 42 ${HEAD_Y + 62} 72 ${HEAD_Y + 36} Q 78 ${HEAD_Y + 52} 64 ${HEAD_Y + 48} Q 30 ${HEAD_Y + 28} 0 ${HEAD_Y + 42} Z`} fill="#7a7a7a" stroke={INK} strokeWidth={5} />}
