@@ -1,0 +1,28 @@
+{
+  "name": "sabas-esto-shorts",
+  "version": "1.0.0",
+  "description": "Shorts animados por código (Remotion) para el canal Sabas esto",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Short01 out/short01.mp4 --codec=h264 --crf=17",
+    "still": "remotion still src/index.ts Short01 out/still.png"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.169.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.169.0",
+    "typescript": "^7.0.2"
+  }
+}
