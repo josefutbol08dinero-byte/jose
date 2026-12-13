@@ -18,6 +18,7 @@ const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1]
   await page.evaluate(() => document.fonts.ready);
   const starts = await page.evaluate(([s, tp, e]) => setup(s, tp, e), [subs, topo, end]);
   console.log('Escenas:', starts.map(x => x[1] + 's ' + x[0]).join(' | '));
+  fs.writeFileSync(path.join(dir, 'sfx.json'), JSON.stringify(await page.evaluate(() => sfxEvents())));
   const el = await page.$('#wrap');
   if (opt('stills')) {
     fs.mkdirSync(path.join(dir, 'previews'), { recursive: true });

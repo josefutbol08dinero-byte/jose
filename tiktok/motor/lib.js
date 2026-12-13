@@ -47,7 +47,7 @@
     const so = (f, w = lw) => `fill="${f}" stroke="${L2}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
     const bob = Math.sin(t * 3.2 + ph) * 3;
     const blink = ((t + ph * 0.7) % 3.4) < 0.13;
-    const torsoFill = jersey === 'rayados' ? 'url(#rayas)' : jersey === 'tigres' ? '#e9ad12' : shirt;
+    const torsoFill = jersey === 'rayados' ? 'url(#rayas)' : jersey === 'chivas' ? 'url(#rayasChivas)' : jersey === 'atlas' ? 'url(#rayasAtlas)' : jersey === 'tigres' ? '#e9ad12' : shirt;
     const HY = -292, R = 102; // centro y radio de la cabeza
     let g = `<ellipse cx="0" cy="2" rx="78" ry="13" fill="#000" opacity="0.13"/>`;
     // Pelo largo detrás
@@ -70,7 +70,7 @@
       wave: [[-74, -78], [104, -312 + wave]], hold: [[-40, -112], [40, -112]], point: [[-74, -78], [138, -168]],
       hips: [[-92, -112], [92, -112]], cheer: [[-98, -318 + wave], [74, -78]],
     }[arms] || [[-74, -78], [74, -78]];
-    const sleeve = jacket || (torsoFill === 'url(#rayas)' ? '#f4f4f4' : torsoFill);
+    const sleeve = jacket || (torsoFill.startsWith('url(') ? (jersey === 'atlas' ? '#b3262b' : jersey === 'chivas' ? '#f4f4f4' : '#f4f4f4') : torsoFill);
     const arm = (sx, hx, hy) => {
       const mx = (sx + hx) / 2 + (hx > sx ? 10 : -10), my = (-182 + hy) / 2;
       return `<path d="M${sx},-182 Q${mx},${my} ${hx},${hy}" fill="none" stroke="${L2}" stroke-width="26" stroke-linecap="round"/><path d="M${sx},-182 Q${mx},${my} ${hx},${hy}" fill="none" stroke="${sleeve}" stroke-width="18" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="12" ${so(skin, 3.5)}/>`;
@@ -86,6 +86,8 @@
     if (hair === 'bald') g += `<path d="M-100,${HY + 10} Q-110,${HY - 40} -84,${HY - 56} Q-92,${HY - 20} -92,${HY + 18} Z M100,${HY + 10} Q110,${HY - 40} 84,${HY - 56} Q92,${HY - 20} 92,${HY + 18} Z" ${so(hc, 3)}/>`;
     if (hat === 'helmet') g += `<path d="M-108,${HY - 20} Q-104,${HY - 140} 0,${HY - 142} Q104,${HY - 140} 108,${HY - 20} Z" ${so('#f2c01e')}/><rect x="-122" y="${HY - 30}" width="244" height="22" rx="10" ${so('#f2c01e')}/>`;
     if (hat === 'cap') g += `<path d="M-100,${HY - 30} Q-100,${HY - 130} 0,${HY - 130} Q100,${HY - 130} 100,${HY - 30} Z" ${so(o.capColor || '#1d3f8f')}/><path d="M60,${HY - 36} L160,${HY - 28} Q152,${HY - 10} 60,${HY - 16} Z" ${so(o.capColor || '#1d3f8f')}/>`;
+    if (hat === 'sombrero') g += `<ellipse cx="0" cy="${HY - 60}" rx="190" ry="40" ${so(o.hatColor || '#2b2320')}/><path d="M-80,${HY - 62} Q-78,${HY - 190} 0,${HY - 192} Q78,${HY - 190} 80,${HY - 62} Z" ${so(o.hatColor || '#2b2320')}/><path d="M-80,${HY - 80} Q0,${HY - 64} 80,${HY - 80}" fill="none" stroke="#d9c27a" stroke-width="8"/><ellipse cx="0" cy="${HY - 60}" rx="172" ry="30" fill="none" stroke="#d9c27a" stroke-width="5"/>`;
+    if (o.charro) g += `<path d="M-60,-150 L-60,-70 M60,-150 L60,-70" stroke="#d9d9d9" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M-14,-196 Q0,-176 14,-196 L10,-168 L-10,-168 Z" fill="#c23a32" stroke="${L2}" stroke-width="3"/>`;
     // Cara
     const ey = HY + 12, ex = 34;
     const happyEyes = mood === 'big' || mood === 'laugh';
@@ -106,6 +108,7 @@
     };
     g += mouths[mood] || mouths.happy;
     if (mustache) g += `<path d="M-30,${my - 6} Q-16,${my - 20} 0,${my - 10} Q16,${my - 20} 30,${my - 6} Q14,${my - 2} 0,${my - 6} Q-14,${my - 2} -30,${my - 6} Z" ${so(o.mc || hc, 3)}/>`;
+    if (o.tears) { const d = (t * 1.4) % 1; g += `<path d="M${-ex - 4},${ey + 14} q-8,${20 + d * 30} 0,${30 + d * 30} q8,-10 0,${-30 - d * 30}" fill="#8fd0f5" stroke="${L2}" stroke-width="2.5" opacity="0.95"/><path d="M${ex + 4},${ey + 14} q8,${20 + d * 30} 0,${30 + d * 30} q-8,-10 0,${-30 - d * 30}" fill="#8fd0f5" stroke="${L2}" stroke-width="2.5" opacity="0.95"/>`; }
     if (earrings) g += `<circle cx="-100" cy="${HY + 40}" r="13" fill="none" stroke="#e2b23a" stroke-width="5"/><circle cx="100" cy="${HY + 40}" r="13" fill="none" stroke="#e2b23a" stroke-width="5"/>`;
     if (sweat) { const d = (t * 1.5 + ph) % 1; g += `<path d="M112,${HY - 40 + d * 70} q9,15 0,22 q-9,-7 0,-22 Z" fill="#7cc4ef" stroke="${L2}" stroke-width="3" opacity="${1 - d}"/><path d="M-114,${HY - 20 + ((d + .5) % 1) * 70} q9,15 0,22 q-9,-7 0,-22 Z" fill="#7cc4ef" stroke="${L2}" stroke-width="3" opacity="${1 - (d + .5) % 1}"/>`; }
     const S = s * 1.25;
@@ -260,7 +263,7 @@
     return `<defs><clipPath id="win${x}${y}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#win${x}${y})">${inner}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${OUT}" stroke-width="10"/><path d="M${x + w / 2},${y} L${x + w / 2},${y + h} M${x},${y + h / 2} L${x + w},${y + h / 2}" stroke="#a8744a" stroke-width="12"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#a8744a" stroke-width="16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${OUT}" stroke-width="4"/>`;
   }
   function crossX(x, y, r, lt, delay) { return pop(`<path d="M${x - r},${y - r} L${x + r},${y + r} M${x + r},${y - r} L${x - r},${y + r}" stroke="${C.red}" stroke-width="16" stroke-linecap="round"/>`, x, y, lt, delay); }
-  const defs = () => `<defs><radialGradient id="blush"><stop offset="0" stop-color="#f08a8a" stop-opacity="0.75"/><stop offset="1" stop-color="#f08a8a" stop-opacity="0"/></radialGradient><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><pattern id="rayas" width="36" height="40" patternUnits="userSpaceOnUse"><rect width="36" height="40" fill="#fbf7ee"/><rect width="18" height="40" fill="#1d3f8f"/></pattern></defs>`;
+  const defs = () => `<defs><radialGradient id="blush"><stop offset="0" stop-color="#f08a8a" stop-opacity="0.75"/><stop offset="1" stop-color="#f08a8a" stop-opacity="0"/></radialGradient><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><pattern id="rayasChivas" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f6f2ea"/><rect width="20" height="40" fill="#c4202b"/></pattern><pattern id="rayasAtlas" width="44" height="40" patternUnits="userSpaceOnUse"><rect width="44" height="40" fill="#1e1a1a"/><rect width="22" height="40" fill="#b3262b"/></pattern><pattern id="rayas" width="36" height="40" patternUnits="userSpaceOnUse"><rect width="36" height="40" fill="#fbf7ee"/><rect width="18" height="40" fill="#1d3f8f"/></pattern></defs>`;
 
   // ---------- CAPAS DE TEXTO ----------
   function ageTag(text, lt) {
@@ -361,5 +364,47 @@
     return g + `</g>`;
   }
 
-  window.L = { W, H, C, OUT, st, clamp, lerp, easeOut, easeInOut, backOut, pop, rise, moveX, person, baby, nameTag, bg, ground, cerro, sun, moon, stars, thermometer, houses, shade, grill, cooler, lights, papelPicado, truck, roadSign, bubble, table, plate, machacado, tortilla, factory, furnace, stage, notes, bucket, waterTruck, skyline, flags, piggy, frame, bed, windowFrame, crossX, defs, ageTag, banner, titleLines, buildChunks, subtitles, setWorld, globe, pinMark, countryMap, clouds, esc };
+  // ---------- OBJETOS EXTRA (v3) ----------
+  function jacaranda(x, y, s = 1, t = 0) {
+    let g = `<g transform="translate(${x},${y}) scale(${s})"><path d="M-14,0 L-10,-220 Q-60,-300 -110,-320 M-10,-220 Q40,-300 100,-330 M-10,-200 L-12,-340" fill="none" stroke="${OUT}" stroke-width="30" stroke-linecap="round"/><path d="M-14,0 L-10,-220 Q-60,-300 -110,-320 M-10,-220 Q40,-300 100,-330 M-10,-200 L-12,-340" fill="none" stroke="#7a5a44" stroke-width="22" stroke-linecap="round"/>`;
+    const blobs = [[-120, -360, 95], [0, -420, 115], [120, -370, 100], [-60, -300, 85], [70, -300, 85], [-170, -290, 70], [170, -300, 70]];
+    blobs.forEach(([bx, by, r], i) => { g += `<circle cx="${bx}" cy="${by + Math.sin(t * 2 + i) * 3}" r="${r}" fill="${['#9b7fd1', '#a98ad9', '#8f72c7'][i % 3]}" stroke="${OUT}" stroke-width="4"/>`; });
+    for (let i = 0; i < 18; i++) g += `<circle cx="${-170 + (i * 47) % 340}" cy="${-450 + (i * 83) % 220}" r="10" fill="#c7b3ef" opacity="0.8"/>`;
+    return g + `</g>`;
+  }
+  function petals(t, n = 26, color = '#a98ad9') {
+    let g = '';
+    for (let i = 0; i < n; i++) { const p = ((t * 0.12 + i * 0.137) % 1); const x = (i * 211) % 1080 + Math.sin(t * 1.5 + i) * 40, y = -40 + p * 2000; g += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="12" ry="7" transform="rotate(${(t * 90 + i * 40) % 360},${x.toFixed(0)},${y.toFixed(0)})" fill="${color}" stroke="${OUT}" stroke-width="2"/>`; }
+    return g;
+  }
+  function rain(t, n = 70) {
+    let g = '';
+    for (let i = 0; i < n; i++) { const p = ((t * 1.6 + i * 0.173) % 1); const x = (i * 157) % 1100, y = -60 + p * 2000; g += `<path d="M${x},${y.toFixed(0)} l-14,46" stroke="#cfe3f0" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`; }
+    return g;
+  }
+  function water(y, t, color = '#7fa7bf') {
+    let d = `M-20,${y}`;
+    for (let x = -20; x <= 1100; x += 40) d += ` L${x},${(y + Math.sin(x / 60 + t * 3) * 10).toFixed(1)}`;
+    return `<path d="${d} L1100,2000 L-20,2000 Z" fill="${color}" stroke="${OUT}" stroke-width="4" opacity="0.92"/>`;
+  }
+  function tortaAhogada(x, y, s = 1) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="20" rx="150" ry="44" ${st('#f3ede0')}/><ellipse cx="0" cy="10" rx="128" ry="32" fill="#b8362a" stroke="${OUT}" stroke-width="3"/><path d="M-100,4 Q-90,-70 0,-74 Q90,-70 100,4 Q0,24 -100,4 Z" ${st('#c98a3e')}/><path d="M-60,-40 q20,-10 40,0 M10,-46 q20,-10 40,0" fill="none" stroke="#8a5a26" stroke-width="5" stroke-linecap="round"/><path d="M-104,0 Q-40,-30 0,-10 Q50,-34 104,0 Q60,30 0,20 Q-60,30 -104,0 Z" fill="#c4362a" opacity="0.92"/><circle cx="-30" cy="-6" r="7" fill="#f3e3c3"/><circle cx="40" cy="0" r="6" fill="#f3e3c3"/></g>`;
+  }
+  function tejuino(x, y, s = 1) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-60,-170 L60,-170 L46,0 L-46,0 Z" fill="#c9905a" stroke="${OUT}" stroke-width="4" opacity="0.95"/><path d="M-58,-150 L58,-150" stroke="#fff" stroke-width="4" opacity="0.4"/><circle cx="0" cy="-178" r="40" fill="#f6f2dc" stroke="${OUT}" stroke-width="4"/><path d="M20,-150 L40,-260" stroke="#e4572e" stroke-width="10" stroke-linecap="round"/><circle cx="-40" cy="-176" r="22" fill="#9ccc5a" stroke="${OUT}" stroke-width="3"/></g>`;
+  }
+  function minerva(x, y, s = 1) {
+    return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-150" y="-60" width="300" height="60" ${st('#d9cbb0')}/><rect x="-90" y="-420" width="180" height="360" ${st('#e4d7bd')}/><path d="M-90,-300 L90,-300 M-90,-180 L90,-180" stroke="${OUT}" stroke-width="3"/><circle cx="0" cy="-470" r="34" ${st('#7a8a6a')}/><path d="M-30,-436 L-50,-420 L50,-420 L30,-436 Z M0,-500 L60,-560" ${st('#7a8a6a')}/><path d="M-34,-436 Q0,-380 34,-436" ${st('#7a8a6a')}/></g>`;
+  }
+  function trumpet(s = 1) { return `<g transform="translate(40,-120) scale(${s})"><path d="M0,0 L120,-10" stroke="#e2b23a" stroke-width="12" stroke-linecap="round"/><path d="M110,-10 L160,-40 L160,22 Z" fill="#e2b23a" stroke="${OUT}" stroke-width="3"/></g>`; }
+  function guitar(s = 1) { return `<g transform="translate(0,-110) scale(${s}) rotate(-25)"><ellipse cx="0" cy="20" rx="60" ry="70" ${st('#c98a3e')}/><circle cx="0" cy="10" r="16" fill="${OUT}"/><rect x="-10" y="-150" width="20" height="120" ${st('#7a4a22', 3)}/></g>`; }
+  function books(x, y, n = 6, s = 1) { let g = ''; const c = ['#c23a32', '#3f6fa8', '#e9ad12', '#5a9e6f', '#9a7bd6', '#ef8a3d']; for (let i = 0; i < n; i++) g += `<rect x="${-80 + (i % 2) * 10}" y="${-i * 34 - 34}" width="${160 - (i % 3) * 14}" height="32" rx="3" ${st(c[i % 6], 3)}/>`; return `<g transform="translate(${x},${y}) scale(${s})">${g}</g>`; }
+  function laptop(x, y, s = 1) { return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-110" y="-150" width="220" height="140" rx="8" ${st('#3a3f47')}/><rect x="-96" y="-138" width="192" height="114" fill="#7fc3e8"/><path d="M-80,-110 L20,-110 M-80,-90 L60,-90 M-80,-70 L0,-70" stroke="#1f4f75" stroke-width="7" stroke-linecap="round"/><path d="M-140,-10 L140,-10 L120,8 L-120,8 Z" ${st('#5a606a')}/></g>`; }
+  function lake(y, t) { return `<path d="M-20,${y - 120} Q200,${y - 260} 420,${y - 140} Q640,${y - 300} 860,${y - 150} Q1000,${y - 220} 1100,${y - 160} L1100,${y} L-20,${y} Z" ${st('#8aa58a')}/>` + water(y, t, '#86aecb'); }
+  function bench(x, y, s = 1) { return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-170" y="-110" width="340" height="24" rx="6" ${st('#a8744a')}/><rect x="-170" y="-180" width="340" height="22" rx="6" ${st('#a8744a')}/><path d="M-140,-86 L-140,0 M140,-86 L140,0" stroke="${OUT}" stroke-width="12"/></g>`; }
+  function bigDress(x, y, s, t, o = {}) { // quinceañera
+    return `<g transform="translate(${x},0)"><path d="M-170,${y} Q-140,${y - 200} -60,${y - 250} L60,${y - 250} Q140,${y - 200} 170,${y} Q0,${y + 30} -170,${y} Z" fill="${o.c || '#f2a3c0'}" stroke="${OUT}" stroke-width="4"/><path d="M-120,${y - 60} Q0,${y - 30} 120,${y - 60}" fill="none" stroke="#fff" stroke-width="5" opacity="0.6"/></g>` + person(Object.assign({ x, y: y - 120, s, t, dress: true, shirt: o.c || '#f2a3c0' }, o));
+  }
+
+  window.L = { W, H, C, OUT, st, clamp, lerp, easeOut, easeInOut, backOut, pop, rise, moveX, person, baby, nameTag, bg, ground, cerro, sun, moon, stars, thermometer, houses, shade, grill, cooler, lights, papelPicado, truck, roadSign, bubble, table, plate, machacado, tortilla, factory, furnace, stage, notes, bucket, waterTruck, skyline, flags, piggy, frame, bed, windowFrame, crossX, defs, ageTag, banner, titleLines, buildChunks, subtitles, setWorld, globe, pinMark, countryMap, clouds, esc, jacaranda, petals, rain, water, tortaAhogada, tejuino, minerva, trumpet, guitar, books, laptop, lake, bench, bigDress };
 })();
