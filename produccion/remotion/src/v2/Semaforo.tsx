@@ -78,7 +78,7 @@ const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 			<filter id="blur6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
 			<filter id="blur20" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="20" /></filter>
 			<radialGradient id="fireG"><stop offset="0" stopColor="#fff8d0" /><stop offset="0.35" stopColor="#ffd040" /><stop offset="0.7" stopColor="#ff6a10" /><stop offset="1" stopColor="#c01a00" stopOpacity="0" /></radialGradient>
-			<radialGradient id="smokeG"><stop offset="0" stopColor="#3a3632" stopOpacity="0.9" /><stop offset="1" stopColor="#3a3632" stopOpacity="0" /></radialGradient>
+			<radialGradient id="smokeG"><stop offset="0" stopColor="#5c5853" stopOpacity="0.95" /><stop offset="0.6" stopColor="#4a4642" stopOpacity="0.6" /><stop offset="1" stopColor="#3a3632" stopOpacity="0" /></radialGradient>
 			<radialGradient id="steamG"><stop offset="0" stopColor="#d8dde6" stopOpacity="0.75" /><stop offset="1" stopColor="#d8dde6" stopOpacity="0" /></radialGradient>
 			<radialGradient id="gasG"><stop offset="0" stopColor="#b6ff5a" stopOpacity="0.95" /><stop offset="1" stopColor="#4fd61a" stopOpacity="0" /></radialGradient>
 		</defs>
@@ -107,12 +107,14 @@ const COACH = {outfit: 'suit' as const, base: '#2a2220', shirt: '#ddd', shoes: '
 
 type CP = Record<string, unknown>;
 /** personaje de pie en el mundo 3D: pies en el ancla, alto proyectado */
-const Person: React.FC<{shot: string; id: string; f: number; who?: CP; light?: string; shadow?: number; dx?: number; dy?: number; hScale?: number; rot?: number; [k: string]: unknown}> = ({shot, id, f, who = BOBBY, light = 'lon', shadow = 0.4, dx = 0, dy = 0, hScale = 1, rot = 0, ...rest}) => {
+const Person: React.FC<{shot: string; id: string; f: number; who?: CP; light?: string; shadow?: number; dx?: number; dy?: number; hScale?: number; rot?: number; scr?: [number, number, number]; refF?: number; [k: string]: unknown}> = ({shot, id, f, who = BOBBY, light = 'lon', shadow = 0.4, dx = 0, dy = 0, hScale = 1, rot = 0, scr, refF = 0, ...rest}) => {
 	const p = an(shot, id, f), t = an(shot, id + '_top', f);
 	if (p[2] <= 0) return null;
-	const h = Math.abs(p[1] - t[1]) * hScale;
+	const p0 = an(shot, id, refF);
+	// scr: posición en pantalla fija [x, y, alto] + paralaje de la cámara
+	const h = scr ? scr[2] : Math.abs(p[1] - t[1]) * hScale;
 	const s = h / 680;
-	const x = p[0] + dx * s, y = p[1] + dy * s;
+	const x = scr ? scr[0] + (p[0] - p0[0]) * 0.7 : p[0] + dx * s, y = scr ? scr[1] + (p[1] - p0[1]) * 0.3 : p[1] + dy * s;
 	return (
 		<g>
 			<ellipse cx={x + 10 * s} cy={y + 4 * s} rx={150 * s} ry={30 * s} fill="#000" opacity={shadow} filter="url(#sh)" />
@@ -154,6 +156,7 @@ const HorseAt: React.FC<{shot: string; i: number; f: number; light?: string}> = 
 	const p = an(shot, `horse${i}`, f), t = an(shot, `horse${i}_top`, f), b = an(shot, `horse${i}_back`, f);
 	if (p[2] <= 0) return null;
 	const s = Math.abs(p[1] - t[1]) / 330;
+	if (s > 1.5) return null; // demasiado cerca de la cámara
 	const flip = p[0] < b[0];
 	const cols = ['#5a3a22', '#2a1d16', '#8a8478', '#6b4a2e'];
 	return (
@@ -167,6 +170,7 @@ const Coachman: React.FC<{shot: string; i: number; f: number; light?: string}> =
 	const p = an(shot, `coach${i}`, f), t = an(shot, `coach${i}_top`, f);
 	if (p[2] <= 0) return null;
 	const s = Math.abs(p[1] - t[1]) / 520;
+	if (s > 1.0) return null;
 	return <Character x={p[0]} y={p[1] + 200 * s} s={s} frame={f + i * 13} light={light} noLegs {...COACH} armL={[60, 40]} armR={[60, 40]} />;
 };
 
@@ -210,7 +214,7 @@ const Smoke: React.FC<{f: number; x: number; y: number; s: number; n?: number; r
 			const life = 60;
 			const t = ((f + k * (life / n)) % life) / life;
 			const dx = Math.sin(k * 2.1 + t * 3) * 60 * s * t + 40 * s * t;
-			return <circle key={k} cx={x + dx} cy={y - t * 900 * s} r={(50 + 260 * t) * s} fill={`url(#${grad})`} opacity={Math.sin(t * Math.PI) * 0.85} />;
+			return <circle key={k} cx={x + dx} cy={y - t * 700 * s} r={(60 + 220 * t) * s} fill={`url(#${grad})`} opacity={Math.min(1, Math.sin(t * Math.PI) * 1.4)} />;
 		})}
 	</g>
 );
@@ -303,10 +307,10 @@ const L2b: React.FC<SP> = ({t0}) => {
 			<Clip shot="l2b" />
 			<Svg>
 				<HorseAt shot="l2b" i={0} f={f} /><Coachman shot="l2b" i={0} f={f} />
-				<Person shot="l2b" id="bobby" f={f} expr={f < t ? 'neutral' : 'happy'} armR={poseAt(f, [[0, [10, 6]], [t, [10, 6]], [t + 6, [160, -60]]])} armL={[15, 8]} look={-0.6} />
+				<Person shot="l2b" id="bobby" f={f} scr={[230, 1800, 520]} expr={f < t ? 'neutral' : 'happy'} armR={poseAt(f, [[0, [10, 6]], [t, [10, 6]], [t + 6, [160, -60]]])} armL={[15, 8]} look={-0.6} />
 			</Svg>
-			<Tag text="EL PRIMER SEMÁFORO" f={f} at={t} y={1560} size={58} />
-			<Tag text="DEL MUNDO" f={f} at={t + 8} y={1665} color="#fff" size={50} rot={2} />
+			<Tag text="EL PRIMER SEMÁFORO" f={f} at={t} y={330} size={58} />
+			<Tag text="DEL MUNDO" f={f} at={t + 8} y={440} color="#fff" size={50} rot={2} />
 			<Vignette />
 			<Grain op={0.06} />
 		</Shake>
@@ -322,14 +326,13 @@ const L3: React.FC<SP> = ({t0}) => {
 		<Shake amt={0.3}>
 			<Clip shot="l3" />
 			<Svg>
-				<Person shot="l3" id="bobby" f={f} expr="determined" look={-0.8} armR={[20, 10]}
+				<Person shot="l3" id="bobby" f={f} scr={[820, 1880, 900]} refF={999} expr="determined" look={-0.8} armR={[20, 10]}
 					armL={poseAt(f, [[0, [20, 10]], [h - 8, [20, 10]], [h - 2, [120, -40]], [h + 10, [60, 40]]])} />
-				{f > h - 4 && f < h + 30 && <Ring x={lx} y={ly} f={f} at={h - 4} color="#ffd400" r={50} />}
 				<g transform={`translate(300 520) scale(${pop(f, el, 9) * (1 - out)})`}><IconBolt /><Cross p={ease(f, el + 8, el + 14)} /></g>
 				<g transform={`translate(780 520) scale(${pop(f, gs, 9) * (1 - out)})`}><IconFlame f={f} /></g>
 			</Svg>
 			<Tag text="SIN ELECTRICIDAD" f={f} at={el + 4} y={330} color="#fff" size={50} />
-			<Tag text="A MANO" f={f} at={h} y={330} size={60} rot={3} />
+			<Tag text="A MANO" f={f} at={h} y={460} size={60} rot={3} />
 			<Vignette />
 		</Shake>
 	);
@@ -341,7 +344,7 @@ const L4: React.FC<SP> = ({t0}) => {
 	const base = an('l4', 'col_base', f), top = an('l4', 'col_top', f);
 	const fill = ease(f, g, op - 4);
 	const xr = f >= g - 4 && f < b ? ease(f, g - 4, g + 4) : 0;
-	const w = Math.abs(base[1] - top[1]) * 0.09;
+	const w = Math.abs(base[1] - top[1]) * 0.035;
 	const walk = ease(f, 6, op - 10);
 	const a = an('l4', 'bobby_a', f), bb = an('l4', 'bobby_b', f);
 	const [bx, by] = an('l4', 'blast', f);
@@ -361,7 +364,7 @@ const L4: React.FC<SP> = ({t0}) => {
 					<defs><clipPath id="colclip"><rect x={base[0] - w} y={top[1]} width={w * 2} height={base[1] - top[1]} rx={w} /></clipPath></defs>
 					<rect x={base[0] - w - 10} y={top[1] - 10} width={w * 2 + 20} height={base[1] - top[1] + 20} rx={w + 10} fill="#0b1a12" opacity={0.75} stroke="#8dff5a" strokeWidth={5} strokeDasharray="18 12" />
 					<g clipPath="url(#colclip)">
-						<rect x={base[0] - w} y={level} width={w * 2} height={base[1] - level} fill="#7dff3a" opacity={0.75} />
+						<rect x={base[0] - w} y={level} width={w * 2} height={base[1] - level} fill="#7dff3a" opacity={0.55} />
 						{Array.from({length: 14}).map((_, k) => {
 							const yy = base[1] - ((f * 6 + k * 97) % Math.max(1, base[1] - level));
 							return <circle key={k} cx={base[0] + Math.sin(k * 3 + f * 0.2) * w * 0.6} cy={yy} r={6 + (k % 3) * 4} fill="#eaffd0" opacity={0.8} />;
@@ -388,26 +391,32 @@ const L5: React.FC<SP> = ({t0}) => {
 	const f = useCurrentFrame();
 	const [sx, sy] = an('l5', 'smoke', f), st = an('l5', 'smoke_top', f);
 	const ss = Math.abs(sy - st[1]) / 900;
-	const h = an('l5', 'hurt', f), hr = an('l5', 'hurt_r', f);
-	const hs = Math.abs(h[0] - hr[0]) / 640;
 	const q = wordT(5, 'quitaron') - t0, c = wordT(5, 'cuarenta') - t0;
 	return (
 		<Shake amt={0.5}>
 			<Clip shot="l5" />
 			<Svg>
 				<Smoke f={f} x={sx} y={sy} s={ss * 1.2} n={16} />
-				{/* policía herido, acostado */}
-				<g transform={`rotate(-90 ${h[0]} ${h[1]}) translate(${h[0]} ${h[1] + 60 * hs})`}>
-					<Character x={0} y={0} s={hs} frame={f} light="lonwarm" {...BOBBY} helmet={undefined} bandage soot={0.8} expr="sick" armL={[40, 60]} armR={[150, 30]} />
-				</g>
-				<g transform={`translate(${h[0] - 330 * hs} ${h[1] - 120 * hs})`}>
-					{[0, 1, 2].map((k) => {
-						const a = f * 0.15 + (k * Math.PI * 2) / 3;
-						return <path key={k} transform={`translate(${Math.cos(a) * 110 * hs} ${Math.sin(a) * 36 * hs}) scale(${hs * 1.4})`} d="M 0 -20 L 6 -6 L 20 -6 L 9 3 L 13 18 L 0 9 L -13 18 L -9 3 L -20 -6 L -6 -6 Z" fill="#ffd400" stroke="#111" strokeWidth={3} />;
-					})}
-				</g>
-				<Person shot="l5" id="help0" f={f} light="lonwarm" expr="shock" armR={[150, -30]} armL={[60, -20]} look={0.8} />
-				<Person shot="l5" id="help1" f={f} light="lonwarm" expr="shock" flip armR={[120, -30]} armL={[140, -40]} look={-0.8} />
+				{/* policía herido y ayudantes: posición en pantalla + paralaje de la cámara */}
+				{(() => {
+					const s0 = an('l5', 'smoke', 0);
+					const px = (sx - s0[0]) * 1.4, py = (sy - s0[1]) * 1.4;
+					const hs = 0.5;
+					return <g transform={`translate(${px} ${py})`}>
+						<ellipse cx={300} cy={1700} rx={260} ry={40} fill="#000" opacity={0.45} filter="url(#sh)" />
+						<g transform="translate(300 1700) rotate(-84)"><Character x={0} y={110} s={hs} frame={f} light="lonwarm" {...BOBBY} helmet={undefined} bandage soot={0.8} expr="sick" armL={[40, 60]} armR={[150, 30]} /></g>
+						<g transform="translate(110 1560)">
+							{[0, 1, 2].map((k) => {
+								const a = f * 0.15 + (k * Math.PI * 2) / 3;
+								return <path key={k} transform={`translate(${Math.cos(a) * 60} ${Math.sin(a) * 20}) scale(1.6)`} d="M 0 -20 L 6 -6 L 20 -6 L 9 3 L 13 18 L 0 9 L -13 18 L -9 3 L -20 -6 L -6 -6 Z" fill="#ffd400" stroke="#111" strokeWidth={3} />;
+							})}
+						</g>
+						<ellipse cx={720} cy={1790} rx={120} ry={24} fill="#000" opacity={0.4} filter="url(#sh)" />
+						<Character x={720} y={1790} s={0.62} frame={f} light="lonwarm" {...BOBBY} expr="shock" flip walk={f * 0.5} run armR={[150, -30]} armL={[60, -20]} look={-0.8} />
+						<ellipse cx={930} cy={1700} rx={100} ry={20} fill="#000" opacity={0.4} filter="url(#sh)" />
+						<Character x={930} y={1700} s={0.5} frame={f + 9} light="lonwarm" {...BOBBY} expr="shock" flip walk={f * 0.5 + 1} run armR={[120, -30]} armL={[140, -40]} look={-0.8} />
+					</g>;
+				})()}
 			</Svg>
 			<Tag text="INVENTO RETIRADO" f={f} at={q} y={320} color="#ff4d4d" size={52} ink="#fff" />
 			<Tag text="+40 AÑOS SIN SEMÁFOROS" f={f} at={c} y={450} color="#fff" size={46} rot={2} />
