@@ -60,10 +60,10 @@ const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 
 /** Policía parado en el mundo: pies en el ancla, alto según la proyección de 1.75 m */
 const officerProps = {outfit: 'suit' as const, base: '#2c3e66', shirt: '#e9eef2', tie: '#1d2a44', shoes: '#111', hair: 'side' as const, hairColor: '#2a1a10', cap: '#22325a', vest: true, seed: 4};
-const Officer: React.FC<{shot: string; f: number; light?: string; shadow?: number; [k: string]: unknown}> = ({shot, f, light = 'dusk', shadow = 0.45, ...rest}) => {
+const Officer: React.FC<{shot: string; f: number; light?: string; shadow?: number; pos?: [number, number, number]; [k: string]: unknown}> = ({shot, f, light = 'dusk', shadow = 0.45, pos, ...rest}) => {
 	const a = A[shot];
-	const [x, y] = a.officer;
-	const h = Math.abs(a.officer[1] - a.officer_top[1]);
+	const [x, y] = pos ? [pos[0], pos[1]] : a.officer;
+	const h = pos ? pos[2] : Math.abs(a.officer[1] - a.officer_top[1]);
 	const s = h / 680;
 	return (
 		<g>
@@ -79,7 +79,9 @@ const Driver: React.FC<{shot: string; id: string; f: number; light?: string; dx?
 	const w = [a[`${id}_w0`], a[`${id}_w1`], a[`${id}_w2`], a[`${id}_w3`]];
 	const winH = Math.abs(w[3][1] - w[0][1]);
 	const s = (winH * 0.62) / (2 * HEAD_R);
-	const [hx, hy] = a[`${id}_head`];
+	const xs = w.map((p) => p[0]);
+	const hx = Math.min(...xs) + (Math.max(...xs) - Math.min(...xs)) * 0.6;
+	const hy = a[`${id}_head`][1];
 	const cid = `win${shot}${id}`;
 	return (
 		<g>
@@ -165,7 +167,7 @@ const ShotP3: React.FC<{dur: number; t0: number}> = ({dur, t0}) => {
 		<Shake><Cam dur={dur} s0={1.02} s1={1.1}>
 			<Plate src="p3" />
 			<Svg>
-				<Officer shot="p3" f={f} expr={f < wn ? 'skeptic' : 'shock'} look={Math.sin(f * 0.1)} armL={poseAt(f, [[0, [20, 10]], [wn - 6, [20, 10]], [wn + 4, [110, 30]]])} armR={poseAt(f, [[0, [20, 10]], [wn - 6, [20, 10]], [wn + 4, [110, 30]]])} />
+				<Officer shot="p3" pos={[170, 1530, 560]} f={f} expr={f < wn ? 'skeptic' : 'shock'} look={Math.sin(f * 0.1)} armL={poseAt(f, [[0, [20, 10]], [wn - 6, [20, 10]], [wn + 4, [110, 30]]])} armR={poseAt(f, [[0, [20, 10]], [wn - 6, [20, 10]], [wn + 4, [110, 30]]])} />
 				{icons.map(([w, el, x], i) => {
 					const p = pop(f, w, 9);
 					const px = ease(f, w + 8, w + 14);
@@ -262,7 +264,7 @@ const ShotP9: React.FC<{dur: number; t0: number}> = ({dur, t0}) => {
 				<Driver shot="p9" id="d1" f={f} expr="neutral" look={0.8} outfit="suit" base="#3b5d3a" hair="bald" armL={[10, 10]} armR={[10, 10]} />
 				<Driver shot="p9" id="d2" f={f} expr={f < r ? 'neutral' : 'shock'} look={f < r ? -0.4 : 0.8} outfit="suit" base="#5a3a6a" hair="bun" hairColor="#5a3825" armL={[10, 10]} armR={[10, 10]} />
 				{/* cronómetro de reacción */}
-				<g transform={`translate(${bx + 60} ${by - 150}) scale(${pop(f, 4, 10)})`}>
+				<g transform={`translate(${Math.max(170, bx + 60)} ${by - 150}) scale(${pop(f, 4, 10)})`}>
 					<circle r={78} fill="#fff" stroke="#111" strokeWidth={9} />
 					<path d={`M 0 0 L 0 -62 A 62 62 0 ${tm > 0.5 ? 1 : 0} 1 ${62 * Math.sin(tm * 2 * Math.PI)} ${-62 * Math.cos(tm * 2 * Math.PI)} Z`} fill="#ffcc00" opacity={0.85} />
 					<rect x={-12} y={-100} width={24} height={20} rx={4} fill="#111" />

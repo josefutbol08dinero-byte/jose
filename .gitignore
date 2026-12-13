@@ -3,3 +3,4 @@ produccion/remotion/public/trancon/*.png
 produccion/blender/__pycache__/
 produccion/trancon/audio/*.wav
 produccion/trancon/audio/list.txt
+produccion/remotion/public/trancon/p*/
