@@ -121,6 +121,7 @@ def spin_wheels(root, dist_per_frame, frames, wr):
 
 def driver_pts(name, root, kind='sedan', side=1):
     """Cabeza del conductor y esquinas de la ventana del lado de la cámara (side=-1: lado -Y del carro)."""
+    bpy.context.view_layer.update()
     m = root.matrix_world
     cabZ, cabH, cabL, cx = (1.18, 0.58, 2.3, -0.15) if kind == 'sedan' else (1.48, 0.62, 2.9, -0.15)
     yy = side * 0.8
@@ -157,8 +158,8 @@ elif SHOT == 'p3':  # adelante del trancón: carretera vacía
     C.jam('A1', 40, 6, rnd, prefix='a')
     C.jam('A2', 38.5, 6, rnd, prefix='b')
     C.camera((30.0, 0.0, 1.75), (80, -4.5, 1.2), lens=24)
-    anchors['officer'] = (47.5, -2.4, 0.0)
-    anchors['officer_top'] = (47.5, -2.4, 1.75)
+    anchors['officer'] = (37.5, 1.5, 0.14)
+    anchors['officer_top'] = (37.5, 1.5, 1.89)
 
 elif SHOT == 'p4':  # desde el puente peatonal mirando el trancón
     C.reset()
@@ -263,7 +264,7 @@ elif SHOT == 'p9':  # dos carros, el de adelante frena
     front.location = (3.2, C.LANES['A1'], 0)
     back, t2 = C.car('back', (0.85, 0.85, 0.84), 'sedan', brake=False)
     back.location = (-2.6, C.LANES['A1'], 0)
-    C.camera((0.3, -12.5, 1.6), (0.3, -1.6, 1.1), lens=26, dof=11, fstop=5)
+    C.camera((0.3, -12.5, 1.6), (0.3, -1.6, 1.1), lens=17, dof=11, fstop=5)
     anchors.update(driver_pts('d1', front, side=-1))
     anchors.update(driver_pts('d2', back, side=-1))
 
@@ -351,8 +352,9 @@ elif SHOT == 'p13':  # final: calle de día, el policía habla a cámara
     for i, x in enumerate([-30, 14]):
         r, t, k = C.random_car(f'pk{i}', rnd)
         r.location = (x, -1.05, 0)
-    anchors['officer'] = tuple(CH)
-    anchors['officer_top'] = tuple(CH + Vector((0, 0, 1.75)))
+    OP = Vector((-0.6, 1.0, 0.14))
+    anchors['officer'] = tuple(OP)
+    anchors['officer_top'] = tuple(OP + Vector((0, 0, 1.75)))
 
 else:
     raise SystemExit('toma desconocida ' + SHOT)
