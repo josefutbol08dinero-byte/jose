@@ -563,18 +563,18 @@ const L10: React.FC<SP> = ({t0}) => {
 			<AbsoluteFill style={{filter: 'sepia(0.75) contrast(1.08) brightness(0.98)'}}>
 				<Clip shot="l10" />
 				<Svg>
-					<Person shot="l10" id="potts" f={f} light="day" who={POTTS} expr={f < tr ? 'determined' : 'happy'} talk={false}
+					<Person shot="l10" id="potts" f={f} light="day" hScale={1.35} who={POTTS} expr={f < tr ? 'determined' : 'happy'} talk={false}
 						armR={poseAt(f, [[0, [100, 0]], [20, [100, 0]], [30, [165, -20]], [60, [165, -20]], [70, [100, 0]], [tr - 4, [100, 0]], [tr + 4, [160, -60]]])}
 						armL={poseAt(f, [[0, [20, 10]], [40, [20, 10]], [50, [100, 10]], [80, [100, 10]], [90, [20, 10]]])} look={-0.4} />
 				</Svg>
 			</AbsoluteFill>
 			<Svg>
-				<g transform={`translate(830 560) scale(${pop(f, am, 9) * (1 - ease(f, wp - 6, wp))})`}><IconLight on={1} /></g>
-				<g transform={`translate(830 560) scale(${pop(f, tr, 9)})`}><IconLight /></g>
+				<g transform={`translate(860 760) scale(${pop(f, am, 9) * (1 - ease(f, wp - 6, wp))})`}><IconLight on={1} /></g>
+				<g transform={`translate(860 760) scale(${pop(f, tr, 9)})`}><IconLight /></g>
 			</Svg>
 			<Tag text="DETROIT, 1920" f={f} at={m} y={300} color="#f0d9a8" />
-			<Tag text="WILLIAM POTTS" f={f} at={wp} y={1560} color="#fff" size={54} rot={2} />
-			<Tag text="3 COLORES" f={f} at={tr + 4} y={1680} size={56} />
+			<Tag text="WILLIAM POTTS" f={f} at={wp} y={420} color="#fff" size={54} rot={2} />
+			<Tag text="3 COLORES" f={f} at={tr + 4} y={530} size={56} />
 			<Vignette amt={0.7} />
 			<Grain op={0.14} />
 		</Shake>

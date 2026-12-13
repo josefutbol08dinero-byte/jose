@@ -859,9 +859,9 @@ elif SHOT == 'l11':  # final: rojo moderno, el policía saluda
         emit(m, 1, 30.0 if c == 'red' else 0.0)
     C.jam('A1', -1.5, 4, rnd, brake=True, prefix='a')
     C.jam('A2', -2.5, 3, rnd, brake=True, prefix='b')
-    bobby_anchor('officer', (1.6, 1.3, 0.14))
-    cam, tgt = C.camera((9, -8.5, 1.4), (-3, -2.5, 2.4), lens=22)
-    cam_path(cam, tgt, [(1, (9.5, -8.8, 1.3), (-3, -2.5, 2.4)), (N, (6.8, -7.4, 1.5), (-1, -1.5, 2.7))])
+    bobby_anchor('officer', (1.2, -0.6, 0.0))
+    cam, tgt = C.camera((-16, -8.6, 1.5), (1, -2.5, 3.4), lens=24)
+    cam_path(cam, tgt, [(1, (-17, -8.8, 1.4), (1, -2.6, 3.2)), (N, (-12.5, -8.2, 1.6), (1, -2.2, 3.6))])
 
 else:
     raise SystemExit('toma desconocida ' + SHOT)
