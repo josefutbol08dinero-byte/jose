@@ -175,11 +175,11 @@ def sky(hdri, rot=120, strength=1.0, sun_rot=(48, 0, -28), sun_energy=4.2, sun_c
 
 
 # ---------------------------------------------------------------- avenida
-def avenue(x0=-70, x1=70, bridge_x=None, far_buildings=True, seed=1):
+def avenue(x0=-70, x1=70, bridge_x=None, far_buildings=True, seed=1, road_tex=('asphalt_02', 0.25), paint=True, lamp='street_lamp_01', modern=True, trees=True, lamp_light=0.0):
     rnd = random.Random(seed)
     L = x1 - x0
     cx = (x0 + x1) / 2
-    road = texmat('asphalt', 'asphalt_02', 0.25)
+    road = texmat('road', road_tex[0], road_tex[1])
     side = texmat('sidewalk', 'concrete_pavement_02', 0.35)
     curb = mat('curb', (0.3, 0.3, 0.29), 0.85)
     paint_w = mat('paint_w', (0.9, 0.9, 0.86), 0.6)
@@ -189,11 +189,12 @@ def avenue(x0=-70, x1=70, bridge_x=None, far_buildings=True, seed=1):
     box('curb', (cx, 0.1, 0.08), (L, 0.2, 0.16), curb, 0.02)
     box('sidewalk2', (cx, -14.05, 0.07), (L, 4.1, 0.14), side)
     box('curb2', (cx, -12.1, 0.08), (L, 0.2, 0.16), curb, 0.02)
-    for i in range(int(x0 // 3), int(x1 // 3) + 1):
-        box(f'dash{i}', (i * 3.0, -3.0, 0.002), (1.6, 0.13, 0.006), paint_w)
-        box(f'dashb{i}', (i * 3.0, -9.0, 0.002), (1.6, 0.13, 0.006), paint_w)
-    box('yline', (cx, -5.9, 0.002), (L, 0.12, 0.006), paint_y)
-    box('yline2', (cx, -6.15, 0.002), (L, 0.12, 0.006), paint_y)
+    if paint:
+        for i in range(int(x0 // 3), int(x1 // 3) + 1):
+            box(f'dash{i}', (i * 3.0, -3.0, 0.002), (1.6, 0.13, 0.006), paint_w)
+            box(f'dashb{i}', (i * 3.0, -9.0, 0.002), (1.6, 0.13, 0.006), paint_w)
+        box('yline', (cx, -5.9, 0.002), (L, 0.12, 0.006), paint_y)
+        box('yline2', (cx, -6.15, 0.002), (L, 0.12, 0.006), paint_y)
     # ---- fachadas
     kit = {o.name: o for o in imp('modular_urban_apartments_facade')}
     for o in kit.values():
@@ -253,17 +254,29 @@ def avenue(x0=-70, x1=70, bridge_x=None, far_buildings=True, seed=1):
     x = x0 + 6
     k = 0
     while x < x1 - 4:
-        place('street_lamp_01', (x, 0.55, 0.14))
-        place('street_lamp_01', (x + 6, -12.65, 0.14), math.pi)
-        if k % 2 == 0:
+        place(lamp, (x, 0.55, 0.14))
+        place(lamp, (x + 6, -12.65, 0.14), math.pi)
+        if lamp_light:
+            for (lx, ly) in ((x, 0.55), (x + 6, -12.65)):
+                L_ = bpy.data.objects.new('lampL', bpy.data.lights.new('lampL', 'POINT'))
+                col().objects.link(L_)
+                L_.data.energy = lamp_light
+                L_.data.color = (1.0, 0.72, 0.38)
+                L_.data.shadow_soft_size = 0.15
+                L_.location = (lx + (0.0 if ly > 0 else 0.0), ly + (-0.75 if ly > 0 else 0.75), 4.3)
+        if not trees:
+            pass
+        elif k % 2 == 0:
             place('jacaranda_tree', (x + 3.5, 1.4, 0.14), rnd.uniform(0, 6), rnd.uniform(0.28, 0.35))
         else:
             place('jacaranda_tree', (x + 9, -13.5, 0.14), rnd.uniform(0, 6), rnd.uniform(0.28, 0.35))
-        if k % 3 == 1:
+        if k % 3 == 1 and modern:
             place('fire_hydrant', (x + 1.6, 0.75, 0.14), rnd.uniform(-0.5, 0.5), hide=('aged', 'rust'))
-        if k % 3 == 2:
+        if k % 3 == 2 and modern:
             place('metal_trash_can', (x - 1.0, 3.5, 0.14), rnd.uniform(0, 6))
             place('utility_box_01', (x + 7.5, -15.0, 0.14), math.pi)
+        elif k % 3 == 2:
+            place('barrel_03', (x - 1.0, 3.6, 0.14), rnd.uniform(0, 6))
         x += 12
         k += 1
     if bridge_x is not None:
@@ -415,7 +428,7 @@ def camera(loc, target, lens=24, dof=None, fstop=2.8):
     return cam, tgt
 
 
-def render_setup(pct=75, samples=16, blur=True, exposure=0.15):
+def render_setup(pct=75, samples=16, blur=True, exposure=0.15, fog=None, look='AgX - Medium High Contrast'):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
     sc.cycles.device = 'CPU'
@@ -431,7 +444,7 @@ def render_setup(pct=75, samples=16, blur=True, exposure=0.15):
     sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
     sc.render.resolution_percentage = pct
     sc.view_settings.view_transform = 'AgX'
-    sc.view_settings.look = 'AgX - Medium High Contrast'
+    sc.view_settings.look = look
     sc.view_settings.exposure = exposure
     sc.render.use_motion_blur = blur
     sc.render.motion_blur_shutter = sc.get('blur_shutter', 0.5)
@@ -449,7 +462,23 @@ def render_setup(pct=75, samples=16, blur=True, exposure=0.15):
     lens = cnt.nodes.new('CompositorNodeLensdist')
     lens.inputs['Dispersion'].default_value = 0.01
     lens.use_fit = True
-    cnt.links.new(rl.outputs['Image'], gl.inputs['Image'])
+    src = rl.outputs['Image']
+    if fog:  # niebla barata: pase de neblina (mist) mezclado con un color
+        bpy.context.view_layer.use_pass_mist = True
+        sc.world.mist_settings.start = fog.get('start', 5)
+        sc.world.mist_settings.depth = fog.get('depth', 120)
+        sc.world.mist_settings.falloff = 'QUADRATIC'
+        mx = cnt.nodes.new('CompositorNodeMixRGB')
+        mx.blend_type = 'MIX'
+        mx.inputs[2].default_value = (*fog.get('color', (0.6, 0.62, 0.66)), 1)
+        mm = cnt.nodes.new('CompositorNodeMath')
+        mm.operation = 'MULTIPLY'
+        mm.inputs[1].default_value = fog.get('amount', 0.85)
+        cnt.links.new(rl.outputs['Mist'], mm.inputs[0])
+        cnt.links.new(mm.outputs[0], mx.inputs[0])
+        cnt.links.new(src, mx.inputs[1])
+        src = mx.outputs[0]
+    cnt.links.new(src, gl.inputs['Image'])
     cnt.links.new(gl.outputs['Image'], lens.inputs['Image'])
     cnt.links.new(lens.outputs['Image'], comp.inputs['Image'])
 

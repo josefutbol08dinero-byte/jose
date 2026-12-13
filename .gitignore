@@ -4,3 +4,6 @@ produccion/blender/__pycache__/
 produccion/trancon/audio/*.wav
 produccion/trancon/audio/list.txt
 produccion/remotion/public/trancon/p*/
+produccion/remotion/public/semaforo/
+produccion/semaforo/audio/*.wav
+produccion/semaforo/audio/list.txt

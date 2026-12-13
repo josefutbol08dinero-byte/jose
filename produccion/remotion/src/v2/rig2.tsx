@@ -12,7 +12,7 @@ export type Outfit = 'labcoat' | 'suit' | 'dress' | 'tux';
 export type CharProps = {
 	x: number; y: number; s?: number; flip?: boolean; frame: number;
 	outfit?: Outfit; base?: string; coat?: string; shirt?: string; tie?: string; shoes?: string;
-	hair?: Hair; hairColor?: string; mustache?: boolean; glasses?: boolean; bowtie?: boolean; headMirror?: boolean; medal?: boolean; cap?: string; vest?: boolean;
+	hair?: Hair; hairColor?: string; mustache?: boolean; glasses?: boolean; bowtie?: boolean; headMirror?: boolean; medal?: boolean; cap?: string; vest?: boolean; helmet?: string; tunic?: string; sleeve?: string; glove?: string; bandage?: boolean; soot?: number;
 	headTint?: string; expr?: Expr; talk?: boolean; look?: number;
 	armL?: Arm; armR?: Arm; walk?: number; run?: boolean;
 	bob?: number; bobSpeed?: number; tilt?: number; headTilt?: number; squash?: number;
@@ -146,8 +146,9 @@ export const Character: React.FC<CharProps> = (p) => {
 	};
 	const armSvg = (a: ReturnType<typeof armPoints>) => (
 		<g>
-			<polyline points={`${a.sx},${a.sy} ${a.ex},${a.ey} ${a.hx},${a.hy}`} stroke={INK} strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-			<circle cx={a.hx} cy={a.hy} r={15} fill={INK} />
+			<polyline points={`${a.sx},${a.sy} ${a.ex},${a.ey} ${a.hx},${a.hy}`} stroke={INK} strokeWidth={p.sleeve ? 30 : 13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+			{p.sleeve && <polyline points={`${a.sx},${a.sy} ${a.ex},${a.ey} ${a.hx},${a.hy}`} stroke={p.sleeve} strokeWidth={17} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+			<circle cx={a.hx} cy={a.hy} r={p.glove ? 19 : 15} fill={p.glove ?? INK} stroke={INK} strokeWidth={p.glove ? 6 : 0} />
 		</g>
 	);
 	const clip = `b${uid}`, hclip = `h${uid}`;
@@ -202,6 +203,16 @@ export const Character: React.FC<CharProps> = (p) => {
 						<rect x={-112} y={-214} width={72} height={18} fill="#e9eef0" stroke="#8a9aa0" strokeWidth={3} />
 						<rect x={40} y={-214} width={72} height={18} fill="#e9eef0" stroke="#8a9aa0" strokeWidth={3} />
 					</g>}
+					{p.tunic && <g>
+						<path d={body} fill={p.tunic} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+						<path d="M -40 -472 Q 0 -440 40 -472 L 36 -446 Q 0 -420 -36 -446 Z" fill={p.tunic} stroke={INK} strokeWidth={5} />
+						<line x1={0} y1={-440} x2={0} y2={-214} stroke={INK} strokeWidth={4} opacity={0.6} />
+						{[-410, -370, -330, -290].map((yy) => <circle key={yy} cx={0} cy={yy} r={8} fill="#d9dde2" stroke={INK} strokeWidth={3} />)}
+						<rect x={-108} y={-262} width={216} height={22} fill="#141414" stroke={INK} strokeWidth={4} />
+						<rect x={-14} y={-266} width={28} height={30} rx={4} fill="#c9ccd1" stroke={INK} strokeWidth={4} />
+						<text x={-64} y={-432} fontSize={26} fontFamily="Montserrat" fontWeight={900} fill="#d9dde2">A</text>
+						<text x={40} y={-432} fontSize={26} fontFamily="Montserrat" fontWeight={900} fill="#d9dde2">7</text>
+					</g>}
 					{p.medal && <g><path d="M -28 -464 L 0 -380 L 28 -464" stroke="#c0392b" strokeWidth={15} fill="none" /><circle cx={0} cy={-362} r={34} fill="#f6c343" stroke="#9a6c0a" strokeWidth={6} /><circle cx={0} cy={-362} r={20} fill="none" stroke="#9a6c0a" strokeWidth={3} /><path d="M -14 -376 Q 0 -386 12 -374" stroke="#fff6c8" strokeWidth={5} fill="none" strokeLinecap="round" /></g>}
 					{/* cabeza */}
 					<g transform={`rotate(${p.headTilt ?? 0} 0 -460)`}>
@@ -215,6 +226,19 @@ export const Character: React.FC<CharProps> = (p) => {
 							<path d={`M -126 ${HEAD_Y - 50} Q 0 ${HEAD_Y - 2} 126 ${HEAD_Y - 50} Q 60 ${HEAD_Y - 40} 0 ${HEAD_Y - 38} Q -60 ${HEAD_Y - 40} -126 ${HEAD_Y - 50} Z`} fill="#111" stroke={INK} strokeWidth={6} />
 							<circle cx={0} cy={HEAD_Y - 108} r={20} fill="#f6c343" stroke="#9a6c0a" strokeWidth={5} />
 							<path d={`M -70 ${HEAD_Y - 138} Q -10 ${HEAD_Y - 152} 50 ${HEAD_Y - 142}`} stroke="rgba(255,255,255,0.3)" strokeWidth={8} fill="none" strokeLinecap="round" />
+						</g>}
+						{p.helmet && <g>
+							<path d={`M -112 ${HEAD_Y - 40} Q -122 ${HEAD_Y - 150} -60 ${HEAD_Y - 210} Q 0 ${HEAD_Y - 262} 60 ${HEAD_Y - 210} Q 122 ${HEAD_Y - 150} 112 ${HEAD_Y - 40} Z`} fill={p.helmet} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+							<path d={`M -132 ${HEAD_Y - 36} Q 0 ${HEAD_Y - 14} 132 ${HEAD_Y - 36} L 126 ${HEAD_Y - 58} Q 0 ${HEAD_Y - 40} -126 ${HEAD_Y - 58} Z`} fill={p.helmet} stroke={INK} strokeWidth={6} />
+							<circle cx={0} cy={HEAD_Y - 262} r={16} fill={p.helmet} stroke={INK} strokeWidth={6} />
+							<path d={`M 0 ${HEAD_Y - 156} l 12 26 l 28 2 l -22 18 l 8 28 l -26 -16 l -26 16 l 8 -28 l -22 -18 l 28 -2 Z`} fill="#dfe3e8" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+							<path d={`M -70 ${HEAD_Y - 170} Q -50 ${HEAD_Y - 220} -10 ${HEAD_Y - 238}`} stroke="rgba(255,255,255,0.28)" strokeWidth={9} fill="none" strokeLinecap="round" />
+							<path d={`M -96 ${HEAD_Y - 40} Q -60 ${HEAD_Y + 70} 0 ${HEAD_Y + 96} Q 60 ${HEAD_Y + 70} 96 ${HEAD_Y - 40}`} stroke="#222" strokeWidth={5} fill="none" opacity={0.55} />
+						</g>}
+						{p.soot ? <circle cx={0} cy={HEAD_Y} r={R - 4} fill="#2a2420" opacity={p.soot * 0.55} /> : null}
+						{p.bandage && <g>
+							<path d={`M -116 ${HEAD_Y - 50} Q 0 ${HEAD_Y - 100} 116 ${HEAD_Y - 50} L 114 ${HEAD_Y - 14} Q 0 ${HEAD_Y - 64} -114 ${HEAD_Y - 14} Z`} fill="#f4f1ea" stroke={INK} strokeWidth={6} />
+							<path d={`M 40 ${HEAD_Y - 76} l 22 -4 M 50 ${HEAD_Y - 88} l 0 22`} stroke="#c0392b" strokeWidth={8} strokeLinecap="round" />
 						</g>}
 						{p.headMirror && <g><line x1={-90} y1={HEAD_Y - 70} x2={90} y2={HEAD_Y - 70} stroke={INK} strokeWidth={8} /><circle cx={0} cy={HEAD_Y - 92} r={34} fill="#dfe7ee" stroke={INK} strokeWidth={6} /><circle cx={0} cy={HEAD_Y - 92} r={9} fill={INK} /><path d={`M -18 ${HEAD_Y - 104} q 8 -8 18 -6`} stroke="#fff" strokeWidth={5} fill="none" /></g>}
 						<Face expr={p.expr ?? 'neutral'} f={f} talk={p.talk} look={p.look ?? 0} seed={seed} glasses={p.glasses} />
