@@ -588,7 +588,7 @@ const L11: React.FC<SP> = ({dur, t0}) => {
 		<Shake amt={0.3}>
 			<Clip shot="l11" />
 			<Svg>
-				<Person shot="l11" id="officer" f={f} light="day" who={MODERN} expr={f < sl ? 'neutral' : 'happy'}
+				<Person shot="l11" id="officer" f={f} light="day" scr={[850, 1800, 740]} who={MODERN} expr={f < sl ? 'neutral' : 'happy'}
 					armR={poseAt(f, [[0, [15, 8]], [sl - 4, [15, 8]], [sl + 4, [150, -160]]])} armL={[15, 8]} look={-0.5} />
 			</Svg>
 			<Tag text="EN SU HONOR" f={f} at={sl + 6} y={330} size={54} />
