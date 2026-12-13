@@ -1,1 +1,5 @@
 produccion/remotion/public/city/
+produccion/remotion/public/trancon/*.png
+produccion/blender/__pycache__/
+produccion/trancon/audio/*.wav
+produccion/trancon/audio/list.txt
