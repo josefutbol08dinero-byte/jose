@@ -6,10 +6,10 @@
 
   const MTY = [-100.31, 25.67];
   // Reparto (siempre los mismos colores para que el espectador los reconozca)
-  const SKIN = '#d9a07a', HAIR = '#2e211a';
-  const diego = (o) => person(Object.assign({ skin: SKIN, hc: HAIR, hair: 'short', shirt: '#3f7fbf', pants: '#3d4b6e' }, o));
-  const mama = (o) => person(Object.assign({ skin: '#e0ab83', hc: '#3b2418', hair: 'long', dress: true, shirt: '#e0716b' }, o));
-  const papa = (o) => person(Object.assign({ skin: '#cf9470', hc: '#2a1d16', hair: 'short', mustache: true, shirt: '#e8dcb8', pants: '#5a4a3a' }, o));
+  const SKIN = '#c98a5e', HAIR = '#3a2418';
+  const diego = (o) => person(Object.assign({ skin: SKIN, hc: HAIR, hair: 'short', shirt: '#3f6fa8', pants: '#3d4b6e' }, o));
+  const mama = (o) => person(Object.assign({ skin: '#cf9268', hc: '#3b2418', hair: 'long', dress: true, shirt: '#e07b39', earrings: true }, o));
+  const papa = (o) => person(Object.assign({ skin: '#b97c55', hc: '#2a1d16', hair: 'short', mustache: true, shirt: '#e8dcb8', pants: '#5a4a3a' }, o));
   const abuelo = (o) => person(Object.assign({ skin: '#c98d68', hc: '#d8d8d8', hair: 'bald', mustache: true, mc: '#e8e8e8', glasses: true, shirt: '#9bbf8f', pants: '#6b5a48' }, o));
   const tio = (o) => person(Object.assign({ skin: '#d39b74', hc: '#3a2a20', hair: 'short', shirt: '#c94b3c', pants: '#41506e' }, o));
 
@@ -48,9 +48,9 @@
         const p = easeInOut(lt / Math.max(0.6, tm));
         const rot = [lerp(-70, 100.3, p), lerp(-15, -24, p)];
         let g = bg(C.night) + stars(11, 90);
-        g += titleLines('¿DÓNDE VAS A', 'NACER HOY?', 330, lt);
-        g += globe(rot, { cy: 1180, r: 360, highlight: lt > tm ? '484' : null, pin: MTY, pinP: clamp((lt - tm) / 0.45) });
-        if (lt > tm) g += pop(`<text x="540" y="1700" text-anchor="middle" font-family="Mont" font-weight="900" font-size="96" fill="${C.yellow}" stroke="${OUT}" stroke-width="14" paint-order="stroke">MÉXICO</text>`, 540, 1670, lt, tm, 0.3);
+        g += titleLines('¿DÓNDE VAS A', 'NACER HOY?', 230, lt);
+        g += globe(rot, { cy: 1130, r: 400, highlight: lt > tm ? '484' : null, pin: MTY, pinP: clamp((lt - tm) / 0.45) });
+        if (lt > tm) g += pop(`<text x="540" y="1700" text-anchor="middle" font-family="Hand" font-size="110" fill="${C.yellow}">MÉXICO</text>`, 540, 1670, lt, tm, 0.3);
         return g;
       },
     },
@@ -297,8 +297,8 @@
       at: '¿Te gustaría', zoom: false, noSubs: true,
       draw: (lt, t) => {
         let g = bg(C.night) + stars(11, 90);
-        g += titleLines('¿TE GUSTARÍA NACER', 'EN MONTERREY?', 330, lt);
-        g += globe([100.3 + lt * 6, -24], { cy: 1180, r: 360, highlight: '484', pin: MTY, pinP: clamp((lt - 0.3) / 0.45) });
+        g += titleLines('¿TE GUSTARÍA NACER', 'EN MONTERREY?', 230, lt);
+        g += globe([100.3 + lt * 6, -24], { cy: 1130, r: 400, highlight: '484', pin: MTY, pinP: clamp((lt - 0.3) / 0.45) });
         return g;
       },
     },

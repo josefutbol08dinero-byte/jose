@@ -29,7 +29,7 @@
     const s = SC[k], lt = t - s.start, dur = s.end - s.start;
     let svg = L.defs();
     const z = s.zoom === false ? 1 : 1 + 0.035 * L.clamp(lt / dur);
-    svg += `<g transform="translate(540,1500) scale(${z.toFixed(4)}) translate(-540,-1500)">${s.draw(lt, t, s.at, dur)}</g>`;
+    svg += `<g filter="url(#wob)"><g transform="translate(540,1500) scale(${z.toFixed(4)}) translate(-540,-1500)">${s.draw(lt, t, s.at, dur)}</g></g>`;
     if (s.tag) svg += L.ageTag(s.tag, lt);
     if (s.banner) svg += L.banner(s.banner[0], s.banner[1], lt);
     if (!s.noSubs) svg += L.subtitles(SUBS, CHUNKS, t, s.subY || 640);
