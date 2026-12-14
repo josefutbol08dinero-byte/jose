@@ -84,7 +84,7 @@
   // ---------- caras ----------
   const faceCache = {};
   function drawFace(skin, mood, o) {
-    const k = [skin, mood, o.glasses, o.beard, o.lips].join('|'); if (faceCache[k]) return faceCache[k];
+    const k = [skin, mood, o.glasses, o.beard, o.lips, o.mustache].join('|'); if (faceCache[k]) return faceCache[k];
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
     g.fillStyle = skin; g.fillRect(0, 0, 256, 256);
     const ink = '#1d1411'; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -120,6 +120,7 @@
     g.fillStyle = 'rgba(235,110,100,.28)'; g.beginPath(); g.arc(62, 166, 16, 0, 7); g.fill(); g.beginPath(); g.arc(194, 166, 16, 0, 7); g.fill();
     if (o.glasses) { g.lineWidth = 6; g.strokeStyle = '#222'; g.strokeRect(L_ - 30, EY - 28, 60, 54); g.strokeRect(R_ - 30, EY - 28, 60, 54); g.beginPath(); g.moveTo(L_ + 30, EY - 8); g.lineTo(R_ - 30, EY - 8); g.stroke(); }
     if (o.beard) { g.fillStyle = o.beard; g.globalAlpha = .9; g.beginPath(); g.moveTo(40, 160); g.quadraticCurveTo(128, 280, 216, 160); g.lineTo(216, 256); g.lineTo(40, 256); g.fill(); g.globalAlpha = 1; if (mood === 'laugh') { g.fillStyle = '#5a1a14'; g.beginPath(); g.ellipse(128, MY + 12, 30, 20, 0, 0, 7); g.fill(); } }
+    if (o.mustache) { g.fillStyle = o.mustache; g.beginPath(); g.moveTo(84, MY - 14); g.quadraticCurveTo(128, MY - 34, 172, MY - 14); g.lineTo(178, MY - 2); g.quadraticCurveTo(128, MY - 18, 78, MY - 2); g.fill(); }
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
     return (faceCache[k] = new T.MeshStandardMaterial({ map: t, flatShading: true, roughness: .9 }));
   }
@@ -242,6 +243,45 @@
   L.camera = (p, s = 1, c = '#2b2b2b') => { const g = L.group(0, 0, 0, p); L.box(1.6 * s, 1 * s, .9 * s, c, 0, 0, 0, g); const lens = L.cyl(.32 * s, .36 * s, .5 * s, 12, '#111', 0, 0, .6 * s, g); lens.rotation.x = Math.PI / 2; L.box(.5 * s, .25 * s, .4 * s, c, -.4 * s, .6 * s, 0, g); L.box(.18 * s, .12 * s, .12 * s, '#e3342f', .55 * s, .56 * s, 0, g); return g; };
   L.film = (p, s = 1) => { const g = L.group(0, 0, 0, p); L.box(.8 * s, 1 * s, .5 * s, '#f6c400', 0, .5 * s, 0, g); L.plane(.7 * s, .3 * s, L.textTex('KODAK', { w: 256, h: 100, fg: '#d63031', bg: '#f6c400' }), 0, .6 * s, .26 * s, g); return g; };
   L.drawer = (p) => { const g = L.group(0, 0, 0, p); L.box(4, 2.6, 2.4, '#8a5a3b', 0, 1.3, 0, g); const d = L.group(0, 1.6, 0, g); L.box(3.4, .8, 2.2, '#9b6b43', 0, 0, .2, d); L.box(3.6, .9, .12, '#a87650', 0, 0, 1.3, d); L.box(.8, .12, .14, '#d4b483', 0, 0, 1.4, d); L.box(3.2, .05, 2, '#5b3a26', 0, -.35, .2, d); g.userData.d = d; return g; };
+
+
+  // ---- animales (Short 07) ----
+  const legs4 = (g, w, d, h, r, c) => { const L4 = []; for (const [x, z] of [[-w, -d], [w, -d], [-w, d], [w, d]]) { const lg = L.group(x, h, z, g); L.box(r, h, r, c, 0, -h / 2, 0, lg); L4.push(lg); } return L4; };
+  const eyes = (g, x, y, z, sp, r = .09) => { for (const k of [-1, 1]) { L.box(r * 2, r * 2, r, '#ffffff', x + k * sp, y, z, g); L.box(r, r * 1.2, r * .5, '#111', x + k * sp, y, z + r * .6, g); } };
+  L.hippo = (p, s = 1, c = '#8a7f8f') => {
+    const g = L.group(0, 0, 0, p); const b = L.group(0, 0, 0, g); b.scale.setScalar(s);
+    L.box(1.9, 1.25, 3, c, 0, 1.25, 0, b); L.box(1.7, .3, 2.6, '#a89cab', 0, .62, 0, b);
+    const head = L.group(0, 1.55, 1.5, b); L.box(1.3, .9, 1, c, 0, 0, .3, head);
+    const snout = L.box(1.45, .55, .9, c, 0, .05, 1.1, head);
+    const jaw = L.group(0, -.25, .7, head); L.box(1.35, .3, 1.15, '#9a8f9f', 0, -.1, .45, jaw); L.box(1.1, .08, 1, '#d97a8a', 0, .06, .45, jaw);
+    for (const k of [-1, 1]) { L.box(.12, .22, .12, '#fff', k * .5, .1, .95, jaw); L.box(.2, .2, .2, c, k * .45, .5, -.1, head); L.box(.12, .06, .1, '#3a3340', k * .35, .34, 1.56, head); }
+    eyes(head, 0, .55, .42, .32, .1);
+    const lg = legs4(b, .65, 1.05, .75, .5, c);
+    g.userData = { head, jaw, legs: lg, body: b };
+    g.userData.update = (t, o = {}) => { const w = o.walk ? Math.sin(t * 7) * .35 : 0; lg.forEach((l, i) => l.rotation.x = (i % 3 === 0 ? 1 : -1) * w); b.position.y = o.walk ? Math.abs(Math.sin(t * 7)) * .05 : Math.sin(t * 2) * .02; jaw.rotation.x = o.open != null ? o.open : 0; head.rotation.y = o.look || 0; };
+    return g;
+  };
+  L.giraffe = (p, s = 1) => {
+    const g = L.group(0, 0, 0, p); g.scale.setScalar(s); const c = '#e7b65a', sp = '#8a5a2b';
+    L.box(1, 1, 1.8, c, 0, 2.2, 0, g); legs4(g, .35, .7, 1.8, .2, c);
+    const n = L.group(0, 2.5, .7, g); n.rotation.x = -.25; L.box(.35, 2.6, .35, c, 0, 1.3, 0, n); const h = L.group(0, 2.7, .1, n); L.box(.45, .45, .8, c, 0, 0, .2, h); eyes(h, 0, .1, .4, .16, .06); L.box(.08, .3, .08, sp, -.12, .35, -.1, h); L.box(.08, .3, .08, sp, .12, .35, -.1, h);
+    for (let i = 0; i < 6; i++) L.box(.26, .26, .05, sp, (i % 2 - .5) * .5, 1.95 + (i % 3) * .25, .91, g);
+    return g;
+  };
+  L.zebra = (p, s = 1) => {
+    const g = L.group(0, 0, 0, p); g.scale.setScalar(s); L.box(.8, .8, 1.6, '#f4f4f4', 0, 1.3, 0, g); legs4(g, .28, .6, 1, .18, '#f4f4f4');
+    for (let i = 0; i < 5; i++) L.box(.84, .84, .12, '#1e1e1e', 0, 1.3, -.6 + i * .3, g);
+    const h = L.group(0, 1.8, .9, g); L.box(.4, .5, .8, '#f4f4f4', 0, 0, .2, h); L.box(.42, .2, .1, '#1e1e1e', 0, 0, .2, h); L.box(.08, .4, .5, '#1e1e1e', 0, .3, -.1, h); eyes(h, 0, .1, .4, .14, .06);
+    return g;
+  };
+  L.elephant = (p, s = 1) => {
+    const g = L.group(0, 0, 0, p); g.scale.setScalar(s); const c = '#9aa3ad';
+    L.box(1.8, 1.6, 2.6, c, 0, 2.1, 0, g); legs4(g, .55, .85, 1.4, .5, c);
+    const h = L.group(0, 2.6, 1.4, g); L.box(1.2, 1.2, .8, c, 0, 0, 0, h); L.box(.3, 1.4, .3, c, 0, -.8, .4, h); for (const k of [-1, 1]) L.box(.1, 1.1, .9, '#8a939e', k * .75, 0, -.2, h); eyes(h, 0, .2, .41, .3, .08);
+    return g;
+  };
+  L.water = (w, d, x, z, p, c = '#4f9fc9') => { const m = L.box(w, .1, d, L.mat(c, { roughness: .25 }), x, .02, z, p); m.receiveShadow = true; m.castShadow = false; return m; };
+  L.reeds = (x, z, p, n = 6) => { const g = L.group(x, 0, z, p); for (let i = 0; i < n; i++) { const h = .8 + L.rnd() * 1; L.box(.08, h, .08, '#5e8f3a', (L.rnd() - .5) * 1.2, h / 2, (L.rnd() - .5) * 1.2, g); } return g; };
 
   // ---------- capa 2D (letreros, sellos, tarjetas) ----------
   const ui = document.getElementById('ui');
