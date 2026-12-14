@@ -283,6 +283,21 @@
   L.water = (w, d, x, z, p, c = '#4f9fc9') => { const m = L.box(w, .1, d, L.mat(c, { roughness: .25 }), x, .02, z, p); m.receiveShadow = true; m.castShadow = false; return m; };
   L.reeds = (x, z, p, n = 6) => { const g = L.group(x, 0, z, p); for (let i = 0; i < n; i++) { const h = .8 + L.rnd() * 1; L.box(.08, h, .08, '#5e8f3a', (L.rnd() - .5) * 1.2, h / 2, (L.rnd() - .5) * 1.2, g); } return g; };
 
+
+  // ---- Short 08 ----
+  L.eiffel = (p, s = 1, c = '#7a5a43') => {
+    const g = L.group(0, 0, 0, p); g.scale.setScalar(s); const m = L.mat(c);
+    const seg = (y0, y1, w0, w1, th) => { const h = y1 - y0; for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x0 = sx * w0, z0 = sz * w0, x1 = sx * w1, z1 = sz * w1; const leg = L.box(th, Math.hypot(h, Math.hypot(x1 - x0, z1 - z0)), th, m, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, g); leg.rotation.z = Math.atan2(x0 - x1, h); leg.rotation.x = -Math.atan2(z0 - z1, h); } };
+    seg(0, 5, 4.2, 2.4, .9); L.box(5.8, .5, 5.8, m, 0, 5, 0, g);
+    for (const k of [-1, 1]) { const a = L.box(4.2, .35, .35, m, 0, 3.2, k * 3.1, g); const b = L.box(.35, .35, 4.2, m, k * 3.1, 3.2, 0, g); }
+    seg(5, 10.5, 2.4, 1.2, .6); L.box(3, .4, 3, m, 0, 10.5, 0, g);
+    seg(10.5, 19, 1.2, .3, .4); L.box(.9, .9, .9, m, 0, 19.2, 0, g); L.box(.15, 1.4, .15, m, 0, 20.2, 0, g);
+    return g;
+  };
+  L.newspaper = (p, title = 'LE JOURNAL', head = '') => L.plane(1.6, 2.1, L.textTex('', { w: 512, h: 672, draw: g => { g.fillStyle = '#f1ead8'; g.fillRect(0, 0, 512, 672); g.fillStyle = '#222'; g.font = '900 58px Mont'; g.textAlign = 'center'; g.fillText(title, 256, 80); g.fillRect(30, 100, 452, 6); g.font = '900 46px Mont'; head.split('|').forEach((l, i) => g.fillText(l, 256, 180 + i * 56)); g.fillStyle = '#999'; for (let i = 0; i < 9; i++) g.fillRect(40, 340 + i * 34, i % 3 === 2 ? 300 : 432, 14); } }), 0, 0, 0, p);
+  L.bars = (p, w = 6, h = 6) => { const g = L.group(0, 0, 0, p); for (let i = 0; i <= 8; i++) L.cyl(.08, .08, h, 6, '#6b6f78', -w / 2 + i * w / 8, h / 2, 0, g); L.box(w + .3, .25, .25, '#6b6f78', 0, h - .2, 0, g); L.box(w + .3, .25, .25, '#6b6f78', 0, h * .45, 0, g); return g; };
+  L.machine = (p) => { const g = L.group(0, 0, 0, p); L.box(1.6, 1, 1, '#7b4a2a', 0, .5, 0, g); L.box(1.4, .08, .9, '#b78b5e', 0, 1.02, 0, g); for (const k of [-1, 1]) { const w = L.cyl(.22, .22, .12, 12, '#c9a227', k * .95, .6, 0, g); w.rotation.z = Math.PI / 2; } L.box(.9, .04, .5, '#2e8b57', 0, .55, .52, g); return g; };
+
   // ---------- capa 2D (letreros, sellos, tarjetas) ----------
   const ui = document.getElementById('ui');
   // item: {k:'tag'|'stamp'|'card'|'pill'|'html', t0, t1?, y, x?, text, sub?, rot?, color?}
