@@ -16,7 +16,7 @@ y "la historia real de…" (Coca-Cola vs tendera 8.1M, Costco hot dog 5.9M, Croc
 - **Audio:** voz Fish "Esqueleto voz" + efectos (pop, ding, thud, whoosh, swish, crack, tick). **SIN música de fondo**
   (el dueño no la quiere): `MUSICA=none`.
 - **Título:** frase gancho + emoji + #shorts. Descripción: 1–2 frases + 5 hashtags.
-- **Ritmo: 5 Shorts al día** a las 08:00, 11:00, 14:00, 18:00 y 21:00 (Bogotá) vía Windsor, canal "Sabas esto"
+- **Ritmo: 3 Shorts al día (máximo gratis; el dueño pidió 5)** a las 08:00, 14:00 y 18:00 (Bogotá), canal "Sabas esto"
   (`6b1d73635ead0a865dab6d27`, org `6b1ba610aae9248d0719b35b`). Buffer solo sirve de hosting del mp4 (límite 2 posts YouTube/día).
 - **Datos:** solo hechos verificables; si algo es solo versión de alguien, decirlo ("eso es lo que él cuenta").
 - No copiar historias que ya hizo @EmptymHD (ver su lista); buscar historias equivalentes.
@@ -30,10 +30,11 @@ cd youtube && mkdir NN-tema && (guion.md con "## Narración")
 MUSICA=none ./producir.sh video3d NN-tema       # NN-tema/final.mp4 (~18 min de render)
 ```
 Contenedor nuevo: `cd tiktok/motor && npm install` y `pip install faster-whisper`.
-Subir (Buffer solo permite 2 posts de YouTube al día → NO usar create_post de Buffer):
+Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/día (reinicia 03:00 Bogotá). Total 3/día.
+(Para 5/día hace falta plan pago: Windsor Basic = 100 subidas/día.)
 1. Buffer `upload_asset` (file name+size) → PUT del archivo = hosting público en
    `https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/<assetId>`.
-2. Windsor `youtube_upload_video` (account `182240` = canal "Sabas esto"), category_id 27, made_for_kids false,
+2. Hasta 2 por fecha con Buffer `create_post` (customScheduled). El 3º con Windsor `youtube_upload_video` (account `182240` = canal "Sabas esto"), category_id 27, made_for_kids false,
    privacy_status private + publish_at en la franja (-05:00). YouTube lo hace público a esa hora.
 
 ## Fórmula anterior (abandonada): "sabías esto" de supervivencia en SVG plano, 30 s. Al dueño no le gustó la calidad.
@@ -44,6 +45,7 @@ Subir (Buffer solo permite 2 posts de YouTube al día → NO usar create_post de
 | 0 | 2026-12-13 | ¿Por qué hay trancones sin ningún choque? | (lo subió el dueño) | 12 | antes del plan |
 | 1 | 2026-12-14 12:26 | Si tu carro cae al agua, NO abras la puerta 🚗🌊 | 01-carro-agua | | publicado de inmediato |
 | 4 | 2026-12-14 15:11 | Le ofrecieron Netflix por 50 millones y se rieron en su cara 📼 | 04-blockbuster | | primer 3D, con música |
+| 6 | 2026-12-15 08:00 | Kodak inventó la cámara digital en 1975… y la escondió 📷 | 06-kodak | | Buffer post 6b205429d6af270813125838 |
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
 ## Temas pendientes (historias, en orden de prioridad)
