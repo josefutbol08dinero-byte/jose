@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;font-weight:700;src:url(/fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(/fonts/montserrat-latin-900-normal.woff2)}
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{display:block;position:absolute;inset:0}
+#ui{position:absolute;inset:0;pointer-events:none;font-family:Mont,Arial,sans-serif}
+#ui .el{position:absolute;left:50%;transform-origin:50% 50%;white-space:nowrap}
+.tag{background:#e3342f;color:#fff;font-weight:900;font-size:86px;padding:10px 42px 14px;border-radius:24px;box-shadow:0 10px 0 rgba(0,0,0,.18);letter-spacing:1px}
+.stamp{border:18px solid #e3342f;color:#e3342f;font-weight:900;font-size:180px;line-height:1;padding:14px 46px 22px;border-radius:18px}
+.card{background:#ffd43b;border:14px solid #e3342f;border-radius:30px;color:#e3342f;font-weight:900;text-align:center;padding:16px 60px 22px;box-shadow:0 16px 0 rgba(0,0,0,.18)}
+.card b{display:block;font-size:170px;line-height:1.05}
+.card i{display:block;font-style:normal;color:#1c1c1c;font-size:62px;font-weight:800}
+.pill{background:#151a33;color:#fff;font-weight:800;font-size:78px;padding:16px 48px 20px;border-radius:999px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+#sub{font-family:Mont,Arial,sans-serif;position:absolute;left:0;width:100%;text-align:center;font-weight:800;font-size:82px;line-height:1.25;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+#sub span{display:inline-block;margin:0 10px;padding:0 12px 6px;border-radius:14px;color:rgba(255,255,255,.62)}
+#sub span.now{color:#fff;background:rgba(21,26,70,.88);text-shadow:none;outline:5px solid #4f7cff}
+#sub span.fut{visibility:hidden}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+</style>
+<script type="importmap">{"imports":{"three":"/three.js"}}</script>
+</head><body><div id="wrap"><div id="ui"></div><div id="vig"></div><div id="sub"></div><div id="flash"></div></div>
+<script type="module">
+import * as THREE from 'three';
+window.THREE = THREE;
+await document.fonts.load('900 100px Mont'); await document.fonts.load('800 100px Mont'); await document.fonts.load('700 100px Mont');
+window.threeReady = true;
+</script>
+</body></html>
