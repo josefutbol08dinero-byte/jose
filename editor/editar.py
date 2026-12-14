@@ -132,6 +132,24 @@ def sprites_personaje():
     return {(b, o, a): dibujar_personaje(b, o, a) for b in range(3) for o in range(2) for a in range(4)}
 
 
+# ---------------------------------------------------------------- audio
+def subir_fondo(path, db):
+    """Separa voz y fondo con demucs y sube el fondo `db` decibeles sin tapar la voz."""
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="audio_")
+    wav = os.path.join(tmp, "audio.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "2", "-ar", "44100", wav], check=True)
+    subprocess.run([sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-o", tmp, wav],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    d = os.path.join(tmp, "htdemucs", "audio")
+    out = os.path.join(tmp, "mezcla.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, "vocals.wav"),
+                    "-i", os.path.join(d, "no_vocals.wav"), "-filter_complex",
+                    f"[1:a]volume={db}dB[f];[0:a][f]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
+                    "-map", "[a]", out], check=True)
+    return out
+
+
 # ---------------------------------------------------------------- principal
 def main():
     ap = argparse.ArgumentParser()
@@ -145,6 +163,8 @@ def main():
     ap.add_argument("--recuadro", type=float, default=0.75, help="tamano del recuadro (0-1)")
     ap.add_argument("--palabras", help="archivo 'inicio fin palabra' (si no, se transcribe)")
     ap.add_argument("--max-seg", type=float, default=None)
+    ap.add_argument("--fondo-db", type=float, default=6.0,
+                    help="cuantos dB subir el sonido de fondo (separado de la voz). 0 = audio original")
     ap.add_argument("--personaje", default=os.path.join(AQUI, "personaje"),
                     help="carpeta con cuadros PNG del personaje (vacio = personaje dibujado)")
     args = ap.parse_args()
@@ -209,11 +229,14 @@ def main():
         sombra_np[..., 3] = (sombra_np[..., 3] * 0.45).astype(np.uint8)
         barras.append((t0, bh, by, barra, Image.fromarray(sombra_np)))
 
+    audio_src = args.entrada
+    if args.fondo_db:
+        audio_src = subir_fondo(args.entrada, args.fondo_db)
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", args.entrada, "-t", f"{dur}",
                             "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", args.entrada,
+                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", audio_src,
                             "-map", "0:v", "-map", "1:a?", "-t", f"{dur}",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
@@ -256,8 +279,6 @@ def main():
             fondo = Image.fromarray(rayos(ang, t)).convert("RGBA")
             peq = capa.resize((rec_w, rec_h), Image.BILINEAR)
             ox, oy = (W - rec_w) // 2, (H - rec_h) // 2
-            marco = Image.new("RGBA", (rec_w + 12, rec_h + 12), (255, 255, 255, 255))
-            fondo.alpha_composite(marco, (ox - 6, oy - 6))
             fondo.alpha_composite(peq, (ox, oy))
             frame = fondo
 
