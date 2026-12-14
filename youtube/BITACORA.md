@@ -3,63 +3,64 @@
 El canal lo opera Claude: produce, publica y revisa las estadísticas.
 **Meta:** pasar de 11 a más de 100 mil vistas al mes, y después llegar a la monetización de YouTube (1,000 suscriptores y 10 millones de vistas en Shorts en 90 días).
 
-## Fórmula (revisarla con los datos cada semana)
-- **Nicho:** "¿Sabías esto?" de supervivencia y peligros de la vida diaria. Es lo que más crece en Shorts en español: "Si cae un cable de luz cerca, no corras" tiene 3.8 millones en un canal de 2,400 suscriptores.
-- **Duración:** 28 a 35 s. Voz Fish "Esqueleto voz", animación del motor, subtítulos karaoke y música de suspenso.
-- **Estructura:**
-  1. Frase de peligro en el segundo 0, con la imagen del peligro y una X roja.
-  2. Por qué es peligroso, con un dato concreto.
-  3. De 3 a 5 pasos numerados.
-  4. Resumen.
-  5. "Guárdalo o compártelo".
-  6. Repetir la frase del inicio con la misma imagen, para que el video haga bucle.
-- **Título:** la frase del gancho, un emoji y #shorts. La descripción lleva los pasos y la fuente.
-- **Ritmo:** 3 Shorts al día, a las 12:00, 18:00 y 21:00 (hora de Bogotá), con Buffer en el canal "Sabas esto" (id `6b1d73635ead0a865dab6d27`, organización `6b1ba610aae9248d0719b35b`). El plan gratis de Buffer admite 10 publicaciones programadas a la vez.
-- **Datos:** solo hechos verificables y con fuente. Nada de mitos ni de consejos médicos dudosos.
+## Fórmula ACTUAL (desde 2026-12-14): historias reales en 3D low-poly, estilo @EmptymHD
+Referencia: @EmptymHD ("Empty M", 90.8K subs, 128M vistas en 6 meses, ~2 Shorts/día). Sus top: rivalidades de marcas
+y "la historia real de…" (Coca-Cola vs tendera 8.1M, Costco hot dog 5.9M, Crocs 5.2M), y "¿por qué…?" (huellas 2.6M).
+- **Formato:** 60–90 s, historia completa: gancho con el conflicto en los primeros 5 s → contexto ("para entender…")
+  → protagonista → giro → desenlace con dato fuerte. Frases cortas, tú, lugares y cifras concretas.
+- **Visual (motor 3D, `tiktok/motor/lib3d.js` + `render3d.js`):** personajes de bloques con caras dibujadas y expresiones
+  (neutral, happy, laugh, shock, angry, sad/worried, smug, proud, side), escenarios completos, sol y sombras suaves,
+  cámara que siempre se mueve, un plano nuevo cada 2–4 s (≈25–30 planos). Encima: `tag` rojo arriba (año/frase clave),
+  `stamp` (QUIEBRA, NO), `card` amarilla (cifras), `pill` oscura (nombres). Subtítulos karaoke (3 palabras, palabra
+  actual en recuadro azul) en y=1330. Nunca tapar caras con letreros (tags y≈250, cards y≈380–560, stamps y≈330 o ≥1050).
+- **Audio:** voz Fish "Esqueleto voz" + efectos (pop, ding, thud, whoosh, swish, crack, tick). **SIN música de fondo**
+  (el dueño no la quiere): `MUSICA=none`.
+- **Título:** frase gancho + emoji + #shorts. Descripción: 1–2 frases + 5 hashtags.
+- **Ritmo: 5 Shorts al día** a las 08:00, 11:00, 14:00, 18:00 y 21:00 (Bogotá) por Buffer, canal "Sabas esto"
+  (`6b1d73635ead0a865dab6d27`, org `6b1ba610aae9248d0719b35b`). Plan gratis de Buffer: máx. 10 programados a la vez.
+- **Datos:** solo hechos verificables; si algo es solo versión de alguien, decirlo ("eso es lo que él cuenta").
+- No copiar historias que ya hizo @EmptymHD (ver su lista); buscar historias equivalentes.
 
-## Cómo producir un Short
+## Cómo producir un Short 3D
 ```
-cd youtube && mkdir NN-tema && (escribir guion.md con "## Narración")
-./producir.sh voz NN-tema          # voz + subtítulos alineados
-(escribir NN-tema/escenas.js usando window.S de comun.js y window.L del motor)
-./producir.sh stills NN-tema 0.5,3,8,...   # revisar las imágenes
-./producir.sh video NN-tema        # NN-tema/final.mp4
+cd youtube && mkdir NN-tema && (guion.md con "## Narración")
+./producir.sh voz NN-tema                       # voz + subs.json (revisar duración 60–90 s)
+(escribir NN-tema/escenas3d.js: window.SHOTS = at => [...]; copiar la estructura de 04-blockbuster/escenas3d.js)
+./producir.sh stills3d NN-tema 1.5,4,...        # 1 imagen por plano; revisar y corregir cámara/letreros
+MUSICA=none ./producir.sh video3d NN-tema       # NN-tema/final.mp4 (~18 min de render)
 ```
-**Si el contenedor es nuevo,** primero hay que instalar:
-- `cd tiktok/motor && npm install`
-- `pip install faster-whisper`
+Contenedor nuevo: `cd tiktok/motor && npm install` y `pip install faster-whisper`.
+Subir: Buffer `upload_asset` (file name+size) → PUT al URL → `create_post` con `metadata.youtube`
+{type short, title, categoryId 27, madeForKids false, privacy public}, `mode customScheduled` y `dueAt` con -05:00.
 
-El modelo de Whisper se descarga de huggingface.co, que ya está permitido en la red.
-
-**Para subir:**
-1. Buffer `upload_asset`, con el archivo en disco, su nombre y su tamaño.
-2. Un PUT al URL que devuelve.
-3. `create_post` con `metadata.youtube`: `type short`, `categoryId 27`, `madeForKids false` y `privacy public`.
+## Fórmula anterior (abandonada): "sabías esto" de supervivencia en SVG plano, 30 s. Al dueño no le gustó la calidad.
 
 ## Publicados
 | # | Fecha | Título | Carpeta | Vistas a 48 h | Notas |
 |---|---|---|---|---|---|
 | 0 | 2026-12-13 | ¿Por qué hay trancones sin ningún choque? | (lo subió el dueño) | 12 | antes del plan |
 | 1 | 2026-12-14 12:26 | Si tu carro cae al agua, NO abras la puerta 🚗🌊 | 01-carro-agua | | publicado de inmediato |
-| 2 | 2026-12-14 18:00 | Si te persigue un perro, NO corras 🐕 | 02-perro | | programado |
-| 3 | 2026-12-14 21:00 | Nunca cargues el celular debajo de la almohada 📱🔥 | 03-celular-almohada | | programado |
+| 4 | 2026-12-14 15:11 | Le ofrecieron Netflix por 50 millones y se rieron en su cara 📼 | 04-blockbuster | | primer 3D, con música |
 
-## Temas pendientes (en orden de prioridad)
-1. Si te atragantas y estás solo, haz esto (presiona el abdomen contra el respaldo de una silla)
-2. Si se incendia el aceite de la sartén, NUNCA le eches agua
-3. Si tiembla, NO corras a la calle (agáchate, cúbrete y sujétate)
-4. Si te arrastra una corriente en el mar, NO nades hacia la orilla (nada en paralelo)
-5. Nunca mezcles cloro con vinagre o amoníaco
-6. Si un cable cae sobre tu carro, NO te bajes
-7. Si te pica una abeja, NO aprietes el aguijón
-8. Si te muerde una serpiente, NO chupes el veneno
-9. Si alguien convulsiona, NO le metas nada en la boca
-10. Si te quemas, NO pongas hielo ni pasta de dientes
-11. Si tu carro se queda sin frenos, haz esto
-12. Si te quedas atrapado en un ascensor, NO intentes salir
-13. Nunca dejes a un niño o una mascota en un carro cerrado (la temperatura sube muy rápido)
-14. Si hay una tormenta eléctrica, NO te refugies bajo un árbol
-15. Si se va la luz en tu casa, desconecta esto
+## Temas pendientes (historias, en orden de prioridad)
+1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010)
+2. Kodak inventó la cámara digital en 1975 y la escondió… y quebró en 2012
+3. Yahoo pudo comprar Google por 1 millón (1998) y terminó vendida por 4.480 millones (2017)
+4. Los hipopótamos de Pablo Escobar: eran 4 y hoy son más de 160 en Colombia
+5. El hombre que vendió la Torre Eiffel… dos veces (Victor Lustig, 1925)
+6. Los 33 mineros de Chile: 69 días a 700 metros bajo tierra (2010)
+7. Nintendo empezó vendiendo cartas en 1889
+8. Ray Kroc le quitó McDonald's a los hermanos McDonald
+9. LEGO casi quiebra en 2003 y hoy es la juguetera más grande
+10. Super Mario se llama así por el casero de Nintendo en EE. UU. (Mario Segale)
+11. El Monopoly lo inventó una mujer (Lizzie Magie) y otro se llevó la fama
+12. El Post-it nació de un pegamento que "falló"
+13. Garbo: el espía español que engañó a Hitler con agentes inventados
+14. Hachikō: el perro que esperó a su dueño casi 10 años
+15. Nokia: el rey de los celulares que desapareció
+16. Blackberry tenía el 50% del mercado en EE. UU. y lo perdió con el iPhone
+17. WD-40 se llama así por el intento número 40
+18. Los Andes 1972: 72 días en la cordillera (contar con respeto)
 
 ## Revisión de estadísticas (cada día)
 - Windsor `youtube`: `video_title`, `views`, `average_view_duration`, `average_view_percentage`, `likes`, `shares` y `subscribers_gained` por video, más `subscriber_count`.
@@ -69,4 +70,5 @@ El modelo de Whisper se descarga de huggingface.co, que ya está permitido en la
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2026-12-14 (tarde): el dueño pidió el estilo @EmptymHD. Se creó el motor 3D, se publicó el Short 04 y se fijó el ritmo en 5 al día sin música. Los Shorts 02 y 03 (SVG) se descartaron.
 - 2026-12-14: canal con 1 suscriptor, 1 video y 12 vistas. Arranca el plan y se publica el Short 01.
