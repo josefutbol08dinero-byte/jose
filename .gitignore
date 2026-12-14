@@ -2,3 +2,6 @@ tiktok/videos/*/previews/
 tiktok/videos/*/*.wav
 tiktok/videos/*/*.mp4
 __pycache__/
+youtube/*/previews/
+youtube/*/*.wav
+youtube/*/*.mp4
