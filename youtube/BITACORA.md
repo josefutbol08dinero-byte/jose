@@ -51,6 +51,7 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 
 ## Listos para subir (pendientes de cupo)
 - 08-torre-eiffel → Windsor (cupo del 15) para 2026-12-15 18:00. Asset Buffer ya subido: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b205824c28fcf337aa2fc19 · Título: "Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 #shorts"
+- 09-mineros → listo, NO programado (el dueño rechazó la publicación el 2026-12-14; esperar su indicación). Asset Buffer: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b205a72ccaf3748bb4f6d1d · Título: "33 mineros atrapados a 700 metros… y un papelito lo cambió todo ⛏️ #shorts"
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010)
