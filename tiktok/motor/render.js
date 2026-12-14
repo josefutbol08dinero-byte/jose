@@ -13,6 +13,8 @@ const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1]
   await page.goto('file://' + path.join(__dirname, 'page.html'));
   for (const f of ['node_modules/d3-array/dist/d3-array.min.js', 'node_modules/d3-geo/dist/d3-geo.min.js', 'node_modules/topojson-client/dist/topojson-client.min.js', 'lib.js'])
     await page.addScriptTag({ path: path.join(__dirname, f) });
+  const comun = path.join(dir, '..', 'comun.js');
+  if (fs.existsSync(comun)) await page.addScriptTag({ path: comun });
   await page.addScriptTag({ path: path.join(dir, 'escenas.js') });
   await page.addScriptTag({ path: path.join(__dirname, 'motor.js') });
   await page.evaluate(() => document.fonts.ready);
