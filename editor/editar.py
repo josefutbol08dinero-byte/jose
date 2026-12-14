@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Editor estilo "datos curiosos":
+- Cada BLOQUE segundos alterna: pantalla completa  <->  recuadro sobre fondo de rayos verdes.
+- Barra naranja que tapa los subtitulos originales, con subtitulos nuevos palabra por palabra.
+- Personaje narrador animado (boca sincronizada con la voz, parpadeo, brazos) abajo a la derecha.
+
+Uso:
+  python3 editar.py entrada.mp4 salida.mp4 [--bloque 4.3] [--barra-y 0.685] [--barra-alto 0.075]
+                    [--palabras palabras.txt]
+"""
+import argparse, math, os, subprocess, sys, json
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+FUENTE = os.path.join(AQUI, "fonts", "Anton-Regular.ttf")
+W, H, FPS = 1080, 1920, 30
+
+NARANJA = (245, 110, 15)
+VERDE = (40, 225, 40)
+BLANCO = (255, 255, 255)
+
+
+# ---------------------------------------------------------------- utilidades
+def probe(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "json", path], capture_output=True, text=True).stdout
+    return float(json.loads(out)["format"]["duration"])
+
+
+def audio_mono(path, sr=16000):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr),
+                          "-f", "s16le", "-"], capture_output=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+
+
+def transcribir(path):
+    from faster_whisper import WhisperModel
+    a = audio_mono(path)
+    m = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(a, language="es", word_timestamps=True)
+    pal = []
+    for s in segs:
+        for w in s.words:
+            pal.append((w.start, w.end, w.word.strip()))
+    return pal
+
+
+def leer_palabras(path):
+    pal = []
+    for line in open(path, encoding="utf-8"):
+        p = line.strip().split(" ", 2)
+        if len(p) == 3:
+            pal.append((float(p[0]), float(p[1]), p[2]))
+    return pal
+
+
+def limpiar(w):
+    return w.strip(".,;:!¡?¿\"'«»()…").upper()
+
+
+# ---------------------------------------------------------------- fondo rayos
+def preparar_rayos():
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    ang = np.arctan2(y - H / 2, x - W / 2)
+    return ang
+
+
+def rayos(ang, t, n=18, vel=0.25):
+    fase = ((ang + t * vel) * n / (2 * math.pi)) % 1.0
+    m = fase < 0.5
+    img = np.empty((H, W, 3), np.uint8)
+    img[m] = VERDE
+    img[~m] = BLANCO
+    return img
+
+
+# ---------------------------------------------------------------- personaje
+def dibujar_personaje(boca, ojos, brazo, S=2):
+    """Devuelve sprite RGBA. boca 0..2, ojos 0=abiertos 1=cerrados, brazo 0..3"""
+    cw, ch = 300 * S, 900 * S
+    im = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    k = 6 * S  # grosor de linea
+    negro = (20, 20, 20, 255)
+    piel = (236, 190, 125, 255)
+    cx = 150 * S
+    # piernas
+    d.line([(cx - 25 * S, 560 * S), (cx - 35 * S, 900 * S)], fill=negro, width=k)
+    d.line([(cx + 25 * S, 560 * S), (cx + 35 * S, 900 * S)], fill=negro, width=k)
+    # cuerpo
+    d.rounded_rectangle([cx - 70 * S, 250 * S, cx + 70 * S, 600 * S], radius=70 * S,
+                        fill=(255, 255, 255, 255), outline=negro, width=k)
+    # brazos (izquierdo apunta hacia el texto, se mueve)
+    hombro_i = (cx - 60 * S, 330 * S)
+    angs = [200, 215, 190, 225]
+    a = math.radians(angs[brazo])
+    codo = (hombro_i[0] + math.cos(a) * 110 * S, hombro_i[1] - math.sin(a) * 110 * S)
+    a2 = a + math.radians([-25, -40, -10, -55][brazo])
+    mano = (codo[0] + math.cos(a2) * 90 * S, codo[1] - math.sin(a2) * 90 * S)
+    d.line([hombro_i, codo, mano], fill=negro, width=k, joint="curve")
+    hombro_d = (cx + 60 * S, 330 * S)
+    d.line([hombro_d, (cx + 105 * S, 440 * S), (cx + 90 * S, 520 * S)], fill=negro, width=k,
+           joint="curve")
+    # cabeza
+    r = 105 * S
+    hcx, hcy = cx, 150 * S
+    d.ellipse([hcx - r, hcy - r, hcx + r, hcy + r], fill=piel, outline=negro, width=k)
+    # ojos
+    for dx in (-38, 30):
+        ex, ey = hcx + dx * S, hcy - 15 * S
+        if ojos == 0:
+            d.ellipse([ex - 13 * S, ey - 16 * S, ex + 13 * S, ey + 16 * S], fill=(255, 255, 255, 255),
+                      outline=negro, width=3 * S)
+            d.ellipse([ex - 6 * S, ey - 6 * S, ex + 6 * S, ey + 8 * S], fill=negro)
+        else:
+            d.line([(ex - 13 * S, ey + 2 * S), (ex + 13 * S, ey + 2 * S)], fill=negro, width=4 * S)
+        d.line([(ex - 14 * S, ey - 30 * S), (ex + 12 * S, ey - 34 * S)], fill=negro, width=4 * S)
+    # boca
+    mx, my = hcx - 2 * S, hcy + 50 * S
+    if boca == 0:
+        d.arc([mx - 30 * S, my - 18 * S, mx + 30 * S, my + 12 * S], 20, 160, fill=negro, width=4 * S)
+    else:
+        alto = [0, 14, 28][boca] * S
+        d.rounded_rectangle([mx - 30 * S, my - 8 * S, mx + 30 * S, my + alto], radius=10 * S,
+                            fill=(90, 20, 20, 255), outline=negro, width=4 * S)
+        d.rectangle([mx - 24 * S, my - 5 * S, mx + 24 * S, my + 3 * S], fill=(255, 255, 255, 255))
+    return im.resize((cw // S, ch // S), Image.LANCZOS)
+
+
+def sprites_personaje():
+    return {(b, o, a): dibujar_personaje(b, o, a) for b in range(3) for o in range(2) for a in range(4)}
+
+
+# ---------------------------------------------------------------- principal
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("entrada")
+    ap.add_argument("salida")
+    ap.add_argument("--bloque", type=float, default=4.3, help="segundos entre cambios de pantalla")
+    ap.add_argument("--barra-y", type=float, default=0.685, help="centro vertical de la barra (0-1)")
+    ap.add_argument("--barra-alto", type=float, default=0.075, help="alto de la barra (0-1)")
+    ap.add_argument("--recuadro", type=float, default=0.75, help="tamano del recuadro (0-1)")
+    ap.add_argument("--palabras", help="archivo 'inicio fin palabra' (si no, se transcribe)")
+    ap.add_argument("--max-seg", type=float, default=None)
+    args = ap.parse_args()
+
+    dur = probe(args.entrada)
+    if args.max_seg:
+        dur = min(dur, args.max_seg)
+    pal = leer_palabras(args.palabras) if args.palabras else transcribir(args.entrada)
+    print(f"{len(pal)} palabras, {dur:.1f}s", file=sys.stderr)
+
+    # volumen por cuadro para la boca
+    a = audio_mono(args.entrada, 16000)
+    spf = 16000 // FPS
+    nfr = int(dur * FPS)
+    rms = np.array([np.sqrt(np.mean(a[i * spf:(i + 1) * spf] ** 2)) if i * spf < len(a) else 0
+                    for i in range(nfr)])
+    ref = np.percentile(rms[rms > 0], 90) if np.any(rms > 0) else 1
+
+    ang = preparar_rayos()
+    spr = sprites_personaje()
+    fuente_cache = {}
+
+    def fuente(sz):
+        if sz not in fuente_cache:
+            fuente_cache[sz] = ImageFont.truetype(FUENTE, sz)
+        return fuente_cache[sz]
+
+    # barra
+    bh = int(H * args.barra_alto)
+    by = int(H * args.barra_y) - bh // 2
+    bx0, bx1 = int(W * 0.03), int(W * 0.86)
+    barra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(barra).rounded_rectangle([bx0, by, bx1, by + bh], radius=bh // 4, fill=NARANJA + (255,))
+    sombra = barra.filter(ImageFilter.GaussianBlur(8))
+    sombra_np = np.array(sombra)
+    sombra_np[..., :3] = 0
+    sombra_np[..., 3] = (sombra_np[..., 3] * 0.45).astype(np.uint8)
+    sombra = Image.fromarray(sombra_np)
+
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", args.entrada, "-t", f"{dur}",
+                            "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", args.entrada,
+                            "-map", "0:v", "-map", "1:a?", "-t", f"{dur}",
+                            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+                            args.salida], stdin=subprocess.PIPE)
+
+    pi = 0
+    rec_w, rec_h = int(W * args.recuadro), int(H * args.recuadro)
+    for f in range(nfr):
+        buf = dec.stdout.read(W * H * 3)
+        if len(buf) < W * H * 3:
+            break
+        t = f / FPS
+        capa = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
+        capa.alpha_composite(sombra, (0, 6))
+        capa.alpha_composite(barra)
+
+        # palabra actual (se mantiene hasta que empieza la siguiente)
+        while pi + 1 < len(pal) and pal[pi + 1][0] <= t:
+            pi += 1
+        if pal and pal[pi][0] <= t + 0.03:
+            txt = limpiar(pal[pi][2])
+            if txt:
+                edad = t - pal[pi][0]
+                esc = 1.0 + max(0.0, 0.18 * (1 - edad / 0.12))
+                sz = int(bh * 0.78 * esc)
+                fnt = fuente(sz)
+                while fnt.getlength(txt) > (bx1 - bx0) * 0.92 and sz > 20:
+                    sz -= 4
+                    fnt = fuente(sz)
+                d = ImageDraw.Draw(capa)
+                cxb, cyb = (bx0 + bx1) // 2, by + bh // 2
+                d.text((cxb, cyb), txt, font=fnt, fill=BLANCO, anchor="mm",
+                       stroke_width=max(3, sz // 14), stroke_fill=(15, 15, 15))
+
+        bloque = int(t // args.bloque)
+        if bloque % 2 == 0:
+            frame = capa
+        else:
+            fondo = Image.fromarray(rayos(ang, t)).convert("RGBA")
+            peq = capa.resize((rec_w, rec_h), Image.BILINEAR)
+            ox, oy = (W - rec_w) // 2, (H - rec_h) // 2
+            marco = Image.new("RGBA", (rec_w + 12, rec_h + 12), (255, 255, 255, 255))
+            fondo.alpha_composite(marco, (ox - 6, oy - 6))
+            fondo.alpha_composite(peq, (ox, oy))
+            frame = fondo
+
+        # personaje
+        v = rms[f] / ref if f < len(rms) else 0
+        boca = 0 if v < 0.25 else (1 if v < 0.65 else 2)
+        ojos = 1 if (f % 95) in (0, 1, 2) else 0
+        brazo = int((t * 1.6) % 4) if v > 0.2 else 0
+        sp = spr[(boca, ojos, brazo)]
+        bob = int(6 * math.sin(t * 6)) if v > 0.2 else 0
+        frame.alpha_composite(sp, (W - sp.width + 20, int(H * 0.56) + bob))
+
+        enc.stdin.write(frame.convert("RGB").tobytes())
+        if f % 150 == 0:
+            print(f"  {t:5.1f}s / {dur:.1f}s", file=sys.stderr)
+
+    enc.stdin.close()
+    enc.wait()
+    dec.kill()
+    print("listo:", args.salida, file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
