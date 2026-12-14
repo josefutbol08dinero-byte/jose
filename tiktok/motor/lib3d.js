@@ -285,13 +285,13 @@
 
 
   // ---- Short 08 ----
-  L.eiffel = (p, s = 1, c = '#7a5a43') => {
+  L.eiffel = (p, s = 1, c = '#8c6a4f') => {
     const g = L.group(0, 0, 0, p); g.scale.setScalar(s); const m = L.mat(c);
     const seg = (y0, y1, w0, w1, th) => { const h = y1 - y0; for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x0 = sx * w0, z0 = sz * w0, x1 = sx * w1, z1 = sz * w1; const leg = L.box(th, Math.hypot(h, Math.hypot(x1 - x0, z1 - z0)), th, m, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, g); leg.rotation.z = Math.atan2(x0 - x1, h); leg.rotation.x = -Math.atan2(z0 - z1, h); } };
-    seg(0, 5, 4.2, 2.4, .9); L.box(5.8, .5, 5.8, m, 0, 5, 0, g);
+    seg(0, 5, 4.2, 2.4, .55); L.box(5.8, .5, 5.8, m, 0, 5, 0, g);
     for (const k of [-1, 1]) { const a = L.box(4.2, .35, .35, m, 0, 3.2, k * 3.1, g); const b = L.box(.35, .35, 4.2, m, k * 3.1, 3.2, 0, g); }
-    seg(5, 10.5, 2.4, 1.2, .6); L.box(3, .4, 3, m, 0, 10.5, 0, g);
-    seg(10.5, 19, 1.2, .3, .4); L.box(.9, .9, .9, m, 0, 19.2, 0, g); L.box(.15, 1.4, .15, m, 0, 20.2, 0, g);
+    seg(5, 10.5, 2.4, 1.2, .4); L.box(3, .4, 3, m, 0, 10.5, 0, g);
+    seg(10.5, 19, 1.2, .3, .3); L.box(.9, .9, .9, m, 0, 19.2, 0, g); L.box(.15, 1.4, .15, m, 0, 20.2, 0, g);
     return g;
   };
   L.newspaper = (p, title = 'LE JOURNAL', head = '') => L.plane(1.6, 2.1, L.textTex('', { w: 512, h: 672, draw: g => { g.fillStyle = '#f1ead8'; g.fillRect(0, 0, 512, 672); g.fillStyle = '#222'; g.font = '900 58px Mont'; g.textAlign = 'center'; g.fillText(title, 256, 80); g.fillRect(30, 100, 452, 6); g.font = '900 46px Mont'; head.split('|').forEach((l, i) => g.fillText(l, 256, 180 + i * 56)); g.fillStyle = '#999'; for (let i = 0; i < 9; i++) g.fillRect(40, 340 + i * 34, i % 3 === 2 ? 300 : 432, 14); } }), 0, 0, 0, p);
