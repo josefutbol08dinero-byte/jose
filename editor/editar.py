@@ -140,6 +140,8 @@ def main():
     ap.add_argument("--bloque", type=float, default=4.3, help="segundos entre cambios de pantalla")
     ap.add_argument("--barra-y", type=float, default=0.685, help="centro vertical de la barra (0-1)")
     ap.add_argument("--barra-alto", type=float, default=0.075, help="alto de la barra (0-1)")
+    ap.add_argument("--barra-tramos", default=None,
+                    help="barra distinta por tramo: 'inicio:centro_y:alto,...' ej. '0:0.833:0.10,21.8:0.768:0.135'")
     ap.add_argument("--recuadro", type=float, default=0.75, help="tamano del recuadro (0-1)")
     ap.add_argument("--palabras", help="archivo 'inicio fin palabra' (si no, se transcribe)")
     ap.add_argument("--max-seg", type=float, default=None)
@@ -187,17 +189,25 @@ def main():
             fuente_cache[sz] = ImageFont.truetype(FUENTE, sz)
         return fuente_cache[sz]
 
-    # barra
-    bh = int(H * args.barra_alto)
-    by = int(H * args.barra_y) - bh // 2
-    bx0, bx1 = int(W * 0.03), int(W * 0.86)
-    barra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(barra).rounded_rectangle([bx0, by, bx1, by + bh], radius=bh // 4, fill=NARANJA + (255,))
-    sombra = barra.filter(ImageFilter.GaussianBlur(8))
-    sombra_np = np.array(sombra)
-    sombra_np[..., :3] = 0
-    sombra_np[..., 3] = (sombra_np[..., 3] * 0.45).astype(np.uint8)
-    sombra = Image.fromarray(sombra_np)
+    # barra (una o varias, segun el tramo del video)
+    bx0, bx1 = int(W * 0.03), int(W * 0.98)  # la barra sigue por detras del personaje
+    tx0, tx1 = bx0, int(W * 0.86)              # zona visible donde va el texto
+    if args.barra_tramos:
+        tramos = [tuple(float(x) for x in t.split(":")) for t in args.barra_tramos.split(",")]
+    else:
+        tramos = [(0.0, args.barra_y, args.barra_alto)]
+    barras = []
+    for (t0, cy, alto) in tramos:
+        bh = int(H * alto)
+        by = int(H * cy) - bh // 2
+        barra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(barra).rounded_rectangle([bx0, by, bx1, by + bh], radius=min(bh // 4, 30),
+                                                fill=NARANJA + (255,))
+        sombra = barra.filter(ImageFilter.GaussianBlur(8))
+        sombra_np = np.array(sombra)
+        sombra_np[..., :3] = 0
+        sombra_np[..., 3] = (sombra_np[..., 3] * 0.45).astype(np.uint8)
+        barras.append((t0, bh, by, barra, Image.fromarray(sombra_np)))
 
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", args.entrada, "-t", f"{dur}",
                             "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
@@ -217,6 +227,7 @@ def main():
             break
         t = f / FPS
         capa = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
+        _, bh, by, barra, sombra = [b for b in barras if b[0] <= t][-1]
         capa.alpha_composite(sombra, (0, 6))
         capa.alpha_composite(barra)
 
@@ -228,13 +239,13 @@ def main():
             if txt:
                 edad = t - pal[pi][0]
                 esc = 1.0 + max(0.0, 0.18 * (1 - edad / 0.12))
-                sz = int(bh * 0.78 * esc)
+                sz = int(min(bh, H * 0.075) * 0.78 * esc)
                 fnt = fuente(sz)
-                while fnt.getlength(txt) > (bx1 - bx0) * 0.92 and sz > 20:
+                while fnt.getlength(txt) > (tx1 - tx0) * 0.92 and sz > 20:
                     sz -= 4
                     fnt = fuente(sz)
                 d = ImageDraw.Draw(capa)
-                cxb, cyb = (bx0 + bx1) // 2, by + bh // 2
+                cxb, cyb = (tx0 + tx1) // 2, by + bh // 2
                 d.text((cxb, cyb), txt, font=fnt, fill=BLANCO, anchor="mm",
                        stroke_width=max(3, sz // 14), stroke_fill=(15, 15, 15))
 
