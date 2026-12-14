@@ -143,6 +143,8 @@ def main():
     ap.add_argument("--recuadro", type=float, default=0.75, help="tamano del recuadro (0-1)")
     ap.add_argument("--palabras", help="archivo 'inicio fin palabra' (si no, se transcribe)")
     ap.add_argument("--max-seg", type=float, default=None)
+    ap.add_argument("--personaje", default=os.path.join(AQUI, "personaje"),
+                    help="carpeta con cuadros PNG del personaje (vacio = personaje dibujado)")
     args = ap.parse_args()
 
     dur = probe(args.entrada)
@@ -160,7 +162,24 @@ def main():
     ref = np.percentile(rms[rms > 0], 90) if np.any(rms > 0) else 1
 
     ang = preparar_rayos()
-    spr = sprites_personaje()
+    clip = []
+    if args.personaje and os.path.isdir(args.personaje):
+        archivos = sorted(x for x in os.listdir(args.personaje) if x.endswith(".png"))
+        esc = 0.54 * W / 1080  # cabeza ~24% del ancho, como la referencia
+        for x in archivos:
+            im = Image.open(os.path.join(args.personaje, x)).convert("RGBA")
+            clip.append(im.resize((int(im.width * esc), int(im.height * esc)), Image.LANCZOS))
+        clip_pos = (int(0.896 * W - 366 * esc), int(0.535 * H - 36 * esc))
+        faltan = H - (clip_pos[1] + clip[0].height)
+        if faltan > 0:  # alargar las piernas hasta el borde de abajo
+            largos = []
+            for im in clip:
+                a = np.array(im)
+                a = np.concatenate([a, np.repeat(a[-2:-1], faltan + 2, axis=0)], axis=0)
+                largos.append(Image.fromarray(a, "RGBA"))
+            clip = largos
+        clip = clip + clip[-2:0:-1]  # ida y vuelta para que no brinque
+    spr = None if clip else sprites_personaje()
     fuente_cache = {}
 
     def fuente(sz):
@@ -232,6 +251,12 @@ def main():
             frame = fondo
 
         # personaje
+        if clip:
+            frame.alpha_composite(clip[int(t * 24) % len(clip)], clip_pos)
+            enc.stdin.write(frame.convert("RGB").tobytes())
+            if f % 150 == 0:
+                print(f"  {t:5.1f}s / {dur:.1f}s", file=sys.stderr)
+            continue
         v = rms[f] / ref if f < len(rms) else 0
         boca = 0 if v < 0.25 else (1 if v < 0.65 else 2)
         ojos = 1 if (f % 95) in (0, 1, 2) else 0
