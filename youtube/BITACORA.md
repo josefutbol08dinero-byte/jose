@@ -3,6 +3,8 @@
 El canal lo opera Claude: produce, publica y revisa las estadísticas.
 **Meta:** pasar de 11 a más de 100 mil vistas al mes, y después llegar a la monetización de YouTube (1,000 suscriptores y 10 millones de vistas en Shorts en 90 días).
 
+**⏸️ EN PAUSA desde 2026-12-14 por pedido del dueño: no producir ni publicar hasta que él avise. Tarea automática desactivada.**
+
 ## Fórmula ACTUAL (desde 2026-12-14): historias reales en 3D low-poly, estilo @EmptymHD
 Referencia: @EmptymHD ("Empty M", 90.8K subs, 128M vistas en 6 meses, ~2 Shorts/día). Sus top: rivalidades de marcas
 y "la historia real de…" (Coca-Cola vs tendera 8.1M, Costco hot dog 5.9M, Crocs 5.2M), y "¿por qué…?" (huellas 2.6M).
