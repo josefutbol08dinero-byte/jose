@@ -45,6 +45,7 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 | 0 | 2026-12-13 | ¿Por qué hay trancones sin ningún choque? | (lo subió el dueño) | 12 | antes del plan |
 | 1 | 2026-12-14 12:26 | Si tu carro cae al agua, NO abras la puerta 🚗🌊 | 01-carro-agua | | publicado de inmediato |
 | 4 | 2026-12-14 15:11 | Le ofrecieron Netflix por 50 millones y se rieron en su cara 📼 | 04-blockbuster | | primer 3D, con música |
+| 7 | 2026-12-15 14:00 | Escobar trajo 4 hipopótamos a Colombia… hoy son más de 160 🦛 | 07-hipopotamos | | Buffer post 6b20562c95f1294aacd9694a |
 | 6 | 2026-12-15 08:00 | Kodak inventó la cámara digital en 1975… y la escondió 📷 | 06-kodak | | Buffer post 6b205429d6af270813125838 |
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
