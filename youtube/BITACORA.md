@@ -3,8 +3,6 @@
 El canal lo opera Claude: produce, publica y revisa las estadísticas.
 **Meta:** pasar de 11 a más de 100 mil vistas al mes, y después llegar a la monetización de YouTube (1,000 suscriptores y 10 millones de vistas en Shorts en 90 días).
 
-**⏸️ EN PAUSA desde 2026-12-14 por pedido del dueño: no producir ni publicar hasta que él avise. Tarea automática desactivada.**
-
 ## Fórmula ACTUAL (desde 2026-12-14): historias reales en 3D low-poly, estilo @EmptymHD
 Referencia: @EmptymHD ("Empty M", 90.8K subs, 128M vistas en 6 meses, ~2 Shorts/día). Sus top: rivalidades de marcas
 y "la historia real de…" (Coca-Cola vs tendera 8.1M, Costco hot dog 5.9M, Crocs 5.2M), y "¿por qué…?" (huellas 2.6M).
@@ -47,13 +45,13 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 | 0 | 2026-12-13 | ¿Por qué hay trancones sin ningún choque? | (lo subió el dueño) | 12 | antes del plan |
 | 1 | 2026-12-14 12:26 | Si tu carro cae al agua, NO abras la puerta 🚗🌊 | 01-carro-agua | | publicado de inmediato |
 | 4 | 2026-12-14 15:11 | Le ofrecieron Netflix por 50 millones y se rieron en su cara 📼 | 04-blockbuster | | primer 3D, con música |
+| 9 | 2026-12-16 08:00 | 33 mineros atrapados a 700 metros… y un papelito lo cambió todo ⛏️ | 09-mineros | | Buffer post 6b20a3d1ac21d036a8d0c084 |
 | 7 | 2026-12-15 14:00 | Escobar trajo 4 hipopótamos a Colombia… hoy son más de 160 🦛 | 07-hipopotamos | | Buffer post 6b20562c95f1294aacd9694a |
 | 6 | 2026-12-15 08:00 | Kodak inventó la cámara digital en 1975… y la escondió 📷 | 06-kodak | | Buffer post 6b205429d6af270813125838 |
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
 ## Listos para subir (pendientes de cupo)
 - 08-torre-eiffel → Windsor (cupo del 15) para 2026-12-15 18:00. Asset Buffer ya subido: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b205824c28fcf337aa2fc19 · Título: "Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 #shorts"
-- 09-mineros → listo, NO programado (el dueño rechazó la publicación el 2026-12-14; esperar su indicación). Asset Buffer: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b205a72ccaf3748bb4f6d1d · Título: "33 mineros atrapados a 700 metros… y un papelito lo cambió todo ⛏️ #shorts"
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010)
@@ -83,5 +81,6 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2026-12-14: pausa pedida por el dueño ~17:00 y reanudada ~21:20 (Bogotá). Publicados 05; programados 06, 07 (15) y 09 (16); 08 espera cupo Windsor del 15 (18:00).
 - 2026-12-14 (tarde): el dueño pidió el estilo @EmptymHD. Se creó el motor 3D, se publicó el Short 04 y se fijó el ritmo en 5 al día sin música. Los Shorts 02 y 03 (SVG) se descartaron.
 - 2026-12-14: canal con 1 suscriptor, 1 video y 12 vistas. Arranca el plan y se publica el Short 01.
