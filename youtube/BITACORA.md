@@ -51,7 +51,7 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
 ## Listos para subir (pendientes de cupo)
-- 08-torre-eiffel → Windsor (cupo del 15) para 2026-12-15 18:00. Asset Buffer ya subido: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b205824c28fcf337aa2fc19 · Título: "Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 #shorts"
+- 08-torre-eiffel → Windsor (cupo del 15) para 2026-12-15 **09:30** (el dueño pidió uno antes de las 10). Subir apenas se renueve el cupo (03:00 Bogotá). Asset Buffer ya subido: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b205824c28fcf337aa2fc19 · Título: "Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 #shorts"
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010)
