@@ -31,7 +31,7 @@ window.SHOTS = function (at) {
   S('gancho', 0, () => {
     const { st, s } = cali(); restaurant(s, "McDONALD'S", 0, -7); const k = put(kroc(), 2.4, 1, -.3, s); const d = put(dick(), -1.6, 0, .3, s); const m = put(mac(), -3.4, -.4, .4, s); const mixer = L.machine(s); mixer.position.set(3.3, 2.2, 1.7); mixer.scale.setScalar(.6);
     return pack(st, lt => { L.camPath(st.cam, [[0, [0, 4, 14], [0, 3, -2]], [3.9, [1, 3.4, 10], [0, 2.6, 0]]], lt); k.update(lt, { mood: 'smug', seed: 1 }); k.pose({ rx: -.6, rf: -.8 }); d.update(lt, { mood: 'shock', seed: 2 }); m.update(lt, { mood: 'shock', seed: 3 }); });
-  }, [{ k: 'tag', t0: .1, y: 250, text: '🥤 UN VENDEDOR' }, { k: 'card', t0: 1.5, y: 520, text: 'SE LO QUITÓ' }], [{ t: .1, type: 'whoosh' }, { t: 1.5, type: 'thud' }]);
+  }, [{ k: 'tag', t0: .1, y: 250, text: '🥤 UN VENDEDOR' }, { k: 'card', t0: 1.5, y: 520, text: '😱 TODO', sub: 'SE LO QUITÓ' }], [{ t: .1, type: 'whoosh' }, { t: 1.5, type: 'thud' }]);
 
   // 2. ni su propio apellido
   S('apellido', T.yAl, () => {
@@ -76,8 +76,8 @@ window.SHOTS = function (at) {
   // 8. Franquicias por todo el país
   S('franquicias', T.les, () => {
     const { st, s } = cali({ seed: 7, ground: '#9fd46a', ext: 40 }); const rs = []; L.seed(8); for (let i = 0; i < 9; i++) { const r = restaurant(s, "McDONALD'S", (i % 3 - 1) * 12, -(Math.floor(i / 3)) * 12 - 4, .7); rs.push(r); }
-    return pack(st, lt => { L.camPath(st.cam, [[0, [0, 14, 22], [0, 0, -12]], [3.3, [0, 22, 26], [0, 0, -14]]], lt); rs.forEach((r, i) => { const k = L.back(L.clamp((lt - .6 - i * .2) / .3)); r.scale.setScalar(Math.max(.001, .7 * k)); }); });
-  }, [{ k: 'pill', t0: .5, y: 400, text: '📍 FRANQUICIAS' }, { k: 'tag', t0: T.les - T.les + 1.8, y: 250, text: '🇺🇸 TODO EL PAÍS' }], [{ t: .6, type: 'pop' }, { t: 1.2, type: 'pop' }, { t: 1.8, type: 'pop' }]);
+    return pack(st, lt => { L.camPath(st.cam, [[0, [0, 14, 22], [0, 0, -12]], [3.3, [0, 22, 26], [0, 0, -14]]], lt); rs.forEach((r, i) => { const k = L.back(L.clamp((lt - i * .15) / .3)); r.scale.setScalar(Math.max(.001, .7 * k)); }); });
+  }, [{ k: 'pill', t0: .5, y: 400, text: '📍 FRANQUICIAS' }, { k: 'tag', t0: T.les - T.les + 1.8, y: 250, text: '🇺🇸 TODO EL PAÍS' }], [{ t: 0, type: 'pop' }, { t: .6, type: 'pop' }, { t: 1.2, type: 'pop' }]);
 
   // 9. Los hermanos: despacio / Kroc: el mundo
   S('mundo', T.pero, () => {
