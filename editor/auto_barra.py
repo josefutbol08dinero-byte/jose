@@ -8,23 +8,30 @@ import numpy as np
 
 FPS = 8
 W, H = 270, 480
-MARGEN = 0.014   # margen extra arriba y abajo de la barra
-CAMBIO = 0.03    # cuanto debe moverse el subtitulo para empezar un tramo nuevo
-MIN_TRAMO = 1.5  # segundos minimos de un tramo
+MARGEN = 0.012   # margen extra arriba y abajo de la barra
+CAMBIO = 0.045   # cuanto debe moverse el subtitulo para empezar un tramo nuevo
+MIN_TRAMO = 4.0  # segundos minimos de un tramo
 
 
 def bandas(path):
+    """Ubica el subtitulo por su recuadro morado (la palabra resaltada).
+    Solo se aceptan recuadros con alto de un renglon, asi no se confunde
+    con cielo, nubes u objetos de la escena."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={FPS},scale={W}:{H}",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.int16)
     out = []
-    y0 = int(H * 0.55)
+    y0 = int(H * 0.5)
     for f in fr:
-        zona = f[y0:int(H * 0.95), int(W * 0.1):int(W * 0.9)]
-        blanco = zona.min(2) > 225
-        morado = (zona[..., 2] > 150) & (zona[..., 0] > 70) & (zona[..., 1] < 60)
-        filas = np.where((blanco | morado).sum(1) > 6)[0]
-        out.append(((filas.min() + y0) / H, (filas.max() + y0) / H) if len(filas) else None)
+        z = f[y0:int(H * 0.95)]
+        m = (z[..., 2] > 150) & (z[..., 0] > 70) & (z[..., 0] < 190) & (z[..., 1] < 60)
+        filas = np.where(m.sum(1) >= 8)[0]
+        if len(filas):
+            top, bot = (filas.min() + y0) / H, (filas.max() + y0) / H
+            if 0.03 <= bot - top <= 0.06:
+                out.append((top, bot))
+                continue
+        out.append(None)
     return out
 
 
@@ -33,8 +40,8 @@ def tramos(b):
     tops = np.array([x[0] if x else np.nan for x in b])
     bots = np.array([x[1] if x else np.nan for x in b])
     # mediana movil de 1 s para ignorar destellos
-    med = np.array([np.nanmedian(tops[max(0, i - FPS // 2):i + FPS // 2 + 1])
-                    if np.any(~np.isnan(tops[max(0, i - FPS // 2):i + FPS // 2 + 1])) else np.nan
+    med = np.array([np.nanmedian(tops[max(0, i - 2 * FPS):i + 2 * FPS + 1])
+                    if np.any(~np.isnan(tops[max(0, i - 2 * FPS):i + 2 * FPS + 1])) else np.nan
                     for i in range(n)])
     cortes = [0]
     ref = None
@@ -58,9 +65,9 @@ def tramos(b):
     # quitar tramos demasiado cortos (destellos de la escena)
     limpio = [0]
     for c in cortes[1:-1]:
-        if (c - limpio[-1]) / FPS >= 3.0:
+        if (c - limpio[-1]) / FPS >= 6.0:
             limpio.append(c)
-    if len(limpio) > 1 and (n - limpio[-1]) / FPS < 3.0:
+    if len(limpio) > 1 and (n - limpio[-1]) / FPS < 6.0:
         limpio.pop()
     cortes = limpio + [n]
     res = []
@@ -71,10 +78,10 @@ def tramos(b):
             continue
         mt, mb = np.median(t[ok]), np.median(bo[ok])
         # descartar valores raros (objetos blancos de la escena)
-        t2 = t[ok][np.abs(t[ok] - mt) < 0.06]
-        b2 = bo[ok][np.abs(bo[ok] - mb) < 0.06]
-        arriba = np.percentile(t2, 3) - MARGEN
-        abajo = np.percentile(b2, 97) + MARGEN
+        t2 = t[ok][np.abs(t[ok] - mt) < 0.09]
+        b2 = bo[ok][np.abs(bo[ok] - mb) < 0.09]
+        arriba = np.percentile(t2, 1) - MARGEN
+        abajo = np.percentile(b2, 99) + MARGEN
         alto = max(abajo - arriba, 0.09)
         res.append((a / FPS, (arriba + abajo) / 2, alto))
     if not res:
