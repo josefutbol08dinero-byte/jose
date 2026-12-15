@@ -150,6 +150,24 @@ def subir_fondo(path, db):
     return out
 
 
+# ---------------------------------------------------------------- borrar subtitulo original
+def borrar_subtitulo(buf, w, h, x0, y0, y1):
+    """Borra (rellena con el fondo de alrededor) las letras blancas y el recuadro
+    morado del subtitulo original en la zona a la derecha de la barra."""
+    import cv2
+    a = np.frombuffer(buf, np.uint8).reshape(h, w, 3).copy()
+    y0, y1, x0 = max(0, y0), min(h, y1), max(0, x0)
+    reg = a[y0:y1, x0:]
+    r, g, b = [reg[..., i].astype(np.int16) for i in range(3)]
+    blanco = np.minimum(np.minimum(r, g), b) > 165
+    morado = (b > 110) & (b - g > 50) & (r - g > 15)
+    m = ((blanco | morado) * 255).astype(np.uint8)
+    if m.any():
+        m = cv2.dilate(m, np.ones((11, 11), np.uint8))
+        a[y0:y1, x0:] = cv2.inpaint(np.ascontiguousarray(reg), m, 7, cv2.INPAINT_TELEA)
+    return a.tobytes()
+
+
 # ---------------------------------------------------------------- transiciones
 def encogido(buf, w, h):
     """True si el cuadro tiene bordes negros por todos lados (transicion que encoge la imagen)."""
@@ -247,8 +265,10 @@ def main():
         return fuente_cache[sz]
 
     # barra (una o varias, segun el tramo del video)
-    bx0, bx1 = int(W * 0.03), int(W * 0.98)  # la barra sigue por detras del personaje
-    tx0, tx1 = bx0, int(W * (args.pj_x - 0.125))  # texto a la izquierda del personaje
+    # la barra termina antes del personaje (no pasa por detras de el);
+    # lo que quede del subtitulo original a la derecha se borra con borrar_subtitulo()
+    bx0, bx1 = int(W * 0.03), int(W * (args.pj_x - 0.11))
+    tx0, tx1 = bx0, bx1 - int(W * 0.015)
     if args.barra_tramos:
         tramos = [tuple(float(x) for x in t.split(":")) for t in args.barra_tramos.split(",")]
     else:
@@ -287,8 +307,9 @@ def main():
         if len(buf) < W * H * 3:
             break
         t = f / FPS
-        capa = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
         _, bh, by, barra, sombra = [b for b in barras if b[0] <= t][-1]
+        buf = borrar_subtitulo(buf, W, H, bx1 - 20, by - 8, by + bh + 8)
+        capa = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
         capa.alpha_composite(sombra, (0, 6))
         capa.alpha_composite(barra)
 
