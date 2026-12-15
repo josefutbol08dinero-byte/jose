@@ -48,26 +48,27 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 | 9 | 2026-12-16 08:00 | 33 mineros atrapados a 700 metros… y un papelito lo cambió todo ⛏️ | 09-mineros | | Buffer post 6b20a3d1ac21d036a8d0c084 |
 | 7 | 2026-12-15 14:00 | Escobar trajo 4 hipopótamos a Colombia… hoy son más de 160 🦛 | 07-hipopotamos | | Buffer post 6b20562c95f1294aacd9694a |
 | 6 | 2026-12-15 08:00 | Kodak inventó la cámara digital en 1975… y la escondió 📷 | 06-kodak | | Buffer post 6b205429d6af270813125838 |
+| 8 | 2026-12-15 09:30 | Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 | 08-torre-eiffel | | Windsor; YouTube m8PFwC546yA |
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
 ## Listos para subir (pendientes de cupo)
-- 08-torre-eiffel → Windsor (cupo del 15) para 2026-12-15 **09:30** (el dueño pidió uno antes de las 10). Subir apenas se renueve el cupo (03:00 Bogotá). Asset Buffer ya subido: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b205824c28fcf337aa2fc19 · Título: "Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 #shorts"
+- 11-ray-kroc → Windsor (cupo del 16, se renueva 03:00 Bogotá) para 2026-12-16 **18:00**. Título: "Le quitó McDonald's a los hermanos McDonald… y ni su apellido pudieron usar 🍔 #shorts" (asset Buffer: ver registro diario).
 
 ## Temas pendientes (historias, en orden de prioridad)
-1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010)
-2. Kodak inventó la cámara digital en 1975 y la escondió… y quebró en 2012
+1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010) ✅ hecho
+2. Kodak inventó la cámara digital en 1975 y la escondió… y quebró en 2012 ✅ hecho
 3. Yahoo pudo comprar Google por 1 millón (1998) y terminó vendida por 4.480 millones (2017)
-4. Los hipopótamos de Pablo Escobar: eran 4 y hoy son más de 160 en Colombia
-5. El hombre que vendió la Torre Eiffel… dos veces (Victor Lustig, 1925)
-6. Los 33 mineros de Chile: 69 días a 700 metros bajo tierra (2010)
+4. Los hipopótamos de Pablo Escobar: eran 4 y hoy son más de 160 en Colombia ✅ hecho
+5. El hombre que vendió la Torre Eiffel… dos veces (Victor Lustig, 1925) ✅ hecho
+6. Los 33 mineros de Chile: 69 días a 700 metros bajo tierra (2010) ✅ hecho
 7. Nintendo empezó vendiendo cartas en 1889
-8. Ray Kroc le quitó McDonald's a los hermanos McDonald
+8. Ray Kroc le quitó McDonald's a los hermanos McDonald ✅ hecho
 9. LEGO casi quiebra en 2003 y hoy es la juguetera más grande
 10. Super Mario se llama así por el casero de Nintendo en EE. UU. (Mario Segale)
 11. El Monopoly lo inventó una mujer (Lizzie Magie) y otro se llevó la fama
 12. El Post-it nació de un pegamento que "falló"
 13. Garbo: el espía español que engañó a Hitler con agentes inventados
-14. Hachikō: el perro que esperó a su dueño casi 10 años
+14. Hachikō: el perro que esperó a su dueño casi 10 años ✅ hecho
 15. Nokia: el rey de los celulares que desapareció
 16. Blackberry tenía el 50% del mercado en EE. UU. y lo perdió con el iPhone
 17. WD-40 se llama así por el intento número 40
@@ -81,6 +82,7 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2026-12-15: estadísticas (7 días, Windsor): trancones 1206 vistas (14 s de vista media, 25.6%), Netflix/Blockbuster 1282, carro al agua 1146, pizza bitcoin 1198. Likes, compartidos y suscriptores ganados: 0 en todos. Totales del canal (con retraso): 7 suscriptores. 08 subido por Windsor para hoy 09:30 (m8PFwC546yA). Producidos 10 (Hachikō) y 11 (Ray Kroc) para el 16.
 - 2026-12-14: pausa pedida por el dueño ~17:00 y reanudada ~21:20 (Bogotá). Publicados 05; programados 06, 07 (15) y 09 (16); 08 espera cupo Windsor del 15 (18:00).
 - 2026-12-14 (tarde): el dueño pidió el estilo @EmptymHD. Se creó el motor 3D, se publicó el Short 04 y se fijó el ritmo en 5 al día sin música. Los Shorts 02 y 03 (SVG) se descartaron.
 - 2026-12-14: canal con 1 suscriptor, 1 video y 12 vistas. Arranca el plan y se publica el Short 01.

@@ -127,6 +127,24 @@
 
   // ---------- personaje ----------
   // o: skin, shirt, pants, shoes, hair, hairStyle(short|long|bald|bun|none), suit(color), tie, glasses, beard, sleeves('short'|'long'|'puff'), skirt
+  // ---- Short 10 / 11 ----
+  L.dog = (p, s = 1, c = '#e3b07a', o = {}) => {
+    const g = L.group(0, 0, 0, p); const b = L.group(0, 0, 0, g); b.scale.setScalar(s); const cream = o.belly || '#f6ead8';
+    L.box(.9, .8, 1.7, c, 0, 1.05, 0, b); L.box(.8, .3, 1.4, cream, 0, .72, .05, b);
+    const head = L.group(0, 1.55, .95, b); L.box(.8, .7, .7, c, 0, 0, 0, head); L.box(.5, .38, .45, cream, 0, -.12, .5, head); L.box(.18, .14, .1, '#1b1b1b', 0, -.02, .74, head);
+    for (const k of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(.17, .38, 4), L.mat(c)); e.position.set(k * .25, .48, -.05); e.rotation.y = Math.PI / 4; e.castShadow = true; head.add(e); }
+    eyes(head, 0, .12, .36, .2, .07);
+    const tail = L.group(0, 1.35, -.85, b); const tl = L.box(.2, .2, .6, c, 0, .2, -.1, tail); tail.rotation.x = -1.1;
+    const lg = legs4(b, .3, .6, .7, .22, c);
+    g.userData = { head, tail, legs: lg, body: b };
+    g.userData.update = (t, q = {}) => { const w = q.walk ? Math.sin(t * 9) * .5 : 0; lg.forEach((l, i) => l.rotation.x = (i % 3 === 0 ? 1 : -1) * w); b.position.y = q.walk ? Math.abs(Math.sin(t * 9)) * .05 : Math.sin(t * 2) * .015; tail.rotation.z = q.wag ? Math.sin(t * 14) * .5 : 0; head.rotation.y = q.look || 0; head.rotation.x = q.down ? .35 : (q.up ? -.25 : 0); if (q.sit) { b.rotation.x = -.45; b.position.y -= .2; lg[0].rotation.x = lg[1].rotation.x = 1.2; } else b.rotation.x = 0; };
+    return g;
+  };
+  L.train = (p, c = '#2e7d4f', cars = 2) => { const g = L.group(0, 0, 0, p); for (let i = 0; i < cars; i++) { const k = L.group(0, 0, -i * 9.2, g); L.box(3, 3.2, 9, c, 0, 2.1, 0, k); L.box(3.05, .5, 9.05, '#f2e6c9', 0, 3.1, 0, k); for (let j = -3; j <= 3; j++) L.box(.06, .8, 1, '#bfe3f7', 1.53, 2.7, j * 1.2, k); L.box(.06, 2, 1.1, '#1c3a2a', 1.53, 1.6, 3.6, k); for (const z of [-3, 3]) for (const x of [-1.1, 1.1]) { const w = L.cyl(.4, .4, .2, 10, '#222', x, .45, z, k); w.rotation.z = Math.PI / 2; } } return g; };
+  L.station = (p, name = 'SHIBUYA') => { const g = L.group(0, 0, 0, p); L.box(16, .8, 5, '#9aa3ad', 0, .4, 0, g); L.box(16, .15, 5.2, '#d9d2c3', 0, .85, 0, g); for (const x of [-6, 0, 6]) L.box(.3, 4, .3, '#5b3a26', x, 2.9, -1.8, g); L.box(17, .3, 5.6, '#7a4e2d', 0, 5, -.4, g); const roof = L.box(17, .4, 6, '#3d4b5c', 0, 5.4, -.4, g); roof.rotation.x = .08; L.box(.15, 1.6, .15, '#333', 3, 3.7, 1.9, g); L.plane(3, .8, L.textTex(name, { w: 900, h: 240, fg: '#fff', bg: '#1d4e89' }), 3, 4.4, 1.95, g); return g; };
+  L.rails = (p, z = 4, len = 80) => { for (const x of [-.75, .75]) L.box(.12, .12, len, '#6b6f78', x, .08, 0, L.group(0, 0, z, p)); const g = L.group(0, 0, z, p); for (let i = -len / 2; i < len / 2; i += 1.4) L.box(2.4, .08, .3, '#5b3a26', 0, .02, i, g); return g; };
+  L.burger = (p, s = 1) => { const g = L.group(0, 0, 0, p); g.scale.setScalar(s); L.cyl(.9, .95, .3, 14, '#d9a14e', 0, .15, 0, g); L.cyl(1, 1, .25, 14, '#6b3a1f', 0, .42, 0, g); L.cyl(1.02, 1.02, .08, 14, '#f6c400', 0, .58, 0, g); L.cyl(1.05, 1.05, .06, 14, '#4caf50', 0, .65, 0, g); const top = L.ball(.95, 1, '#e0a24f', 0, .7, 0, g); top.scale.y = .55; return g; };
+  L.mcd = (p, sign = "McDONALD'S") => { const g = L.group(0, 0, 0, p); L.box(8, 3.6, 5, '#f4f1ea', 0, 1.8, 0, g); L.box(8.2, .6, 5.2, '#d32f2f', 0, 3.9, 0, g); L.box(6.5, 1.8, .1, '#bfe3f7', 0, 1.9, 2.52, g); for (const k of [-1, 1]) { const a = new THREE.Mesh(new THREE.TorusGeometry(1.2, .22, 6, 12, Math.PI), L.mat('#f6c400', { emissive: '#f6c400', emissiveIntensity: .3 })); a.position.set(k * 4.6, 3.6, 0); a.scale.y = 2.2; a.castShadow = true; g.add(a); } L.plane(5, .8, L.textTex(sign, { w: 1100, h: 180, fg: '#fff', bg: '#d32f2f' }), 0, 3.9, 2.62, g); return g; };
   L.person = (o = {}) => {
     const skin = o.skin || '#e3b48c', shirt = o.shirt || '#e5533d', pants = o.pants || '#2c3558', shoes = o.shoes || '#2a2a2a', hair = o.hair || '#2a1c14';
     const jacket = o.suit || shirt;
