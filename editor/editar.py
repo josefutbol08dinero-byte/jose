@@ -199,6 +199,9 @@ def main():
     ap.add_argument("--max-seg", type=float, default=None)
     ap.add_argument("--fondo-db", type=float, default=6.0,
                     help="cuantos dB subir el sonido de fondo (separado de la voz). 0 = audio original")
+    ap.add_argument("--pj-escala", type=float, default=1.0, help="tamano del personaje (1 = como la referencia)")
+    ap.add_argument("--pj-x", type=float, default=0.896, help="centro de la cabeza, horizontal (0-1)")
+    ap.add_argument("--pj-y", type=float, default=0.535, help="parte de arriba de la cabeza, vertical (0-1)")
     ap.add_argument("--personaje", default=os.path.join(AQUI, "personaje"),
                     help="carpeta con cuadros PNG del personaje (vacio = personaje dibujado)")
     args = ap.parse_args()
@@ -221,11 +224,11 @@ def main():
     clip = []
     if args.personaje and os.path.isdir(args.personaje):
         archivos = sorted(x for x in os.listdir(args.personaje) if x.endswith(".png"))
-        esc = 0.54 * W / 1080  # cabeza ~24% del ancho, como la referencia
+        esc = 0.54 * W / 1080 * args.pj_escala  # cabeza ~24% del ancho, como la referencia
         for x in archivos:
             im = Image.open(os.path.join(args.personaje, x)).convert("RGBA")
             clip.append(im.resize((int(im.width * esc), int(im.height * esc)), Image.LANCZOS))
-        clip_pos = (int(0.896 * W - 366 * esc), int(0.535 * H - 36 * esc))
+        clip_pos = (int(args.pj_x * W - 366 * esc), int(args.pj_y * H - 36 * esc))
         faltan = H - (clip_pos[1] + clip[0].height)
         if faltan > 0:  # alargar las piernas hasta el borde de abajo
             largos = []
