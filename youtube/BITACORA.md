@@ -53,7 +53,8 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
 ## Listos para subir (pendientes de cupo)
-- 11-ray-kroc → Windsor (cupo del 16, se renueva 03:00 Bogotá) para 2026-12-16 **18:00**. Título: "Le quitó McDonald's a los hermanos McDonald… y ni su apellido pudieron usar 🍔 #shorts" Asset Buffer ya subido: https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/6b2132de22b130bd3717a994 · Descripción: "Un vendedor de batidoras se quedó con McDonald's… y los hermanos McDonald terminaron sin su propio nombre. 🍔 #mcdonalds #historiasreales #negocios #emprendimiento #sabiasque".
+- 11-ray-kroc: entregado al dueño el 2026-12-15 (lo publica él). NO subirlo por Windsor.
+- 12-garbo → Windsor (cupo del 16) para 2026-12-16 18:00, salvo que el dueño lo publique antes.
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010) ✅ hecho
