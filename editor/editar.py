@@ -150,6 +150,40 @@ def subir_fondo(path, db):
     return out
 
 
+# ---------------------------------------------------------------- transiciones
+def encogido(buf, w, h):
+    """True si el cuadro tiene bordes negros por todos lados (transicion que encoge la imagen)."""
+    a = np.frombuffer(buf, np.uint8).reshape(h, w, 3)
+    m = max(1, w // 50)
+    bordes = (a[:, :m], a[:, -m:], a[:m * 2], a[-m * 2:])
+    return all(b.mean() < 14 for b in bordes)
+
+
+def lector_sin_transiciones(stream, w, h, max_run=12):
+    """Lee cuadros y reemplaza los de una transicion corta que encoge la imagen
+    por el primer cuadro completo que sigue: el subtitulo original no se mueve
+    fuera de la barra y el cambio de escena queda como corte directo."""
+    n = w * h * 3
+    pend = []
+    while True:
+        buf = stream.read(n)
+        if len(buf) < n:
+            for x in pend:
+                yield x
+            return
+        if encogido(buf, w, h):
+            pend.append(buf)
+            if len(pend) > max_run:  # escena oscura larga, no es transicion
+                for x in pend:
+                    yield x
+                pend = []
+            continue
+        for _ in pend:
+            yield buf
+        pend = []
+        yield buf
+
+
 # ---------------------------------------------------------------- principal
 def main():
     ap = argparse.ArgumentParser()
@@ -244,8 +278,9 @@ def main():
 
     pi = 0
     rec_w, rec_h = int(W * args.recuadro), int(H * args.recuadro)
+    cuadros = lector_sin_transiciones(dec.stdout, W, H)
     for f in range(nfr):
-        buf = dec.stdout.read(W * H * 3)
+        buf = next(cuadros, b"")
         if len(buf) < W * H * 3:
             break
         t = f / FPS
