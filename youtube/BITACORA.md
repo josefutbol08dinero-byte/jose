@@ -16,8 +16,8 @@ y "la historia real de…" (Coca-Cola vs tendera 8.1M, Costco hot dog 5.9M, Croc
 - **Audio:** voz Fish "Esqueleto voz" + efectos (pop, ding, thud, whoosh, swish, crack, tick). **SIN música de fondo**
   (el dueño no la quiere): `MUSICA=none`.
 - **Título:** frase gancho + emoji + #shorts. Descripción: 1–2 frases + 5 hashtags.
-- **Ritmo: 3 Shorts al día (máximo gratis; el dueño pidió 5)** a las 08:00, 14:00 y 18:00 (Bogotá), canal "Sabas esto"
-  (`6b1d73635ead0a865dab6d27`, org `6b1ba610aae9248d0719b35b`). Buffer solo sirve de hosting del mp4 (límite 2 posts YouTube/día).
+- **Ritmo: 2 Shorts al día (máximo gratis desde 2026-12-15; el dueño pidió 5)** a las 08:00 (Buffer) y 18:00 (Windsor), Bogotá, canal "Sabas esto"
+  (`6b1d73635ead0a865dab6d27`, org `6b1ba610aae9248d0719b35b`). Buffer solo sirve de hosting del mp4 (límite 1 post YouTube/día).
 - **Datos:** solo hechos verificables; si algo es solo versión de alguien, decirlo ("eso es lo que él cuenta").
 - No copiar historias que ya hizo @EmptymHD (ver su lista); buscar historias equivalentes.
 
@@ -30,11 +30,11 @@ cd youtube && mkdir NN-tema && (guion.md con "## Narración")
 MUSICA=none ./producir.sh video3d NN-tema       # NN-tema/final.mp4 (~18 min de render)
 ```
 Contenedor nuevo: `cd tiktok/motor && npm install` y `pip install faster-whisper`.
-Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/día (reinicia 03:00 Bogotá). Total 3/día.
+Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 2026-12-15); Windsor = 1 subida/día (reinicia 03:00 Bogotá). Total 2/día.
 (Para 5/día hace falta plan pago: Windsor Basic = 100 subidas/día.)
 1. Buffer `upload_asset` (file name+size) → PUT del archivo = hosting público en
    `https://buffer-media-uploads.s3.amazonaws.com/6b1ba610aae9248d0719b35b/<assetId>`.
-2. Hasta 2 por fecha con Buffer `create_post` (customScheduled). El 3º con Windsor `youtube_upload_video` (account `182240` = canal "Sabas esto"), category_id 27, made_for_kids false,
+2. 1 por fecha con Buffer `create_post` (customScheduled). El 3º con Windsor `youtube_upload_video` (account `182240` = canal "Sabas esto"), category_id 27, made_for_kids false,
    privacy_status private + publish_at en la franja (-05:00). YouTube lo hace público a esa hora.
 
 ## Fórmula anterior (abandonada): "sabías esto" de supervivencia en SVG plano, 30 s. Al dueño no le gustó la calidad.
@@ -48,6 +48,7 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 | 9 | 2026-12-16 08:00 | 33 mineros atrapados a 700 metros… y un papelito lo cambió todo ⛏️ | 09-mineros | | Buffer post 6b20a3d1ac21d036a8d0c084 |
 | 7 | 2026-12-15 14:00 | Escobar trajo 4 hipopótamos a Colombia… hoy son más de 160 🦛 | 07-hipopotamos | | Buffer post 6b20562c95f1294aacd9694a |
 | 6 | 2026-12-15 08:00 | Kodak inventó la cámara digital en 1975… y la escondió 📷 | 06-kodak | | Buffer post 6b205429d6af270813125838 |
+| 10 | 2026-12-17 08:00 | Este perro esperó a su dueño en la estación… durante casi 10 años 🐕 | 10-hachiko | | Buffer post 6b212e75f070017933be6372 (asset 6b2100ed659acb5ec1dc2841) |
 | 8 | 2026-12-15 09:30 | Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 | 08-torre-eiffel | | Windsor; YouTube m8PFwC546yA |
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
@@ -82,6 +83,7 @@ Subir. LÍMITES GRATIS: Buffer = 2 posts YouTube por fecha; Windsor = 1 subida/d
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2026-12-15 (07:11 Bogotá): Buffer rechazó un 2º post para el 16 ("máximo 1 por día"). Hachikō pasa al 17 a las 08:00; Ray Kroc va por Windsor el 16 a las 18:00 (se sube en la tarea de las 03:37 del 16).
 - 2026-12-15: estadísticas (7 días, Windsor): trancones 1206 vistas (14 s de vista media, 25.6%), Netflix/Blockbuster 1282, carro al agua 1146, pizza bitcoin 1198. Likes, compartidos y suscriptores ganados: 0 en todos. Totales del canal (con retraso): 7 suscriptores. 08 subido por Windsor para hoy 09:30 (m8PFwC546yA). Producidos 10 (Hachikō) y 11 (Ray Kroc) para el 16.
 - 2026-12-14: pausa pedida por el dueño ~17:00 y reanudada ~21:20 (Bogotá). Publicados 05; programados 06, 07 (15) y 09 (16); 08 espera cupo Windsor del 15 (18:00).
 - 2026-12-14 (tarde): el dueño pidió el estilo @EmptymHD. Se creó el motor 3D, se publicó el Short 04 y se fijó el ritmo en 5 al día sin música. Los Shorts 02 y 03 (SVG) se descartaron.
