@@ -54,7 +54,8 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 
 ## Listos para subir (pendientes de cupo)
 - 11-ray-kroc: entregado al dueño el 2026-12-15 (lo publica él). NO subirlo por Windsor.
-- 12-garbo → Windsor (cupo del 16) para 2026-12-16 18:00, salvo que el dueño lo publique antes.
+- 12-garbo: entregado al dueño el 2026-12-15 (lo publica él). NO subirlo por Windsor.
+- 13-post-it → Windsor (cupo del 16) para 2026-12-16 18:00, salvo que el dueño diga que lo publica él (se le entrega también).
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010) ✅ hecho
