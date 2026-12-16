@@ -49,13 +49,13 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 | 7 | 2026-12-15 14:00 | Escobar trajo 4 hipopótamos a Colombia… hoy son más de 160 🦛 | 07-hipopotamos | | Buffer post 6b20562c95f1294aacd9694a |
 | 6 | 2026-12-15 08:00 | Kodak inventó la cámara digital en 1975… y la escondió 📷 | 06-kodak | | Buffer post 6b205429d6af270813125838 |
 | 10 | 2026-12-17 08:00 | Este perro esperó a su dueño en la estación… durante casi 10 años 🐕 | 10-hachiko | | Buffer post 6b212e75f070017933be6372 (asset 6b2100ed659acb5ec1dc2841) |
+| 13 | 2026-12-16 18:00 | Su pegamento fue un fracaso… y terminó creando el Post-it 📝 | 13-post-it | | Windsor; YouTube u5F8LiLGLZ8 |
 | 8 | 2026-12-15 09:30 | Vendió la Torre Eiffel… y lo hizo DOS veces 🗼 | 08-torre-eiffel | | Windsor; YouTube m8PFwC546yA |
 | 5 | 2026-12-14 18:00 | Pagó 2 pizzas con 10.000 bitcoins… hoy valdrían una fortuna 🍕 | 05-pizza-bitcoin | | sin música; YouTube vCQm6t_NZaI (Windsor) |
 
 ## Listos para subir (pendientes de cupo)
 - 11-ray-kroc: entregado al dueño el 2026-12-15 (lo publica él). NO subirlo por Windsor.
 - 12-garbo: entregado al dueño el 2026-12-15 (lo publica él). NO subirlo por Windsor.
-- 13-post-it → Windsor (cupo del 16) para 2026-12-16 18:00, salvo que el dueño diga que lo publica él (se le entrega también).
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010) ✅ hecho
@@ -69,8 +69,8 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 9. LEGO casi quiebra en 2003 y hoy es la juguetera más grande
 10. Super Mario se llama así por el casero de Nintendo en EE. UU. (Mario Segale)
 11. El Monopoly lo inventó una mujer (Lizzie Magie) y otro se llevó la fama
-12. El Post-it nació de un pegamento que "falló"
-13. Garbo: el espía español que engañó a Hitler con agentes inventados
+12. El Post-it nació de un pegamento que "falló" ✅ hecho
+13. Garbo: el espía español que engañó a Hitler con agentes inventados ✅ hecho (lo publica el dueño)
 14. Hachikō: el perro que esperó a su dueño casi 10 años ✅ hecho
 15. Nokia: el rey de los celulares que desapareció
 16. Blackberry tenía el 50% del mercado en EE. UU. y lo perdió con el iPhone
@@ -85,6 +85,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2026-12-16 (madrugada): Post-it subido por Windsor para hoy 18:00 (u5F8LiLGLZ8). Windsor 7 días solo devolvió el video de trancones (12 vistas): los datos de YouTube vienen con retraso, revisar mañana. Sin video para Buffer del 18 aún: se produce LEGO.
 - 2026-12-15 (07:11 Bogotá): Buffer rechazó un 2º post para el 16 ("máximo 1 por día"). Hachikō pasa al 17 a las 08:00; Ray Kroc va por Windsor el 16 a las 18:00 (se sube en la tarea de las 03:37 del 16).
 - 2026-12-15: estadísticas (7 días, Windsor): trancones 1206 vistas (14 s de vista media, 25.6%), Netflix/Blockbuster 1282, carro al agua 1146, pizza bitcoin 1198. Likes, compartidos y suscriptores ganados: 0 en todos. Totales del canal (con retraso): 7 suscriptores. 08 subido por Windsor para hoy 09:30 (m8PFwC546yA). Producidos 10 (Hachikō) y 11 (Ray Kroc) para el 16.
 - 2026-12-14: pausa pedida por el dueño ~17:00 y reanudada ~21:20 (Bogotá). Publicados 05; programados 06, 07 (15) y 09 (16); 08 espera cupo Windsor del 15 (18:00).
