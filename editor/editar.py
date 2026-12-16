@@ -151,12 +151,24 @@ def subir_fondo(path, db):
 
 
 # ---------------------------------------------------------------- borrar subtitulo original
-def borrar_subtitulo(buf, w, h, x0, y0, y1):
+def borrar_subtitulo(buf, w, h, x0, y0, y1, franja=0.0):
     """Borra (rellena con el fondo de alrededor) las letras blancas y el recuadro
-    morado del subtitulo original en la zona a la derecha de la barra."""
+    morado del subtitulo original en la zona a la derecha de la barra.
+    Con franja>0 borra la franja completa desde x0 hasta franja*w (letras con brillo
+    o sombra que no se detectan bien): se rellena mezclando la fila de arriba con la de abajo."""
     import cv2
     a = np.frombuffer(buf, np.uint8).reshape(h, w, 3).copy()
     y0, y1, x0 = max(0, y0), min(h, y1), max(0, x0)
+    if franja:
+        x1 = int(w * franja)
+        arriba = a[max(0, y0 - 3):y0, x0:x1].mean(0)
+        abajo = a[y1:y1 + 3, x0:x1].mean(0)
+        k = np.linspace(0, 1, y1 - y0)[:, None, None]
+        relleno = (arriba[None] * (1 - k) + abajo[None] * k).astype(np.uint8)
+        relleno = cv2.GaussianBlur(relleno, (0, 0), 6)
+        ruido = np.random.default_rng(0).normal(0, 6, relleno.shape)
+        a[y0:y1, x0:x1] = np.clip(relleno + ruido, 0, 255).astype(np.uint8)
+        return a.tobytes()
     reg = a[y0:y1, x0:]
     r, g, b = [reg[..., i].astype(np.int16) for i in range(3)]
     minimo = np.minimum(np.minimum(r, g), b)
@@ -220,6 +232,8 @@ def main():
     ap.add_argument("--max-seg", type=float, default=None)
     ap.add_argument("--fondo-db", type=float, default=6.0,
                     help="cuantos dB subir el sonido de fondo (separado de la voz). 0 = audio original")
+    ap.add_argument("--borrar-franja", type=float, default=0.0,
+                    help="borra completa la franja a la derecha de la barra hasta este ancho (0-1); 0 = solo letras")
     ap.add_argument("--barra-ancha", action="store_true",
                     help="barra a todo lo ancho (solo si el subtitulo original queda arriba del personaje)")
     ap.add_argument("--pj-escala", type=float, default=0.85, help="tamano del personaje (1 = como la referencia)")
@@ -316,7 +330,7 @@ def main():
             break
         t = f / FPS
         _, bh, by, barra, sombra = [b for b in barras if b[0] <= t][-1]
-        buf = borrar_subtitulo(buf, W, H, bx1 - 20, by - 8, by + bh + 8)
+        buf = borrar_subtitulo(buf, W, H, bx1 - 20, by - 8, by + bh + 8, args.borrar_franja)
         capa = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
         capa.alpha_composite(sombra, (0, 6))
         capa.alpha_composite(barra)
