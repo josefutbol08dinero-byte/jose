@@ -220,6 +220,8 @@ def main():
     ap.add_argument("--max-seg", type=float, default=None)
     ap.add_argument("--fondo-db", type=float, default=6.0,
                     help="cuantos dB subir el sonido de fondo (separado de la voz). 0 = audio original")
+    ap.add_argument("--barra-ancha", action="store_true",
+                    help="barra a todo lo ancho (solo si el subtitulo original queda arriba del personaje)")
     ap.add_argument("--pj-escala", type=float, default=0.85, help="tamano del personaje (1 = como la referencia)")
     ap.add_argument("--pj-x", type=float, default=0.74, help="centro de la cabeza, horizontal (0-1)")
     ap.add_argument("--pj-y", type=float, default=0.60, help="parte de arriba de la cabeza, vertical (0-1)")
@@ -271,6 +273,9 @@ def main():
     # la barra termina antes del personaje (no pasa por detras de el);
     # lo que quede del subtitulo original a la derecha se borra con borrar_subtitulo()
     bx0, bx1 = int(W * 0.03), int(W * (args.pj_x - 0.11))
+    if args.barra_ancha:
+        # subtitulo original lejos del personaje (arriba de su cabeza): barra a todo lo ancho
+        bx1 = int(W * 0.97)
     tx0, tx1 = bx0, bx1 - int(W * 0.015)
     if args.barra_tramos:
         tramos = [tuple(float(x) for x in t.split(":")) for t in args.barra_tramos.split(",")]
