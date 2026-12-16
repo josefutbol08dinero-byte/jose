@@ -56,6 +56,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 ## Listos para subir (pendientes de cupo)
 - 11-ray-kroc: entregado al dueño el 2026-12-15 (lo publica él). NO subirlo por Windsor.
 - 12-garbo: entregado al dueño el 2026-12-15 (lo publica él). NO subirlo por Windsor.
+- 14-lego: entregado al dueño el 2026-12-16 (lo publica él). NO subirlo.
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010) ✅ hecho
@@ -66,7 +67,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 6. Los 33 mineros de Chile: 69 días a 700 metros bajo tierra (2010) ✅ hecho
 7. Nintendo empezó vendiendo cartas en 1889
 8. Ray Kroc le quitó McDonald's a los hermanos McDonald ✅ hecho
-9. LEGO casi quiebra en 2003 y hoy es la juguetera más grande
+9. LEGO casi quiebra en 2003 y hoy es la juguetera más grande ✅ hecho (lo publica el dueño)
 10. Super Mario se llama así por el casero de Nintendo en EE. UU. (Mario Segale)
 11. El Monopoly lo inventó una mujer (Lizzie Magie) y otro se llevó la fama
 12. El Post-it nació de un pegamento que "falló" ✅ hecho
@@ -85,7 +86,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
-- 2026-12-16 (madrugada): Post-it subido por Windsor para hoy 18:00 (u5F8LiLGLZ8). Windsor 7 días solo devolvió el video de trancones (12 vistas): los datos de YouTube vienen con retraso, revisar mañana. Sin video para Buffer del 18 aún: se produce LEGO.
+- 2026-12-16 (madrugada): Post-it subido por Windsor para hoy 18:00 (u5F8LiLGLZ8). Windsor 7 días solo devolvió el video de trancones (12 vistas): los datos de YouTube vienen con retraso, revisar mañana. LEGO (14) producido (66.5 s, cola -91 dB) y entregado al dueño, que pidió publicar él los siguientes; Buffer del 18 queda libre.
 - 2026-12-15 (07:11 Bogotá): Buffer rechazó un 2º post para el 16 ("máximo 1 por día"). Hachikō pasa al 17 a las 08:00; Ray Kroc va por Windsor el 16 a las 18:00 (se sube en la tarea de las 03:37 del 16).
 - 2026-12-15: estadísticas (7 días, Windsor): trancones 1206 vistas (14 s de vista media, 25.6%), Netflix/Blockbuster 1282, carro al agua 1146, pizza bitcoin 1198. Likes, compartidos y suscriptores ganados: 0 en todos. Totales del canal (con retraso): 7 suscriptores. 08 subido por Windsor para hoy 09:30 (m8PFwC546yA). Producidos 10 (Hachikō) y 11 (Ray Kroc) para el 16.
 - 2026-12-14: pausa pedida por el dueño ~17:00 y reanudada ~21:20 (Bogotá). Publicados 05; programados 06, 07 (15) y 09 (16); 08 espera cupo Windsor del 15 (18:00).
