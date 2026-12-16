@@ -183,6 +183,37 @@ def borrar_subtitulo(buf, w, h, x0, y0, y1, franja=0.0):
     return a.tobytes()
 
 
+def dibujar_gancho(frame, texto, t, dur, fuente):
+    """Frase gancho de los primeros segundos: letras amarillas/blancas con contorno
+    negro sobre un recuadro oscuro, arriba al centro, con entrada de golpe."""
+    W, H = frame.size
+    texto = "".join(c for c in texto if ord(c) < 0x2000)  # la fuente no trae emojis
+    lineas = [l.strip().upper() for l in texto.split("|") if l.strip()]
+    esc = 1.0 + max(0.0, 0.25 * (1 - t / 0.15))  # pop de entrada
+    alfa = 1.0 if t < dur - 0.25 else max(0.0, (dur - t) / 0.25)  # salida suave
+    sz = int(H * 0.052 * esc)
+    fnt = fuente(sz)
+    ancho_max = W * 0.86
+    while max(fnt.getlength(l) for l in lineas) > ancho_max and sz > 30:
+        sz -= 3
+        fnt = fuente(sz)
+    alto_l = int(sz * 1.12)
+    y0 = int(H * 0.12)
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    bw = max(fnt.getlength(l) for l in lineas) + sz * 0.9
+    bh = alto_l * len(lineas) + sz * 0.5
+    d.rounded_rectangle([W / 2 - bw / 2, y0 - sz * 0.25, W / 2 + bw / 2, y0 - sz * 0.25 + bh],
+                        radius=int(sz * 0.3), fill=(0, 0, 0, 170))
+    for i, l in enumerate(lineas):
+        color = (255, 225, 0) if i == 0 else (255, 255, 255)
+        d.text((W // 2, y0 + i * alto_l + alto_l // 2), l, font=fnt, fill=color + (255,),
+               anchor="mm", stroke_width=max(3, sz // 12), stroke_fill=(0, 0, 0))
+    if alfa < 1:
+        capa.putalpha(capa.getchannel("A").point(lambda a: int(a * alfa)))
+    frame.alpha_composite(capa)
+
+
 # ---------------------------------------------------------------- transiciones
 def encogido(buf, w, h):
     """True si el cuadro tiene bordes negros por todos lados (transicion que encoge la imagen)."""
@@ -222,6 +253,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("entrada")
     ap.add_argument("salida")
+    ap.add_argument("--gancho", default="", help="frase gancho arriba al inicio (usar | para partir la linea)")
+    ap.add_argument("--gancho-seg", type=float, default=3.0, help="segundos que dura la frase gancho")
     ap.add_argument("--bloque", type=float, default=4.3, help="segundos entre cambios de pantalla")
     ap.add_argument("--barra-y", type=float, default=0.685, help="centro vertical de la barra (0-1)")
     ap.add_argument("--barra-alto", type=float, default=0.075, help="alto de la barra (0-1)")
@@ -362,6 +395,9 @@ def main():
             ox, oy = (W - rec_w) // 2, (H - rec_h) // 2
             fondo.alpha_composite(peq, (ox, oy))
             frame = fondo
+
+        if args.gancho and t < args.gancho_seg:
+            dibujar_gancho(frame, args.gancho, t, args.gancho_seg, fuente)
 
         # personaje
         if clip:
