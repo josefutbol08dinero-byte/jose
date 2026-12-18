@@ -183,6 +183,39 @@ def borrar_subtitulo(buf, w, h, x0, y0, y1, franja=0.0):
     return a.tobytes()
 
 
+def tapar_texto(buf, w, h, cy, alto):
+    """Quita el subtitulo original que va en otra altura (sin barra naranja):
+    borra las letras blancas (inpaint) solo alrededor de la palabra y encima pone
+    un desenfoque suave con bordes difuminados, para no tapar el resto del video."""
+    import cv2
+    a = np.frombuffer(buf, np.uint8).reshape(h, w, 3).copy()
+    y0, y1 = max(0, int(h * (cy - alto / 2))), min(h, int(h * (cy + alto / 2)))
+    reg = a[y0:y1]
+    blanco = reg.min(2) > 225
+    cols = np.where(blanco.sum(0) >= 2)[0]
+    if len(cols) == 0:
+        return buf
+    pad = int(w * 0.03)
+    x0, x1 = max(0, cols.min() - pad), min(w, cols.max() + pad)
+    m = (blanco * 255).astype(np.uint8)
+    # letras + su contorno negro y la sombra (que cae un poco hacia abajo)
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (23, 23)))
+    m = np.maximum(m, np.roll(m, 8, axis=0))
+    m[:, :x0] = 0
+    m[:, x1:] = 0
+    a[y0:y1] = cv2.inpaint(np.ascontiguousarray(reg), m, 7, cv2.INPAINT_TELEA)
+    # desenfoque con bordes suaves sobre la zona de la palabra
+    py = int(h * 0.012)
+    ry0, ry1 = max(0, y0 - py), min(h, y1 + py)
+    zona = a[ry0:ry1].astype(np.float32)
+    borrosa = cv2.GaussianBlur(zona, (0, 0), 9)
+    mascara = np.zeros(zona.shape[:2], np.float32)
+    cv2.rectangle(mascara, (x0, py), (x1, py + (y1 - y0)), 1.0, -1)
+    mascara = cv2.GaussianBlur(mascara, (0, 0), 12)[..., None]
+    a[ry0:ry1] = (borrosa * mascara + zona * (1 - mascara)).astype(np.uint8)
+    return a.tobytes()
+
+
 def dibujar_gancho(frame, texto, t, dur, fuente):
     """Frase gancho de los primeros segundos: letras amarillas/blancas con contorno
     negro sobre un recuadro oscuro, arriba al centro, con entrada de golpe."""
@@ -267,6 +300,8 @@ def main():
                     help="cuantos dB subir el sonido de fondo (separado de la voz). 0 = audio original")
     ap.add_argument("--borrar-franja", type=float, default=0.0,
                     help="borra completa la franja a la derecha de la barra hasta este ancho (0-1); 0 = solo letras")
+    ap.add_argument("--tapar", default="",
+                    help="'cy:alto' subtitulo original en otra altura: se quita con desenfoque, sin barra")
     ap.add_argument("--barra-ancha", action="store_true",
                     help="barra a todo lo ancho (solo si el subtitulo original queda arriba del personaje)")
     ap.add_argument("--pj-escala", type=float, default=0.85, help="tamano del personaje (1 = como la referencia)")
@@ -364,6 +399,9 @@ def main():
         t = f / FPS
         _, bh, by, barra, sombra = [b for b in barras if b[0] <= t][-1]
         buf = borrar_subtitulo(buf, W, H, bx1 - 20, by - 8, by + bh + 8, args.borrar_franja)
+        if args.tapar:
+            tcy, talto = (float(x) for x in args.tapar.split(":"))
+            buf = tapar_texto(buf, W, H, tcy, talto)
         capa = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
         capa.alpha_composite(sombra, (0, 6))
         capa.alpha_composite(barra)
