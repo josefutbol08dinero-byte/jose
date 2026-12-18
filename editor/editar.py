@@ -192,6 +192,9 @@ def tapar_texto(buf, w, h, cy, alto):
     y0, y1 = max(0, int(h * (cy - alto / 2))), min(h, int(h * (cy + alto / 2)))
     reg = a[y0:y1]
     blanco = reg.min(2) > 225
+    if blanco.mean() > 0.35:
+        # fondo blanco (destello): las letras se distinguen por su contorno negro
+        blanco = reg.max(2) < 90
     cols = np.where(blanco.sum(0) >= 2)[0]
     if len(cols) == 0:
         return buf
