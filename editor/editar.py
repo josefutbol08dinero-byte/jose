@@ -173,7 +173,7 @@ def borrar_subtitulo(buf, w, h, x0, y0, y1, franja=0.0):
     r, g, b = [reg[..., i].astype(np.int16) for i in range(3)]
     minimo = np.minimum(np.minimum(r, g), b)
     blanco = minimo > 235  # letras: blanco casi puro (no el fondo gris claro)
-    morado = (b > 110) & (b - g > 50) & (r - g > 15)
+    morado = (b > 110) & (b - g > 50) & (r - g > 15) & (b > r + 30)  # no el rosa/magenta
     if blanco.mean() > 0.35:  # fondo muy claro: solo lo mas blanco
         blanco = minimo > 248
     m = ((blanco | morado) * 255).astype(np.uint8)
