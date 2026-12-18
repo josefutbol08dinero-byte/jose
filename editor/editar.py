@@ -201,6 +201,10 @@ def tapar_texto(buf, w, h, cy, alto):
     # letras + su contorno negro y la sombra (que cae un poco hacia abajo)
     m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (23, 23)))
     m = np.maximum(m, np.roll(m, 8, axis=0))
+    # contorno negro grueso que quede pegado a las letras
+    cerca = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+    oscuro = ((reg.max(2) < 75) & (cerca > 0)).astype(np.uint8) * 255
+    m = np.maximum(m, cv2.dilate(oscuro, np.ones((7, 7), np.uint8)))
     m[:, :x0] = 0
     m[:, x1:] = 0
     a[y0:y1] = cv2.inpaint(np.ascontiguousarray(reg), m, 7, cv2.INPAINT_TELEA)
