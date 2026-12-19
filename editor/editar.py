@@ -192,7 +192,8 @@ def tapar_texto(buf, w, h, cy, alto):
     y0, y1 = max(0, int(h * (cy - alto / 2))), min(h, int(h * (cy + alto / 2)))
     reg = a[y0:y1]
     blanco = reg.min(2) > 225
-    if blanco.mean() > 0.35:
+    fondo_blanco = blanco.mean() > 0.35
+    if fondo_blanco:
         # fondo blanco (destello): las letras se distinguen por su contorno negro
         blanco = reg.max(2) < 90
     cols = np.where(blanco.sum(0) >= 2)[0]
@@ -207,6 +208,12 @@ def tapar_texto(buf, w, h, cy, alto):
     # contorno negro grueso que quede pegado a las letras
     cerca = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
     oscuro = ((reg.max(2) < 75) & (cerca > 0)).astype(np.uint8) * 255
+    if not fondo_blanco:
+        # brillo/resplandor gris claro alrededor de las letras
+        claro = reg.min(2).astype(np.int16)
+        umbral = max(int(np.median(claro)) + 45, 90)
+        brillo = ((claro > umbral) & (cerca > 0)).astype(np.uint8) * 255
+        oscuro = np.maximum(oscuro, brillo)
     m = np.maximum(m, cv2.dilate(oscuro, np.ones((7, 7), np.uint8)))
     m[:, :x0] = 0
     m[:, x1:] = 0
