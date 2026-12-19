@@ -59,6 +59,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - 14-lego: entregado al dueño el 2026-12-16 (lo publica él). NO subirlo.
 - 15-nokia: entregado al dueño el 2026-12-17 (lo publica él). NO subirlo.
 - 16-nintendo: entregado al dueño el 2026-12-18 (lo publica él). NO subirlo.
+- 17-guantes: entregado al dueño el 2026-12-19 (lo publica él). NO subirlo.
 
 ## Temas pendientes (historias, en orden de prioridad)
 1. La pizza más cara de la historia: 10.000 bitcoins por 2 pizzas (Laszlo Hanyecz, 22 may 2010) ✅ hecho
@@ -79,6 +80,8 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 16. Blackberry tenía el 50% del mercado en EE. UU. y lo perdió con el iPhone
 17. WD-40 se llama así por el intento número 40
 18. Los Andes 1972: 72 días en la cordillera (contar con respeto)
+19. Guantes sin relleno: Resto vs. Collins 1983 ✅ hecho (referencia TikTok @factscuriosos03 que mandó el dueño)
+20. La selfie del mono (Naruto, David Slater, PETA 2011–2017) — de la misma referencia
 
 ## Revisión de estadísticas (cada día)
 - Windsor `youtube`: `video_title`, `views`, `average_view_duration`, `average_view_percentage`, `likes`, `shares` y `subscribers_gained` por video, más `subscriber_count`.
@@ -88,6 +91,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2026-12-19: el dueño mandó un TikTok de referencia (@factscuriosos03, 3D casi realista, 2 historias en 66 s, 9.1k vistas). Se toman sus historias reales en nuestro estilo, una por video: hecho 17-guantes; pendiente la selfie del mono.
 - 2026-12-18 (03:37 Bogotá): estadísticas 14 días: Ray Kroc 1290 vistas, 59.5 s (75%, el mejor), 10 likes; Garbo 1235, 40 s (51%), 23 likes, +2; Torre Eiffel 1260, 37 s (49%), 19 likes, +2; carro al agua 1447 (66%), 16 likes; trancones 1215 (64%); Netflix 1291 (55%); pizza 1203 (53%), 28 likes, +4. Regla: historias de NEGOCIOS (Ray Kroc, Netflix, pizza) retienen más → priorizar Nintendo, Yahoo/Google, Monopoly, BlackBerry. Producido 16-nintendo para el dueño.
 - 2026-12-17 (03:37 Bogotá): estadísticas 14 días (Windsor): trancones 1206 vistas, 42 s de vista media (63%), 19 likes, 1 compartido, +2 subs; Netflix 1282 vistas, 49 s (55%), 21 likes, +1; pizza bitcoin 1196, 44 s (53%), 27 likes, +4; carro al agua 1145, 25 s (67%), 12 likes. Kodak, hipopótamos, Torre Eiffel y mineros aún no aparecen (retraso de datos). Retención buena (53–67%): mantener el formato de historia de negocios. Nada en cola para Windsor (el dueño publica los nuevos). Producido 15-nokia y entregado al dueño.
 - 2026-12-16 (madrugada): Post-it subido por Windsor para hoy 18:00 (u5F8LiLGLZ8). Windsor 7 días solo devolvió el video de trancones (12 vistas): los datos de YouTube vienen con retraso, revisar mañana. LEGO (14) producido (66.5 s, cola -91 dB) y entregado al dueño, que pidió publicar él los siguientes; Buffer del 18 queda libre.
