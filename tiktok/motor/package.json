@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/bangers": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/patrick-hand": "^5.3.1",
     "d3-geo": "^3.1.2",

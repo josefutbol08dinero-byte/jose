@@ -14,11 +14,14 @@ case "$1" in
 import json,re,sys
 t=open(sys.argv[1]+'/guion.md',encoding='utf-8').read().split('## Narración')[1].split('## ')[0]
 t=re.sub(r'\s+',' ',t).strip()
-json.dump({"text":t,"reference_id":"a335d470fff248e8890dce6550a2874b","format":"mp3","mp3_bitrate":192,"normalize":True,"latency":"normal"},open(sys.argv[2],'w'),ensure_ascii=False)
+import os
+sp=float(os.environ.get('VELOCIDAD','1'))
+json.dump({"text":t,"prosody":{"speed":sp,"volume":0},"reference_id":"a335d470fff248e8890dce6550a2874b","format":"mp3","mp3_bitrate":192,"normalize":True,"latency":"normal"},open(sys.argv[2],'w'),ensure_ascii=False)
 print(len(t.split()),'palabras')
 PY
     code=$(curl -s -o "$D/voz.mp3" -w "%{http_code}" -X POST https://api.fish.audio/v1/tts -H "Authorization: Bearer dummy" -H "Content-Type: application/json" -H "model: s2.1-pro-free" --data @"$TMP/tts.json")
     [ "$code" = 200 ] || { echo "Fish Audio respondió $code"; cat "$D/voz.mp3"; exit 1; }
+    if [ -n "${SIN_SILENCIOS:-}" ]; then ffmpeg -loglevel error -y -i "$D/voz.mp3" -af "silenceremove=start_periods=1:start_threshold=-45dB,silenceremove=stop_periods=-1:stop_duration=0.16:stop_threshold=-42dB:stop_silence=0.07" -c:a libmp3lame -b:a 192k "$TMP/vz.mp3" && mv "$TMP/vz.mp3" "$D/voz.mp3"; fi
     ffmpeg -loglevel error -y -i "$D/voz.mp3" -ar 16000 -ac 1 "$TMP/v16.wav"
     python3 "$M/palabras.py" "$TMP/v16.wav" "$D/palabras.json" | head -1
     python3 -I "$M/alinear.py" "$D/guion.md" "$D/palabras.json" "$D/subs.json"

@@ -110,3 +110,13 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - 2026-12-14: pausa pedida por el dueño ~17:00 y reanudada ~21:20 (Bogotá). Publicados 05; programados 06, 07 (15) y 09 (16); 08 espera cupo Windsor del 15 (18:00).
 - 2026-12-14 (tarde): el dueño pidió el estilo @EmptymHD. Se creó el motor 3D, se publicó el Short 04 y se fijó el ritmo en 5 al día sin música. Los Shorts 02 y 03 (SVG) se descartaron.
 - 2026-12-14: canal con 1 suscriptor, 1 video y 12 vistas. Arranca el plan y se publica el Short 01.
+
+## ESTILO REFERENCIA "toon 3D" (desde 2026-12-20, pedido del dueño: copiar tal cual Ricks Clips)
+- Motor: tiktok/motor/toon3d.js. En escenas3d.js: `window.HQ = { toon: true }; window.SUBSTYLE = 'rick';`
+- Personaje: `L.chibi({costume, body, hat, hatColor, mustache, beard, scarf, backpack, puffy, scale})`; animar con `c.userData.update(lt, {mood, talk, pose, look, sweat, walk...}, cam)`.
+  moods: neutral smug angry yell shock scared worried sad happy laugh tired. poses: idle hips point pointL up shrug hold holdR pour grab wave cross think panic wheel shout (o arrays propios).
+- Post: tinta por profundidad + DOF (`L.focus(dist, apertura, maxblur)`) + viñeta/grade (`window.POST`).
+- Subtítulo: una palabra MAYÚSCULA, fuente Bangers, franja oscura difusa.
+- Voz: `SIN_SILENCIOS=1 ./producir.sh voz` (recorta pausas >0,16 s). Ritmo ~3,5 palabras/s.
+- Guiones: youtube/estilo-rick/guiones.md (formato: arranque en frío absurdo → jefe grita → respuesta críptica → se ríen → peligro → "Verás," dato real + analogía → recompensa).
+- 21-cueva-nieve: primer video en este estilo.
