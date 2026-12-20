@@ -119,4 +119,4 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - Subtítulo: una palabra MAYÚSCULA, fuente Bangers, franja oscura difusa.
 - Voz: `SIN_SILENCIOS=1 ./producir.sh voz` (recorta pausas >0,16 s). Ritmo ~3,5 palabras/s.
 - Guiones: youtube/estilo-rick/guiones.md (formato: arranque en frío absurdo → jefe grita → respuesta críptica → se ríen → peligro → "Verás," dato real + analogía → recompensa).
-- 21-cueva-nieve: primer video en este estilo.
+- 21-cueva-nieve, 22-escudo-tuneles, 23-arena-vias: entregados al dueño el 2026-12-20 (él los publica).
