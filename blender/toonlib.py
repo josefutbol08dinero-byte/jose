@@ -235,10 +235,21 @@ def chibi(name, loc=(0, 0, 0), rot=0, body='#2f6fd6', mood='neutral', hat=None, 
     hd.scale = (1, .95, .96)
     if hat == 'cap':
         hm = mat(hat_color, .7)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=.52, location=(0, 0, 2.1), segments=40, ring_count=20); c = bpy.context.object
-        import bmesh
-        bmesh_cut(c, .2); _fin(c, hm, root); c.scale = (1, 1, 1.1)
-        bl = cyl(.28, .035, (0, -.36, 2.31), hm, root, rot=(.18, 0, 0)); bl.scale = (1, .8, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.53, location=(0, 0, 2.0), segments=40, ring_count=20); c = bpy.context.object
+        bmesh_cut(c, .2); _fin(c, hm, root); c.scale = (1, 1, 1.12)
+        torus(.47, .045, (0, 0, 2.2), hm, root)
+        bl = cyl(.27, .035, (0, -.42, 2.2), hm, root, rot=(.1, 0, 0)); bl.scale = (1.05, .75, 1)
+    elif hat == 'helmet':
+        hm = mat(hat_color, .35, metal=.6)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.54, location=(0, 0, 2.0), segments=40, ring_count=20); c = bpy.context.object
+        bmesh_cut(c, .2); _fin(c, hm, root); c.scale = (1, 1, 1.15)
+        torus(.49, .05, (0, 0, 2.2), hm, root)
+        for i in range(5): sph(.11, (0, .1 - i * .11, 2.62 + math.sin(i / 4 * PI) * .12), mat('#d63a2f', .7), root, scale=(.7, 1, 1), seg=16)
+    elif hat == 'bandana':
+        hm = mat(hat_color, .8)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.52, location=(0, 0, 2.0), segments=40, ring_count=20); c = bpy.context.object
+        bmesh_cut(c, .22); _fin(c, hm, root); c.scale = (1, 1, 1.08)
+        sph(.1, (.18, .42, 2.3), hm, root, seg=12)
     elif hat == 'chef':
         cyl(.42, .45, (0, 0, 2.62), mat('#fafafa', .8), root)
         for i in range(7):
@@ -274,3 +285,31 @@ def light(kind, loc, energy, color='#ffffff', rot=(0, 0, 0), size=1):
 
 def render(path):
     s = bpy.context.scene; s.render.filepath = path; bpy.ops.render.render(write_still=True)
+
+ASSETS = os.path.join(os.path.dirname(__file__), 'assets')
+def asset(name, loc=(0, 0, 0), scale=1.0, rot=(0, 0, 0), sat=1.25, rough=.8, flat=None):
+    """Importa un modelo de Poly Haven (gltf) y lo vuelve más 'caricatura': menos brillo, más saturación."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=f'{ASSETS}/{name}/{name}.gltf')
+    new = [o for o in bpy.data.objects if o not in before]
+    root = empty(loc, rot=rot); root.scale = (scale,) * 3
+    for o in new:
+        if o.parent is None: o.parent = root
+        if o.type == 'MESH':
+            for m in o.data.materials:
+                if not m or not m.use_nodes or m.get('toon'): continue
+                m['toon'] = 1; nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                if not b: continue
+                if flat:
+                    for l in list(nt.links):
+                        if l.to_socket == b.inputs['Base Color']: nt.links.remove(l)
+                    b.inputs['Base Color'].default_value = (*srgb(flat), 1)
+                b.inputs['Roughness'].default_value = rough
+                for l in list(nt.links):
+                    if l.to_socket == b.inputs['Roughness'] or l.to_socket == b.inputs['Normal']: nt.links.remove(l)
+                b.inputs['Specular IOR Level'].default_value = .2
+                src = next((l.from_socket for l in nt.links if l.to_socket == b.inputs['Base Color']), None)
+                if src:
+                    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = sat; hs.inputs['Value'].default_value = 1.08
+                    nt.links.new(src, hs.inputs['Color']); nt.links.new(hs.outputs['Color'], b.inputs['Base Color'])
+    return root

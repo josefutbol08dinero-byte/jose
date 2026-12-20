@@ -41,9 +41,11 @@ T.cyl(.12, .14, (1.2, 2.4, 1.17), T.mat('#f4f1ea', .6))
 T.box((2.0, .35, .08), (-1.6, 3.0, 2.2), dark, bevel=.01)
 for i, c in enumerate(['#c0392b', '#3f8a5a', '#e0b84a', '#2f6fd6']): T.cyl(.11, .3, (-2.3 + i * .45, 2.95, 2.4), T.mat(c, .4))
 # barril y sacos
-T.cyl(.42, 1.0, (-2.6, 2.2, .5), T.texmat(T.tex_planks('barril', '#9a6232', 10, True), 2, name='barril'))
-for z in (.25, .75): T.torus(.43, .03, (-2.6, 2.2, z), T.mat('#3a3a3a', .5))
-T.sph(.35, (-2.0, 2.5, .3), T.mat('#d9b27a', .9), scale=(1, .9, .85))
+T.asset('Barrel_01', (-2.5, 2.2, 0), 1.3)
+T.asset('wooden_crate_01', (2.9, 1.8, 0), 1.6, rot=(0, 0, .3))
+T.asset('wooden_bucket_01', (-2.2, 1.6, 0), 1.0)
+T.asset('Lantern_01', (-.2, 2.7, 1.12), 2.5)
+T.asset('brass_pot_01', (1.0, 2.4, 1.1), 1.4, flat='#d29a3a')
 
 # personajes
 fog, _ = T.chibi('fogonero', (-.55, .2, 0), rot=.35, body='#f2c230', mood='smug', hat='cap', hat_color='#2f5bd0', scarf='#d63a2f', freckles=True, arms=('down', 'hips'))
@@ -57,6 +59,6 @@ T.light('AREA', (2, 1, 4.3), 120, '#ffd9a8', rot=(0, 0, 0), size=3)
 # primer plano: mesa con taza y plato (desenfocada), como en la referencia
 T.box((2.4, .9, .1), (-.6, -2.0, 1.15), T.texmat(T.tex_planks('mesa', '#e8c08a', 5, False), 1.6, name='mesa'), bevel=.02)
 T.box((2.3, .8, 1.1), (-.6, -2.0, .55), T.texmat(T.tex_planks('mesa2', '#a8622e', 4, True), 1.6, name='mesa2'), bevel=.03)
-T.cyl(.08, .12, (-.9, -2.1, 1.26), T.mat('#f4f1ea', .5)); T.cyl(.2, .04, (.1, -2.0, 1.22), T.mat('#c95a22', .4))
-T.camera((-.1, -3.9, 2.05), (.1, .6, 1.85), lens=28, fstop=2.2, focus=4.2)
+T.asset('brass_pot_01', (-.6, -2.0, 1.2), 1.3, flat='#e0702e')
+T.camera((-.1, -4.9, 2.25), (.1, .6, 1.65), lens=30, fstop=1.4, focus=5.3)
 T.render(OUT)
