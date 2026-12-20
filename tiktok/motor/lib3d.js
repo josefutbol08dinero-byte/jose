@@ -19,7 +19,7 @@
   const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   r.setSize(W, H); r.setPixelRatio(1);
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
-  r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.0;
+  r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.12;
   document.getElementById('wrap').prepend(r.domElement);
   L.renderer = r;
   // HQ: window.HQ = {ao:true, round:true} en escenas3d.js (antes de crear objetos)

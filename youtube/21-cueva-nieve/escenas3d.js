@@ -1,6 +1,7 @@
 // Short 21 — La cueva de nieve (estilo toon 3D de referencia)
 window.HQ = { toon: true };
 window.SUBSTYLE = 'rick';
+window.CAMK = 1.3;
 window.SHOTS = function (at) {
   const PI = Math.PI, T = THREE;
   const shots = [];

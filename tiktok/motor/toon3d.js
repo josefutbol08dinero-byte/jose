@@ -9,7 +9,7 @@
 
   // ================= POST: tinta + DOF + viñeta + grade =================
   let rt = null, quad = null, qscene = null, qcam = null, umat = null;
-  const POST = window.POST = { focus: 8, aperture: 0, maxblur: 14, ink: 1, inkW: 1.6, vig: .38, sat: 1.12, contrast: 1.06, warm: .03, lift: 0 };
+  const POST = window.POST = { focus: 8, aperture: 0, maxblur: 14, ink: 1, inkW: 2, vig: .3, sat: 1.2, contrast: 1.04, warm: .03, lift: .02 };
   L.focus = (f, ap = POST.aperture, mb = POST.maxblur) => { POST.focus = f; POST.aperture = ap; POST.maxblur = mb; };
   function setupPost() {
     rt = new T.WebGLRenderTarget(W, H, { type: T.HalfFloatType, samples: 4, depthTexture: new T.DepthTexture(W, H) });
@@ -57,6 +57,9 @@
     quad = new T.Mesh(new T.PlaneGeometry(2, 2), umat); quad.frustumCulled = false;
     qscene = new T.Scene(); qscene.add(quad); qcam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   }
+  // CAMK: aleja la cámara del objetivo (planos más abiertos, como la referencia)
+  const baseCamPath = L.camPath;
+  L.camPath = (cam, keys, t, shake = 0) => { const k = window.CAMK || 1; if (k === 1) return baseCamPath(cam, keys, t, shake); return baseCamPath(cam, keys.map(([tt, p, l]) => [tt, [l[0] + (p[0] - l[0]) * k, l[1] + (p[1] - l[1]) * k, l[2] + (p[2] - l[2]) * k], l]), t, shake); };
   const baseRender = L.render;
   L.render = (scene, cam) => {
     if (!(window.HQ || {}).toon) return baseRender(scene, cam);
@@ -71,6 +74,7 @@
   // ================= materiales =================
   const gradTex = (stops) => { const c = document.createElement('canvas'); c.width = stops.length; c.height = 1; const g = c.getContext('2d'); stops.forEach((s, i) => { g.fillStyle = s; g.fillRect(i, 0, 1, 1); }); const t = new T.CanvasTexture(c); t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; return t; };
   const G = gradTex(['#8e8b9c', '#b9b7c6', '#e2e1e9', '#ffffff', '#ffffff']);
+  const GC = gradTex(['#cfd1dc', '#e9eaf1', '#fbfbfd', '#ffffff', '#ffffff']); // personajes: casi planos, como dibujo
   const mc = {};
   L.tmat = (c, o = {}) => { const k = c + JSON.stringify(o); return mc[k] || (mc[k] = new T.MeshToonMaterial(Object.assign({ color: c, gradientMap: G }, o))); };
   const INK = new T.MeshBasicMaterial({ color: '#141210', side: T.BackSide });
@@ -106,18 +110,18 @@
 
   // --- cara (canvas que cubre el frente de la cabeza) ---
   function drawFace(g, s, o) {
-    g.clearRect(0, 0, 512, 512); g.save(); g.translate(256, 280); g.scale(1.28, 1.28); g.translate(-256, -280);
+    g.clearRect(0, 0, 512, 512); g.save(); g.translate(256, 280); g.scale(1.36, 1.36); g.translate(-256, -280);
     const k = '#161412'; g.strokeStyle = k; g.fillStyle = k; g.lineCap = 'round'; g.lineJoin = 'round';
-    const lx = 200 + s.look * 26, rx = 312 + s.look * 26, ey = 238 + s.lookY * 14;
+    const lx = 192 + s.look * 26, rx = 320 + s.look * 26, ey = 238 + s.lookY * 14;
     const m = s.mood, blink = s.blink;
     const eye = (x, side) => {
       if (blink || m === 'happy' || m === 'laugh') { g.lineWidth = 9; g.beginPath(); if (m === 'happy' || m === 'laugh') g.arc(x, ey + 8, 20, PI * 1.15, PI * 1.85); else { g.moveTo(x - 20, ey); g.lineTo(x + 20, ey); } g.stroke(); return; }
       if (m === 'shock' || m === 'scared') { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, ey - 4, 30, 36, 0, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); g.fillStyle = k; g.beginPath(); g.arc(x + s.look * 8, ey - 2, 9, 0, 7); g.fill(); return; }
       // ojo base: pupila ovalada negra
-      g.fillStyle = k; g.beginPath(); g.ellipse(x, ey, 12, 17, 0, 0, 7); g.fill();
+      g.fillStyle = k; g.beginPath(); g.ellipse(x, ey, 14, 20, 0, 0, 7); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 3, ey - 6, 3.5, 0, 7); g.fill();
       // párpado (la mirada "aburrida/segura" del estilo)
-      const lid = m === 'smug' ? .55 : m === 'tired' ? .65 : m === 'angry' ? .35 : m === 'sad' || m === 'worried' ? .3 : .2;
+      const lid = m === 'smug' ? .55 : m === 'tired' ? .65 : m === 'angry' ? .18 : m === 'sad' || m === 'worried' ? .3 : .2;
       if (lid > 0) { g.fillStyle = o.skin || '#ffffff'; g.fillRect(x - 24, ey - 30, 48, 12 + 34 * lid); g.lineWidth = 7; g.beginPath(); const ly = ey - 18 + 34 * lid; const tilt = m === 'angry' ? (side * 8) : m === 'sad' || m === 'worried' ? (-side * 7) : 0; g.moveTo(x - 22, ly - tilt); g.lineTo(x + 22, ly + tilt); g.stroke(); }
     };
     eye(lx, 1); eye(rx, -1);
@@ -169,6 +173,7 @@
       mesh(new T.SphereGeometry(.32, 20, 14), '#ffffff', top, 0, .1, 0, .016);
       for (let i = 0; i < 5; i++) { const pl = mesh(new T.BoxGeometry(.012, .38, .012), '#cfcfcf', hg, Math.sin(i * .5 - 1) * .43, .55, Math.cos(i * .5 - 1) * .43, 0); }
     } else if (kind === 'captain') { // bicornio (media luna vista de frente)
+      hg.scale.setScalar(.7); hg.position.y = .08;
       const g = new T.CylinderGeometry(.75, .75, .16, 40, 1, false, 0, PI); g.rotateX(PI / 2); g.rotateZ(PI / 2);
       const b = mesh(g, c || '#1f3170', hg, 0, .26, -.02, .022); b.scale.set(1.12, .62, 1);
       const tg = new T.TorusGeometry(.75, .04, 8, 48, PI); const rim = new T.Mesh(tg, L.tmat('#d6a92b')); rim.position.set(0, .26, .07); rim.scale.set(1.12, .62, 1); hg.add(rim);
@@ -235,17 +240,17 @@
     const legs = [];
     for (const sx of [-1, 1]) {
       const hip = new T.Group(); hip.position.set(sx * .14, .78, 0); rig.add(hip);
-      const leg = new T.Mesh(new T.CylinderGeometry(.032, .032, .74, 8), BLACK); leg.position.y = -.37; leg.castShadow = true; hip.add(leg);
+      const leg = new T.Mesh(new T.CylinderGeometry(.024, .024, .74, 8), BLACK); leg.position.y = -.37; leg.castShadow = true; hip.add(leg);
       const foot = new T.Mesh(new T.SphereGeometry(.075, 12, 8), BLACK); foot.scale.set(1, .6, 1.5); foot.position.set(0, -.74, .04); foot.castShadow = true; hip.add(foot);
       legs.push(hip);
     }
     // cuerpo frijol
     const [bc, bg] = canv(1024, 512); (COST[o.costume || 'plain'] || COST.plain)(bg, o);
     const btex = new T.CanvasTexture(bc); btex.colorSpace = T.SRGBColorSpace; btex.anisotropy = 8;
-    const bgeo = new T.CapsuleGeometry(.36, .42, 8, 32); bgeo.rotateY(PI);
-    const body = sh(new T.Mesh(bgeo, new T.MeshToonMaterial({ map: btex, gradientMap: G }))); body.position.y = 1.22; body.scale.set(1, 1, .82 * (o.belly || 1)); hull(body, .02); rig.add(body);
-    if (o.costume === 'captain' || o.epaulettes) for (const sx of [-1, 1]) { const ep = mesh(new T.CylinderGeometry(.11, .13, .05, 16), '#d6a92b', body, sx * .3, .42, 0, .012); ep.rotation.z = sx * .5; }
-    if (o.scarf) { const sc = new T.Mesh(new T.TorusGeometry(.3, .09, 10, 28), L.tmat(o.scarf)); sc.rotation.x = PI / 2; sc.position.y = .45; sc.castShadow = true; hull(sc, .015); body.add(sc); const tail = mesh(new T.BoxGeometry(.14, .4, .06), o.scarf, body, .14, .22, .3, .012); tail.rotation.z = .15; }
+    const bgeo = new T.CapsuleGeometry(.37, .24, 8, 32); bgeo.rotateY(PI);
+    const body = sh(new T.Mesh(bgeo, new T.MeshToonMaterial({ map: btex, gradientMap: GC }))); body.position.y = 1.13; body.scale.set(1, 1, .82 * (o.belly || 1)); hull(body, .03); rig.add(body);
+    if (o.costume === 'captain' || o.epaulettes) for (const sx of [-1, 1]) { const ep = mesh(new T.CylinderGeometry(.11, .13, .05, 16), '#d6a92b', body, sx * .3, .33, 0, .012); ep.rotation.z = sx * .5; }
+    if (o.scarf) { const sc = new T.Mesh(new T.TorusGeometry(.3, .09, 10, 28), L.tmat(o.scarf)); sc.rotation.x = PI / 2; sc.position.y = .37; sc.castShadow = true; hull(sc, .015); body.add(sc); const tail = mesh(new T.BoxGeometry(.14, .4, .06), o.scarf, body, .14, .22, .3, .012); tail.rotation.z = .15; }
     if (o.backpack) { const bp = mesh(new T.BoxGeometry(.56, .66, .3), o.backpack, body, 0, .05, -.4, .018); bp.rotation.x = -.08; mesh(new T.BoxGeometry(.4, .25, .1), o.backpack, bp, 0, -.12, -.18, .012); if (o.roll) { const rl = mesh(new T.CylinderGeometry(.13, .13, .62, 16), o.roll, bp, 0, .42, 0, .014); rl.rotation.z = PI / 2; } }
     if (o.cape) { const cp = mesh(new T.CylinderGeometry(.34, .52, 1.25, 20, 1, true, PI * .6, PI * .8), L.tmat(o.cape, { side: T.DoubleSide }), rig, 0, 1.1, -.04, 0); }
     if (o.puffy) { for (let i = 0; i < 3; i++) { const ring = new T.Mesh(new T.TorusGeometry(.37, .045, 8, 30), L.tmat(o.body || '#2f6fd6')); ring.rotation.x = PI / 2; ring.position.y = -.25 + i * .25; body.add(ring); } }
@@ -253,22 +258,22 @@
     // brazos
     const arms = [];
     for (const sx of [-1, 1]) {
-      const sho = new T.Group(); sho.position.set(sx * .33, 1.5, 0); rig.add(sho);
-      const up = new T.Mesh(new T.CylinderGeometry(.026, .026, .4, 8), BLACK); up.position.y = -.2; up.castShadow = true; sho.add(up);
+      const sho = new T.Group(); sho.position.set(sx * .33, 1.4, 0); rig.add(sho);
+      const up = new T.Mesh(new T.CylinderGeometry(.021, .021, .4, 8), BLACK); up.position.y = -.2; up.castShadow = true; sho.add(up);
       const elb = new T.Group(); elb.position.y = -.4; sho.add(elb);
-      const fo = new T.Mesh(new T.CylinderGeometry(.026, .026, .36, 8), BLACK); fo.position.y = -.18; fo.castShadow = true; elb.add(fo);
+      const fo = new T.Mesh(new T.CylinderGeometry(.021, .021, .36, 8), BLACK); fo.position.y = -.18; fo.castShadow = true; elb.add(fo);
       const hand = new T.Group(); hand.position.y = -.37; elb.add(hand);
       const hb = new T.Mesh(new T.SphereGeometry(.05, 10, 8), BLACK); hand.add(hb);
       arms.push({ sho, elb, hand, sx });
     }
     // cabeza
-    const neck = new T.Group(); neck.position.y = 1.72; rig.add(neck);
+    const neck = new T.Group(); neck.position.y = 1.6; rig.add(neck);
     const headG = new T.Group(); headG.position.y = .42; neck.add(headG);
-    const head = sh(new T.Mesh(new T.SphereGeometry(.5, 40, 28), L.tmat(skin))); hull(head, .022); headG.add(head);
+    const head = sh(new T.Mesh(new T.SphereGeometry(.5, 40, 28), new T.MeshToonMaterial({ color: skin, gradientMap: GC }))); hull(head, .036); headG.add(head);
     head.scale.set(1, .96, .94);
     const [fc, fg] = canv(512, 512); const ftex = new T.CanvasTexture(fc); ftex.colorSpace = T.SRGBColorSpace; ftex.anisotropy = 8;
     const FW = 2.1, TS = .28 * PI, TL = .52 * PI;
-    const face = new T.Mesh(new T.SphereGeometry(.503, 40, 28, PI / 2 - FW / 2 + PI, FW, TS, TL), new T.MeshToonMaterial({ map: ftex, gradientMap: G, transparent: true, alphaTest: .02, polygonOffset: true, polygonOffsetFactor: -2 }));
+    const face = new T.Mesh(new T.SphereGeometry(.503, 40, 28, PI / 2 - FW / 2 + PI, FW, TS, TL), new T.MeshToonMaterial({ map: ftex, gradientMap: GC, transparent: true, alphaTest: .02, polygonOffset: true, polygonOffsetFactor: -2 }));
     // SphereGeometry: frente (+Z) en phi = -PI/2 para x=-cos(phi)sin, z=sin(phi)sin -> usar phi=PI*1.5 con espejo; corregimos rotando
     face.rotation.y = PI; head.add(face);
     if (o.hat) hat(o.hat, headG, o);
@@ -316,7 +321,7 @@
       const walk = s.walk ? (t * (s.speed || 9) + seed) : null;
       const bounce = walk !== null ? Math.abs(Math.sin(walk)) * .06 : 0;
       body.scale.y = 1 + breath + tb; rig.position.y = bounce + (s.hop || 0);
-      neck.position.y = 1.72 + breath * 2 + tb * 1.5;
+      neck.position.y = 1.6 + breath * 2 + tb * 1.5;
       // cabeza mira a la cámara (parcialmente) + inclinaciones
       let yaw = s.headYaw || 0, pitch = s.headPitch || 0;
       if (cam && s.faceCam !== false) { const wp = new T.Vector3(); root.getWorldPosition(wp); const dx = cam.position.x - wp.x, dz = cam.position.z - wp.z; const a = Math.atan2(dx, dz) - root.rotation.y; let d = Math.atan2(Math.sin(a), Math.cos(a)); yaw += L.clamp(d, -.6, .6) * .55; }
@@ -339,6 +344,7 @@
     };
     // sujetar un objeto en la mano derecha (1) o izquierda (0)
     root.userData.holdIn = (obj, side = 1) => { arms[side].hand.add(obj); return obj; };
+    root.traverse(m => { if (m.isMesh) m.receiveShadow = false; });
     root.userData.update(0, {});
     return root;
   };
@@ -388,6 +394,19 @@
   };
   L.skyGrad = (top, bot, mid) => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); if (mid) gr.addColorStop(.55, mid); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; };
 
+  // ================= texturas dibujadas (líneas de tinta como en la referencia) =================
+  L.inkTex = (kind, o = {}) => {
+    const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+    const base = o.color || '#e3a35c', ink = o.ink || 'rgba(40,24,12,.85)';
+    g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+    if (kind === 'planks') { const n = o.n || 6, w = 512 / n; for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.05)'; g.fillRect(i * w, 0, w, 512); g.strokeStyle = 'rgba(120,70,30,.25)'; g.lineWidth = 2; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(i * w + 10 + k * w / 3, 0); g.bezierCurveTo(i * w + 20 + k * w / 3, 170, i * w + k * w / 3, 340, i * w + 14 + k * w / 3, 512); g.stroke(); } g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.moveTo(i * w, 0); g.lineTo(i * w, 512); g.stroke(); const y = ((i * 211) % 512); g.beginPath(); g.moveTo(i * w, y); g.lineTo(i * w + w, y); g.stroke(); } }
+    if (kind === 'boards') { const n = o.n || 6, h = 512 / n; for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.04)'; g.fillRect(0, i * h, 512, h); g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.moveTo(0, i * h); g.lineTo(512, i * h); g.stroke(); } }
+    if (kind === 'bricks') { const rows = o.n || 8, h = 512 / rows; for (let r = 0; r < rows; r++) { g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.moveTo(0, r * h); g.lineTo(512, r * h); g.stroke(); for (let x = (r % 2) * 64; x < 512; x += 128) { g.beginPath(); g.moveTo(x, r * h); g.lineTo(x, r * h + h); g.stroke(); } } }
+    if (kind === 'plain') { g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(4, 4, 504, 504); }
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (o.rep) t.repeat.set(...o.rep); return t;
+  };
+  L.inkMat = (kind, o = {}) => new T.MeshToonMaterial({ map: L.inkTex(kind, o), gradientMap: G });
+
   // ================= subtítulos estilo referencia =================
   // una palabra, MAYÚSCULA cursiva cómica blanca con borde negro, sobre franja oscura difusa
   const prevSubs = L.subs;
@@ -399,6 +418,6 @@
     const k = L.clamp((t - w.s + .03) / .08); const sc = .86 + .14 * L.back(k);
     const word = w.w.replace(/[.,:;…"“”¡!¿?]+/g, '').toUpperCase();
     el.style.top = (window.SUBY || 1330) + 'px';
-    el.innerHTML = `<div style="display:inline-block;position:relative;padding:6px 70px 14px;background:radial-gradient(ellipse at center,rgba(10,8,14,.55) 0%,rgba(10,8,14,.38) 45%,rgba(10,8,14,0) 72%)"><b style="display:inline-block;transform:scale(${sc.toFixed(3)}) skewX(-8deg);font-family:Bang,Mont;font-weight:400;font-size:112px;letter-spacing:3px;color:#fff;-webkit-text-stroke:12px #121010;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.45)">${word}</b></div>`;
+    el.innerHTML = `<div style="display:inline-block;position:relative;padding:10px 150px 16px;background:linear-gradient(90deg,rgba(12,10,16,0) 0%,rgba(12,10,16,.5) 22%,rgba(12,10,16,.55) 50%,rgba(12,10,16,.5) 78%,rgba(12,10,16,0) 100%)"><b style="display:inline-block;transform:scale(${sc.toFixed(3)}) skewX(-6deg);font-family:Bang,Mont;font-weight:400;font-size:92px;letter-spacing:3px;color:#fff;-webkit-text-stroke:10px #121010;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.4)">${word}</b></div>`;
   };
 })();

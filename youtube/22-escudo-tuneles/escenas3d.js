@@ -1,6 +1,7 @@
 // Short 22 — El escudo que escuchaba túneles (estilo toon 3D de referencia)
 window.HQ = { toon: true };
 window.SUBSTYLE = 'rick';
+window.CAMK = 1.3;
 window.SHOTS = function (at) {
   const PI = Math.PI, T = THREE;
   const shots = [];
@@ -24,8 +25,8 @@ window.SHOTS = function (at) {
 
   // ---------- escenario A: patio del castillo de noche ----------
   const patio = (o = {}) => {
-    const st = L.stage({ ground: false, fog: false, hemi: 1.5, sun: 1.5, sunColor: '#b8caff', sunPos: [-8, 14, 6], hemiSky: '#6f86d6', hemiGround: '#5a4030', shadowExtent: 14 });
-    const s = st.scene; s.background = L.skyGrad('#0b1236', '#3b4f8f', '#1c2a5e'); s.fog = new T.Fog('#24305e', 18, 70);
+    const st = L.stage({ ground: false, fog: false, hemi: 2.3, sun: 2, sunColor: '#c8d6ff', sunPos: [-8, 14, 6], hemiSky: '#6f86d6', hemiGround: '#5a4030', shadowExtent: 14 });
+    const s = st.scene; s.background = L.skyGrad('#15308a', '#5f86d8', '#2c4fb0'); s.fog = new T.Fog('#24305e', 18, 70);
     const gnd = new T.Mesh(new T.PlaneGeometry(80, 80), new T.MeshToonMaterial({ map: dirt([10, 10]) })); gnd.rotation.x = -PI / 2; gnd.receiveShadow = true; s.add(gnd);
     // muralla trasera con almenas
     L.tb(30, 5, 1.6, stoneM([6, 1]), 0, 2.5, -6, s, .03);
@@ -47,8 +48,8 @@ window.SHOTS = function (at) {
   };
   // ---------- escenario B: campamento enemigo ----------
   const campo = (o = {}) => {
-    const st = L.stage({ ground: false, fog: false, hemi: 1.35, sun: 1.2, sunColor: '#b8caff', sunPos: [8, 14, 6], hemiSky: '#6f86d6', hemiGround: '#4a3020', shadowExtent: 14 });
-    const s = st.scene; s.background = L.skyGrad('#0b1236', '#3b4f8f', '#1c2a5e'); s.fog = new T.Fog('#24305e', 18, 70);
+    const st = L.stage({ ground: false, fog: false, hemi: 2.1, sun: 1.7, sunColor: '#c8d6ff', sunPos: [8, 14, 6], hemiSky: '#6f86d6', hemiGround: '#4a3020', shadowExtent: 14 });
+    const s = st.scene; s.background = L.skyGrad('#15308a', '#5f86d8', '#2c4fb0'); s.fog = new T.Fog('#24305e', 18, 70);
     const gnd = new T.Mesh(new T.PlaneGeometry(90, 90), new T.MeshToonMaterial({ map: dirt([12, 12], '#5f6b3a') })); gnd.rotation.x = -PI / 2; gnd.receiveShadow = true; s.add(gnd);
     L.tb(40, 7, 2, stoneM([8, 1.4]), 0, 3.5, -16, s, .04); for (let i = -19; i <= 19; i += 1.6) L.tb(.9, .9, 2, stoneM([.2, .2]), i, 7.4, -16, s, .02);
     for (const [x, z] of [[-5, -6], [5.5, -7], [-9, -3], [9, -2.5]]) { const tn = L.tm(new T.ConeGeometry(1.7, 2.6, 6), '#b8302a', s, x, 1.3, z, .03); L.tm(new T.ConeGeometry(.15, .5, 6), '#e6b93a', s, x, 2.8, z, .01); }
@@ -58,7 +59,7 @@ window.SHOTS = function (at) {
   };
   // ---------- escenario C: túnel en corte (lateral) ----------
   const tunel = (o = {}) => {
-    const st = L.stage({ ground: false, fog: false, hemi: 1.3, sun: .6, hemiSky: '#e0c4a0', hemiGround: '#3a2618', shadowExtent: 8 });
+    const st = L.stage({ ground: false, fog: false, hemi: 1.9, sun: .9, hemiSky: '#f0d8b8', hemiGround: '#3a2618', shadowExtent: 8 });
     const s = st.scene; s.background = new T.Color('#1a120c');
     const E = new T.MeshToonMaterial({ map: dirt([6, 3], '#7a5434') });
     L.tb(24, .6, 4, E, 0, -.3, 0, s, .03);          // piso

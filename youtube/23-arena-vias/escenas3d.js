@@ -1,6 +1,7 @@
 // Short 23 — La arena en las vías (estilo toon 3D de referencia)
 window.HQ = { toon: true };
 window.SUBSTYLE = 'rick';
+window.CAMK = 1.3;
 window.SHOTS = function (at) {
   const PI = Math.PI, T = THREE;
   const shots = [];
@@ -51,7 +52,7 @@ window.SHOTS = function (at) {
   // ---------- escenario: desierto con vías (el mundo se desplaza, el tren queda fijo) ----------
   const oeste = (o = {}) => {
     const rain = !!o.rain;
-    const st = L.stage({ ground: false, fog: false, hemi: rain ? 1.6 : 1.4, sun: rain ? 1.4 : 2.4, sunColor: rain ? '#c9d4ea' : '#ffe2b0', sunPos: [10, 14, 6], hemiSky: rain ? '#8a9ab8' : '#bfd8ff', hemiGround: '#a86a3e', shadowExtent: 16 });
+    const st = L.stage({ ground: false, fog: false, hemi: rain ? 2 : 1.6, sun: rain ? 1.7 : 2.6, sunColor: rain ? '#c9d4ea' : '#ffe2b0', sunPos: [10, 14, 6], hemiSky: rain ? '#8a9ab8' : '#bfd8ff', hemiGround: '#a86a3e', shadowExtent: 16 });
     const s = st.scene; s.background = rain ? L.skyGrad('#3a4258', '#9aa4b8', '#5f6880') : L.skyGrad('#2f7fd6', '#ffd9a0', '#8ec0ef'); s.fog = new T.Fog(rain ? '#8a94a8' : '#f2c79a', rain ? 35 : 25, 120);
     const world = L.group(0, 0, 0, s);
     const gnd = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshToonMaterial({ map: sandT(rain ? '#a8744a' : '#d9a066') })); gnd.rotation.x = -PI / 2; gnd.receiveShadow = true; world.add(gnd);
