@@ -151,6 +151,7 @@
     if (o.freckles) { g.fillStyle = '#d9a07a'; for (const [x, y] of [[180, 290], [196, 300], [168, 302], [332, 290], [316, 300], [344, 302]]) { g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } }
     if (o.glasses) { g.strokeStyle = k; g.lineWidth = 7; g.beginPath(); g.arc(lx, ey, 32, 0, 7); g.moveTo(rx + 32, ey); g.arc(rx, ey, 32, 0, 7); g.moveTo(lx + 32, ey); g.lineTo(rx - 32, ey); g.stroke(); }
     if (o.eyepatch) { g.fillStyle = k; g.beginPath(); g.ellipse(rx, ey, 30, 26, 0, 0, 7); g.fill(); g.lineWidth = 6; g.beginPath(); g.moveTo(40, ey - 70); g.lineTo(472, ey + 30); g.stroke(); }
+    if (o.mask) { g.fillStyle = o.mask; g.strokeStyle = k; g.lineWidth = 6; g.beginPath(); g.moveTo(60, 290); g.quadraticCurveTo(256, 270, 452, 290); g.lineTo(256, 470); g.closePath(); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,255,255,.5)'; for (const [x, y] of [[200, 330], [300, 340], [250, 400]]) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }
     if (s.blush) { g.fillStyle = 'rgba(240,110,110,.35)'; g.beginPath(); g.ellipse(160, 300, 30, 16, 0, 0, 7); g.ellipse(352, 300, 30, 16, 0, 0, 7); g.fill(); }
     // gota de sudor
     g.restore();
@@ -186,13 +187,13 @@
       L.tb(.86, .06, .8, '#3a2518', 0, .38, 0, hg, 0).scale.set(.98, 1, .98);
       const dent = mesh(new T.SphereGeometry(.36, 20, 10), c || '#8a5a32', hg, 0, .74, 0); dent.scale.set(1, .35, .8);
     } else if (kind === 'bandana') {
-      const cap = mesh(new T.SphereGeometry(.53, 28, 14, 0, PI * 2, 0, PI * .42), c || '#2f6fd6', hg, 0, -.04, 0);
+      const cap = mesh(new T.SphereGeometry(.53, 28, 14, 0, PI * 2, 0, PI * .36), c || '#2f6fd6', hg, 0, .03, 0);
       const tex = (() => { const [cv, g] = canv(256, 128); g.fillStyle = c || '#2f6fd6'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; for (let y = 10; y < 128; y += 26) for (let x = 6; x < 256; x += 26) { g.beginPath(); g.arc(x + (y % 52 ? 13 : 0), y, 5, 0, 7); g.fill(); } const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; return t; })();
       cap.material = new T.MeshToonMaterial({ map: tex, gradientMap: G });
       const knot = mesh(new T.SphereGeometry(.1, 12, 8), c || '#2f6fd6', hg, .2, .2, -.45, .012);
     } else if (kind === 'cap') {
-      const cap = mesh(new T.SphereGeometry(.52, 28, 14, 0, PI * 2, 0, PI * .45), c || '#c0392b', hg, 0, -.02, 0);
-      const bill = mesh(new T.CylinderGeometry(.34, .34, .04, 24, 1, false, -PI / 2, PI), c || '#c0392b', hg, 0, .14, .38, .016); bill.scale.x = 1.1;
+      const cap = mesh(new T.SphereGeometry(.53, 28, 14, 0, PI * 2, 0, PI * .37), c || '#c0392b', hg, 0, .04, 0);
+      const bill = mesh(new T.CylinderGeometry(.34, .34, .04, 24, 1, false, -PI / 2, PI), c || '#c0392b', hg, 0, .26, .36, .016); bill.rotation.x = -.15; bill.scale.x = 1.1;
     } else if (kind === 'top') {
       mesh(new T.CylinderGeometry(.7, .7, .05, 32), c || '#1c1c1c', hg, 0, .38, 0, .02);
       mesh(new T.CylinderGeometry(.4, .38, .8, 28), c || '#1c1c1c', hg, 0, .78, 0);
@@ -202,9 +203,10 @@
       mesh(new T.TorusGeometry(.48, .075, 10, 32), c || '#d14b3d', hg, 0, .26, 0, 0).rotation.x = PI / 2;
       mesh(new T.SphereGeometry(.13, 14, 10), '#ffffff', hg, 0, .66, 0, .012);
     } else if (kind === 'helmet') {
-      const b = mesh(new T.SphereGeometry(.56, 28, 16, 0, PI * 2, 0, PI * .55), c || '#9aa3ad', hg, 0, -.05, 0);
-      L.tb(.08, .5, .1, '#7c848d', 0, .05, .54, hg, .01);
-      mesh(new T.TorusGeometry(.53, .04, 8, 32), '#7c848d', hg, 0, -.08, 0, 0).rotation.x = PI / 2;
+      const b = mesh(new T.SphereGeometry(.56, 28, 16, 0, PI * 2, 0, PI * .37), c || '#9aa3ad', hg, 0, .04, 0); b.scale.y = 1.08;
+      mesh(new T.TorusGeometry(.51, .045, 8, 32), '#7c848d', hg, 0, .25, 0, 0).rotation.x = PI / 2;
+      if (o.plume) { for (let i = 0; i < 5; i++) { const pl = mesh(new T.SphereGeometry(.13, 12, 8), o.plume, hg, 0, .55 + Math.sin(i / 4 * PI) * .12, .15 - i * .14, .012); pl.scale.set(.6, 1, 1); } }
+      if (o.spike) mesh(new T.ConeGeometry(.12, .4, 12), c || '#9aa3ad', hg, 0, .68, 0, .012);
     } else if (kind === 'crown') {
       const cr = mesh(new T.CylinderGeometry(.38, .34, .3, 8, 1, true), '#e6b93a', hg, 0, .52, 0); cr.material = L.tmat('#e6b93a', { side: T.DoubleSide });
       for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; mesh(new T.ConeGeometry(.07, .2, 6), '#e6b93a', hg, Math.cos(a) * .36, .76, Math.sin(a) * .36, .01); mesh(new T.SphereGeometry(.04, 8, 6), i % 2 ? '#d63a2f' : '#2b55c9', hg, Math.cos(a) * .37, .52, Math.sin(a) * .37, 0); }
@@ -245,6 +247,7 @@
     if (o.costume === 'captain' || o.epaulettes) for (const sx of [-1, 1]) { const ep = mesh(new T.CylinderGeometry(.11, .13, .05, 16), '#d6a92b', body, sx * .3, .42, 0, .012); ep.rotation.z = sx * .5; }
     if (o.scarf) { const sc = new T.Mesh(new T.TorusGeometry(.3, .09, 10, 28), L.tmat(o.scarf)); sc.rotation.x = PI / 2; sc.position.y = .45; sc.castShadow = true; hull(sc, .015); body.add(sc); const tail = mesh(new T.BoxGeometry(.14, .4, .06), o.scarf, body, .14, .22, .3, .012); tail.rotation.z = .15; }
     if (o.backpack) { const bp = mesh(new T.BoxGeometry(.56, .66, .3), o.backpack, body, 0, .05, -.4, .018); bp.rotation.x = -.08; mesh(new T.BoxGeometry(.4, .25, .1), o.backpack, bp, 0, -.12, -.18, .012); if (o.roll) { const rl = mesh(new T.CylinderGeometry(.13, .13, .62, 16), o.roll, bp, 0, .42, 0, .014); rl.rotation.z = PI / 2; } }
+    if (o.cape) { const cp = mesh(new T.CylinderGeometry(.34, .52, 1.25, 20, 1, true, PI * .6, PI * .8), L.tmat(o.cape, { side: T.DoubleSide }), rig, 0, 1.1, -.04, 0); }
     if (o.puffy) { for (let i = 0; i < 3; i++) { const ring = new T.Mesh(new T.TorusGeometry(.37, .045, 8, 30), L.tmat(o.body || '#2f6fd6')); ring.rotation.x = PI / 2; ring.position.y = -.25 + i * .25; body.add(ring); } }
     if (o.belt) { const bl = new T.Mesh(new T.TorusGeometry(.36, .04, 8, 32), L.tmat(o.belt)); bl.rotation.x = PI / 2; bl.position.y = -.1; body.add(bl); }
     // brazos
@@ -347,6 +350,31 @@
     mallet: () => { const g = new T.Group(); mesh(new T.CylinderGeometry(.025, .025, .6, 8), '#8a5a32', g, 0, -.15, 0, .01); const hd = mesh(new T.CylinderGeometry(.09, .09, .25, 12), '#6b4226', g, 0, -.45, 0, .012); hd.rotation.z = PI / 2; return g; },
     candle: (p, x, y, z) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); mesh(new T.CylinderGeometry(.06, .06, .3, 14), '#f3ead2', g, 0, .15, 0, .01); const fl = new T.Mesh(new T.SphereGeometry(.045, 12, 8), new T.MeshBasicMaterial({ color: '#ffd36a' })); fl.scale.y = 2; fl.position.y = .36; g.add(fl); const gl = new T.Mesh(new T.SphereGeometry(.1, 12, 8), new T.MeshBasicMaterial({ color: '#ffb340', transparent: true, opacity: .35, depthWrite: false })); gl.position.y = .36; g.add(gl); const pl = new T.PointLight('#ffb35a', 3.5, 9, 1.4); pl.position.y = .5; g.add(pl); g.userData.light = pl; g.userData.flame = fl; return g; },
   };
+  Object.assign(L.prop, {
+    pick: () => { const g = new T.Group(); mesh(new T.CylinderGeometry(.025, .025, .8, 8), '#8a5a32', g, 0, -.2, 0, .01); const hd = mesh(new T.CylinderGeometry(.03, .012, .55, 8), '#8d949c', g, 0, -.58, 0, .01); hd.rotation.z = PI / 2; return g; },
+    spear: () => { const g = new T.Group(); mesh(new T.CylinderGeometry(.02, .02, 1.8, 8), '#8a5a32', g, 0, .2, 0, .01); mesh(new T.ConeGeometry(.06, .25, 8), '#c9ced4', g, 0, 1.2, 0, .01); return g; },
+    torch: () => { const g = new T.Group(); mesh(new T.CylinderGeometry(.035, .03, .6, 8), '#6b4226', g, 0, .1, 0, .01); const f = new T.Mesh(new T.ConeGeometry(.09, .28, 10), new T.MeshBasicMaterial({ color: '#ffb340' })); f.position.y = .5; g.add(f); const pl = new T.PointLight('#ff9a3a', 2.5, 6, 1.5); pl.position.y = .6; g.add(pl); g.userData.flame = f; return g; },
+    shield: (c = '#c98a2e') => { const g = new T.Group(); const d = mesh(new T.CylinderGeometry(.5, .5, .06, 32), c, g, 0, 0, 0, .015); mesh(new T.CylinderGeometry(.14, .16, .1, 20), '#e0a640', g, 0, .05, 0, .01); const r = new T.Mesh(new T.TorusGeometry(.48, .03, 8, 36), L.tmat('#8a5a1e')); r.rotation.x = PI / 2; r.position.y = .03; g.add(r); return g; },
+  });
+  // caballo con galope. h.userData.update(t, {gallop, speed}); h.userData.saddle = grupo donde va el jinete
+  L.horse = (col = '#8a5a32', mane = '#3a2418') => {
+    const g = new T.Group(); const b = new T.Group(); g.add(b);
+    const body = mesh(new T.CapsuleGeometry(.42, 1.1, 8, 20), col, b, 0, 1.45, 0, .02); body.rotation.x = PI / 2;
+    const neck = new T.Group(); neck.position.set(0, 1.7, .75); b.add(neck);
+    const nk = mesh(new T.CapsuleGeometry(.22, .6, 6, 14), col, neck, 0, .3, .1, .018); nk.rotation.x = .6;
+    const head = mesh(new T.BoxGeometry(.32, .34, .7), col, neck, 0, .72, .42, .018); head.rotation.x = .35;
+    mesh(new T.BoxGeometry(.3, .2, .25), '#2a1d17', head, 0, -.05, .32, .01);
+    for (const sx of [-1, 1]) { mesh(new T.ConeGeometry(.06, .18, 6), col, neck, sx * .1, .98, .25, .01); const eye = new T.Mesh(new T.SphereGeometry(.045, 8, 6), BLACK); eye.position.set(sx * .165, .08, .05); head.add(eye); }
+    const mn = mesh(new T.BoxGeometry(.08, .2, .7), mane, neck, 0, .55, -.02, .01); mn.rotation.x = .6;
+    const tail = mesh(new T.CapsuleGeometry(.08, .6, 4, 8), mane, b, 0, 1.4, -1.05, .012); tail.rotation.x = -.6;
+    const legs = []; for (const [x, z] of [[-.25, .55], [.25, .55], [-.25, -.55], [.25, -.55]]) { const hip = new T.Group(); hip.position.set(x, 1.2, z); b.add(hip); const up = mesh(new T.CylinderGeometry(.09, .07, .6, 8), col, hip, 0, -.3, 0, .012); const kn = new T.Group(); kn.position.y = -.6; hip.add(kn); mesh(new T.CylinderGeometry(.06, .06, .5, 8), col, kn, 0, -.25, 0, .012); mesh(new T.CylinderGeometry(.08, .09, .1, 8), '#2a1d17', kn, 0, -.52, 0, .01); legs.push({ hip, kn }); }
+    const saddle = new T.Group(); saddle.position.set(0, 1.78, -.05); b.add(saddle);
+    mesh(new T.BoxGeometry(.7, .12, .6), '#5a2e1a', saddle, 0, -.06, 0, .012);
+    g.userData = { saddle, update: (t, o = {}) => { const sp = o.speed || 11, ph = t * sp + (o.seed || 0); if (o.gallop !== false) { b.position.y = Math.abs(Math.sin(ph)) * .12; b.rotation.x = Math.sin(ph) * .06; legs.forEach((l, i) => { const off = [0, .4, PI, PI + .4][i]; l.hip.rotation.x = Math.sin(ph + off) * .6; l.kn.rotation.x = Math.max(0, Math.sin(ph + off + 1.2)) * 1.1; }); neck.rotation.x = Math.sin(ph) * .1; tail.rotation.x = -.6 + Math.sin(ph * 1.3) * .2; } } };
+    return g;
+  };
+  // fuego (fogata o antorcha grande)
+  L.fire = (p, x, y, z, k = 1) => { const g = new T.Group(); g.position.set(x, y, z); g.scale.setScalar(k); p.add(g); for (let i = 0; i < 4; i++) { const lg = mesh(new T.CylinderGeometry(.06, .06, .8, 8), '#5a3a22', g, 0, .06, 0, .01); lg.rotation.z = PI / 2; lg.rotation.y = i * PI / 4; } const fl = []; for (let i = 0; i < 3; i++) { const f = new T.Mesh(new T.ConeGeometry(.28 - i * .07, .7 + i * .1, 10), new T.MeshBasicMaterial({ color: ['#ff7a1a', '#ffb340', '#ffe08a'][i] })); f.position.y = .4 + i * .05; g.add(f); fl.push(f); } const pl = new T.PointLight('#ff8a2a', 6 * k, 10 * k, 1.4); pl.position.y = .9; g.add(pl); g.userData.update = t => { fl.forEach((f, i) => { f.scale.set(1 + Math.sin(t * 13 + i) * .08, 1 + Math.sin(t * 9 + i * 2) * .15, 1); }); pl.intensity = 6 * k * (1 + Math.sin(t * 15) * .1); }; return g; };
   // partículas de nieve (sin escribir profundidad para que no saquen tinta)
   L.snow = (p, n = 1800, box = [30, 14, 30], center = [0, 6, 0], size = .09, color = '#ffffff') => {
     const pos = new Float32Array(n * 3), base = new Float32Array(n * 3);
