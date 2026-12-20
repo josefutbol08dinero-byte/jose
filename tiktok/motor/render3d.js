@@ -9,6 +9,7 @@ const files = {
   '/': path.join(M, 'page3d.html'),
   '/three.js': path.join(M, 'node_modules/three/build/three.module.min.js'),
   '/lib3d.js': path.join(M, 'lib3d.js'),
+  '/sets3d.js': path.join(M, 'sets3d.js'),
   '/escenas3d.js': path.join(dir, 'escenas3d.js'),
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2' };
@@ -39,7 +40,7 @@ window.renderAt = function (t) {
   L.overlay(s.ov || [], lt);
   L.flash(lt < .08 && s.flash ? 1 - lt / .08 : 0);
   L.subs(t);
-  L.renderer.render(b.scene, b.cam);
+  L.render(b.scene, b.cam);
 };`;
 
 (async () => {
@@ -51,13 +52,14 @@ window.renderAt = function (t) {
   page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
   await page.route('http://app/**', route => {
     const u = new URL(route.request().url()).pathname;
-    const f = u.startsWith('/fonts/') ? path.join(M, 'node_modules/@fontsource/montserrat/files', path.basename(u)) : files[u];
+    const f = u.startsWith('/addons/') ? path.join(M, 'node_modules/three/examples/jsm', u.slice(8)) : u.startsWith('/fonts/') ? path.join(M, 'node_modules/@fontsource/montserrat/files', path.basename(u)) : files[u];
     if (!f || !fs.existsSync(f)) return route.fulfill({ status: 404, body: 'no' });
     route.fulfill({ status: 200, contentType: types[path.extname(f)] || 'text/html', body: fs.readFileSync(f) });
   });
   await page.goto('http://app/');
   await page.waitForFunction('window.threeReady === true', null, { timeout: 60000 });
   await page.addScriptTag({ url: 'http://app/lib3d.js' });
+  await page.addScriptTag({ url: 'http://app/sets3d.js' });
   await page.addScriptTag({ url: 'http://app/escenas3d.js' });
   await page.addScriptTag({ content: ENGINE });
   const starts = await page.evaluate(([s, e]) => setup3d(s, e), [subs, end]);

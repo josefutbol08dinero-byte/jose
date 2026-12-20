@@ -21,6 +21,14 @@ y "la historia real de…" (Coca-Cola vs tendera 8.1M, Costco hot dog 5.9M, Croc
 - **Datos:** solo hechos verificables; si algo es solo versión de alguien, decirlo ("eso es lo que él cuenta").
 - No copiar historias que ya hizo @EmptymHD (ver su lista); buscar historias equivalentes.
 
+## CALIDAD ALTA (desde 2026-12-20, el dueño exigió más calidad)
+- En escenas3d.js poner `window.HQ = { round: true, ao: true };` (bordes redondeados + oclusión ambiental).
+- Escenarios con detalle de `tiktok/motor/sets3d.js`: `L.room({...})` (ventana con ciudad, estantes, plantas, lámparas, alfombra),
+  `L.officeDesk`, `L.crt`, `L.street()`, `L.garage()`, `L.crowd()`, `L.bookshelf`, `L.plant`, `L.frame`. Nada de paredes vacías.
+- Cuadro vertical angosto: ancho visible ≈ 0.4 × distancia de cámara. Personajes a ≤1.6 de distancia entre sí.
+- Alternar plano abierto → primer plano de la cara en la reacción (cámara al frente de la cara, ~3.5 de distancia).
+- Nunca cámara detrás de un personaje cuando habla o reacciona.
+
 ## Cómo producir un Short 3D
 ```
 cd youtube && mkdir NN-tema && (guion.md con "## Narración")

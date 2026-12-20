@@ -22,15 +22,23 @@
   r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.0;
   document.getElementById('wrap').prepend(r.domElement);
   L.renderer = r;
+  // HQ: window.HQ = {ao:true, round:true} en escenas3d.js (antes de crear objetos)
+  let comp = null, rp = null, ao = null;
+  L.render = (scene, cam) => {
+    const hq = window.HQ || {};
+    if (!hq.ao) return r.render(scene, cam);
+    if (!comp) { const P = window.PP; comp = new P.EffectComposer(r); rp = new P.RenderPass(scene, cam); comp.addPass(rp); ao = new P.GTAOPass(scene, cam, W / 2, H / 2); ao.updateGtaoMaterial({ radius: hq.aoRadius || .6, distanceFallOff: 1, thickness: 1, scale: 1 }); ao.blendIntensity = hq.aoStrength || 1; comp.addPass(ao); comp.addPass(new P.OutputPass()); }
+    rp.scene = ao.scene = scene; rp.camera = ao.camera = cam; comp.render();
+  };
 
   // ---------- materiales / primitivas ----------
   const mats = {};
   L.mat = (c, o = {}) => {
     const k = c + JSON.stringify(o);
-    return mats[k] || (mats[k] = new T.MeshStandardMaterial(Object.assign({ color: c, flatShading: true, roughness: .9, metalness: 0 }, o)));
+    return mats[k] || (mats[k] = new T.MeshStandardMaterial(Object.assign({ color: c, flatShading: !(window.HQ || {}).round, roughness: .9, metalness: 0 }, o)));
   };
   const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
-  L.box = (w, h, d, c, x, y, z, p) => { const m = sh(new T.Mesh(new T.BoxGeometry(w, h, d), typeof c === 'string' ? L.mat(c) : c)); m.position.set(x, y, z); p && p.add(m); return m; };
+  L.box = (w, h, d, c, x, y, z, p) => { const hq = window.HQ || {}; const m = sh(new T.Mesh(hq.round && Math.min(w, h, d) > .05 ? new window.PP.RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * (hq.round === true ? .12 : hq.round)) : new T.BoxGeometry(w, h, d), typeof c === 'string' ? L.mat(c) : c)); m.position.set(x, y, z); p && p.add(m); return m; };
   L.cyl = (rt, rb, h, seg, c, x, y, z, p) => { const m = sh(new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), typeof c === 'string' ? L.mat(c) : c)); m.position.set(x, y, z); p && p.add(m); return m; };
   L.ball = (rad, det, c, x, y, z, p) => { const m = sh(new T.Mesh(new T.IcosahedronGeometry(rad, det), typeof c === 'string' ? L.mat(c) : c)); m.position.set(x, y, z); p && p.add(m); return m; };
   L.group = (x = 0, y = 0, z = 0, p) => { const g = new T.Group(); g.position.set(x, y, z); p && p.add(g); return g; };
@@ -176,7 +184,7 @@
     const head = L.group(0, 2.78, 0, body);
     const fm = drawFace(skin, 'neutral', o);
     const hmats = [L.mat(skin), L.mat(skin), L.mat(skin), L.mat(skin), fm, L.mat(skin)];
-    const hm = sh(new T.Mesh(new T.BoxGeometry(.92, 1.02, .84), hmats)); hm.position.y = .52; head.add(hm);
+    const hm = sh(new T.Mesh((window.HQ || {}).round ? new window.PP.RoundedBoxGeometry(.92, 1.02, .84, 3, .1) : new T.BoxGeometry(.92, 1.02, .84), hmats)); hm.position.y = .52; head.add(hm);
     const hs = o.hairStyle || 'short';
     if (hs !== 'none') {
       if (hs !== 'bald') L.box(.98, .22, .9, hair, 0, 1.1, -.01, head);
