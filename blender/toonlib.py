@@ -124,7 +124,7 @@ def no_line(o):
     o.data.use_freestyle_mark = False if hasattr(o.data, 'use_freestyle_mark') else None
 
 # ---------------- cara pintada ----------------
-def face_png(name, mood='neutral', mustache=None, look=0, talk=0, freckles=False, sweat=False):
+def face_png(name, mood='neutral', mustache=None, look=0, talk=0, freckles=False, sweat=False, mask=None):
     S = 1024; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); k = (22, 20, 18, 255)
     cx = S / 2 + look * 40; ey = S * .47
     for sx in (-1, 1):
@@ -164,6 +164,10 @@ def face_png(name, mood='neutral', mustache=None, look=0, talk=0, freckles=False
         x, y = cx + 250, ey - 160
         d.polygon([(x, y - 60), (x + 38, y + 10), (x - 38, y + 10)], fill=(120, 200, 240, 255), outline=k)
         d.ellipse((x - 38, y - 20, x + 38, y + 50), fill=(120, 200, 240, 255), outline=k, width=8)
+    if mask:
+        mc = Image.new('RGB', (1, 1), mask).getpixel((0, 0)) + (255,)
+        d.polygon([(cx - 300, S * .58), (cx + 300, S * .58), (cx, S * .86)], fill=mc, outline=k)
+        d.line([(cx - 300, S * .58), (cx + 300, S * .58)], fill=k, width=10)
     p = f'{TEX}/face_{name}.png'; im.save(p); return p
 
 def proj_mat(name, png, base, k=.95, rough=.6):
@@ -205,7 +209,7 @@ def head_mat(name, face_path, skin='#ffffff', k=.62, rough=.55):
 # ---------------- personaje ----------------
 BLK = None
 def chibi(name, loc=(0, 0, 0), rot=0, body='#2f6fd6', mood='neutral', hat=None, hat_color='#2f5bd0', mustache=None, talk=0, look=0,
-          scarf=None, vest=None, apron=False, buttons=None, stripe=None, freckles=False, sweat=False, arms=('down', 'down'), scale=1.0):
+          scarf=None, vest=None, apron=False, buttons=None, stripe=None, mask=None, freckles=False, sweat=False, arms=('down', 'down'), scale=1.0):
     global BLK
     BLK = BLK or mat('#161412', .6)
     root = empty(loc, rot=(0, 0, rot)); root.scale = (scale,) * 3
@@ -231,7 +235,7 @@ def chibi(name, loc=(0, 0, 0), rot=0, body='#2f6fd6', mood='neutral', hat=None, 
         sph(.05, (0, 0, -.73), BLK, sh, seg=12)
         hands.append(sh)
     # cabeza
-    hd = sph(.5, (0, 0, 2.0), head_mat(name, face_png(name, mood, mustache, look, talk, freckles, sweat)), root, seg=48)
+    hd = sph(.5, (0, 0, 2.0), head_mat(name, face_png(name, mood, mustache, look, talk, freckles, sweat, mask)), root, seg=48)
     hd.scale = (1, .95, .96)
     if hat == 'cap':
         hm = mat(hat_color, .7)
@@ -250,6 +254,11 @@ def chibi(name, loc=(0, 0, 0), rot=0, body='#2f6fd6', mood='neutral', hat=None, 
         bpy.ops.mesh.primitive_uv_sphere_add(radius=.52, location=(0, 0, 2.0), segments=40, ring_count=20); c = bpy.context.object
         bmesh_cut(c, .22); _fin(c, hm, root); c.scale = (1, 1, 1.08)
         sph(.1, (.18, .42, 2.3), hm, root, seg=12)
+    elif hat == 'cowboy':
+        hm = mat(hat_color, .8)
+        b = cyl(.78, .05, (0, 0, 2.3), hm, root, verts=48); b.scale = (1, .88, 1)
+        cr = cyl(.36, .5, (0, 0, 2.55), hm, root, verts=32, r2=.3); cr.scale = (1, .85, 1)
+        cyl(.37, .08, (0, 0, 2.36), mat('#2a1d17', .8), root, verts=32).scale = (1, .86, 1)
     elif hat == 'chef':
         cyl(.42, .45, (0, 0, 2.62), mat('#fafafa', .8), root)
         for i in range(7):
