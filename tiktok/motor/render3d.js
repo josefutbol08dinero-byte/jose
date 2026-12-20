@@ -10,6 +10,7 @@ const files = {
   '/three.js': path.join(M, 'node_modules/three/build/three.module.min.js'),
   '/lib3d.js': path.join(M, 'lib3d.js'),
   '/sets3d.js': path.join(M, 'sets3d.js'),
+  '/cartoon.js': path.join(M, 'cartoon.js'),
   '/escenas3d.js': path.join(dir, 'escenas3d.js'),
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2' };
@@ -60,6 +61,7 @@ window.renderAt = function (t) {
   await page.waitForFunction('window.threeReady === true', null, { timeout: 60000 });
   await page.addScriptTag({ url: 'http://app/lib3d.js' });
   await page.addScriptTag({ url: 'http://app/sets3d.js' });
+  await page.addScriptTag({ url: 'http://app/cartoon.js' });
   await page.addScriptTag({ url: 'http://app/escenas3d.js' });
   await page.addScriptTag({ content: ENGINE });
   const starts = await page.evaluate(([s, e]) => setup3d(s, e), [subs, end]);
