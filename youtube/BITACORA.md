@@ -100,6 +100,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2026-12-22 (03:37 Bogotá, tarea diaria): aparecen 2 videos nuevos publicados por el dueño: guantes 1225 vistas (43% visto, +3 subs) y uno titulado solo "#shorts" 1267 vistas (60%). El resto estable. 16 suscriptores. Nada subido (lo publica el dueño).
 - 2026-12-21 (03:37 Bogotá, tarea diaria): estadísticas casi iguales al día anterior (mineros 1268 vistas, +93; el resto ±1). 16 suscriptores. Nada subido: el dueño publica él y el estilo está en revisión (Blender / Veo). La tarea programada sigue con instrucciones viejas (publicar y estilo EmptymHD).
 - 2026-12-20 (03:37 Bogotá, tarea diaria): estadísticas 14 días (Windsor), 9 videos: carro al agua 1462 vistas (25 s, 66%); Post-it 1363 (58 s, 70%, 36 likes, 1 compartido); Netflix 1295; Ray Kroc 1294 (59 s, 75%, la mejor retención); Torre Eiffel 1264 (49%); espías 1241; trancones 1224; pizza bitcoin 1204 (+4 subs); mineros 1175. Total ~11.5k vistas; 16 suscriptores (antes 7). Historias de negocios/inventos retienen mejor (70–75%). Nada subido: el dueño publica él los nuevos (21, 22, 23 entregados en estilo referencia).
 - 2026-12-19: el dueño mandó un TikTok de referencia (@factscuriosos03, 3D casi realista, 2 historias en 66 s, 9.1k vistas). Se toman sus historias reales en nuestro estilo, una por video: hechos 17-guantes y 18-selfie-mono.
