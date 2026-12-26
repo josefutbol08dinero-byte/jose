@@ -8,8 +8,8 @@
 - Primero se entregan los prompts de cada personaje (para generar las imágenes de referencia).
 
 ## Historia
-- Misma historia del video de referencia, pero con retoques para mejorarla y darle un toque original
-  (chistes más fuertes, giros, final con gancho para Parte 2), manteniendo la esencia y las frases clave.
+- Misma historia EXACTA del video de referencia: mismos diálogos, mismos roles y mismos nombres que se dicen.
+  Solo se cambian los personajes (la fruta). No agregar frases, giros ni escenas nuevas salvo que se pida.
 
 ## Escenas
 - Escenas de ~15 s (o la duración justa del diálogo, sin espacios muertos).
