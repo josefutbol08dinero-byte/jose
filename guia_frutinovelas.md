@@ -4,11 +4,11 @@
 - Frutas poco usadas (nada de banano, fresa ni las de siempre). Variedad amplia: no repetir frutas entre videos.
 - Cada personaje con silueta reconocible, un accesorio estrella (diente de oro, monóculo, lentes gigantes, cadenas…) y personalidad marcada.
 - La fruta reemplaza toda la piel y la cabeza (nada de piel humana color carne ni fruta como casco).
-- Si el diálogo nombra la fruta, se cambia por la nueva.
+- Si el diálogo dice el nombre de un personaje o de su fruta, se cambia por un nombre según la NUEVA fruta (no usar los nombres del video original).
 - Primero se entregan los prompts de cada personaje (para generar las imágenes de referencia).
 
 ## Historia
-- Misma historia EXACTA del video de referencia: mismos diálogos, mismos roles y mismos nombres que se dicen.
+- Misma historia EXACTA del video de referencia: mismos diálogos, mismos roles. Los nombres que se dicen se cambian según la nueva fruta.
   Solo se cambian los personajes (la fruta). No agregar frases, giros ni escenas nuevas salvo que se pida.
 
 ## Escenas
