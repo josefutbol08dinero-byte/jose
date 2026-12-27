@@ -25,4 +25,4 @@
 - Unir en orden, quitar ruido de fondo (dejar solo voces), quitar marcas de agua, subir a 1080p.
 - Entregar versión rápida primero y la versión HD con IA después.
 - Descripción para TikTok: texto sencillo y corto + solo 5 hashtags.
-- Portada profesional: personajes recortados y grandes, fondo llamativo, título corto con impacto y sello "PARTE 1".
+- Portada: NO hacerla yo. Entregar un PROMPT para ChatGPT con el contexto del video y los personajes, formato 1:1 (cuadrado), con sello "PARTE 1".
