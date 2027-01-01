@@ -100,6 +100,7 @@ Subir. LÍMITES GRATIS: Buffer = 1 post YouTube por fecha (bajó de 2 a 1 el 202
 - Anotar aquí cada día las vistas totales y los suscriptores.
 
 ## Registro diario
+- 2027-01-01 (03:37 Bogotá, tarea diaria): igual que ayer; solo los 2 últimos tienen vistas en 14 días (sin título 1282, guantes 1255). 16 suscriptores. Sin videos nuevos. Nada subido.
 - 2026-12-31 (03:37 Bogotá, tarea diaria): solo los 2 últimos (sin título 1282, guantes 1254) tienen vistas en la ventana de 14 días; todos los demás entre 1 y 94. 16 suscriptores. Sin videos nuevos. Nada subido.
 - 2026-12-30 (03:37 Bogotá, tarea diaria): en los últimos 14 días solo crecen los recientes (Post-it 1366, sin título 1282, mineros 1268, guantes 1254); los viejos ya casi no reciben vistas (entre 2 y 26). 16 suscriptores. Sin videos nuevos. Nada subido.
 - 2026-12-29 (03:37 Bogotá, tarea diaria): canal quieto. Los primeros videos (Netflix, trancones, pizza, carro) salen bajos porque sus vistas fuertes quedaron fuera de la ventana de 14 días, no porque bajaran. 16 suscriptores. Sin videos nuevos. Nada subido.
